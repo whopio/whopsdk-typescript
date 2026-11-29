@@ -17,7 +17,9 @@ export declare namespace ProductsClient {
 }
 
 /**
- * A Product is a digital good or service sold on Whop. Products contain variants for pricing and may contain experiences for content delivery.
+ * A Product is anything sold on Whop: a physical good shipped to the buyer, or a digital good or service. Products contain variants for pricing and may contain experiences for content delivery.
+ *
+ * For physical products, set `collect_shipping_address` on [Create Product](/api-reference/products/create-product) so checkout asks for a shipping address, and set a physical-goods `product_tax_code_id` so tax is calculated correctly. Model options like size or color as [variants](/api-reference/variants/variant) with `attributes`, `sku`, and `stock`. After a sale, read the payment's `shipping_address` and attach tracking with [Create Shipment](/api-reference/shipments/create-shipment).
  *
  * Use the Products API to search the public marketplace, list an account's products, retrieve a product, and create, update, or delete products.
  */
