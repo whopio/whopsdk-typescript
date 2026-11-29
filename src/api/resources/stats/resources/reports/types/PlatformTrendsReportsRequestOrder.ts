@@ -14,6 +14,15 @@ export const PlatformTrendsReportsRequestOrder = {
     AvgBusinessAge: "avg_business_age",
     AvgOwnerAge: "avg_owner_age",
     AvgCustomerAge: "avg_customer_age",
+    P10GrossRevenue: "p10_gross_revenue",
+    P25GrossRevenue: "p25_gross_revenue",
+    P75GrossRevenue: "p75_gross_revenue",
+    P90GrossRevenue: "p90_gross_revenue",
+    WhopIndex: "whop_index",
+    Checkouts: "checkouts",
+    PaymentStarted: "payment_started",
+    CompletedCheckouts: "completed_checkouts",
+    CheckoutConversion: "checkout_conversion",
 } as const;
 export type PlatformTrendsReportsRequestOrder =
     (typeof PlatformTrendsReportsRequestOrder)[keyof typeof PlatformTrendsReportsRequestOrder];
