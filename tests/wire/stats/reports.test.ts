@@ -21,7 +21,7 @@ describe("ReportsClient", () => {
                     breakdowns: ["revenue_line"],
                     columns: [
                         {
-                            available_on: ["revenue_line"],
+                            available_on: ["industry_type"],
                             default: true,
                             key: "revenue_line",
                             name: "Revenue line",
@@ -29,10 +29,10 @@ describe("ReportsClient", () => {
                         },
                     ],
                     description:
-                        "The revenue lines charged to the businesses a partner business's team referred, with the commission the partner business was paid on each. Lines that share an income source show that source's whole commission. A team member who is not an owner sees only their own line. While a day of the window is still being read, commission and paid are null on every row. A line may be missing. The days fill within minutes.",
-                    key: "partner_revenue_lines",
-                    path: "/api/v1/stats/reports/partner_revenue_lines",
-                    window_field: "posted_at",
+                        "Payments across all of Whop, by business type, industry type, product category, account country or customer country.",
+                    key: "platform_trends",
+                    path: "/api/v1/stats/reports/platform_trends",
+                    window_field: "paid_at",
                     window_kind: "range",
                 },
             ],
@@ -201,8 +201,10 @@ describe("ReportsClient", () => {
                             {
                                 account_country: { id: "education", name: "Education" },
                                 aov: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                                business_age_band: { id: "education", name: "Education" },
                                 business_type: { id: "services", name: "Services" },
                                 businesses: 828,
+                                customer_age_band: { id: "education", name: "Education" },
                                 customer_country: { id: "education", name: "Education" },
                                 gross_revenue: {
                                     amount: "7002670.25",
@@ -211,13 +213,42 @@ describe("ReportsClient", () => {
                                     display_decimals: 2,
                                 },
                                 industry_type: { id: "marketing_agency", name: "Marketing Agency" },
+                                industry_type_group: { id: "education", name: "Education" },
                                 median_gross_revenue: {
                                     amount: "-1234.56",
                                     currency: "usd",
                                     decimals: 2,
                                     display_decimals: 2,
                                 },
+                                order_value_band: { id: "education", name: "Education" },
+                                owner_age_band: { id: "education", name: "Education" },
+                                p10_gross_revenue: {
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    display_decimals: 2,
+                                },
+                                p25_gross_revenue: {
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    display_decimals: 2,
+                                },
+                                p75_gross_revenue: {
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    display_decimals: 2,
+                                },
+                                p90_gross_revenue: {
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    display_decimals: 2,
+                                },
+                                payments_per_customer_band: { id: "education", name: "Education" },
                                 product_category: { id: "education", name: "Education" },
+                                products_per_business_band: { id: "education", name: "Education" },
                             },
                         ],
                         window: {
@@ -234,8 +265,10 @@ describe("ReportsClient", () => {
                             {
                                 account_country: { id: "education", name: "Education" },
                                 aov: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                                business_age_band: { id: "education", name: "Education" },
                                 business_type: { id: "services", name: "Services" },
                                 businesses: 796,
+                                customer_age_band: { id: "education", name: "Education" },
                                 customer_country: { id: "education", name: "Education" },
                                 gross_revenue: {
                                     amount: "5841223.30",
@@ -244,13 +277,42 @@ describe("ReportsClient", () => {
                                     display_decimals: 2,
                                 },
                                 industry_type: { id: "marketing_agency", name: "Marketing Agency" },
+                                industry_type_group: { id: "education", name: "Education" },
                                 median_gross_revenue: {
                                     amount: "-1234.56",
                                     currency: "usd",
                                     decimals: 2,
                                     display_decimals: 2,
                                 },
+                                order_value_band: { id: "education", name: "Education" },
+                                owner_age_band: { id: "education", name: "Education" },
+                                p10_gross_revenue: {
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    display_decimals: 2,
+                                },
+                                p25_gross_revenue: {
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    display_decimals: 2,
+                                },
+                                p75_gross_revenue: {
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    display_decimals: 2,
+                                },
+                                p90_gross_revenue: {
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    display_decimals: 2,
+                                },
+                                payments_per_customer_band: { id: "education", name: "Education" },
                                 product_category: { id: "education", name: "Education" },
+                                products_per_business_band: { id: "education", name: "Education" },
                             },
                         ],
                         window: {
@@ -302,30 +364,5 @@ describe("ReportsClient", () => {
         await expect(async () => {
             return await client.stats.reports.platformTrends();
         }).rejects.toThrow(Whop.BadRequestError);
-    });
-
-    test("platformTrends (3)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new WhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .get("/stats/reports/platform_trends")
-            .respondWith()
-            .statusCode(403)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.stats.reports.platformTrends();
-        }).rejects.toThrow(Whop.ForbiddenError);
     });
 });

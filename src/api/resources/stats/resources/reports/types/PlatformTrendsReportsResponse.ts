@@ -89,28 +89,54 @@ export namespace PlatformTrendsReportsResponse {
                         avg_customer_age?: (number | null) | undefined;
                         /** Average age in years of those businesses' owners. */
                         avg_owner_age?: (number | null) | undefined;
+                        business_age_band?: (Item.BusinessAgeBand | null) | undefined;
                         business_type?: (Item.BusinessType | null) | undefined;
                         /** Businesses with a paid payment. */
                         businesses?: (number | null) | undefined;
+                        /** Completed checkouts over checkouts, as a fraction. */
+                        checkout_conversion?: (number | null) | undefined;
+                        /** Checkout sessions opened in the window, by the industry of the business selling. */
+                        checkouts?: (number | null) | undefined;
+                        /** Of those checkouts, the ones that completed. */
+                        completed_checkouts?: (number | null) | undefined;
+                        customer_age_band?: (Item.CustomerAgeBand | null) | undefined;
                         customer_country?: (Item.CustomerCountry | null) | undefined;
                         /** Distinct paying customers. A customer who pays in two groups counts in both. */
                         customers?: (number | null) | undefined;
                         /** Paid sales, before refunds and fees, measured the way an account's gross revenue is. */
                         gross_revenue?: (Whop.Money | null) | undefined;
                         industry_type?: (Item.IndustryType | null) | undefined;
+                        /** Slug linking the row's `industry_type` with related industry types under other business types, such as trading courses and trading bots. Rides on `industry_type` rows. */
+                        industry_type_group?: (Item.IndustryTypeGroup | null) | undefined;
                         /** The median paid volume per business that sold. */
                         median_gross_revenue?: (Whop.Money | null) | undefined;
                         /** Businesses created in the window that also sold in it. */
                         new_businesses?: (number | null) | undefined;
                         /** Customers who joined Whop in the window and paid in it. A customer who pays in two groups counts in both. */
                         new_customers?: (number | null) | undefined;
+                        order_value_band?: (Item.OrderValueBand | null) | undefined;
+                        owner_age_band?: (Item.OwnerAgeBand | null) | undefined;
+                        /** The 10th percentile of paid volume per business that sold. */
+                        p10_gross_revenue?: (Whop.Money | null) | undefined;
+                        /** The 25th percentile of paid volume per business that sold. */
+                        p25_gross_revenue?: (Whop.Money | null) | undefined;
+                        /** The 75th percentile of paid volume per business that sold. */
+                        p75_gross_revenue?: (Whop.Money | null) | undefined;
+                        /** The 90th percentile of paid volume per business that sold. */
+                        p90_gross_revenue?: (Whop.Money | null) | undefined;
+                        /** Of those checkouts, the ones where a payment was submitted. */
+                        payment_started?: (number | null) | undefined;
                         /** Paid payments. */
                         payments?: (number | null) | undefined;
+                        payments_per_customer_band?: (Item.PaymentsPerCustomerBand | null) | undefined;
                         product_category?: (Item.ProductCategory | null) | undefined;
                         /** Products with a paid payment. */
                         products?: (number | null) | undefined;
+                        products_per_business_band?: (Item.ProductsPerBusinessBand | null) | undefined;
                         /** Share of customers who paid more than once, as a fraction. */
                         repeat_rate?: (number | null) | undefined;
+                        /** Market opportunity score from 0 to 100. It weighs business earnings, businesses above $1,000 per month, customer growth, competition, and newcomers. */
+                        whop_index?: (number | null) | undefined;
                     }
 
                     export namespace Item {
@@ -121,7 +147,21 @@ export namespace PlatformTrendsReportsResponse {
                             name: string;
                         }
 
+                        export interface BusinessAgeBand {
+                            /** The value's id, such as `options_trading`. */
+                            id: string;
+                            /** The value's display name. */
+                            name: string;
+                        }
+
                         export interface BusinessType {
+                            /** The value's id, such as `options_trading`. */
+                            id: string;
+                            /** The value's display name. */
+                            name: string;
+                        }
+
+                        export interface CustomerAgeBand {
                             /** The value's id, such as `options_trading`. */
                             id: string;
                             /** The value's display name. */
@@ -142,7 +182,45 @@ export namespace PlatformTrendsReportsResponse {
                             name: string;
                         }
 
+                        /**
+                         * Slug linking the row's `industry_type` with related industry types under other business types, such as trading courses and trading bots. Rides on `industry_type` rows.
+                         */
+                        export interface IndustryTypeGroup {
+                            /** The value's id, such as `options_trading`. */
+                            id: string;
+                            /** The value's display name. */
+                            name: string;
+                        }
+
+                        export interface OrderValueBand {
+                            /** The value's id, such as `options_trading`. */
+                            id: string;
+                            /** The value's display name. */
+                            name: string;
+                        }
+
+                        export interface OwnerAgeBand {
+                            /** The value's id, such as `options_trading`. */
+                            id: string;
+                            /** The value's display name. */
+                            name: string;
+                        }
+
+                        export interface PaymentsPerCustomerBand {
+                            /** The value's id, such as `options_trading`. */
+                            id: string;
+                            /** The value's display name. */
+                            name: string;
+                        }
+
                         export interface ProductCategory {
+                            /** The value's id, such as `options_trading`. */
+                            id: string;
+                            /** The value's display name. */
+                            name: string;
+                        }
+
+                        export interface ProductsPerBusinessBand {
                             /** The value's id, such as `options_trading`. */
                             id: string;
                             /** The value's display name. */

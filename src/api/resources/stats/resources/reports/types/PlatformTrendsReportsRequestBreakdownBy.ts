@@ -6,6 +6,12 @@ export const PlatformTrendsReportsRequestBreakdownBy = {
     ProductCategory: "product_category",
     AccountCountry: "account_country",
     CustomerCountry: "customer_country",
+    OrderValueBand: "order_value_band",
+    CustomerAgeBand: "customer_age_band",
+    OwnerAgeBand: "owner_age_band",
+    BusinessAgeBand: "business_age_band",
+    ProductsPerBusinessBand: "products_per_business_band",
+    PaymentsPerCustomerBand: "payments_per_customer_band",
 } as const;
 export type PlatformTrendsReportsRequestBreakdownBy =
     (typeof PlatformTrendsReportsRequestBreakdownBy)[keyof typeof PlatformTrendsReportsRequestBreakdownBy];
