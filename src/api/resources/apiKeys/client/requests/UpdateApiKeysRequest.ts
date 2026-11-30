@@ -145,6 +145,7 @@ export namespace UpdateApiKeysRequest {
         TwoThousandTwentySix11232: "2026-11-23-2",
         TwoThousandTwentySix11233: "2026-11-23-3",
         TwoThousandTwentySix1125: "2026-11-25",
+        TwoThousandTwentySix1130: "2026-11-30",
     } as const;
     export type ApiVersionDate = (typeof ApiVersionDate)[keyof typeof ApiVersionDate];
 
