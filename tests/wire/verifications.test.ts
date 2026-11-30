@@ -72,6 +72,11 @@ describe("VerificationsClient", () => {
                             label: "Bank Statement or a check for account ending in 4242",
                             optional: true,
                             options: ["sole_proprietorship"],
+                            quote: {
+                                approval_likelihood: "low",
+                                description:
+                                    "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director.",
+                            },
                             requirement: "bank_statement",
                             supporting_documents: [
                                 {
@@ -262,6 +267,11 @@ describe("VerificationsClient", () => {
                     label: "Bank Statement or a check for account ending in 4242",
                     optional: true,
                     options: ["sole_proprietorship"],
+                    quote: {
+                        approval_likelihood: "low",
+                        description:
+                            "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director.",
+                    },
                     requirement: "bank_statement",
                     response_type: "yes_no",
                     selection_mode: "single",
@@ -546,6 +556,11 @@ describe("VerificationsClient", () => {
                     label: "Bank Statement or a check for account ending in 4242",
                     optional: true,
                     options: ["sole_proprietorship"],
+                    quote: {
+                        approval_likelihood: "low",
+                        description:
+                            "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director.",
+                    },
                     requirement: "bank_statement",
                     response_type: "yes_no",
                     selection_mode: "single",
@@ -713,6 +728,11 @@ describe("VerificationsClient", () => {
                     label: "Bank Statement or a check for account ending in 4242",
                     optional: true,
                     options: ["sole_proprietorship"],
+                    quote: {
+                        approval_likelihood: "low",
+                        description:
+                            "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director.",
+                    },
                     requirement: "bank_statement",
                     response_type: "yes_no",
                     selection_mode: "single",

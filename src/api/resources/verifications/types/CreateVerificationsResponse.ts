@@ -211,6 +211,8 @@ export namespace CreateVerificationsResponse {
             optional?: boolean | undefined;
             /** The values `value` may take on a `select` item. On an `id_document` item these are the ID types accepted, and the chosen one decides which `documents` slots to send. Absent when the item has no choice to make. */
             options?: string[] | undefined;
+            /** How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `quote` set to `true`. */
+            quote?: Item.Quote | undefined;
             /** What is needed: a document name such as `bank_statement`, or a field key such as `ssn` or `identity_document`. Handle unrecognized values by `type`. */
             requirement: string;
             /** Optional native input format for a text response. */
@@ -239,6 +241,26 @@ export namespace CreateVerificationsResponse {
                     /** Why it was rejected. */
                     reason?: string | undefined;
                 }
+            }
+
+            /**
+             * How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `quote` set to `true`.
+             */
+            export interface Quote {
+                /** How likely review is to accept the answer. `low` means review will probably refuse it. */
+                approval_likelihood: Quote.ApprovalLikelihood;
+                /** Why the answer got this likelihood, and what to change before you submit it. */
+                description: string;
+            }
+
+            export namespace Quote {
+                /** How likely review is to accept the answer. `low` means review will probably refuse it. */
+                export const ApprovalLikelihood = {
+                    Low: "low",
+                    Medium: "medium",
+                    High: "high",
+                } as const;
+                export type ApprovalLikelihood = (typeof ApprovalLikelihood)[keyof typeof ApprovalLikelihood];
             }
 
             /** Optional native input format for a text response. */
