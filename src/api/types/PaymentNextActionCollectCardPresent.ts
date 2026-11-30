@@ -3,6 +3,6 @@
 import type * as Whop from "../index.js";
 
 export interface PaymentNextActionCollectCardPresent {
-    /** What the Terminal SDK needs to collect this payment. */
+    /** What the reader needs to collect this payment. */
     data: Whop.PaymentNextActionCollectCardPresentData;
 }
