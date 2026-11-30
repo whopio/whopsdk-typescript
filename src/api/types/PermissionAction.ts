@@ -136,6 +136,7 @@ export const PermissionAction = {
     IapRead: "iap:read",
     IdentityRead: "identity:read",
     IdentityWrite: "identity:write",
+    IdentityTokenCreate: "identity_token:create",
     IncorporationRead: "incorporation:read",
     IncorporationWrite: "incorporation:write",
     InvoiceBasicExport: "invoice:basic:export",
