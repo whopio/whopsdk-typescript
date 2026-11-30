@@ -29,7 +29,7 @@ export class ShipmentsClient {
     }
 
     /**
-     * Lists an account's shipments.
+     * Lists an account's shipments. With `user_id` set to `me`, lists the shipments of the payments the authenticated user made instead.
      *
      * @param {Whop.ListShipmentsRequest} request
      * @param {ShipmentsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -43,7 +43,8 @@ export class ShipmentsClient {
      *
      * @example
      *     await client.shipments.list({
-     *         payment_id: ["pay_xxxxxxxxxxxxxx"]
+     *         payment_id: ["pay_xxxxxxxxxxxxxx"],
+     *         user_id: "me"
      *     })
      */
     public async list(
@@ -56,6 +57,7 @@ export class ShipmentsClient {
                     account_id: accountId,
                     status,
                     payment_id: paymentId,
+                    user_id: userId,
                     created_before: createdBefore,
                     created_after: createdAfter,
                     order,
@@ -69,6 +71,7 @@ export class ShipmentsClient {
                     account_id: accountId,
                     status: status != null ? status : undefined,
                     payment_id: paymentId,
+                    user_id: userId,
                     created_before: createdBefore,
                     created_after: createdAfter,
                     order: order != null ? order : undefined,

@@ -28640,7 +28640,7 @@ await client.setupIntents.retrieveStatus({
 <dl>
 <dd>
 
-Lists an account's shipments.
+Lists an account's shipments. With `user_id` set to `me`, lists the shipments of the payments the authenticated user made instead.
 </dd>
 </dl>
 </dd>
@@ -28656,7 +28656,8 @@ Lists an account's shipments.
 
 ```typescript
 const pageableResponse = await client.shipments.list({
-    payment_id: ["pay_xxxxxxxxxxxxxx"]
+    payment_id: ["pay_xxxxxxxxxxxxxx"],
+    user_id: "me"
 });
 for await (const item of pageableResponse) {
     console.log(item);
@@ -28664,7 +28665,8 @@ for await (const item of pageableResponse) {
 
 // Or you can manually iterate page-by-page
 let page = await client.shipments.list({
-    payment_id: ["pay_xxxxxxxxxxxxxx"]
+    payment_id: ["pay_xxxxxxxxxxxxxx"],
+    user_id: "me"
 });
 while (page.hasNextPage()) {
     page = page.getNextPage();

@@ -569,6 +569,7 @@ export * from "./ShipmentCheckpoint.js";
 export * from "./ShipmentLegacy.js";
 export * from "./ShipmentListItem.js";
 export * from "./ShipmentLookup.js";
+export * from "./ShipmentProduct.js";
 export * from "./ShipmentStatuses.js";
 export * from "./ShipmentSubstatuses.js";
 export * from "./ShippingAddressChangedWebhookAddress.js";
