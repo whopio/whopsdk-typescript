@@ -18,10 +18,16 @@ describe("ChannelsClient", () => {
         const rawResponseBody = {
             data: [
                 {
-                    account_id: "account_id",
+                    account: {
+                        id: "biz_xxxxxxxxxxxxxx",
+                        logo_url:
+                            "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                        title: "Shine Time Auto Detailing",
+                    },
+                    account_id: "biz_xxxxxxxxxxxxxx",
                     created_at: "2026-01-01T12:00:00.000Z",
                     deleted_at: "deleted_at",
-                    experience_id: "experience_id",
+                    experience_id: "exp_xxxxxxxxxxxxxx",
                     icon: {
                         blurhash: null,
                         content_type: "application/pdf",
@@ -51,7 +57,7 @@ describe("ChannelsClient", () => {
                         waveform_url: null,
                         width: null,
                     },
-                    id: "feed_xxxxxxxxxxxxxxxxxxxxxx",
+                    id: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
                     kind: "private",
                     last_message: {
                         attachments: [
@@ -225,14 +231,14 @@ describe("ChannelsClient", () => {
                         user_id: "user_xxxxxxxxxxxxxx",
                     },
                     moderation: {
-                        ban_media: true,
-                        ban_urls: true,
+                        ban_media: false,
+                        ban_urls: false,
                         banned_words: null,
                         user_posts_cooldown_seconds: null,
                         who_can_post: "everyone",
                         who_can_react: "everyone",
                     },
-                    name: "name",
+                    name: "Name1",
                     notifications_enabled: true,
                     support: {
                         awaiting_reply: false,
@@ -304,6 +310,12 @@ describe("ChannelsClient", () => {
         });
         const rawRequestBody = { kind: "private" };
         const rawResponseBody = {
+            account: {
+                id: "biz_xxxxxxxxxxxxxx",
+                logo_url:
+                    "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                title: "Shine Time Auto Detailing",
+            },
             account_id: "biz_xxxxxxxxxxxxxx",
             created_at: "2026-01-01T12:00:00.000Z",
             deleted_at: "deleted_at",
@@ -362,8 +374,8 @@ describe("ChannelsClient", () => {
                 user_id: "user_xxxxxxxxxxxxxx",
             },
             moderation: {
-                ban_media: true,
-                ban_urls: true,
+                ban_media: false,
+                ban_urls: false,
                 banned_words: ["banned_words"],
                 user_posts_cooldown_seconds: 1,
                 who_can_post: "everyone",
@@ -519,6 +531,12 @@ describe("ChannelsClient", () => {
         });
 
         const rawResponseBody = {
+            account: {
+                id: "biz_xxxxxxxxxxxxxx",
+                logo_url:
+                    "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                title: "Shine Time Auto Detailing",
+            },
             account_id: "biz_xxxxxxxxxxxxxx",
             created_at: "2026-01-01T12:00:00.000Z",
             deleted_at: "deleted_at",
@@ -577,8 +595,8 @@ describe("ChannelsClient", () => {
                 user_id: "user_xxxxxxxxxxxxxx",
             },
             moderation: {
-                ban_media: true,
-                ban_urls: true,
+                ban_media: false,
+                ban_urls: false,
                 banned_words: ["banned_words"],
                 user_posts_cooldown_seconds: 1,
                 who_can_post: "everyone",
@@ -717,6 +735,12 @@ describe("ChannelsClient", () => {
         });
         const rawRequestBody = {};
         const rawResponseBody = {
+            account: {
+                id: "biz_xxxxxxxxxxxxxx",
+                logo_url:
+                    "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                title: "Shine Time Auto Detailing",
+            },
             account_id: "biz_xxxxxxxxxxxxxx",
             created_at: "2026-01-01T12:00:00.000Z",
             deleted_at: "deleted_at",
@@ -775,8 +799,8 @@ describe("ChannelsClient", () => {
                 user_id: "user_xxxxxxxxxxxxxx",
             },
             moderation: {
-                ban_media: true,
-                ban_urls: true,
+                ban_media: false,
+                ban_urls: false,
                 banned_words: ["banned_words"],
                 user_posts_cooldown_seconds: 1,
                 who_can_post: "everyone",
@@ -1499,6 +1523,12 @@ describe("ChannelsClient", () => {
         });
         const rawRequestBody = {};
         const rawResponseBody = {
+            account: {
+                id: "biz_xxxxxxxxxxxxxx",
+                logo_url:
+                    "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                title: "Shine Time Auto Detailing",
+            },
             account_id: "biz_xxxxxxxxxxxxxx",
             created_at: "2026-01-01T12:00:00.000Z",
             deleted_at: "deleted_at",
@@ -1557,8 +1587,8 @@ describe("ChannelsClient", () => {
                 user_id: "user_xxxxxxxxxxxxxx",
             },
             moderation: {
-                ban_media: true,
-                ban_urls: true,
+                ban_media: false,
+                ban_urls: false,
                 banned_words: ["banned_words"],
                 user_posts_cooldown_seconds: 1,
                 who_can_post: "everyone",
@@ -1658,6 +1688,12 @@ describe("ChannelsClient", () => {
         });
         const rawRequestBody = {};
         const rawResponseBody = {
+            account: {
+                id: "biz_xxxxxxxxxxxxxx",
+                logo_url:
+                    "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                title: "Shine Time Auto Detailing",
+            },
             account_id: "biz_xxxxxxxxxxxxxx",
             created_at: "2026-01-01T12:00:00.000Z",
             deleted_at: "deleted_at",
@@ -1716,8 +1752,8 @@ describe("ChannelsClient", () => {
                 user_id: "user_xxxxxxxxxxxxxx",
             },
             moderation: {
-                ban_media: true,
-                ban_urls: true,
+                ban_media: false,
+                ban_urls: false,
                 banned_words: ["banned_words"],
                 user_posts_cooldown_seconds: 1,
                 who_can_post: "everyone",
