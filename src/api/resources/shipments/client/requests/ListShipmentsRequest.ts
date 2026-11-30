@@ -5,16 +5,19 @@ import type * as Whop from "../../../../index.js";
 /**
  * @example
  *     {
- *         payment_id: ["pay_xxxxxxxxxxxxxx"]
+ *         payment_id: ["pay_xxxxxxxxxxxxxx"],
+ *         user_id: "me"
  *     }
  */
 export interface ListShipmentsRequest {
-    /** The account to list shipments for. Defaults to the acting account. */
+    /** The account to list shipments for. Defaults to the acting account. With `user_id`, only the user's shipments from this account. */
     account_id?: string;
     /** Filter to shipments with this delivery status. */
     status?: Whop.ListShipmentsRequestStatus;
     /** Only shipments fulfilling these payments, each prefixed `pay_`. Repeat the parameter to pass several, up to 100 per request — one paginated list covers all of them. */
     payment_id?: string | string[];
+    /** `me` lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed `user_`, narrows the account's shipments to that buyer's payments. */
+    user_id?: string;
     /** Return shipments created before this ISO 8601 timestamp. */
     created_before?: string;
     /** Return shipments created after this ISO 8601 timestamp. */

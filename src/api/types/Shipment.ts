@@ -14,6 +14,8 @@ export interface Shipment {
     id: string;
     /** The payment this shipment fulfills, prefixed `pay_`. */
     payment_id: string;
+    /** The product bought with the payment this shipment fulfills. `null` when the payment has no product. */
+    product: Whop.ShipmentProduct | null;
     /** The current delivery status of this shipment. */
     status: Shipment.Status;
     /** The carrier-assigned tracking number used to look up shipment progress. */

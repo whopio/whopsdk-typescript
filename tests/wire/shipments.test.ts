@@ -31,6 +31,7 @@ describe("ShipmentsClient", () => {
                     created_at: "2026-01-01T12:00:00.000Z",
                     id: "ship_xxxxxxxxxxxxxx",
                     payment_id: "pay_xxxxxxxxxxxxxx",
+                    product: { id: "prod_xxxxxxxxxxxxxx", image_url: null, title: "Persevering actuating local..." },
                     status: "unknown",
                     tracking_number: "1Z999AA10123456784",
                     tracking_url: "https://track.aftership.com/xxxxxxxxxxxxxxxxxx",
@@ -56,6 +57,7 @@ describe("ShipmentsClient", () => {
         const expected = rawResponseBody;
         const page = await client.shipments.list({
             payment_id: ["pay_xxxxxxxxxxxxxx"],
+            user_id: "me",
         });
 
         expect(expected.data).toEqual(page.data);
@@ -164,6 +166,7 @@ describe("ShipmentsClient", () => {
             created_at: "2026-01-01T12:00:00.000Z",
             id: "ship_xxxxxxxxxxxxxx",
             payment_id: "pay_xxxxxxxxxxxxxx",
+            product: { id: "prod_xxxxxxxxxxxxxx", image_url: "image_url", title: "Persevering actuating local..." },
             status: "unknown",
             tracking_number: "1Z999AA10123456784",
             tracking_url: "https://track.aftership.com/xxxxxxxxxxxxxxxxxx",
@@ -328,6 +331,7 @@ describe("ShipmentsClient", () => {
                 created_at: "2026-01-01T12:00:00.000Z",
                 id: "ship_xxxxxxxxxxxxxx",
                 payment_id: "pay_xxxxxxxxxxxxxx",
+                product: { id: "prod_xxxxxxxxxxxxxx", image_url: "image_url", title: "Persevering actuating local..." },
                 status: "unknown",
                 tracking_number: "1Z999AA10123456784",
                 tracking_url: "https://track.aftership.com/xxxxxxxxxxxxxxxxxx",
@@ -462,6 +466,7 @@ describe("ShipmentsClient", () => {
             created_at: "2026-01-01T12:00:00.000Z",
             id: "ship_xxxxxxxxxxxxxx",
             payment_id: "pay_xxxxxxxxxxxxxx",
+            product: { id: "prod_xxxxxxxxxxxxxx", image_url: "image_url", title: "Persevering actuating local..." },
             status: "unknown",
             tracking_number: "1Z999AA10123456784",
             tracking_url: "https://track.aftership.com/xxxxxxxxxxxxxxxxxx",
@@ -563,6 +568,7 @@ describe("ShipmentsClient", () => {
             created_at: "2026-01-01T12:00:00.000Z",
             id: "ship_xxxxxxxxxxxxxx",
             payment_id: "pay_xxxxxxxxxxxxxx",
+            product: { id: "prod_xxxxxxxxxxxxxx", image_url: "image_url", title: "Persevering actuating local..." },
             status: "unknown",
             tracking_number: "1Z999AA10123456784",
             tracking_url: "https://track.aftership.com/xxxxxxxxxxxxxxxxxx",
