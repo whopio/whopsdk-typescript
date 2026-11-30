@@ -144,7 +144,14 @@ describe("DisputesClient", () => {
                                 last4: "4242",
                                 network_transaction_id: "016153570198200",
                             },
-                            crypto: null,
+                            crypto: {
+                                deposit_address: null,
+                                network: null,
+                                sender_address: null,
+                                token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
+                                token_amount: null,
+                                transaction_hash: null,
+                            },
                             display_name: "Visa •••• 4242",
                             icons: {
                                 card: {
@@ -481,7 +488,14 @@ describe("DisputesClient", () => {
                         last4: "4242",
                         network_transaction_id: "016153570198200",
                     },
-                    crypto: { transaction_hash: null },
+                    crypto: {
+                        deposit_address: null,
+                        network: null,
+                        sender_address: null,
+                        token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
+                        token_amount: null,
+                        transaction_hash: null,
+                    },
                     display_name: "Visa •••• 4242",
                     icons: {
                         card: {
@@ -714,7 +728,14 @@ describe("DisputesClient", () => {
                         last4: "4242",
                         network_transaction_id: "016153570198200",
                     },
-                    crypto: { transaction_hash: null },
+                    crypto: {
+                        deposit_address: null,
+                        network: null,
+                        sender_address: null,
+                        token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
+                        token_amount: null,
+                        transaction_hash: null,
+                    },
                     display_name: "Visa •••• 4242",
                     icons: {
                         card: {
@@ -996,7 +1017,14 @@ describe("DisputesClient", () => {
                         last4: "4242",
                         network_transaction_id: "016153570198200",
                     },
-                    crypto: { transaction_hash: null },
+                    crypto: {
+                        deposit_address: null,
+                        network: null,
+                        sender_address: null,
+                        token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
+                        token_amount: null,
+                        transaction_hash: null,
+                    },
                     display_name: "Visa •••• 4242",
                     icons: {
                         card: {
@@ -1328,7 +1356,14 @@ describe("DisputesClient", () => {
                         last4: "4242",
                         network_transaction_id: "016153570198200",
                     },
-                    crypto: { transaction_hash: null },
+                    crypto: {
+                        deposit_address: null,
+                        network: null,
+                        sender_address: null,
+                        token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
+                        token_amount: null,
+                        transaction_hash: null,
+                    },
                     display_name: "Visa •••• 4242",
                     icons: {
                         card: {
@@ -1633,7 +1668,14 @@ describe("DisputesClient", () => {
                         last4: "4242",
                         network_transaction_id: "016153570198200",
                     },
-                    crypto: { transaction_hash: null },
+                    crypto: {
+                        deposit_address: null,
+                        network: null,
+                        sender_address: null,
+                        token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
+                        token_amount: null,
+                        transaction_hash: null,
+                    },
                     display_name: "Visa •••• 4242",
                     icons: {
                         card: {
