@@ -89,7 +89,14 @@ describe("PaymentsClient", () => {
                             last4: "4242",
                             network_transaction_id: "016153570198200",
                         },
-                        crypto: null,
+                        crypto: {
+                            deposit_address: null,
+                            network: null,
+                            sender_address: null,
+                            token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
+                            token_amount: null,
+                            transaction_hash: null,
+                        },
                         display_name: "Visa •••• 4242",
                         icons: {
                             card: {
@@ -364,7 +371,14 @@ describe("PaymentsClient", () => {
                     last4: "4242",
                     network_transaction_id: "016153570198200",
                 },
-                crypto: { transaction_hash: "transaction_hash" },
+                crypto: {
+                    deposit_address: "deposit_address",
+                    network: "network",
+                    sender_address: "sender_address",
+                    token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
+                    token_amount: "token_amount",
+                    transaction_hash: "transaction_hash",
+                },
                 display_name: "Visa •••• 4242",
                 icons: {
                     card: {
@@ -758,7 +772,14 @@ describe("PaymentsClient", () => {
                     last4: "4242",
                     network_transaction_id: "016153570198200",
                 },
-                crypto: { transaction_hash: "transaction_hash" },
+                crypto: {
+                    deposit_address: "deposit_address",
+                    network: "network",
+                    sender_address: "sender_address",
+                    token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
+                    token_amount: "token_amount",
+                    transaction_hash: "transaction_hash",
+                },
                 display_name: "Visa •••• 4242",
                 icons: {
                     card: {
@@ -1009,7 +1030,14 @@ describe("PaymentsClient", () => {
                     last4: "4242",
                     network_transaction_id: "016153570198200",
                 },
-                crypto: { transaction_hash: "transaction_hash" },
+                crypto: {
+                    deposit_address: "deposit_address",
+                    network: "network",
+                    sender_address: "sender_address",
+                    token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
+                    token_amount: "token_amount",
+                    transaction_hash: "transaction_hash",
+                },
                 display_name: "Visa •••• 4242",
                 icons: {
                     card: {
@@ -1691,7 +1719,14 @@ describe("PaymentsClient", () => {
                     last4: "4242",
                     network_transaction_id: "016153570198200",
                 },
-                crypto: { transaction_hash: "transaction_hash" },
+                crypto: {
+                    deposit_address: "deposit_address",
+                    network: "network",
+                    sender_address: "sender_address",
+                    token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
+                    token_amount: "token_amount",
+                    transaction_hash: "transaction_hash",
+                },
                 display_name: "Visa •••• 4242",
                 icons: {
                     card: {
@@ -2026,7 +2061,14 @@ describe("PaymentsClient", () => {
                     last4: "4242",
                     network_transaction_id: "016153570198200",
                 },
-                crypto: { transaction_hash: "transaction_hash" },
+                crypto: {
+                    deposit_address: "deposit_address",
+                    network: "network",
+                    sender_address: "sender_address",
+                    token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
+                    token_amount: "token_amount",
+                    transaction_hash: "transaction_hash",
+                },
                 display_name: "Visa •••• 4242",
                 icons: {
                     card: {
@@ -2301,7 +2343,14 @@ describe("PaymentsClient", () => {
                     last4: "4242",
                     network_transaction_id: "016153570198200",
                 },
-                crypto: { transaction_hash: "transaction_hash" },
+                crypto: {
+                    deposit_address: "deposit_address",
+                    network: "network",
+                    sender_address: "sender_address",
+                    token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
+                    token_amount: "token_amount",
+                    transaction_hash: "transaction_hash",
+                },
                 display_name: "Visa •••• 4242",
                 icons: {
                     card: {
