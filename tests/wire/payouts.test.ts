@@ -30,6 +30,10 @@ describe("PayoutsClient", () => {
                     failure: {
                         code: "beneficiary_name_mismatch",
                         funds_returned_at: null,
+                        limit: {
+                            type: "amount",
+                            amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                        },
                         message: null,
                         next_step: null,
                     },
@@ -188,6 +192,10 @@ describe("PayoutsClient", () => {
             failure: {
                 code: "beneficiary_name_mismatch",
                 funds_returned_at: "2024-01-15T09:30:00Z",
+                limit: {
+                    type: "amount",
+                    amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                },
                 message: "message",
                 next_step: "update_payout_method",
             },
@@ -576,6 +584,10 @@ describe("PayoutsClient", () => {
             failure: {
                 code: "beneficiary_name_mismatch",
                 funds_returned_at: "2024-01-15T09:30:00Z",
+                limit: {
+                    type: "amount",
+                    amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                },
                 message: "message",
                 next_step: "update_payout_method",
             },
@@ -690,6 +702,10 @@ describe("PayoutsClient", () => {
             failure: {
                 code: "beneficiary_name_mismatch",
                 funds_returned_at: "2024-01-15T09:30:00Z",
+                limit: {
+                    type: "amount",
+                    amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                },
                 message: "Canceled by the account owner",
                 next_step: "update_payout_method",
             },
