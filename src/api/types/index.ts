@@ -167,6 +167,7 @@ export * from "./CardTransactionListItem.js";
 export * from "./CashbackPayout.js";
 export * from "./CashbackRule.js";
 export * from "./Channel.js";
+export * from "./ChannelAccount.js";
 export * from "./ChannelListItem.js";
 export * from "./ChannelMember.js";
 export * from "./ChannelModeration.js";

@@ -3,6 +3,8 @@
 import type * as Whop from "../index.js";
 
 export interface Channel {
+    /** Account that owns the channel. `null` when the channel has no account or was removed from your channel list. */
+    account: Whop.ChannelAccount | null;
     account_id: string | null;
     /** Creation time as an ISO 8601 timestamp. */
     created_at: string;
