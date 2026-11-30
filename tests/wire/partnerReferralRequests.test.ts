@@ -18,7 +18,14 @@ describe("PartnerReferralRequestsClient", () => {
         const rawResponseBody = {
             data: [
                 {
-                    account: { id: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
+                    account: {
+                        banner_image_url: null,
+                        id: "biz_xxxxxxxxxxxxxx",
+                        logo_url:
+                            "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                        route: "shine-time-auto-detailing",
+                        title: "Shine Time Auto Detailing",
+                    },
                     authorized_user_id: "authorized_user_id",
                     code: "code",
                     created_at: "2026-01-01T12:00:00.000Z",
@@ -195,7 +202,14 @@ describe("PartnerReferralRequestsClient", () => {
         });
         const rawRequestBody = { account_id: "biz_xxxxxxxxxxxxxx" };
         const rawResponseBody = {
-            account: { id: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
+            account: {
+                banner_image_url: "banner_image_url",
+                id: "biz_xxxxxxxxxxxxxx",
+                logo_url:
+                    "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                route: "shine-time-auto-detailing",
+                title: "Shine Time Auto Detailing",
+            },
             authorized_user_id: "authorized_user_id",
             code: "code",
             created_at: "2026-01-01T12:00:00.000Z",
@@ -422,7 +436,14 @@ describe("PartnerReferralRequestsClient", () => {
         });
 
         const rawResponseBody = {
-            account: { id: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
+            account: {
+                banner_image_url: "banner_image_url",
+                id: "biz_xxxxxxxxxxxxxx",
+                logo_url:
+                    "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                route: "shine-time-auto-detailing",
+                title: "Shine Time Auto Detailing",
+            },
             authorized_user_id: "authorized_user_id",
             code: "code",
             created_at: "2026-01-01T12:00:00.000Z",
@@ -589,7 +610,14 @@ describe("PartnerReferralRequestsClient", () => {
         });
 
         const rawResponseBody = {
-            account: { id: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
+            account: {
+                banner_image_url: "banner_image_url",
+                id: "biz_xxxxxxxxxxxxxx",
+                logo_url:
+                    "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                route: "shine-time-auto-detailing",
+                title: "Shine Time Auto Detailing",
+            },
             authorized_user_id: "authorized_user_id",
             code: "code",
             created_at: "2026-01-01T12:00:00.000Z",
@@ -783,7 +811,14 @@ describe("PartnerReferralRequestsClient", () => {
         });
 
         const rawResponseBody = {
-            account: { id: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
+            account: {
+                banner_image_url: "banner_image_url",
+                id: "biz_xxxxxxxxxxxxxx",
+                logo_url:
+                    "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                route: "shine-time-auto-detailing",
+                title: "Shine Time Auto Detailing",
+            },
             authorized_user_id: "authorized_user_id",
             code: "code",
             created_at: "2026-01-01T12:00:00.000Z",
@@ -977,7 +1012,14 @@ describe("PartnerReferralRequestsClient", () => {
         });
 
         const rawResponseBody = {
-            account: { id: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
+            account: {
+                banner_image_url: "banner_image_url",
+                id: "biz_xxxxxxxxxxxxxx",
+                logo_url:
+                    "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                route: "shine-time-auto-detailing",
+                title: "Shine Time Auto Detailing",
+            },
             authorized_user_id: "authorized_user_id",
             code: "code",
             created_at: "2026-01-01T12:00:00.000Z",
