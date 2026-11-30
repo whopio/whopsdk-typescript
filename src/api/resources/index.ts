@@ -1,5 +1,6 @@
 export * from "./accessTokens/client/requests/index.js";
 export * as accessTokens from "./accessTokens/index.js";
+export * from "./accessTokens/types/index.js";
 export * from "./accountLinks/client/requests/index.js";
 export * as accountLinks from "./accountLinks/index.js";
 export * from "./accounts/client/requests/index.js";
