@@ -54,6 +54,7 @@ describe("DirectClient", () => {
             dispute_created_at: "dispute_created_at",
             failure_message: "failure_message",
             financing_installments_count: 1.1,
+            financing_max_qualified_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
             holds: [
                 {
                     amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
