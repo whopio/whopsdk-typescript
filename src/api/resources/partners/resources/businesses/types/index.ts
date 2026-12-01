@@ -1,4 +1,5 @@
 export * from "./AcceptCommissionAdvanceBusinessesResponse.js";
+export * from "./DeleteBusinessesResponse.js";
 export * from "./ListBusinessesRequestAdvanceStatus.js";
 export * from "./ListBusinessesRequestDirection.js";
 export * from "./ListBusinessesRequestOrder.js";
