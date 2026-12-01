@@ -320,6 +320,8 @@ export namespace CreatePaymentsRequest {
         export interface CardPresent {
             /** The platform the reader runs on. Tap to Pay is offered in different countries on each platform, so Whop checks the account against the named one, as the card_present session does. */
             platform: CardPresent.Platform;
+            /** The reader that collects the payment. Use `tap_to_pay` for the phone or tablet itself. Use `bluetooth_reader` for a card reader paired over Bluetooth. Use `smart_reader` for an internet-connected reader paired with a code. Omit it when the point of sale doesn't know. */
+            reader?: CardPresent.Reader | undefined;
         }
 
         export namespace CardPresent {
@@ -329,6 +331,13 @@ export namespace CreatePaymentsRequest {
                 Android: "android",
             } as const;
             export type Platform = (typeof Platform)[keyof typeof Platform];
+            /** The reader that collects the payment. Use `tap_to_pay` for the phone or tablet itself. Use `bluetooth_reader` for a card reader paired over Bluetooth. Use `smart_reader` for an internet-connected reader paired with a code. Omit it when the point of sale doesn't know. */
+            export const Reader = {
+                TapToPay: "tap_to_pay",
+                BluetoothReader: "bluetooth_reader",
+                SmartReader: "smart_reader",
+            } as const;
+            export type Reader = (typeof Reader)[keyof typeof Reader];
         }
 
         /**
