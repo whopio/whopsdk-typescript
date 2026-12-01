@@ -67,6 +67,7 @@ export const PaymentDeclineCodes = {
     BlockedByCardholder: "blocked_by_cardholder",
     TestModeTestCard: "test_mode_test_card",
     TryAgainLater: "try_again_later",
+    CardNotActivated: "card_not_activated",
     TransactionNotAllowed: "transaction_not_allowed",
     BankInsufficientFunds: "bank_insufficient_funds",
     BankAccountNotFound: "bank_account_not_found",
