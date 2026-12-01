@@ -211,8 +211,8 @@ export namespace RetrieveVerificationsResponse {
             optional?: boolean | undefined;
             /** The values `value` may take on a `select` item. On an `id_document` item these are the ID types accepted, and the chosen one decides which `documents` slots to send. Absent when the item has no choice to make. */
             options?: string[] | undefined;
-            /** How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `quote` set to `true`. */
-            quote?: Item.Quote | undefined;
+            /** How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`. */
+            prescreen?: Item.Prescreen | undefined;
             /** What is needed: a document name such as `bank_statement`, or a field key such as `ssn` or `identity_document`. Handle unrecognized values by `type`. */
             requirement: string;
             /** Optional native input format for a text response. */
@@ -244,16 +244,16 @@ export namespace RetrieveVerificationsResponse {
             }
 
             /**
-             * How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `quote` set to `true`.
+             * How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`.
              */
-            export interface Quote {
+            export interface Prescreen {
                 /** How likely review is to accept the answer. `low` means review will probably refuse it. */
-                approval_likelihood: Quote.ApprovalLikelihood;
+                approval_likelihood: Prescreen.ApprovalLikelihood;
                 /** Why the answer got this likelihood, and what to change before you submit it. */
                 description: string;
             }
 
-            export namespace Quote {
+            export namespace Prescreen {
                 /** How likely review is to accept the answer. `low` means review will probably refuse it. */
                 export const ApprovalLikelihood = {
                     Low: "low",

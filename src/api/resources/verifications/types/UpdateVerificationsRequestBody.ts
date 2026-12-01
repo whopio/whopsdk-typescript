@@ -22,7 +22,7 @@ export type UpdateVerificationsRequestBody =
                 }
               | undefined;
           phone?: string | undefined;
-          quote?: boolean | undefined;
+          prescreen?: boolean | undefined;
           requested_information?:
               | {
                     address?:
@@ -125,7 +125,7 @@ export type UpdateVerificationsRequestBody =
               | undefined;
           phone?: string | undefined;
           place_of_incorporation?: string | undefined;
-          quote?: boolean | undefined;
+          prescreen?: boolean | undefined;
           registration_number?: string | undefined;
           requested_information?:
               | {
