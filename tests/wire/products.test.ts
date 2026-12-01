@@ -163,6 +163,25 @@ describe("ProductsClient", () => {
         }).rejects.toThrow(Whop.ForbiddenError);
     });
 
+    test("list (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new WhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().get("/products").respondWith().statusCode(404).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.products.list();
+        }).rejects.toThrow(Whop.NotFoundError);
+    });
+
     test("create (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new WhopClient({
