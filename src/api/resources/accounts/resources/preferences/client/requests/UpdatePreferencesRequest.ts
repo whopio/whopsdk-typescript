@@ -9,6 +9,8 @@
 export interface UpdatePreferencesRequest {
     /** Account ID, prefixed `biz_`. */
     account_id: string;
+    /** Opens an advertising certification application, keyed by certification type (`prescription_drug_ads`). Set the entry's `status` to `pending_information` to start, then answer the requested fields with `PATCH /verifications/{id}`. The application is approved when every field is answered. Only one application per type can be open at a time. Requires the `ad_campaign:create` scope on your API key. */
+    ads_certifications?: Record<string, UpdatePreferencesRequest.AdsCertifications.Value>;
     /** How the account pays for Whop Ads spend. Requires `primary`; `backup` is optional and covers the charge when the primary fails. Requires the `ad_campaign:create` scope on your API key. Configuring a `card` requires a user token; account API keys can configure only `platform_balance` sources. */
     ads_payment_methods?: UpdatePreferencesRequest.AdsPaymentMethods;
     /** Lowercase ISO currency code, such as `usd` or `eur`, used to display ad spend and stats. Defaults to `usd`. Requires the `ad_campaign:create` scope on your API key. */
@@ -62,6 +64,21 @@ export interface UpdatePreferencesRequest {
 }
 
 export namespace UpdatePreferencesRequest {
+    export namespace AdsCertifications {
+        export interface Value {
+            /** Must be `pending_information`. */
+            status: Value.Status;
+        }
+
+        export namespace Value {
+            /** Must be `pending_information`. */
+            export const Status = {
+                PendingInformation: "pending_information",
+            } as const;
+            export type Status = (typeof Status)[keyof typeof Status];
+        }
+    }
+
     /**
      * How the account pays for Whop Ads spend. Requires `primary`; `backup` is optional and covers the charge when the primary fails. Requires the `ad_campaign:create` scope on your API key. Configuring a `card` requires a user token; account API keys can configure only `platform_balance` sources.
      */
