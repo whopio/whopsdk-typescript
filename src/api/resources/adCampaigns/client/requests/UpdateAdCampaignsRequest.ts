@@ -25,7 +25,7 @@ export interface UpdateAdCampaignsRequest {
     ends_at?: string;
     /** Regulated categories the campaign falls under. Editable on any campaign, draft or launched; pass an empty array to clear. */
     special_ad_categories?: UpdateAdCampaignsRequest.SpecialAdCategories.Item[];
-    /** When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget. */
+    /** When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget. Once the campaign has started, it can only move earlier. */
     starts_at?: string;
     /** Set to active to launch a draft campaign (moderates and pushes it live). Live-campaign pause and resume use the pause and unpause actions. */
     status?: UpdateAdCampaignsRequest.Status;
