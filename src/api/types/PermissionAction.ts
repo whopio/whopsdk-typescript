@@ -176,6 +176,7 @@ export const PermissionAction = {
     OauthTokenExchange: "oauth:token_exchange",
     Openid: "openid",
     PartnerBasicRead: "partner:basic:read",
+    PartnerBusinessDelete: "partner:business:delete",
     PartnerCommissionAdvanceAccept: "partner:commission_advance:accept",
     PartnerCommissionAdvanceUpdate: "partner:commission_advance:update",
     PartnerCreate: "partner:create",
