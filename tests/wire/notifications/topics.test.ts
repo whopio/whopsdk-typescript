@@ -20,6 +20,7 @@ describe("TopicsClient", () => {
                 {
                     default_preference_value: false,
                     description: "A customer books and pays for a detail",
+                    email_default_value: false,
                     email_delivery: "optional",
                     every_channel_covers_email: false,
                     id: "topic_xxxxxxxxxxxxxx",
