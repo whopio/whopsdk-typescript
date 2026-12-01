@@ -64,6 +64,8 @@ export namespace PostAdGroupUpdatedPayload {
         languages: string[];
         /** Progress toward the conversions this ad group's learning phase needs. Null unless it is learning or learning limited and valid counts are available. Reaching the threshold does not determine delivery status. */
         learning_progress: Whop.AdGroupLearningProgress | null;
+        /** The object that shows the ad group's ads. `null` outside a `physical` campaign. */
+        medium: Data.Medium | null;
         /** Locations targeted and excluded. */
         regions: Whop.AdGroupRegions;
         /** When the ad group starts delivering, as an ISO 8601 timestamp. `null` when it starts as soon as it's active. */
@@ -105,6 +107,12 @@ export namespace PostAdGroupUpdatedPayload {
             Active: "active",
         } as const;
         export type DeliveryStatus = (typeof DeliveryStatus)[keyof typeof DeliveryStatus];
+        /** The object that shows the ad group's ads. `null` outside a `physical` campaign. */
+        export const Medium = {
+            Blimp: "blimp",
+            Billboard: "billboard",
+        } as const;
+        export type Medium = (typeof Medium)[keyof typeof Medium];
         /** Whether the ad group is enabled. `active` and `paused` are set by you; `rejected` means it failed ad review; `duplicating` is a copy still being filled in. */
         export const Status = {
             Active: "active",

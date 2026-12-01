@@ -18,7 +18,7 @@ export interface CreateAdCampaignsRequest {
     budget_optimization?: CreateAdCampaignsRequest.BudgetOptimization;
     /** Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. `lifetime` returns a `400`. */
     budget_type?: CreateAdCampaignsRequest.BudgetType;
-    /** The kind of campaign to create. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords. Defaults to `standard`. Can't be changed after creation. */
+    /** The type of campaign. Defaults to `standard`. It can't change after the campaign is created. */
     campaign_type?: CreateAdCampaignsRequest.CampaignType;
     /** The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target. */
     desired_cost_per_result?: number | null;
@@ -47,10 +47,11 @@ export namespace CreateAdCampaignsRequest {
         Lifetime: "lifetime",
     } as const;
     export type BudgetType = (typeof BudgetType)[keyof typeof BudgetType];
-    /** The kind of campaign to create. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords. Defaults to `standard`. Can't be changed after creation. */
+    /** The type of campaign. Defaults to `standard`. It can't change after the campaign is created. */
     export const CampaignType = {
         Standard: "standard",
         Search: "search",
+        Physical: "physical",
     } as const;
     export type CampaignType = (typeof CampaignType)[keyof typeof CampaignType];
     /** The goal the campaign optimizes toward. */

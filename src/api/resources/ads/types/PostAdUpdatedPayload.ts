@@ -55,7 +55,7 @@ export namespace PostAdUpdatedPayload {
         title: string | null;
         /** When the ad was last updated, as an ISO 8601 timestamp. */
         updated_at: string;
-        /** The URL the ad links to, without its query string. Parameters belong in `url_parameters`; any you send on `url` are moved there. */
+        /** The URL the ad links to, without its query string. Parameters belong in `url_parameters`. Any you send on `url` are moved there. */
         url: string | null;
         /** Query parameters appended to `url`, keyed by name. Whop's click-attribution parameters are reserved. */
         url_parameters: Record<string, unknown>;

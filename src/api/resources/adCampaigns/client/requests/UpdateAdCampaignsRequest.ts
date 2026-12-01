@@ -50,6 +50,7 @@ export namespace UpdateAdCampaignsRequest {
     export const CampaignType = {
         Standard: "standard",
         Search: "search",
+        Physical: "physical",
     } as const;
     export type CampaignType = (typeof CampaignType)[keyof typeof CampaignType];
     export type SpecialAdCategories = SpecialAdCategories.Item[];
