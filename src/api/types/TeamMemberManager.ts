@@ -7,6 +7,8 @@ export interface TeamMemberManager {
     id: string;
     /** The first and last name on the manager's approved identity verification, set only when the manager has no profile name. Returned to the account's own API key when listing a partner account's team. `null` when the manager has a profile name or no approved verification, and for other callers. */
     legal_name: string | null;
+    /** The name of the team this manager leads, up to 64 characters. `null` when the team has no name. */
+    team_name: string | null;
     /** The user behind the manager's team membership. */
     user: Whop.UserSummary;
 }

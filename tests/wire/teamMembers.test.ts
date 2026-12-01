@@ -41,6 +41,7 @@ describe("TeamMembersClient", () => {
                         {
                             id: "ausr_xxxxxxxxxxxxxx",
                             legal_name: null,
+                            team_name: null,
                             user: {
                                 badges: [{ type: "whop_team" }],
                                 id: "user_xxxxxxxxxxxxxx",
@@ -53,6 +54,7 @@ describe("TeamMembersClient", () => {
                     reports_to_id: "ausr_xxxxxxxxxxxxxx",
                     role: "owner",
                     status: "joined",
+                    team_name: "team_name",
                     updated_at: "2026-01-01T12:00:00.000Z",
                     user: {
                         badges: [{ type: "whop_team" }],
@@ -202,6 +204,7 @@ describe("TeamMembersClient", () => {
                 {
                     id: "ausr_xxxxxxxxxxxxxx",
                     legal_name: "legal_name",
+                    team_name: "team_name",
                     user: {
                         badges: [{ type: "whop_team" }],
                         id: "user_xxxxxxxxxxxxxx",
@@ -214,6 +217,7 @@ describe("TeamMembersClient", () => {
             reports_to_id: "ausr_xxxxxxxxxxxxxx",
             role: "owner",
             status: "joined",
+            team_name: "team_name",
             updated_at: "2026-01-01T12:00:00.000Z",
             user: {
                 badges: [{ type: "whop_team" }],
@@ -362,6 +366,7 @@ describe("TeamMembersClient", () => {
                 {
                     id: "ausr_xxxxxxxxxxxxxx",
                     legal_name: "legal_name",
+                    team_name: "team_name",
                     user: {
                         badges: [{ type: "whop_team" }],
                         id: "user_xxxxxxxxxxxxxx",
@@ -374,6 +379,7 @@ describe("TeamMembersClient", () => {
             reports_to_id: "ausr_xxxxxxxxxxxxxx",
             role: "owner",
             status: "joined",
+            team_name: "team_name",
             updated_at: "2026-01-01T12:00:00.000Z",
             user: {
                 badges: [{ type: "whop_team" }],
@@ -554,6 +560,7 @@ describe("TeamMembersClient", () => {
                 {
                     id: "ausr_xxxxxxxxxxxxxx",
                     legal_name: "legal_name",
+                    team_name: "team_name",
                     user: {
                         badges: [{ type: "whop_team" }],
                         id: "user_xxxxxxxxxxxxxx",
@@ -566,6 +573,7 @@ describe("TeamMembersClient", () => {
             reports_to_id: "ausr_xxxxxxxxxxxxxx",
             role: "owner",
             status: "joined",
+            team_name: "team_name",
             updated_at: "2026-01-01T12:00:00.000Z",
             user: {
                 badges: [{ type: "whop_team" }],

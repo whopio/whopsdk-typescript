@@ -28,6 +28,8 @@ export interface TeamMember {
     role: TeamMember.Role;
     /** `joined` for accepted members, `pending` while the invite is pending. */
     status: TeamMember.Status;
+    /** The name of the team this member leads, up to 64 characters. `null` when the team has no name, and for invites. */
+    team_name: string | null;
     /** When the membership was last updated, as an ISO 8601 timestamp. */
     updated_at: string;
     /** The user behind this team membership. `null` for an invite sent to an email with no Whop account yet. */
