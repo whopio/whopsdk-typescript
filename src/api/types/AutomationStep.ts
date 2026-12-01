@@ -18,6 +18,8 @@ export interface AutomationStep {
     key: number;
     /** ID of the step this one runs after, prefixed `atos_`. `null` when it runs first, directly after the member enrolls. */
     previous_step_id: string | null;
+    /** Whether this step's message is `transactional` or `marketing`. `null` when its code is being classified. */
+    purpose: AutomationStep.Purpose | null;
     /** The sender `config.sender_id` names. `null` on a `wait`, and when the step sends from the default sender. */
     sender: Whop.AutomationStepSender | null;
     /** An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()`, `message.skip()` or `message.exit()` from `whop:message`. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written. */
@@ -38,4 +40,10 @@ export namespace AutomationStep {
         Message: "message",
     } as const;
     export type ActionType = (typeof ActionType)[keyof typeof ActionType];
+    /** Whether this step's message is `transactional` or `marketing`. `null` when its code is being classified. */
+    export const Purpose = {
+        Transactional: "transactional",
+        Marketing: "marketing",
+    } as const;
+    export type Purpose = (typeof Purpose)[keyof typeof Purpose];
 }
