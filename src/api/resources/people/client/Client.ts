@@ -94,6 +94,7 @@ export class PeopleClient {
                     first,
                     after,
                     before,
+                    include_total_count: includeTotalCount,
                     order,
                     direction,
                 } = request;
@@ -141,6 +142,7 @@ export class PeopleClient {
                     first,
                     after,
                     before,
+                    include_total_count: includeTotalCount,
                     order: order != null ? order : undefined,
                     direction: direction != null ? direction : undefined,
                 };

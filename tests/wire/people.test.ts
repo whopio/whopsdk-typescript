@@ -74,6 +74,8 @@ describe("PeopleClient", () => {
                 has_next_page: false,
                 has_previous_page: false,
                 start_cursor: "cursor_start",
+                total_count: 1,
+                total_count_capped: true,
             },
             total_count: 42,
         };
