@@ -209,6 +209,7 @@ export namespace LedgerActivity {
         AccountSettlement: "account_settlement",
         CurrencyConversionOutgoing: "currency_conversion_outgoing",
         CurrencyConversionIncoming: "currency_conversion_incoming",
+        CurrencyConversion: "currency_conversion",
         BalanceReservation: "balance_reservation",
         BalanceReservationHold: "balance_reservation_hold",
         BalanceReservationReversal: "balance_reservation_reversal",

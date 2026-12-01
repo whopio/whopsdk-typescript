@@ -68,7 +68,7 @@ export namespace RetrieveFinancialReportsResponse {
             amount: number;
             /** The family the row's `line_category` rolls up into. Balance summary rows are always `balance`. */
             grouping: Item.Grouping;
-            /** The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each. */
+            /** The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin. */
             line_category: Item.LineCategory;
             line_count?: (number | null) | undefined;
             /** Start of the time bucket this row covers, truncated to `group_by`. */
@@ -112,7 +112,7 @@ export namespace RetrieveFinancialReportsResponse {
                 Withdrawals: "withdrawals",
             } as const;
             export type Grouping = (typeof Grouping)[keyof typeof Grouping];
-            /** The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each. */
+            /** The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin. */
             export const LineCategory = {
                 AcceleratedSettlementFee: "accelerated_settlement_fee",
                 AccountSettlement: "account_settlement",
@@ -189,6 +189,7 @@ export namespace RetrieveFinancialReportsResponse {
                 ConnectedAccountNegativeBalance: "connected_account_negative_balance",
                 CrossBorderPercentageFee: "cross_border_percentage_fee",
                 Crypto: "crypto",
+                CurrencyConversion: "currency_conversion",
                 CurrencyConversionIncoming: "currency_conversion_incoming",
                 CurrencyConversionOutgoing: "currency_conversion_outgoing",
                 DisputeAlertFee: "dispute_alert_fee",
