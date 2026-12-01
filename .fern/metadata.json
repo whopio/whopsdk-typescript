@@ -25,7 +25,7 @@
             }
         }
     },
-    "originGitCommit": "331864c1d262ecbfbf5a759292a6b1d5963f351a",
+    "originGitCommit": "2b8a3574cbf603e275a9fa844e8eac689cec57c7",
     "invokedBy": "ci",
     "requestedVersion": "2.8.1",
     "ciProvider": "unknown",
