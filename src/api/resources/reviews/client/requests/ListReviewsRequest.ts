@@ -26,6 +26,8 @@ export interface ListReviewsRequest {
     order?: Whop.ListReviewsRequestOrder;
     /** The sort direction. */
     direction?: Whop.ListReviewsRequestDirection;
+    /** Whether to list reviews with written text before star-only reviews. Each group uses the requested sort order. */
+    written_first?: boolean;
     /** Number of results to return from the start of the range. */
     first?: number;
     /** Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page. */
