@@ -42,6 +42,16 @@ describe("FinancialReportsClient", () => {
                     profit_and_loss_section: "revenue",
                 },
             ],
+            savings: {
+                closing_share_price: "1.012456",
+                closing_shares: "595059.289957",
+                opening_share_price: "1.006773",
+                opening_shares: "447636.747365",
+                shares_swapped_in: "840474.554687",
+                shares_swapped_out: "693052.012095",
+                value_swapped_in: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                value_swapped_out: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            },
             total: 23750.55,
         };
 

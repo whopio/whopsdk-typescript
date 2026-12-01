@@ -6852,5 +6852,11 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-typescript-sdk: 3.87.2
-current_generation: 7a3f122af3fb73e6879322925f29a0e0acd4afea
+  - commit_sha: e24f41df3c9076811824994f400b7c0522f5d96a
+    tree_hash: 418c5aefd0f9fbd892496d7deb2dd6550a815ae8
+    timestamp: 2026-12-01T20:33:48.022Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-typescript-sdk: 3.87.2
+current_generation: e24f41df3c9076811824994f400b7c0522f5d96a
 patches: []
