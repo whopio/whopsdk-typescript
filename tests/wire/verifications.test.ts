@@ -72,7 +72,7 @@ describe("VerificationsClient", () => {
                             label: "Bank Statement or a check for account ending in 4242",
                             optional: true,
                             options: ["sole_proprietorship"],
-                            quote: {
+                            prescreen: {
                                 approval_likelihood: "low",
                                 description:
                                     "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director.",
@@ -267,7 +267,7 @@ describe("VerificationsClient", () => {
                     label: "Bank Statement or a check for account ending in 4242",
                     optional: true,
                     options: ["sole_proprietorship"],
-                    quote: {
+                    prescreen: {
                         approval_likelihood: "low",
                         description:
                             "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director.",
@@ -556,7 +556,7 @@ describe("VerificationsClient", () => {
                     label: "Bank Statement or a check for account ending in 4242",
                     optional: true,
                     options: ["sole_proprietorship"],
-                    quote: {
+                    prescreen: {
                         approval_likelihood: "low",
                         description:
                             "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director.",
@@ -728,7 +728,7 @@ describe("VerificationsClient", () => {
                     label: "Bank Statement or a check for account ending in 4242",
                     optional: true,
                     options: ["sole_proprietorship"],
-                    quote: {
+                    prescreen: {
                         approval_likelihood: "low",
                         description:
                             "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director.",
