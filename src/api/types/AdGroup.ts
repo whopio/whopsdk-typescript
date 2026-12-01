@@ -95,6 +95,8 @@ export interface AdGroup {
     learning_progress: Whop.AdGroupLearningProgress | null;
     /** Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform. */
     link_clicks: number;
+    /** The object that shows the ad group's ads. `null` outside a `physical` campaign. */
+    medium: AdGroup.Medium | null;
     /** USD value of pixel-attributed purchases. */
     purchase_value: number;
     /** Whop pixel-attributed purchases, last-click. */
@@ -170,6 +172,12 @@ export namespace AdGroup {
         Active: "active",
     } as const;
     export type DeliveryStatus = (typeof DeliveryStatus)[keyof typeof DeliveryStatus];
+    /** The object that shows the ad group's ads. `null` outside a `physical` campaign. */
+    export const Medium = {
+        Blimp: "blimp",
+        Billboard: "billboard",
+    } as const;
+    export type Medium = (typeof Medium)[keyof typeof Medium];
     /** The Whop pixel event whose attributed count represents results. It's the optimization goal, or the highest-volume attributed event for a campaign that budgets per ad group. `impressions` counts reported impressions. `null` when the goal isn't a Whop-attributed event. */
     export const ResultEvent = {
         Purchase: "purchase",

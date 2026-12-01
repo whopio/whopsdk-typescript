@@ -3,6 +3,7 @@
 export const ListAdCampaignsRequestCampaignType = {
     Standard: "standard",
     Search: "search",
+    Physical: "physical",
 } as const;
 export type ListAdCampaignsRequestCampaignType =
     (typeof ListAdCampaignsRequestCampaignType)[keyof typeof ListAdCampaignsRequestCampaignType];

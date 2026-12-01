@@ -19,7 +19,7 @@ export interface AdCampaign {
     budget_optimization: AdCampaign.BudgetOptimization | null;
     /** Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). */
     budget_type: AdCampaign.BudgetType | null;
-    /** The kind of campaign, fixed at creation. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords. */
+    /** The type of campaign. It can't change after the campaign is created. */
     campaign_type: AdCampaign.CampaignType;
     /** Clicks divided by impressions, between 0 and 1. */
     click_through_rate: number;
@@ -148,10 +148,11 @@ export namespace AdCampaign {
         Lifetime: "lifetime",
     } as const;
     export type BudgetType = (typeof BudgetType)[keyof typeof BudgetType];
-    /** The kind of campaign, fixed at creation. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords. */
+    /** The type of campaign. It can't change after the campaign is created. */
     export const CampaignType = {
         Standard: "standard",
         Search: "search",
+        Physical: "physical",
     } as const;
     export type CampaignType = (typeof CampaignType)[keyof typeof CampaignType];
     /** Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned. */

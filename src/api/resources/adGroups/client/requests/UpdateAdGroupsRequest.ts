@@ -36,6 +36,8 @@ export interface UpdateAdGroupsRequest {
     keywords?: UpdateAdGroupsRequest.Keywords.Item[];
     /** Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages. */
     languages?: string[];
+    /** The object that shows the ad group's ads. Required in a `physical` campaign. */
+    medium?: UpdateAdGroupsRequest.Medium;
     /** Locations to target and exclude. */
     regions?: Whop.AdGroupRegionsBody;
     /** When the ad group starts delivering, as an ISO 8601 timestamp. Omit to start as soon as it's active. */
@@ -183,6 +185,12 @@ export namespace UpdateAdGroupsRequest {
         }
     }
 
+    /** The object that shows the ad group's ads. Required in a `physical` campaign. */
+    export const Medium = {
+        Blimp: "blimp",
+        Billboard: "billboard",
+    } as const;
+    export type Medium = (typeof Medium)[keyof typeof Medium];
     /** Initial status (default: `active`). */
     export const Status = {
         Active: "active",
