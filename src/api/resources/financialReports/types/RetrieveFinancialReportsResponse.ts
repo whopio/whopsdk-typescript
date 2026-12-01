@@ -13,6 +13,8 @@ export interface RetrieveFinancialReportsResponse {
     /** The report that was generated, echoing the requested `report_type`. */
     report_type: RetrieveFinancialReportsResponse.ReportType;
     rows: RetrieveFinancialReportsResponse.Rows.Item[];
+    /** Savings shares and share prices behind the `savings_revaluation` rows. Present on USD `balance_activity` reports for one account when the account held or swapped savings shares in the period. Absent when the request filters by `line_types` or `direction`. To rebuild the `savings_revaluation` total, start with the closing shares times the closing price. Subtract the opening shares times the opening price and the `value_swapped_in` amount, then add the `value_swapped_out` amount. */
+    savings?: RetrieveFinancialReportsResponse.Savings | undefined;
     total: number;
 }
 
@@ -68,7 +70,7 @@ export namespace RetrieveFinancialReportsResponse {
             amount: number;
             /** The family the row's `line_category` rolls up into. Balance summary rows are always `balance`. */
             grouping: Item.Grouping;
-            /** The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin. */
+            /** The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the interest that savings shares earn while they are held. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin. */
             line_category: Item.LineCategory;
             line_count?: (number | null) | undefined;
             /** Start of the time bucket this row covers, truncated to `group_by`. */
@@ -112,7 +114,7 @@ export namespace RetrieveFinancialReportsResponse {
                 Withdrawals: "withdrawals",
             } as const;
             export type Grouping = (typeof Grouping)[keyof typeof Grouping];
-            /** The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin. */
+            /** The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the interest that savings shares earn while they are held. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin. */
             export const LineCategory = {
                 AcceleratedSettlementFee: "accelerated_settlement_fee",
                 AccountSettlement: "account_settlement",
@@ -474,5 +476,27 @@ export namespace RetrieveFinancialReportsResponse {
             } as const;
             export type ProfitAndLossSection = (typeof ProfitAndLossSection)[keyof typeof ProfitAndLossSection];
         }
+    }
+
+    /**
+     * Savings shares and share prices behind the `savings_revaluation` rows. Present on USD `balance_activity` reports for one account when the account held or swapped savings shares in the period. Absent when the request filters by `line_types` or `direction`. To rebuild the `savings_revaluation` total, start with the closing shares times the closing price. Subtract the opening shares times the opening price and the `value_swapped_in` amount, then add the `value_swapped_out` amount.
+     */
+    export interface Savings {
+        /** USD price of one savings share at the end of the report, as a decimal string with six decimal places. `null` when the account held no shares then. */
+        closing_share_price: string | null;
+        /** Savings shares the account held at the end of the report, as a decimal string. */
+        closing_shares: string;
+        /** USD price of one savings share at the start of the report, as a decimal string with six decimal places. `null` when the account held no shares then. */
+        opening_share_price: string | null;
+        /** Savings shares the account held at the start of the report, as a decimal string. */
+        opening_shares: string;
+        /** Savings shares that swaps added during the report, as a decimal string. */
+        shares_swapped_in: string;
+        /** Savings shares that swaps removed during the report, as a decimal string. */
+        shares_swapped_out: string;
+        /** USD value of the shares that swaps added, to eight decimal places. Each swap uses the share price when the swap posted. */
+        value_swapped_in: Whop.Money;
+        /** USD value of the shares that swaps removed, to eight decimal places. Each swap uses the share price when the swap posted. */
+        value_swapped_out: Whop.Money;
     }
 }
