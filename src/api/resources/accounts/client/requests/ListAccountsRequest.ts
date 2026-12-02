@@ -15,7 +15,7 @@ export interface ListAccountsRequest {
     last?: number;
     /** Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page. */
     before?: string;
-    /** The field to sort accounts by. `volume` requires `stats:read` on the parent account. */
+    /** The field to sort accounts by. `volume` and `dispute_rate` require `stats:read` on the parent account, and `dispute_rate` requires `parent_account_id`. */
     order?: Whop.ListAccountsRequestOrder;
     /** Sort direction. */
     direction?: Whop.ListAccountsRequestDirection;

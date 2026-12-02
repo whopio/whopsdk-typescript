@@ -3,5 +3,6 @@
 export const ListAccountsRequestOrder = {
     CreatedAt: "created_at",
     Volume: "volume",
+    DisputeRate: "dispute_rate",
 } as const;
 export type ListAccountsRequestOrder = (typeof ListAccountsRequestOrder)[keyof typeof ListAccountsRequestOrder];

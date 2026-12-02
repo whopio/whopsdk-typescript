@@ -40,6 +40,8 @@ export interface Account {
     direct_reports_count?: number | undefined;
     /** Whether Whop assembles and files dispute evidence for this account. Enabling it opts the account into the success fee charged on disputes it wins. */
     dispute_fighter_enabled: boolean;
+    /** Share of the account's paid receipts that were disputed, as a percentage (`1.0` is 1%). Computed only on `list` for callers with `stats:read` on the account, and `null` otherwise. */
+    dispute_rate: number | null;
     /** Whether Economic Intelligence is on for the account. It turns off automatically when its committed period ends. While it is off, the account can't activate an experiment or run a recommendation. */
     economic_intelligence: boolean;
     /** Account owner email address. */

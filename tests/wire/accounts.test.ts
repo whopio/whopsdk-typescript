@@ -129,6 +129,7 @@ describe("AccountsClient", () => {
                         "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
                     direct_reports_count: 0,
                     dispute_fighter_enabled: false,
+                    dispute_rate: 0,
                     economic_intelligence: false,
                     email: "marcus@shinetime.example",
                     eula: {
@@ -779,6 +780,7 @@ describe("AccountsClient", () => {
             description: "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
             direct_reports_count: 0,
             dispute_fighter_enabled: false,
+            dispute_rate: 0,
             economic_intelligence: false,
             email: "marcus@shinetime.example",
             eula: {
@@ -1398,6 +1400,7 @@ describe("AccountsClient", () => {
             description: "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
             direct_reports_count: 0,
             dispute_fighter_enabled: false,
+            dispute_rate: 0,
             economic_intelligence: false,
             email: "marcus@shinetime.example",
             eula: {
@@ -2032,6 +2035,7 @@ describe("AccountsClient", () => {
             description: "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
             direct_reports_count: 0,
             dispute_fighter_enabled: false,
+            dispute_rate: 0,
             economic_intelligence: false,
             email: "marcus@shinetime.example",
             eula: {
@@ -2709,6 +2713,7 @@ describe("AccountsClient", () => {
             description: "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
             direct_reports_count: 0,
             dispute_fighter_enabled: false,
+            dispute_rate: 0,
             economic_intelligence: false,
             email: "marcus@shinetime.example",
             eula: {
@@ -4104,6 +4109,7 @@ describe("AccountsClient", () => {
             description: "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
             direct_reports_count: 0,
             dispute_fighter_enabled: false,
+            dispute_rate: 0,
             economic_intelligence: false,
             email: "marcus@shinetime.example",
             eula: {
