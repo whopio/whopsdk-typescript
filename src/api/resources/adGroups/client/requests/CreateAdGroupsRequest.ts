@@ -187,8 +187,11 @@ export namespace CreateAdGroupsRequest {
 
     /** The object that shows the ad group's ads. Required in a `physical` campaign. */
     export const Medium = {
-        Blimp: "blimp",
         Billboard: "billboard",
+        Screen: "screen",
+        Poster: "poster",
+        Bus: "bus",
+        Truck: "truck",
     } as const;
     export type Medium = (typeof Medium)[keyof typeof Medium];
     /** Initial status (default: `active`). */

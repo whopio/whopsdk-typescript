@@ -109,8 +109,12 @@ export namespace PostAdGroupUpdatedPayload {
         export type DeliveryStatus = (typeof DeliveryStatus)[keyof typeof DeliveryStatus];
         /** The object that shows the ad group's ads. `null` outside a `physical` campaign. */
         export const Medium = {
-            Blimp: "blimp",
             Billboard: "billboard",
+            Screen: "screen",
+            Poster: "poster",
+            Bus: "bus",
+            Truck: "truck",
+            Blimp: "blimp",
         } as const;
         export type Medium = (typeof Medium)[keyof typeof Medium];
         /** Whether the ad group is enabled. `active` and `paused` are set by you; `rejected` means it failed ad review; `duplicating` is a copy still being filled in. */

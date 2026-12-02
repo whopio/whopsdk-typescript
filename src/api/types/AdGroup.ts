@@ -174,8 +174,12 @@ export namespace AdGroup {
     export type DeliveryStatus = (typeof DeliveryStatus)[keyof typeof DeliveryStatus];
     /** The object that shows the ad group's ads. `null` outside a `physical` campaign. */
     export const Medium = {
-        Blimp: "blimp",
         Billboard: "billboard",
+        Screen: "screen",
+        Poster: "poster",
+        Bus: "bus",
+        Truck: "truck",
+        Blimp: "blimp",
     } as const;
     export type Medium = (typeof Medium)[keyof typeof Medium];
     /** The Whop pixel event whose attributed count represents results. It's the optimization goal, or the highest-volume attributed event for a campaign that budgets per ad group. `impressions` counts reported impressions. `null` when the goal isn't a Whop-attributed event. */
