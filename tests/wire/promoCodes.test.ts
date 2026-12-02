@@ -155,10 +155,7 @@ describe("PromoCodesClient", () => {
         const rawRequestBody = {
             account_id: "biz_xxxxxxxxxxxxxx",
             amount_off: 25,
-            base_currency: "usd",
             code: "AFFILIATE25",
-            new_users_only: true,
-            promo_duration_months: 3,
             promo_type: "percentage",
         };
         const rawResponseBody = {
@@ -206,10 +203,7 @@ describe("PromoCodesClient", () => {
         const response = await client.promoCodes.create({
             account_id: "biz_xxxxxxxxxxxxxx",
             amount_off: 25,
-            base_currency: "usd",
             code: "AFFILIATE25",
-            new_users_only: true,
-            promo_duration_months: 3,
             promo_type: "percentage",
         });
         expect(response).toEqual(rawResponseBody);
@@ -224,15 +218,7 @@ describe("PromoCodesClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = {
-            account_id: "account_id",
-            amount_off: 1.1,
-            base_currency: "usd",
-            code: "code",
-            new_users_only: true,
-            promo_duration_months: 1,
-            promo_type: "percentage",
-        };
+        const rawRequestBody = { account_id: "account_id", amount_off: 1.1, code: "code", promo_type: "percentage" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -248,10 +234,7 @@ describe("PromoCodesClient", () => {
             return await client.promoCodes.create({
                 account_id: "account_id",
                 amount_off: 1.1,
-                base_currency: "usd",
                 code: "code",
-                new_users_only: true,
-                promo_duration_months: 1,
                 promo_type: "percentage",
             });
         }).rejects.toThrow(Whop.UnauthorizedError);
@@ -266,15 +249,7 @@ describe("PromoCodesClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = {
-            account_id: "account_id",
-            amount_off: 1.1,
-            base_currency: "usd",
-            code: "code",
-            new_users_only: true,
-            promo_duration_months: 1,
-            promo_type: "percentage",
-        };
+        const rawRequestBody = { account_id: "account_id", amount_off: 1.1, code: "code", promo_type: "percentage" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -290,10 +265,7 @@ describe("PromoCodesClient", () => {
             return await client.promoCodes.create({
                 account_id: "account_id",
                 amount_off: 1.1,
-                base_currency: "usd",
                 code: "code",
-                new_users_only: true,
-                promo_duration_months: 1,
                 promo_type: "percentage",
             });
         }).rejects.toThrow(Whop.ConflictError);
