@@ -113,6 +113,7 @@ export * from "./AppDomain.js";
 export * from "./AppIcon.js";
 export * from "./AppInstallation.js";
 export * from "./AppListItem.js";
+export * from "./AppMigratedFromWebsite.js";
 export * from "./AppOauthClientTypes.js";
 export * from "./AppOrder.js";
 export * from "./AppProductionBuild.js";

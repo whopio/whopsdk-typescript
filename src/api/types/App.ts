@@ -59,6 +59,8 @@ export interface App {
     is_whop_app: boolean;
     /** Approval status of the app's product listing on the Whop app store, or `null` when the app has no associated product. */
     marketplace_status: App.MarketplaceStatus | null;
+    /** The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. `null` when there is none, once the website has a published build, or when the caller lacks the `developer:manage_builds` permission on the app's account. */
+    migrated_from_website: Whop.AppMigratedFromWebsite | null;
     /** Display name shown on the app store and in experience navigation. */
     name: string;
     /** How the app authenticates at the OAuth token endpoint. */

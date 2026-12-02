@@ -44,6 +44,8 @@ export interface AppListItem {
     id: string;
     /** Whether Whop publishes this app. */
     is_whop_app: boolean;
+    /** The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. `null` when there is none, once the website has a published build, or when the caller lacks the `developer:manage_builds` permission on the app's account. */
+    migrated_from_website: Whop.AppMigratedFromWebsite | null;
     /** Display name shown on the app store and in experience navigation. */
     name: string;
     /** URL path to the app's OpenAPI spec file, or `null` when not configured. */
