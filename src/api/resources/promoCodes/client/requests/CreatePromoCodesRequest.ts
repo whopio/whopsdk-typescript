@@ -5,28 +5,27 @@
  *     {
  *         account_id: "biz_xxxxxxxxxxxxxx",
  *         amount_off: 25,
- *         base_currency: "usd",
  *         code: "AFFILIATE25",
- *         new_users_only: true,
- *         promo_duration_months: 3,
  *         promo_type: "percentage"
  *     }
  */
 export interface CreatePromoCodesRequest {
     account_id: string;
-    /** The discount. For `percentage`, a whole percent from 0.01 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00). */
+    /** The discount. For `percentage`, a whole percent from 1 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00). */
     amount_off: number;
-    base_currency: CreatePromoCodesRequest.BaseCurrency;
+    /** Defaults to the currency of the account's country, or `usd`. */
+    base_currency?: CreatePromoCodesRequest.BaseCurrency;
     churned_users_only?: boolean;
     /** The code customers enter at checkout. Stored lowercase. */
     code: string;
     existing_memberships_only?: boolean;
     expires_at?: string | null;
-    new_users_only: boolean;
+    /** Defaults to false. */
+    new_users_only?: boolean;
     one_per_customer?: boolean;
     product_id?: string | null;
-    /** How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments. */
-    promo_duration_months: number;
+    /** How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments. Defaults to 0. */
+    promo_duration_months?: number;
     promo_type: CreatePromoCodesRequest.PromoType;
     /** How many times the code can be used. Required unless `unlimited_stock` is true. */
     stock?: number | null;
@@ -36,6 +35,7 @@ export interface CreatePromoCodesRequest {
 }
 
 export namespace CreatePromoCodesRequest {
+    /** Defaults to the currency of the account's country, or `usd`. */
     export const BaseCurrency = {
         Usd: "usd",
         Sgd: "sgd",
