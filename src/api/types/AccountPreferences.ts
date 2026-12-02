@@ -52,6 +52,8 @@ export interface AccountPreferences {
     merchant_of_record: AccountPreferences.MerchantOfRecord | null;
     /** Whether all of this account's payment rules apply to off-session charges, including subscription renewals. Off by default, when renewals skip the rules and other off-session charges use only block and allow rules. Off-session payments still skip 3D Secure rule actions, and review requires an eligible card payment. */
     off_session_payment_rules: boolean;
+    /** The receipt that every register of the account's point of sale prints. Defaults apply to each field the account has not set. */
+    pos_receipt: Whop.PosReceiptPreferences;
     /** Lowercase ISO currency code every new sale settles into, regardless of the plan's currency or what the buyer paid in. Sales converted this way carry an additional 0.5% FX fee. `null` when the account settles each sale in its plan's currency. */
     preferred_settlement_currency: AccountPreferences.PreferredSettlementCurrency | null;
     /** When `preferred_settlement_currency` may next be changed or turned off, as an ISO 8601 timestamp. It can change at most once a day. `null` when it may change now. */

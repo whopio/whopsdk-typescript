@@ -49,6 +49,8 @@ export interface UpdatePreferencesRequest {
     merchant_of_record?: UpdatePreferencesRequest.MerchantOfRecord;
     /** Whether this account's active payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope on your API key. */
     off_session_payment_rules?: boolean;
+    /** Receipt that every register of the account's point of sale prints. Requires the `company:manage_checkout` scope on your API key. */
+    pos_receipt?: UpdatePreferencesRequest.PosReceipt;
     /** Settle every new sale into this currency, regardless of the plan's currency or what the buyer paid in; sales converted this way carry an additional 0.5% FX fee. Pass `null` to go back to settling each sale in its plan's currency. Changing it never converts money already in your balances, and it can change at most once a day (see `preferred_settlement_currency_changeable_at`). Requires the `payout:account:update` scope on your API key. */
     preferred_settlement_currency?: UpdatePreferencesRequest.PreferredSettlementCurrency | null;
     /** Whether Whop emails members the day before their membership renews or their free trial converts. Set it to `false` to stop that reminder. Members still get the reminders card networks require. Requires the `company:update` scope on your API key. */
@@ -253,6 +255,91 @@ export namespace UpdatePreferencesRequest {
         Account: "account",
     } as const;
     export type MerchantOfRecord = (typeof MerchantOfRecord)[keyof typeof MerchantOfRecord];
+
+    /**
+     * Receipt that every register of the account's point of sale prints. Requires the `company:manage_checkout` scope on your API key.
+     */
+    export interface PosReceipt {
+        /** Message printed at the bottom of the receipt. Pass `null` or an empty string to print no message. */
+        footer_message?: (string | null) | undefined;
+        /** Message printed under the business name. Pass `null` or an empty string to print no message. */
+        header_message?: (string | null) | undefined;
+        /** Logo printed at the top of the receipt. Its fields merge with the saved logo. Pass `null` to print no logo. */
+        logo?: (PosReceipt.Logo | null) | undefined;
+        /** Width of the receipt paper. Pass `null` to use the width of each register's printer. */
+        paper_width?: (PosReceipt.PaperWidth | null) | undefined;
+        /** Whether each register prints a receipt when a sale completes. */
+        print_after_sales?: boolean | undefined;
+        /** QR codes printed at the bottom of the receipt, in order. The list is replaced as a whole. Pass `null` or an empty list to print no codes. */
+        qr_codes?: (PosReceipt.QrCodes.Item[] | null) | undefined;
+        /** Return policy printed at the bottom of the receipt. Pass `null` or an empty string to print no policy. */
+        return_policy?: (string | null) | undefined;
+        /** Whether the receipt prints the business address. */
+        show_address?: boolean | undefined;
+    }
+
+    export namespace PosReceipt {
+        /**
+         * Logo printed at the top of the receipt. Its fields merge with the saved logo. Pass `null` to print no logo.
+         */
+        export interface Logo {
+            /** File ID of a PNG or JPEG of at most 5 MB, prefixed `file_`. Upload it with [Create File](/api-reference/files/create-file). Pass `null` to print the account logo. */
+            file_id?: (string | null) | undefined;
+            /** Size of the printed logo. */
+            size?: Logo.Size | undefined;
+            /** Black and white conversion of the logo. */
+            style?: Logo.Style | undefined;
+        }
+
+        export namespace Logo {
+            /** Size of the printed logo. */
+            export const Size = {
+                Small: "small",
+                Medium: "medium",
+                Large: "large",
+            } as const;
+            export type Size = (typeof Size)[keyof typeof Size];
+            /** Black and white conversion of the logo. */
+            export const Style = {
+                Shaded: "shaded",
+                Sharp: "sharp",
+            } as const;
+            export type Style = (typeof Style)[keyof typeof Style];
+        }
+
+        /** Width of the receipt paper. Pass `null` to use the width of each register's printer. */
+        export const PaperWidth = {
+            Mm58: "mm58",
+            Mm80: "mm80",
+        } as const;
+        export type PaperWidth = (typeof PaperWidth)[keyof typeof PaperWidth];
+        export type QrCodes = QrCodes.Item[];
+
+        export namespace QrCodes {
+            export interface Item {
+                /** Text printed under the QR code. An empty string prints a default label for the `type`. */
+                label?: (string | null) | undefined;
+                /** Destination of the QR code. */
+                type: Item.Type;
+                /** Social handle or HTTPS link that the QR code opens. */
+                value?: (string | null) | undefined;
+            }
+
+            export namespace Item {
+                /** Destination of the QR code. */
+                export const Type = {
+                    Reviews: "reviews",
+                    Website: "website",
+                    Instagram: "instagram",
+                    Tiktok: "tiktok",
+                    X: "x",
+                    Custom: "custom",
+                } as const;
+                export type Type = (typeof Type)[keyof typeof Type];
+            }
+        }
+    }
+
     /** Settle every new sale into this currency, regardless of the plan's currency or what the buyer paid in; sales converted this way carry an additional 0.5% FX fee. Pass `null` to go back to settling each sale in its plan's currency. Changing it never converts money already in your balances, and it can change at most once a day (see `preferred_settlement_currency_changeable_at`). Requires the `payout:account:update` scope on your API key. */
     export const PreferredSettlementCurrency = {
         Usd: "usd",
