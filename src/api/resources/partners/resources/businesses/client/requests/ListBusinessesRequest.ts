@@ -49,4 +49,6 @@ export interface ListBusinessesRequest {
     business_prefix_query?: string;
     /** Only the referrals this team member made, plus the ones they were added to as a deal participant. User ID, prefixed `user_`. Requires `referring_account_id`. */
     earning_partner_id?: string;
+    /** Only the referrals these team members made, plus the ones they were added to as deal participants. User IDs, prefixed `user_`. Repeat the parameter for each one. Combines with `earning_partner_id`, up to 20 in all. With more than one, each referral's earnings read at the caller's own share, not a team member's cut. Requires `referring_account_id`. */
+    earning_partner_ids?: string | string[];
 }
