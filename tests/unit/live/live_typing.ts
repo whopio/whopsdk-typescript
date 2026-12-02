@@ -1,0 +1,19 @@
+// Type-checked, never run (sdks/typescript/language.ts in whop-monorepo checks it with tsc): each live
+// read's `watch` and `waitFor` take the read's parameters, its request options widened by their own,
+// and answer the read's answer.
+
+import { expectTypeOf, test } from "vitest";
+import type { TimeSeriesClient as Generated0 } from "../../../src/api/resources/stats/resources/timeSeries/client/Client";
+import type { WhopClient } from "../../../src/index";
+import type { LiveStream } from "../../../src/live/runtime";
+import type { Answer, LiveOptionKey, RequestOptionsOf, WaitForParameters, WatchParameters } from "./expected";
+
+test("GET /stats/time_series/{metric}: watch and waitFor take retrieve's parameters and answer its answer", () => {
+    type Live = WhopClient["stats"]["timeSeries"];
+    type Read = Generated0["retrieve"];
+    expectTypeOf<Parameters<Live["watch"]>>().toEqualTypeOf<WatchParameters<Read>>();
+    expectTypeOf<ReturnType<Live["watch"]>>().toEqualTypeOf<LiveStream<Answer<Read>>>();
+    expectTypeOf<Parameters<Live["waitFor"]>>().toEqualTypeOf<WaitForParameters<Read>>();
+    expectTypeOf<ReturnType<Live["waitFor"]>>().toEqualTypeOf<Promise<Answer<Read>>>();
+    expectTypeOf<Extract<keyof RequestOptionsOf<Read>, LiveOptionKey>>().toBeNever();
+});

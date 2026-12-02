@@ -1,223 +1,157 @@
-name: Publish
+name: Release
+
+# Publishes @whop/sdk to npm and GitHub whenever main carries a version not yet published
+# there. Only whop-monorepo's SDK pipeline pushes main, and it renders this workflow
+# (sdks/release/publish-main.yml.liquid there): plan asks each module whether it has the version
+# (.github/release/cli.ts), build checks and packages it (scripts/package.sh), and one job per
+# module publishes it, in order. Re-running a run, or dispatching one on main, publishes nothing a
+# module already has. A dispatch with rehearse builds and checks main's version as a release would
+# (plan and build alone) and publishes, tags and releases nothing.
 
 on:
   push:
     branches: [main]
-    paths: ["package.json"]
   workflow_dispatch:
     inputs:
-      dry_run:
-        description: "Run everything except the actual publish and tag"
+      rehearse:
+        description: Build and check main's version as a release would, publishing, tagging and releasing nothing
         type: boolean
         default: false
 
 permissions:
   contents: read
 
+# One release at a time, in push order: every run waits its turn, so no version a delivery raised
+# is skipped.
 concurrency:
-  group: publish-whop-sdk
+  group: publish-whopsdk-typescript
   cancel-in-progress: false
+  queue: max
 
 jobs:
-  decide:
-    runs-on: ubuntu-latest
+  plan:
     if: github.ref == 'refs/heads/main'
-    outputs:
-      release: ${{ steps.check.outputs.release }}
-      version: ${{ steps.check.outputs.version }}
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 2
-          persist-credentials: false
-
-      - uses: actions/setup-node@v5
-        with:
-          node-version: "22"
-          package-manager-cache: false
-
-      - name: Is this a release?
-        id: check
-        env:
-          EVENT: ${{ github.event_name }}
-          DRY_RUN: ${{ inputs.dry_run }}
-        run: |
-          set -euo pipefail
-          version=$(node -p "require('./package.json').version")
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-
-          if [ "$DRY_RUN" = "true" ]; then
-            echo "Dry run: exercising the pipeline without publishing or tagging."
-            echo "release=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
-            echo "::error::'$version' is not stable semver; prereleases are not released from main."
-            exit 1
-          fi
-
-          if [ "$EVENT" = "push" ] && git rev-parse HEAD^ >/dev/null 2>&1; then
-            if ! git show HEAD^:package.json > /tmp/prev.json 2>/dev/null; then
-              echo "::error::could not read the previous package.json."
-              exit 1
-            fi
-
-            only_version=$(node -e '
-              const fs = require("fs");
-              const prev = JSON.parse(fs.readFileSync("/tmp/prev.json", "utf8"));
-              const next = JSON.parse(fs.readFileSync("package.json", "utf8"));
-              prev.version = next.version;
-              process.stdout.write(JSON.stringify(prev) === JSON.stringify(next) ? "yes" : "no");
-            ')
-
-            if [ "$only_version" != "yes" ]; then
-              echo "package.json changed beyond its version — this is a regeneration, not a release."
-              echo "release=false" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-          fi
-
-          latest=$(npm view "@whop/sdk" version 2>/dev/null || true)
-          if [ -n "$latest" ] && [ "$latest" != "$version" ]; then
-            highest=$(printf '%s\n%s\n' "$latest" "$version" | sort -V | tail -1)
-            if [ "$highest" = "$latest" ]; then
-              echo "::error::package.json is $version but npm already has $latest. A regeneration pinned to a stale version would silently downgrade main; bump past $latest instead."
-              exit 1
-            fi
-          fi
-
-          if out=$(npm view "@whop/sdk@$version" version 2>&1); then
-            echo "@whop/sdk@$version is already published ($out) — nothing to release."
-            echo "release=false" >> "$GITHUB_OUTPUT"
-          elif printf '%s' "$out" | grep -q "E404"; then
-            echo "Releasing @whop/sdk@$version"
-            echo "release=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::error::npm view failed, refusing to guess: $out"
-            exit 1
-          fi
-
-  build:
-    needs: decide
-    if: needs.decide.outputs.release == 'true'
     runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.plan.outputs.build }}
+      publish: ${{ steps.plan.outputs.publish }}
+      version: ${{ steps.plan.outputs.version }}
+      tag: ${{ steps.plan.outputs.tag }}
+      page: ${{ steps.plan.outputs.page }}
+      rehearse: ${{ steps.plan.outputs.rehearse }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/release
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - id: plan
+        run: node .github/release/cli.ts plan --module npm --module github
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REHEARSE: ${{ github.event_name == 'workflow_dispatch' && inputs.rehearse }}
+
+  # The release, built and checked from this commit: scripts/package.sh leaves what each module's
+  # job publishes where the build uploads it from.
+  build:
+    needs: plan
+    if: needs.plan.outputs.build == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22"
           package-manager-cache: false
 
-      - name: Sync the version stamps
+      - name: Package the release
+        id: package
         env:
-          VERSION: ${{ needs.decide.outputs.version }}
-        run: |
-          set -euo pipefail
-          node -e '
-            const fs = require("fs");
-            const v = process.env.VERSION;
-            const edits = [
-              ["src/version.ts", /"[^"]*"/],
-              ["src/BaseClient.ts", /(?<="X-Fern-SDK-Version": ")[^"]*/g],
-              [".fern/metadata.json", /(?<="sdkVersion": ")[^"]*/g],
-            ];
-            fs.writeFileSync("src/version.ts", `export const SDK_VERSION = "${v}";\n`);
-            let base = fs.readFileSync("src/BaseClient.ts", "utf8");
-            base = base.replace(/("X-Fern-SDK-Version": ")[^"]*/g, `$1${v}`);
-            base = base.replace(/(@whop\/sdk\/)[0-9][^"]*/g, `$1${v}`);
-            fs.writeFileSync("src/BaseClient.ts", base);
-            const meta = JSON.parse(fs.readFileSync(".fern/metadata.json", "utf8"));
-            meta.sdkVersion = v;
-            fs.writeFileSync(".fern/metadata.json", JSON.stringify(meta, null, 2) + "\n");
-          '
-          grep -c "$VERSION" src/version.ts src/BaseClient.ts .fern/metadata.json
+          VERSION: ${{ needs.plan.outputs.version }}
+          TAG: ${{ needs.plan.outputs.tag }}
+        run: bash scripts/package.sh
 
-      - name: Build, test and pack
-        run: |
-          set -euo pipefail
-          corepack enable
-          pnpm install --frozen-lockfile
-          pnpm run build
-          CI=true pnpm test
-          mkdir -p /tmp/pack
-          npm pack --pack-destination /tmp/pack
-          ls -l /tmp/pack
-
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: tarball
-          path: /tmp/pack/*.tgz
+          name: npm
+          path: dist-pack/
+          if-no-files-found: error
           retention-days: 7
 
-  publish:
-    needs: [decide, build]
+  # Trusted publishing from the main-only npm environment; no long-lived token.
+  npm:
+    needs: [plan, build]
+    if: needs.plan.outputs.publish == 'true'
     runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: ${{ needs.plan.outputs.page }}
     permissions:
+      contents: read
       id-token: write
     steps:
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/release
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22"
           package-manager-cache: false
 
+      # Trusted publishing needs npm 11.5.1 or later; Node 22 ships npm 10.
       - name: Set up npm
-        run: |
-          set -euo pipefail
-          npm install -g npm@11.6.2
-          npm --version
+        run: npm install --global --no-audit --no-fund npm@11.6.2
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
-          name: tarball
-          path: /tmp/pack
+          name: npm
+          path: dist-pack/
 
       - name: Publish @whop/sdk
-        env:
-          DRY_RUN: ${{ inputs.dry_run }}
-        run: |
-          set -euo pipefail
-          if [ "$DRY_RUN" = "true" ]; then
-            npm publish /tmp/pack/*.tgz --access public --dry-run
-            echo "Dry run: nothing was uploaded."
-            exit 0
-          fi
+        run: npm publish dist-pack/*.tgz --access public
 
-          npm publish /tmp/pack/*.tgz --access public
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
 
-  tag:
-    needs: [decide, publish]
-    if: always() && inputs.dry_run != true && needs.decide.outputs.version != '' && needs.publish.result != 'failure'
+      - name: Wait until npm has the version
+        run: node .github/release/cli.ts confirm --module npm
+
+  # Runs even when nothing was published: a version tagged before it had a GitHub release gets one,
+  # and a repo shipped dark writes nothing. A new tag goes only on the commit of the run that planned
+  # to publish (PUBLISHED): re-run that run's failed jobs. A rehearsal never runs it.
+  github:
+    needs: [plan, build, npm]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.rehearse != 'true' && !contains(needs.*.result, 'failure') }}
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: write # cli.ts release creates the version's tag and GitHub release.
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/release
 
-      - name: Tag and release
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - run: node .github/release/cli.ts release --module npm --module github
         env:
-          VERSION: ${{ needs.decide.outputs.version }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          if ! npm view "@whop/sdk@$VERSION" version >/dev/null 2>&1; then
-            echo "@whop/sdk@$VERSION is not on npm; nothing to tag."
-            exit 0
-          fi
-
-          git fetch --tags --quiet
-          if git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then
-            echo "Tag v$VERSION already exists."
-          else
-            git tag "v$VERSION"
-            git push origin "v$VERSION"
-          fi
-
-          if gh release view "v$VERSION" >/dev/null 2>&1; then
-            echo "Release v$VERSION already exists."
-          else
-            gh release create "v$VERSION" --title "v$VERSION" --generate-notes
-          fi
+          GITHUB_TOKEN: ${{ github.token }}
+          PUBLISHED: ${{ needs.plan.outputs.publish == 'true' }}
+          REHEARSE: ${{ needs.plan.outputs.rehearse }}

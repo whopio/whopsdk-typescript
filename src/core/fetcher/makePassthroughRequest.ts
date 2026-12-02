@@ -1,4 +1,5 @@
 import { createLogger, type LogConfig, type Logger } from "../logging/logger.js";
+import { resolveWithinBaseUrl } from "./resolveWithinBaseUrl.js";
 import { EndpointSupplier } from "./EndpointSupplier.js";
 import { getFetchFn } from "./getFetchFn.js";
 import { makeRequest } from "./makeRequest.js";
@@ -96,7 +97,7 @@ export async function makePassthroughRequest(
     if (url.startsWith("http://") || url.startsWith("https://")) {
         fullUrl = url;
     } else if (baseUrl != null) {
-        fullUrl = new URL(url.replace(/^\/+/, ""), `${baseUrl.replace(/\/+$/, "")}/`).toString();
+        fullUrl = resolveWithinBaseUrl(url, baseUrl);
     } else {
         fullUrl = url;
     }

@@ -4,12 +4,21 @@
     "generatorVersion": "3.87.2",
     "generatorConfig": {
         "namespaceExport": "Whop",
+        "naming": {
+            "client": "BaseWhopClient"
+        },
         "noSerdeLayer": true,
         "omitUndefined": true,
         "extraDependencies": {
             "standardwebhooks": "^1.0.0"
         },
         "packageJson": {
+            "name": "@whop/sdk",
+            "license": "Apache-2.0",
+            "repository": {
+                "type": "git",
+                "url": "git+https://github.com/whopio/whopsdk-typescript.git"
+            },
             "exports": {
                 "./helpers": {
                     "import": {
@@ -25,7 +34,7 @@
             }
         }
     },
-    "originGitCommit": "37c4fb51c19ac86424a26e008982b3741f65f805",
+    "originGitCommit": "3a308c5c163ee033149706f9030f743c2b2d1da9",
     "invokedBy": "ci",
     "requestedVersion": "2.8.1",
     "ciProvider": "unknown",

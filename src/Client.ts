@@ -105,14 +105,14 @@ import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } 
 import * as core from "./core/index.js";
 import * as environments from "./environments.js";
 
-export declare namespace WhopClient {
+export declare namespace BaseWhopClient {
     export type Options = BaseClientOptions;
 
     export interface RequestOptions extends BaseRequestOptions {}
 }
 
-export class WhopClient {
-    protected readonly _options: NormalizedClientOptionsWithAuth<WhopClient.Options>;
+export class BaseWhopClient {
+    protected readonly _options: NormalizedClientOptionsWithAuth<BaseWhopClient.Options>;
     protected _accessTokens: AccessTokensClient | undefined;
     protected _accountLinks: AccountLinksClient | undefined;
     protected _accounts: AccountsClient | undefined;
@@ -214,7 +214,7 @@ export class WhopClient {
     protected _waitlistEntries: WaitlistEntriesClient | undefined;
     protected _webhooks: WebhooksClient | undefined;
 
-    constructor(options: WhopClient.Options = {}) {
+    constructor(options: BaseWhopClient.Options = {}) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

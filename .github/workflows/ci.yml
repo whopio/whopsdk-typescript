@@ -7,40 +7,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  compile:
+  # Everything the CI runs is scripts/ci.sh, which whop-monorepo's SDK pipeline also runs over every
+  # build before delivering it.
+  ci:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repo
         uses: actions/checkout@v6
 
+      # The Node and pnpm the release build uses (language.ts toolchains, scripts/package.sh).
       - name: Set up node
         uses: actions/setup-node@v6
+        with:
+          node-version: "22"
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Compile
-        run: pnpm build
-
-  test:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v6
-
-      - name: Set up node
-        uses: actions/setup-node@v6
-                
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Test
-        run: pnpm test
+      - name: CI
+        run: |
+          corepack enable
+          bash scripts/ci.sh

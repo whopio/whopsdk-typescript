@@ -232,7 +232,7 @@ describe("unwrapWebhook", () => {
 describe("packaging", () => {
     // src/helpers is kept by .fernignore, but package.json is generated: the dependency and
     // the ./helpers subpath export are re-emitted from extraDependencies and packageJson in
-    // the typescript config in whop-monorepo sdks/fern/generators.yml. Without them the
+    // the typescript config in whop-monorepo sdks/typescript/fern/generators.yml. Without them the
     // helper is either unreachable from the published package or fails to resolve its
     // import at runtime.
     const packageJson = JSON.parse(readFileSync(new URL("../../../package.json", import.meta.url), "utf8"));
