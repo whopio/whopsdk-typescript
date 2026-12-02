@@ -12,6 +12,8 @@ export namespace ExperimentResourceReference {
         AppBuild: "app_build",
         Product: "product",
         Plan: "plan",
+        Account: "account",
+        CheckoutConfiguration: "checkout_configuration",
     } as const;
     export type Object_ = (typeof Object_)[keyof typeof Object_];
 }

@@ -1,3 +1,4 @@
+export type { AttachBuyerPaymentsRequest } from "./AttachBuyerPaymentsRequest.js";
 export type { CapturePaymentsRequest } from "./CapturePaymentsRequest.js";
 export { CreatePaymentsRequest } from "./CreatePaymentsRequest.js";
 export type { GeneratePdfPaymentsRequest } from "./GeneratePdfPaymentsRequest.js";

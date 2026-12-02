@@ -14,6 +14,8 @@ export interface CreateCheckoutConfigurationsRequest {
     account_id?: string;
     /** Affiliate code to apply to the checkout. */
     affiliate_code?: string | null;
+    /** Checkout appearance over the variant's and account's: hex colors, a font key and a corner shape. */
+    checkout_styling?: CreateCheckoutConfigurationsRequest.CheckoutStyling | null;
     /** Currency used for setup-mode payment method availability. */
     currency?: string | null;
     /** Custom key-value metadata copied to payments and memberships. */
@@ -33,6 +35,25 @@ export interface CreateCheckoutConfigurationsRequest {
 }
 
 export namespace CreateCheckoutConfigurationsRequest {
+    /**
+     * Checkout appearance over the variant's and account's: hex colors, a font key and a corner shape.
+     */
+    export interface CheckoutStyling {
+        background_color?: (string | null) | undefined;
+        border_style?: (CheckoutStyling.BorderStyle | null) | undefined;
+        button_color?: (string | null) | undefined;
+        font_family?: (string | null) | undefined;
+    }
+
+    export namespace CheckoutStyling {
+        export const BorderStyle = {
+            Rounded: "rounded",
+            Pill: "pill",
+            Rectangular: "rectangular",
+        } as const;
+        export type BorderStyle = (typeof BorderStyle)[keyof typeof BorderStyle];
+    }
+
     /** Controls whether checkout charges the buyer immediately or saves payment details for later. Defaults to `payment`. */
     export const Mode = {
         Payment: "payment",

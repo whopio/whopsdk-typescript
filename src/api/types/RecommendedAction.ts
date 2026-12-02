@@ -11,7 +11,7 @@ export interface RecommendedAction {
     experiment_id: string | null;
     /** Recommended action ID, prefixed `reca_`. */
     id: string;
-    /** The website change the action makes when it runs. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know. `null` while the action is `preparing`, or when the action does not change a website. */
+    /** The change the action makes when it runs, to show before running it. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know. `null` while the action is `preparing`, or when the action has nothing to show. */
     preview: Whop.RecommendedActionPreview | null;
     /** Why Whop recommends the action, written for the account owner. */
     reasoning: string;
@@ -53,6 +53,7 @@ export namespace RecommendedAction {
         ImproveLandingPage: "improve_landing_page",
         FixBrokenWebsite: "fix_broken_website",
         CloneAndAbTestSite: "clone_and_ab_test_site",
+        OptimizeCheckout: "optimize_checkout",
     } as const;
     export type Type = (typeof Type)[keyof typeof Type];
 }

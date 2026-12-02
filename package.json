@@ -744,6 +744,17 @@
             },
             "default": "./dist/cjs/api/resources/paymentMethodDomains/exports.js"
         },
+        "./paymentMethodTypes": {
+            "import": {
+                "types": "./dist/esm/api/resources/paymentMethodTypes/exports.d.mts",
+                "default": "./dist/esm/api/resources/paymentMethodTypes/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/paymentMethodTypes/exports.d.ts",
+                "default": "./dist/cjs/api/resources/paymentMethodTypes/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/paymentMethodTypes/exports.js"
+        },
         "./paymentMethods": {
             "import": {
                 "types": "./dist/esm/api/resources/paymentMethods/exports.d.mts",

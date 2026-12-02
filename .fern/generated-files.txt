@@ -1226,6 +1226,16 @@ src/api/resources/paymentMethodDomains/types/ListPaymentMethodDomainsRequestProv
 src/api/resources/paymentMethodDomains/types/ListPaymentMethodDomainsRequestStatus.ts
 src/api/resources/paymentMethodDomains/types/ListPaymentMethodDomainsResponse.ts
 src/api/resources/paymentMethodDomains/types/index.ts
+src/api/resources/paymentMethodTypes/client/Client.ts
+src/api/resources/paymentMethodTypes/client/index.ts
+src/api/resources/paymentMethodTypes/client/requests/CreateCardPresentSessionPaymentMethodTypesRequest.ts
+src/api/resources/paymentMethodTypes/client/requests/RetrieveCardPresentOnboardingPaymentMethodTypesRequest.ts
+src/api/resources/paymentMethodTypes/client/requests/index.ts
+src/api/resources/paymentMethodTypes/exports.ts
+src/api/resources/paymentMethodTypes/index.ts
+src/api/resources/paymentMethodTypes/types/CreateCardPresentSessionPaymentMethodTypesResponse.ts
+src/api/resources/paymentMethodTypes/types/RetrieveCardPresentOnboardingPaymentMethodTypesRequestPlatform.ts
+src/api/resources/paymentMethodTypes/types/index.ts
 src/api/resources/paymentMethods/client/Client.ts
 src/api/resources/paymentMethods/client/index.ts
 src/api/resources/paymentMethods/client/requests/DeletePaymentMethodRequest.ts
@@ -1266,6 +1276,7 @@ src/api/resources/paymentRules/types/ListPaymentRulesResponse.ts
 src/api/resources/paymentRules/types/index.ts
 src/api/resources/payments/client/Client.ts
 src/api/resources/payments/client/index.ts
+src/api/resources/payments/client/requests/AttachBuyerPaymentsRequest.ts
 src/api/resources/payments/client/requests/CapturePaymentsRequest.ts
 src/api/resources/payments/client/requests/CreatePaymentsRequest.ts
 src/api/resources/payments/client/requests/GeneratePdfPaymentsRequest.ts
@@ -2125,6 +2136,9 @@ src/api/types/CaptureSpecVideo.ts
 src/api/types/CardBrands.ts
 src/api/types/CardFundingTypes.ts
 src/api/types/CardIssuingTransactionStatus.ts
+src/api/types/CardPresentOnboarding.ts
+src/api/types/CardPresentOnboardingAndroid.ts
+src/api/types/CardPresentOnboardingIos.ts
 src/api/types/CardSurchargePreferences.ts
 src/api/types/CardTransaction.ts
 src/api/types/CardTransactionLegacy.ts
@@ -2146,6 +2160,7 @@ src/api/types/CheckoutConfigurationListItem.ts
 src/api/types/CheckoutConfigurationVariant.ts
 src/api/types/CheckoutFonts.ts
 src/api/types/CheckoutModes.ts
+src/api/types/CheckoutSessionBranding.ts
 src/api/types/CheckoutSessionPaymentMethodConfiguration.ts
 src/api/types/CheckoutShapes.ts
 src/api/types/CompanyTokenTransaction.ts
@@ -2399,6 +2414,8 @@ src/api/types/PaymentMethodIconFiles.ts
 src/api/types/PaymentMethodIconVariants.ts
 src/api/types/PaymentMethodIcons.ts
 src/api/types/PaymentMethodListItem.ts
+src/api/types/PaymentMethodTypeSessionCardPresent.ts
+src/api/types/PaymentMethodTypeSessionCardPresentReader.ts
 src/api/types/PaymentMethodTypes.ts
 src/api/types/PaymentNextAction.ts
 src/api/types/PaymentNextActionAwaitConfirmation.ts
@@ -2481,6 +2498,8 @@ src/api/types/ReceiptTaxBehaviors.ts
 src/api/types/ReceiptV2Order.ts
 src/api/types/RecommendedAction.ts
 src/api/types/RecommendedActionChangedResource.ts
+src/api/types/RecommendedActionCheckoutChangePreview.ts
+src/api/types/RecommendedActionCheckoutPreviewSide.ts
 src/api/types/RecommendedActionPreview.ts
 src/api/types/RecommendedActionStat.ts
 src/api/types/RecommendedActionWebsiteAbTestPreview.ts
@@ -2796,6 +2815,7 @@ tests/wire/partners.test.ts
 tests/wire/partners/businesses.test.ts
 tests/wire/partners/businesses/earnings.test.ts
 tests/wire/paymentMethodDomains.test.ts
+tests/wire/paymentMethodTypes.test.ts
 tests/wire/paymentMethods.test.ts
 tests/wire/paymentQuotes.test.ts
 tests/wire/paymentRules.test.ts

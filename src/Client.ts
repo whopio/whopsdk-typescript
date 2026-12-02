@@ -67,6 +67,7 @@ import { PartnerReferralRequestsClient } from "./api/resources/partnerReferralRe
 import { PartnersClient } from "./api/resources/partners/client/Client.js";
 import { PaymentMethodDomainsClient } from "./api/resources/paymentMethodDomains/client/Client.js";
 import { PaymentMethodsClient } from "./api/resources/paymentMethods/client/Client.js";
+import { PaymentMethodTypesClient } from "./api/resources/paymentMethodTypes/client/Client.js";
 import { PaymentQuotesClient } from "./api/resources/paymentQuotes/client/Client.js";
 import { PaymentRulesClient } from "./api/resources/paymentRules/client/Client.js";
 import { PaymentsClient } from "./api/resources/payments/client/Client.js";
@@ -179,6 +180,7 @@ export class BaseWhopClient {
     protected _partnerReferralRequests: PartnerReferralRequestsClient | undefined;
     protected _partners: PartnersClient | undefined;
     protected _paymentMethodDomains: PaymentMethodDomainsClient | undefined;
+    protected _paymentMethodTypes: PaymentMethodTypesClient | undefined;
     protected _paymentMethods: PaymentMethodsClient | undefined;
     protected _paymentQuotes: PaymentQuotesClient | undefined;
     protected _paymentRules: PaymentRulesClient | undefined;
@@ -480,6 +482,10 @@ export class BaseWhopClient {
 
     public get paymentMethodDomains(): PaymentMethodDomainsClient {
         return (this._paymentMethodDomains ??= new PaymentMethodDomainsClient(this._options));
+    }
+
+    public get paymentMethodTypes(): PaymentMethodTypesClient {
+        return (this._paymentMethodTypes ??= new PaymentMethodTypesClient(this._options));
     }
 
     public get paymentMethods(): PaymentMethodsClient {
