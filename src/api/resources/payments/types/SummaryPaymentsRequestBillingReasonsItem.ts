@@ -7,6 +7,7 @@ export const SummaryPaymentsRequestBillingReasonsItem = {
     OneTime: "one_time",
     Manual: "manual",
     Subscription: "subscription",
+    AddOn: "add_on",
 } as const;
 export type SummaryPaymentsRequestBillingReasonsItem =
     (typeof SummaryPaymentsRequestBillingReasonsItem)[keyof typeof SummaryPaymentsRequestBillingReasonsItem];

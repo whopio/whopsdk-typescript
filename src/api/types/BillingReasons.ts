@@ -8,5 +8,6 @@ export const BillingReasons = {
     OneTime: "one_time",
     Manual: "manual",
     Subscription: "subscription",
+    AddOn: "add_on",
 } as const;
 export type BillingReasons = (typeof BillingReasons)[keyof typeof BillingReasons];

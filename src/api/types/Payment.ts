@@ -15,7 +15,7 @@ export interface Payment {
     auto_refunded: boolean;
     /** The billing address the buyer entered, or null. */
     billing_address: Whop.PaymentAddress | null;
-    /** Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge. */
+    /** Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge. `add_on` is a one-time charge that added items to an existing membership. */
     billing_reason: Whop.BillingReasons | null;
     /** When the hold on this authorized card payment expires if it is not captured first, as an ISO 8601 timestamp. Null when the payment was not created for later capture. */
     capture_expires_at: string | null;
