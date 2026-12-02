@@ -74,6 +74,7 @@ export class BusinessesClient {
                     tier,
                     business_prefix_query: businessPrefixQuery,
                     earning_partner_id: earningPartnerId,
+                    earning_partner_ids: earningPartnerIds,
                 } = request;
                 const _queryParams: Record<string, unknown> = {
                     referring_account_id: referringAccountId,
@@ -97,6 +98,7 @@ export class BusinessesClient {
                     tier: tier != null ? tier : undefined,
                     business_prefix_query: businessPrefixQuery,
                     earning_partner_id: earningPartnerId,
+                    earning_partner_ids: earningPartnerIds,
                 };
                 const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
