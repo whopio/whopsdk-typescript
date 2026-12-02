@@ -15,10 +15,8 @@ export interface SendInvoicesRequest {
     collection_method?: SendInvoicesRequest.CollectionMethod | null;
     /** A note to the customer in the quote email. It is not stored. Only with `send_as` set to `quote`. Defaults to "Please review and accept this quote" when it is blank or left out. */
     message?: string | null;
-    /** A fixed amount in the invoice's currency to bill as a deposit when the customer signs, such as `200` for $200.00. It must be less than the quote total. Mutually exclusive with `quote_deposit_percentage`. Only with `send_as` set to `quote`. */
-    quote_deposit_amount?: number | null;
-    /** The share of the quote to bill as a deposit when the customer signs, such as `30` for 30%. The customer is then taken to pay it. Only with `send_as` set to `quote`. */
-    quote_deposit_percentage?: number | null;
+    /** The quote's deposit. Only with `send_as` set to `quote`. Left out or `null`, a quote sent again keeps its deposit. */
+    quote?: SendInvoicesRequest.Quote | null;
     /** How to send the draft. `invoice` issues it and emails it to be paid. `quote` emails it as a quote and keeps it a draft. Defaults to `invoice`. */
     send_as?: SendInvoicesRequest.SendAs;
     /** When to send the draft, as an ISO 8601 timestamp in the future. Omit to send now. */
@@ -32,6 +30,17 @@ export namespace SendInvoicesRequest {
         SendInvoice: "send_invoice",
     } as const;
     export type CollectionMethod = (typeof CollectionMethod)[keyof typeof CollectionMethod];
+
+    /**
+     * The quote's deposit. Only with `send_as` set to `quote`. Left out or `null`, a quote sent again keeps its deposit.
+     */
+    export interface Quote {
+        /** A fixed amount in the invoice's currency to bill as a deposit when the customer signs, such as `200` for $200.00. It must be less than the quote total. Mutually exclusive with `deposit_percentage`. */
+        deposit_amount?: (number | null) | undefined;
+        /** The share of the quote to bill as a deposit when the customer signs, such as `30` for 30%. The customer is then taken to pay it. */
+        deposit_percentage?: (number | null) | undefined;
+    }
+
     /** How to send the draft. `invoice` issues it and emails it to be paid. `quote` emails it as a quote and keeps it a draft. Defaults to `invoice`. */
     export const SendAs = {
         Invoice: "invoice",

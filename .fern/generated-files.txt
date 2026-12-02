@@ -2277,6 +2277,7 @@ src/api/types/InvoiceCollectionMethods.ts
 src/api/types/InvoiceLegacy.ts
 src/api/types/InvoiceLineItem.ts
 src/api/types/InvoicePdf.ts
+src/api/types/InvoiceQuote.ts
 src/api/types/InvoiceSend.ts
 src/api/types/InvoiceStatuses.ts
 src/api/types/InvoicesSortableColumns.ts
