@@ -3,7 +3,11 @@
 /**
  * @example
  *     {
- *         id: "id"
+ *         id: "id",
+ *         weight: {
+ *             unit: "kg",
+ *             value: 0.25
+ *         }
  *     }
  */
 export interface UpdateProductsRequest {
@@ -13,6 +17,8 @@ export interface UpdateProductsRequest {
     banner_image?: UpdateProductsRequest.BannerImage | null;
     /** A written description displayed on the product page. Maximum 1,500 characters. */
     description?: string | null;
+    /** Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them. */
+    dimensions?: UpdateProductsRequest.Dimensions | null;
     /** Images or videos displayed in the product gallery, in display order. Replaces the existing gallery. Send an empty array to clear it; omit or pass null to leave it unchanged. A banner image does not populate the gallery. */
     gallery_images?: UpdateProductsRequest.GalleryImages.Item[] | null;
     /** A short marketing headline for the product page. Maximum 80 characters. */
@@ -29,6 +35,8 @@ export interface UpdateProductsRequest {
     title?: string;
     /** Whether the product is visible to customers. */
     visibility?: string;
+    /** Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it. */
+    weight?: UpdateProductsRequest.Weight | null;
 }
 
 export namespace UpdateProductsRequest {
@@ -42,6 +50,32 @@ export namespace UpdateProductsRequest {
         id?: string | undefined;
     }
 
+    /**
+     * Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
+     */
+    export interface Dimensions {
+        /** Item height in the specified unit. */
+        height: number;
+        /** Item length in the specified unit. */
+        length: number;
+        /** Unit for length, width, and height. */
+        unit: Dimensions.Unit;
+        /** Item width in the specified unit. */
+        width: number;
+    }
+
+    export namespace Dimensions {
+        /** Unit for length, width, and height. */
+        export const Unit = {
+            Mm: "mm",
+            Cm: "cm",
+            M: "m",
+            In: "in",
+            Ft: "ft",
+        } as const;
+        export type Unit = (typeof Unit)[keyof typeof Unit];
+    }
+
     export type GalleryImages = GalleryImages.Item[];
 
     export namespace GalleryImages {
@@ -51,5 +85,26 @@ export namespace UpdateProductsRequest {
             /** The tag of an already-uploaded attachment. */
             id?: string | undefined;
         }
+    }
+
+    /**
+     * Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
+     */
+    export interface Weight {
+        /** Unit of weight. */
+        unit: Weight.Unit;
+        /** Weight in the specified unit, with up to six decimal places. */
+        value: number;
+    }
+
+    export namespace Weight {
+        /** Unit of weight. */
+        export const Unit = {
+            G: "g",
+            Kg: "kg",
+            Oz: "oz",
+            Lb: "lb",
+        } as const;
+        export type Unit = (typeof Unit)[keyof typeof Unit];
     }
 }

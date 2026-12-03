@@ -7,6 +7,8 @@ export interface Product {
     account: Record<string, unknown> | null;
     /** Average star rating across published reviews for this product, from `1.0` to `5.0`. Returns `0.0` when no published-review rating is available. */
     average_review_rating: number;
+    /** Whether checkout collects a shipping address, so the product ships physically. Fulfillment apps use it to skip digital items in mixed carts. */
+    collect_shipping_address: boolean;
     /** When the product was created, as an ISO 8601 timestamp. */
     created_at: string;
     /** Call-to-action button label shown on the product purchase page. */
@@ -19,6 +21,8 @@ export interface Product {
     default_variant: Whop.ProductPublicVariant | null;
     /** Written description displayed on the product page. `null` if none is set. */
     description: string | null;
+    /** Dimensions of one item, excluding packaging, in the supplied unit. `null` if no dimensions are set. */
+    dimensions: Whop.ProductDimensions | null;
     experiences: Whop.ProductExperience[];
     /** External identifier stored on the product for your own reference. */
     external_identifier: string | null;
@@ -63,6 +67,8 @@ export interface Product {
     verified: boolean;
     /** Whether the product is publicly visible, hidden, or archived. */
     visibility: string | null;
+    /** Weight of one item, excluding packaging, in the supplied unit. `null` if no weight is set. */
+    weight: Whop.ProductWeight | null;
 }
 
 export namespace Product {

@@ -26009,7 +26009,17 @@ Creates a new product for an account.
 
 ```typescript
 await client.products.create({
-    title: "Interior Deep Clean"
+    dimensions: {
+        height: 2,
+        length: 6.5,
+        unit: "in",
+        width: 4
+    },
+    title: "Detailing brush",
+    weight: {
+        unit: "oz",
+        value: 8
+    }
 });
 
 ```
@@ -26204,7 +26214,11 @@ Updates an existing product.
 
 ```typescript
 await client.products.update({
-    id: "id"
+    id: "id",
+    weight: {
+        unit: "kg",
+        value: 0.25
+    }
 });
 
 ```

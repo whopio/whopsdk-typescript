@@ -2488,6 +2488,7 @@ src/api/types/PosReceiptQrCode.ts
 src/api/types/Product.ts
 src/api/types/ProductAffiliate.ts
 src/api/types/ProductAffiliateUser.ts
+src/api/types/ProductDimensions.ts
 src/api/types/ProductExperience.ts
 src/api/types/ProductExperienceApp.ts
 src/api/types/ProductGalleryImage.ts
@@ -2495,6 +2496,7 @@ src/api/types/ProductLegacy.ts
 src/api/types/ProductListItem.ts
 src/api/types/ProductPublicVariant.ts
 src/api/types/ProductTaxCodeProductTypes.ts
+src/api/types/ProductWeight.ts
 src/api/types/PromoCode.ts
 src/api/types/PromoCodeAffiliate.ts
 src/api/types/PromoCodeAffiliateUser.ts

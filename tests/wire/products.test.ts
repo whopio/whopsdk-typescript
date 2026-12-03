@@ -24,6 +24,7 @@ describe("ProductsClient", () => {
                         title: "Shine Time Auto Detailing",
                     },
                     average_review_rating: 0,
+                    collect_shipping_address: false,
                     created_at: "2026-01-01T12:00:00.000Z",
                     default_variant: {
                         billing_period: 30,
@@ -38,6 +39,7 @@ describe("ProductsClient", () => {
                         visibility: "visible",
                     },
                     description: "A cotton tee for Unlimited Wash Club members.",
+                    dimensions: { height: 2, length: 6.5, unit: "mm", width: 4 },
                     experiences: [
                         {
                             app: {
@@ -74,6 +76,7 @@ describe("ProductsClient", () => {
                     variant_attributes: { color: ["Blue", "Red"], size: ["L", "S"] },
                     verified: false,
                     visibility: "visible",
+                    weight: { unit: "g", value: 8 },
                 },
             ],
             page_info: {
@@ -191,10 +194,15 @@ describe("ProductsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { title: "Interior Deep Clean" };
+        const rawRequestBody = {
+            dimensions: { height: 2, length: 6.5, unit: "in", width: 4 },
+            title: "Detailing brush",
+            weight: { unit: "oz", value: 8 },
+        };
         const rawResponseBody = {
             account: { id: "biz_xxxxxxxxxxxxxx", route: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
             average_review_rating: 0,
+            collect_shipping_address: false,
             created_at: "2026-01-01T12:00:00.000Z",
             custom_cta: "get_access",
             custom_cta_url: "https://shinetime.example/book",
@@ -212,6 +220,7 @@ describe("ProductsClient", () => {
                 visibility: "visible",
             },
             description: "Full interior extraction, leather conditioning, and an ozone odor treatment.",
+            dimensions: { height: 2, length: 6.5, unit: "mm", width: 4 },
             experiences: [
                 {
                     app: {
@@ -318,6 +327,7 @@ describe("ProductsClient", () => {
             ],
             verified: false,
             visibility: "visible",
+            weight: { unit: "g", value: 8 },
         };
 
         server
@@ -330,7 +340,17 @@ describe("ProductsClient", () => {
             .build();
 
         const response = await client.products.create({
-            title: "Interior Deep Clean",
+            dimensions: {
+                height: 2,
+                length: 6.5,
+                unit: "in",
+                width: 4,
+            },
+            title: "Detailing brush",
+            weight: {
+                unit: "oz",
+                value: 8,
+            },
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -404,6 +424,7 @@ describe("ProductsClient", () => {
         const rawResponseBody = {
             account: { id: "biz_xxxxxxxxxxxxxx", route: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
             average_review_rating: 0,
+            collect_shipping_address: false,
             created_at: "2026-01-01T12:00:00.000Z",
             custom_cta: "get_access",
             custom_cta_url: "https://shinetime.example/book",
@@ -421,6 +442,7 @@ describe("ProductsClient", () => {
                 visibility: "visible",
             },
             description: "Full interior extraction, leather conditioning, and an ozone odor treatment.",
+            dimensions: { height: 2, length: 6.5, unit: "mm", width: 4 },
             experiences: [
                 {
                     app: {
@@ -527,6 +549,7 @@ describe("ProductsClient", () => {
             ],
             verified: false,
             visibility: "visible",
+            weight: { unit: "g", value: 8 },
         };
 
         server.mockEndpoint().get("/products/id").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
@@ -629,10 +652,11 @@ describe("ProductsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = {};
+        const rawRequestBody = { weight: { unit: "kg", value: 0.25 } };
         const rawResponseBody = {
             account: { id: "biz_xxxxxxxxxxxxxx", route: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
             average_review_rating: 0,
+            collect_shipping_address: false,
             created_at: "2026-01-01T12:00:00.000Z",
             custom_cta: "get_access",
             custom_cta_url: "https://shinetime.example/book",
@@ -650,6 +674,7 @@ describe("ProductsClient", () => {
                 visibility: "visible",
             },
             description: "Full interior extraction, leather conditioning, and an ozone odor treatment.",
+            dimensions: { height: 2, length: 6.5, unit: "mm", width: 4 },
             experiences: [
                 {
                     app: {
@@ -756,6 +781,7 @@ describe("ProductsClient", () => {
             ],
             verified: false,
             visibility: "visible",
+            weight: { unit: "g", value: 8 },
         };
 
         server
@@ -769,6 +795,10 @@ describe("ProductsClient", () => {
 
         const response = await client.products.update({
             id: "id",
+            weight: {
+                unit: "kg",
+                value: 0.25,
+            },
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -842,6 +872,7 @@ describe("ProductsClient", () => {
         const rawResponseBody = {
             account: { id: "biz_xxxxxxxxxxxxxx", route: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
             average_review_rating: 0,
+            collect_shipping_address: false,
             created_at: "2026-01-01T12:00:00.000Z",
             custom_cta: "get_access",
             custom_cta_url: "https://shinetime.example/book",
@@ -859,6 +890,7 @@ describe("ProductsClient", () => {
                 visibility: "visible",
             },
             description: "Full interior extraction, leather conditioning, and an ozone odor treatment.",
+            dimensions: { height: 2, length: 6.5, unit: "mm", width: 4 },
             experiences: [
                 {
                     app: {
@@ -965,6 +997,7 @@ describe("ProductsClient", () => {
             ],
             verified: false,
             visibility: "visible",
+            weight: { unit: "g", value: 8 },
         };
 
         server
@@ -1075,6 +1108,7 @@ describe("ProductsClient", () => {
         const rawResponseBody = {
             account: { id: "biz_xxxxxxxxxxxxxx", route: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
             average_review_rating: 0,
+            collect_shipping_address: false,
             created_at: "2026-01-01T12:00:00.000Z",
             custom_cta: "get_access",
             custom_cta_url: "https://shinetime.example/book",
@@ -1092,6 +1126,7 @@ describe("ProductsClient", () => {
                 visibility: "visible",
             },
             description: "Full interior extraction, leather conditioning, and an ozone odor treatment.",
+            dimensions: { height: 2, length: 6.5, unit: "mm", width: 4 },
             experiences: [
                 {
                     app: {
@@ -1198,6 +1233,7 @@ describe("ProductsClient", () => {
             ],
             verified: false,
             visibility: "visible",
+            weight: { unit: "g", value: 8 },
         };
 
         server

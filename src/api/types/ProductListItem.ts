@@ -7,12 +7,16 @@ export interface ProductListItem {
     account: Record<string, unknown> | null;
     /** Average star rating across published reviews for this product, from `1.0` to `5.0`. Returns `0.0` when no published-review rating is available. */
     average_review_rating: number;
+    /** Whether checkout collects a shipping address, so the product ships physically. Fulfillment apps use it to skip digital items in mixed carts. */
+    collect_shipping_address: boolean;
     /** When the product was created, as an ISO 8601 timestamp. */
     created_at: string;
     /** Buyable variant to show and check out with. The configured default when that variant is buyable, otherwise the first buyable variant in product-page order. `null` when none is buyable. */
     default_variant: Whop.ProductPublicVariant | null;
     /** Written description displayed on the product page. `null` if none is set. */
     description: string | null;
+    /** Dimensions of one item, excluding packaging, in the supplied unit. `null` if no dimensions are set. */
+    dimensions: Whop.ProductDimensions | null;
     experiences: Whop.ProductExperience[];
     /** External identifier stored on the product for your own reference. */
     external_identifier: string | null;
@@ -42,4 +46,6 @@ export interface ProductListItem {
     verified: boolean;
     /** Whether the product is publicly visible, hidden, or archived. */
     visibility: string | null;
+    /** Weight of one item, excluding packaging, in the supplied unit. `null` if no weight is set. */
+    weight: Whop.ProductWeight | null;
 }

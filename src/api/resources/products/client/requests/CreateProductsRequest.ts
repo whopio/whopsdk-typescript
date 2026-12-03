@@ -3,7 +3,17 @@
 /**
  * @example
  *     {
- *         title: "Interior Deep Clean"
+ *         dimensions: {
+ *             height: 2,
+ *             length: 6.5,
+ *             unit: "in",
+ *             width: 4
+ *         },
+ *         title: "Detailing brush",
+ *         weight: {
+ *             unit: "oz",
+ *             value: 8
+ *         }
  *     }
  */
 export interface CreateProductsRequest {
@@ -19,6 +29,8 @@ export interface CreateProductsRequest {
     custom_statement_descriptor?: string | null;
     /** A written description displayed on the product page. Maximum 1,500 characters. */
     description?: string | null;
+    /** Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them. */
+    dimensions?: CreateProductsRequest.Dimensions | null;
     /** Images or videos displayed in the product gallery, in display order. Replaces the existing gallery. Send an empty array to clear it; omit or pass null to leave it unchanged. A banner image does not populate the gallery. */
     gallery_images?: CreateProductsRequest.GalleryImages.Item[] | null;
     /** The commission rate affiliates earn. */
@@ -47,6 +59,8 @@ export interface CreateProductsRequest {
     title: string;
     /** Whether the product is visible to customers. */
     visibility?: string;
+    /** Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it. */
+    weight?: CreateProductsRequest.Weight | null;
 }
 
 export namespace CreateProductsRequest {
@@ -67,6 +81,33 @@ export namespace CreateProductsRequest {
         CompleteOrder: "complete_order",
     } as const;
     export type CustomCta = (typeof CustomCta)[keyof typeof CustomCta];
+
+    /**
+     * Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
+     */
+    export interface Dimensions {
+        /** Item height in the specified unit. */
+        height: number;
+        /** Item length in the specified unit. */
+        length: number;
+        /** Unit for length, width, and height. */
+        unit: Dimensions.Unit;
+        /** Item width in the specified unit. */
+        width: number;
+    }
+
+    export namespace Dimensions {
+        /** Unit for length, width, and height. */
+        export const Unit = {
+            Mm: "mm",
+            Cm: "cm",
+            M: "m",
+            In: "in",
+            Ft: "ft",
+        } as const;
+        export type Unit = (typeof Unit)[keyof typeof Unit];
+    }
+
     export type GalleryImages = GalleryImages.Item[];
 
     export namespace GalleryImages {
@@ -90,4 +131,25 @@ export namespace CreateProductsRequest {
         Disabled: "disabled",
     } as const;
     export type MemberAffiliateStatus = (typeof MemberAffiliateStatus)[keyof typeof MemberAffiliateStatus];
+
+    /**
+     * Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
+     */
+    export interface Weight {
+        /** Unit of weight. */
+        unit: Weight.Unit;
+        /** Weight in the specified unit, with up to six decimal places. */
+        value: number;
+    }
+
+    export namespace Weight {
+        /** Unit of weight. */
+        export const Unit = {
+            G: "g",
+            Kg: "kg",
+            Oz: "oz",
+            Lb: "lb",
+        } as const;
+        export type Unit = (typeof Unit)[keyof typeof Unit];
+    }
 }
