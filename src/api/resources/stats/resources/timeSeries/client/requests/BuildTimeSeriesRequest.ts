@@ -15,7 +15,10 @@ export interface BuildTimeSeriesRequest {
      *
      * | Metric | Description |
      * | --- | --- |
+     * | `ad_spend_usd` | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. |
      * | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |
+     * | `gross_profit_usd` | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
+     * | `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |
      * | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
      */
     metrics: string;
@@ -42,7 +45,9 @@ export interface BuildTimeSeriesRequest {
      * | --- | --- |
      * | `account_country` | Country of the account. |
      * | `business_type` | Business type of the account, such as `education`. |
+     * | `category` | Category of the ledger line, such as `application_fee`. |
      * | `customer_country` | Country of the customer who paid. |
+     * | `daily_budget_band` | Band of the daily budget of the ad campaign that spent, in US dollars, such as `100_250` or `no_daily_budget`. |
      * | `industry_type` | Industry type of the account. Each industry type is in one business type. |
      * | `member` | Member of the team of a partner organization, prefixed `mber_`. |
      * | `product_category` | Category of the product that was sold. |

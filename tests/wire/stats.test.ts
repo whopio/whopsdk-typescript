@@ -21,9 +21,9 @@ describe("StatsClient", () => {
                     aggregations: ["sum"],
                     cumulative_windows: ["cumulative_windows"],
                     description:
-                        "Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named.",
+                        "Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires.",
                     intervals: ["week"],
-                    key: "network_volume_usd",
+                    key: "gross_profit_usd",
                     modes: ["global"],
                     properties: [
                         { description: "Business type of the account, such as `education`.", key: "business_type" },
