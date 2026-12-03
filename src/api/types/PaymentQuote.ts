@@ -15,7 +15,7 @@ export interface PaymentQuote {
     created_at: string;
     /** Three-letter ISO 4217 currency code the purchase is priced and charged in, lowercase: the variants' own currency, or the `presentment_currency` it was converted into. */
     currency: string;
-    /** What the promo code takes off. Zero without a code. */
+    /** What the promo code takes off, plus the register discounts of an in-person quote. Zero without either. */
     discount: Whop.Money;
     /** How many units of `currency` one unit of `base_currency` buys, as a decimal string such as `"5.4321"`: the rate the variants' prices were converted at, fixed until `expires_at`, and the rate a payment consuming the quote is charged at. A string, like money amounts, so no float rounds it in transit. Null when nothing was converted. */
     exchange_rate: string | null;
@@ -24,7 +24,7 @@ export interface PaymentQuote {
     /** Payment quote ID, prefixed `pq_`. */
     id: string;
     line_items: Whop.PaymentQuoteLineItem[];
-    /** Which location tax was calculated for: `shipping_address` when it carries a country, else the billing `address` when it does, else the `presentment_country` sent, else the buyer's `ip_address`. A quote located by `presentment_country` or `ip_address` is a preview that estimates tax: a payment cannot use it, so quote again with the buyer's address to pay. Null when nothing in the request located the buyer, which only a seller that collects no tax on this purchase is quoted without; `tax_status` is then `not_applicable`. */
+    /** Which location tax was calculated for: `shipping_address` when it carries a country, else the billing `address` when it does, else the `presentment_country` sent, else the buyer's `ip_address`. A quote located by `presentment_country` or `ip_address` is a preview that estimates tax: a payment cannot use it, so quote again with the buyer's address to pay. `seller_address` for an in-person quote: tax is calculated at the account's business address, where an in-person payment is taxed. Null when nothing in the request located the buyer, which only a seller that collects no tax on this purchase is quoted without; `tax_status` is then `not_applicable`. */
     located_by: PaymentQuote.LocatedBy | null;
     /** The payment holding this quote, prefixed `pay_`, or null while it is unspent. A declined payment keeps its quote and can be retried; check that payment's `status`. */
     payment_id: string | null;
@@ -47,12 +47,13 @@ export interface PaymentQuote {
 }
 
 export namespace PaymentQuote {
-    /** Which location tax was calculated for: `shipping_address` when it carries a country, else the billing `address` when it does, else the `presentment_country` sent, else the buyer's `ip_address`. A quote located by `presentment_country` or `ip_address` is a preview that estimates tax: a payment cannot use it, so quote again with the buyer's address to pay. Null when nothing in the request located the buyer, which only a seller that collects no tax on this purchase is quoted without; `tax_status` is then `not_applicable`. */
+    /** Which location tax was calculated for: `shipping_address` when it carries a country, else the billing `address` when it does, else the `presentment_country` sent, else the buyer's `ip_address`. A quote located by `presentment_country` or `ip_address` is a preview that estimates tax: a payment cannot use it, so quote again with the buyer's address to pay. `seller_address` for an in-person quote: tax is calculated at the account's business address, where an in-person payment is taxed. Null when nothing in the request located the buyer, which only a seller that collects no tax on this purchase is quoted without; `tax_status` is then `not_applicable`. */
     export const LocatedBy = {
         ShippingAddress: "shipping_address",
         Address: "address",
         PresentmentCountry: "presentment_country",
         IpAddress: "ip_address",
+        SellerAddress: "seller_address",
     } as const;
     export type LocatedBy = (typeof LocatedBy)[keyof typeof LocatedBy];
     /** Whether tax is added on top of the price (`exclusive`) or already inside it (`inclusive`). Null when no tax was calculated. */
