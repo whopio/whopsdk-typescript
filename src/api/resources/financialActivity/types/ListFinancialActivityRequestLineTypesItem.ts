@@ -23,6 +23,8 @@ export const ListFinancialActivityRequestLineTypesItem = {
     BalanceReservationReversal: "balance_reservation_reversal",
     BillingPercentageFee: "billing_percentage_fee",
     BuyerFee: "buyer_fee",
+    CapitalFunding: "capital_funding",
+    CapitalFundingReversal: "capital_funding_reversal",
     CapitalWithholding: "capital_withholding",
     CapitalWithholdingReversal: "capital_withholding_reversal",
     CardInterchange: "card_interchange",
