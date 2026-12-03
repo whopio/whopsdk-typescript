@@ -1912,7 +1912,6 @@ src/api/resources/variants/types/index.ts
 src/api/resources/verifications/client/Client.ts
 src/api/resources/verifications/client/index.ts
 src/api/resources/verifications/client/requests/CreateVerificationsRequest.ts
-src/api/resources/verifications/client/requests/GenerateDocumentUrlVerificationsRequest.ts
 src/api/resources/verifications/client/requests/ListVerificationsRequest.ts
 src/api/resources/verifications/client/requests/RetrieveVerificationsRequest.ts
 src/api/resources/verifications/client/requests/UpdateVerificationsRequest.ts
@@ -1921,7 +1920,6 @@ src/api/resources/verifications/exports.ts
 src/api/resources/verifications/index.ts
 src/api/resources/verifications/types/CreateVerificationsRequestBody.ts
 src/api/resources/verifications/types/CreateVerificationsResponse.ts
-src/api/resources/verifications/types/GenerateDocumentUrlVerificationsResponse.ts
 src/api/resources/verifications/types/ListVerificationsRequestDirection.ts
 src/api/resources/verifications/types/ListVerificationsRequestOrder.ts
 src/api/resources/verifications/types/ListVerificationsResponse.ts
