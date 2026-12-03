@@ -32,6 +32,7 @@ export namespace CreateAutomationsRequest {
         ResolutionCenterCaseCreated: "resolution_center_case.created",
         ResolutionCenterCaseDecided: "resolution_center_case.decided",
         CourseLessonInteractionCompleted: "course_lesson_interaction.completed",
+        EventsCreated: "events.created",
     } as const;
     export type TriggerEvent = (typeof TriggerEvent)[keyof typeof TriggerEvent];
 }

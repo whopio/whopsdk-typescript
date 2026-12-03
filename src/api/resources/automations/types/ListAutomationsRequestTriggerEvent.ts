@@ -15,6 +15,7 @@ export const ListAutomationsRequestTriggerEvent = {
     ResolutionCenterCaseCreated: "resolution_center_case.created",
     ResolutionCenterCaseDecided: "resolution_center_case.decided",
     CourseLessonInteractionCompleted: "course_lesson_interaction.completed",
+    EventsCreated: "events.created",
 } as const;
 export type ListAutomationsRequestTriggerEvent =
     (typeof ListAutomationsRequestTriggerEvent)[keyof typeof ListAutomationsRequestTriggerEvent];
