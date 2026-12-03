@@ -181,6 +181,7 @@ describe("ChannelsClient", () => {
                         plain_content: "Which detailing service should we demonstrate next?",
                         poll: { options: [{ id: "1", text: "Ceramic coating", vote_count: 0, voted: false }] },
                         reaction_counts: [{ kind: "like", reacted: true, total_score: 1, user_count: 1, value: "❤️" }],
+                        reply_count: 0,
                         replying_to_message_id: null,
                         replying_to_user_id: null,
                         updated_at: "2026-01-01T12:00:00.000Z",
