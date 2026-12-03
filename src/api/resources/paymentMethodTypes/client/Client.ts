@@ -19,7 +19,7 @@ export declare namespace PaymentMethodTypesClient {
 /**
  * A Payment Method Type is one way a buyer can pay an account. Examples are a card, a wallet, and a card tapped on the seller's phone (`card_present`).
  *
- * Use the Payment Method Types API to [check whether an account can take in-person payments](/api-reference/payment-method-types/retrieve-card-present-onboarding) with Tap to Pay. Then [create the short-lived credentials](/api-reference/payment-method-types/create-card-present-session) that a reader connects with. After the reader connects, [create a payment](/api-reference/payments/create-payment) with a `card_present` payment method. To send the buyer a receipt, [attach their email](/api-reference/payments/attach-a-buyer-to-an-in-person-payment).
+ * Use the Payment Method Types API to [check whether an account can take in-person payments](/api-reference/payment-method-types/retrieve-card-present-onboarding) with Tap to Pay. When the answer is `needs_onboarding`, [request onboarding](/api-reference/payment-method-types/request-card-present-onboarding) for the account. Then [create the short-lived credentials](/api-reference/payment-method-types/create-card-present-session) that a reader connects with. After the reader connects, [create a payment](/api-reference/payments/create-payment) with a `card_present` payment method. To send the buyer a receipt, [attach their email](/api-reference/payments/attach-a-buyer-to-an-in-person-payment).
  */
 export class PaymentMethodTypesClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<PaymentMethodTypesClient.Options>;
@@ -110,6 +110,86 @@ export class PaymentMethodTypesClient {
             _response.error,
             _response.rawResponse,
             "GET",
+            "/payment_method_types/card_present/onboarding",
+        );
+    }
+
+    /**
+     * Requests in-person payments with Tap to Pay for the account, and returns the onboarding state. Whop checks the payment account that the account collects on before it records the request. When the account is eligible, the request enables Tap to Pay, so the returned state moves past `needs_onboarding`. A repeated request returns the current state. Requires the `payout:account:update` scope, because the request changes how the account takes money. A retry with the same `Idempotency-Key` returns the first response, including a refusal. After you fix the cause of a refusal, send the request again with a new key.
+     *
+     * @param {Whop.RequestCardPresentOnboardingPaymentMethodTypesRequest} request
+     * @param {PaymentMethodTypesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Whop.ConflictError}
+     * @throws {@link errors.WhopError}
+     * @throws {@link errors.WhopTimeoutError}
+     *
+     * @example
+     *     await client.paymentMethodTypes.requestCardPresentOnboarding({
+     *         platform: "ios"
+     *     })
+     */
+    public requestCardPresentOnboarding(
+        request: Whop.RequestCardPresentOnboardingPaymentMethodTypesRequest,
+        requestOptions?: PaymentMethodTypesClient.RequestOptions,
+    ): core.HttpResponsePromise<Whop.CardPresentOnboarding> {
+        return core.HttpResponsePromise.fromPromise(this.__requestCardPresentOnboarding(request, requestOptions));
+    }
+
+    private async __requestCardPresentOnboarding(
+        request: Whop.RequestCardPresentOnboardingPaymentMethodTypesRequest,
+        requestOptions?: PaymentMethodTypesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Whop.CardPresentOnboarding>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-01",
+                "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.WhopEnvironment.Production)
+                        .api,
+                "payment_method_types/card_present/onboarding",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Whop.CardPresentOnboarding, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 409:
+                    throw new Whop.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.WhopError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
             "/payment_method_types/card_present/onboarding",
         );
     }

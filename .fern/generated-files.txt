@@ -1229,6 +1229,7 @@ src/api/resources/paymentMethodDomains/types/index.ts
 src/api/resources/paymentMethodTypes/client/Client.ts
 src/api/resources/paymentMethodTypes/client/index.ts
 src/api/resources/paymentMethodTypes/client/requests/CreateCardPresentSessionPaymentMethodTypesRequest.ts
+src/api/resources/paymentMethodTypes/client/requests/RequestCardPresentOnboardingPaymentMethodTypesRequest.ts
 src/api/resources/paymentMethodTypes/client/requests/RetrieveCardPresentOnboardingPaymentMethodTypesRequest.ts
 src/api/resources/paymentMethodTypes/client/requests/index.ts
 src/api/resources/paymentMethodTypes/exports.ts

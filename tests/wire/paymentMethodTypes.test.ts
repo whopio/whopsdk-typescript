@@ -63,6 +63,66 @@ describe("PaymentMethodTypesClient", () => {
         }).rejects.toThrow(Whop.UnauthorizedError);
     });
 
+    test("requestCardPresentOnboarding (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { platform: "ios" };
+        const rawResponseBody = {
+            platform: "android",
+            object: "card_present_onboarding",
+            status: "unsupported",
+            supported_countries: ["GB"],
+        };
+
+        server
+            .mockEndpoint()
+            .post("/payment_method_types/card_present/onboarding")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.paymentMethodTypes.requestCardPresentOnboarding({
+            platform: "ios",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("requestCardPresentOnboarding (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { platform: "ios" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/payment_method_types/card_present/onboarding")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.paymentMethodTypes.requestCardPresentOnboarding({
+                platform: "ios",
+            });
+        }).rejects.toThrow(Whop.ConflictError);
+    });
+
     test("createCardPresentSession (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
