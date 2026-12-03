@@ -53,6 +53,8 @@ export namespace PostEventsCreatedPayload {
                 product_id?: (string | null) | undefined;
                 /** The page that linked to `url`. */
                 referrer_url?: (string | null) | undefined;
+                /** Records the event relates to. Left out when the event has none. */
+                related?: Item.Related | undefined;
                 /** The page title. */
                 title?: (string | null) | undefined;
                 /** The page the event happened on. */
@@ -92,6 +94,14 @@ export namespace PostEventsCreatedPayload {
                     utm_source?: (string | null) | undefined;
                     utm_term?: (string | null) | undefined;
                     wbraid?: (string | null) | undefined;
+                }
+
+                /**
+                 * Records the event relates to. Left out when the event has none.
+                 */
+                export interface Related {
+                    /** On `checkout_started`, the cart: one entry per item, shaped like a payment's line items. Amounts are before tax and fees. */
+                    line_items?: Whop.ReceiptLineItem[] | undefined;
                 }
 
                 /**

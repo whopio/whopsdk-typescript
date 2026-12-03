@@ -81,6 +81,25 @@ describe("EventsClient", () => {
                             id: "adaud_xxxxxxxxxxxxxx",
                             title: "Austin ceramic coating leads",
                         },
+                        line_items: [
+                            {
+                                discount_amount: {
+                                    amount: "-1234.56",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    display_decimals: 2,
+                                },
+                                id: "li_xxxxxxxxxxxxxx",
+                                label: "Credit card surcharge",
+                                product_id: "prod_xxxxxxxxxxxxxx",
+                                product_title: "Credit card surcharge",
+                                quantity: 1,
+                                sku: null,
+                                subtotal: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                                variant_id: "plan_xxxxxxxxxxxxxx",
+                                variant_title: "Credit card surcharge",
+                            },
+                        ],
                         payment: {
                             card_brand: "visa",
                             card_last4: "4242",

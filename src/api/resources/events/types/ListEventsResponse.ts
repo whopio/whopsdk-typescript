@@ -87,6 +87,8 @@ export namespace ListEventsResponse {
                 app?: (Related.App | null) | undefined;
                 /** The saved audience this event came from. Present on the identify events an audience ingest writes for each of its members. */
                 audience?: (Related.Audience | null) | undefined;
+                /** On a `checkout_started` event, the cart: one entry per item, shaped like a payment's line items. Amounts are before tax and fees. */
+                line_items?: Whop.ReceiptLineItem[] | undefined;
                 payment?: (Related.Payment | null) | undefined;
                 product?: (Related.Product | null) | undefined;
                 user?: (Related.User | null) | undefined;
