@@ -39,6 +39,7 @@ describe("DirectClient", () => {
                     exp_month: 10,
                     exp_year: 2031,
                     issuer_identification_number: "41111111",
+                    issuing_country: "US",
                     last4: "4242",
                     network_transaction_id: "016153570198200",
                 },

@@ -3,7 +3,7 @@
 import type * as Whop from "../index.js";
 
 export interface PaymentInstrument {
-    /** Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, expiry, and network transaction id. */
+    /** Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, issuing country, expiry, and network transaction id. */
     card: Whop.PaymentInstrumentCard | null;
     /** Crypto payments only: the on-chain transaction that the buyer sent. List responses and objects that embed a payment set only `transaction_hash`. */
     crypto: Whop.PaymentInstrumentCrypto | null;
