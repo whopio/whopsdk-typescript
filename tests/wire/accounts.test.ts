@@ -127,7 +127,6 @@ describe("AccountsClient", () => {
                     deleted_at: "2026-01-01T12:00:00.000Z",
                     description:
                         "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
-                    direct_reports_count: 0,
                     dispute_fighter_enabled: false,
                     dispute_rate: 0,
                     economic_intelligence: false,
@@ -285,6 +284,7 @@ describe("AccountsClient", () => {
                             title: "title",
                         },
                     ],
+                    reports: { direct_count: 0, total_count: 0 },
                     require_2fa: false,
                     required_actions: [
                         {
@@ -778,7 +778,6 @@ describe("AccountsClient", () => {
             customers_l30d: 1,
             deleted_at: "2026-01-01T12:00:00.000Z",
             description: "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
-            direct_reports_count: 0,
             dispute_fighter_enabled: false,
             dispute_rate: 0,
             economic_intelligence: false,
@@ -932,6 +931,7 @@ describe("AccountsClient", () => {
                     title: "title",
                 },
             ],
+            reports: { direct_count: 0, total_count: 0 },
             require_2fa: false,
             required_actions: [
                 {
@@ -1398,7 +1398,6 @@ describe("AccountsClient", () => {
             customers_l30d: 1,
             deleted_at: "2026-01-01T12:00:00.000Z",
             description: "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
-            direct_reports_count: 0,
             dispute_fighter_enabled: false,
             dispute_rate: 0,
             economic_intelligence: false,
@@ -1552,6 +1551,7 @@ describe("AccountsClient", () => {
                     title: "title",
                 },
             ],
+            reports: { direct_count: 0, total_count: 0 },
             require_2fa: false,
             required_actions: [
                 {
@@ -2033,7 +2033,6 @@ describe("AccountsClient", () => {
             customers_l30d: 1,
             deleted_at: "2026-01-01T12:00:00.000Z",
             description: "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
-            direct_reports_count: 0,
             dispute_fighter_enabled: false,
             dispute_rate: 0,
             economic_intelligence: false,
@@ -2187,6 +2186,7 @@ describe("AccountsClient", () => {
                     title: "title",
                 },
             ],
+            reports: { direct_count: 0, total_count: 0 },
             require_2fa: false,
             required_actions: [
                 {
@@ -2711,7 +2711,6 @@ describe("AccountsClient", () => {
             customers_l30d: 1,
             deleted_at: "2026-01-01T12:00:00.000Z",
             description: "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
-            direct_reports_count: 0,
             dispute_fighter_enabled: false,
             dispute_rate: 0,
             economic_intelligence: false,
@@ -2865,6 +2864,7 @@ describe("AccountsClient", () => {
                     title: "title",
                 },
             ],
+            reports: { direct_count: 0, total_count: 0 },
             require_2fa: false,
             required_actions: [
                 {
@@ -4107,7 +4107,6 @@ describe("AccountsClient", () => {
             customers_l30d: 1,
             deleted_at: "2026-01-01T12:00:00.000Z",
             description: "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
-            direct_reports_count: 0,
             dispute_fighter_enabled: false,
             dispute_rate: 0,
             economic_intelligence: false,
@@ -4261,6 +4260,7 @@ describe("AccountsClient", () => {
                     title: "title",
                 },
             ],
+            reports: { direct_count: 0, total_count: 0 },
             require_2fa: false,
             required_actions: [
                 {

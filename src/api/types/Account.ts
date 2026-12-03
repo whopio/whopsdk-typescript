@@ -36,8 +36,6 @@ export interface Account {
     deleted_at: string | null;
     /** Account promotional description. */
     description: string | null;
-    /** How many team members report to the business directly, with no manager above them. Present on single-account reads. */
-    direct_reports_count?: number | undefined;
     /** Whether Whop assembles and files dispute evidence for this account. Enabling it opts the account into the success fee charged on disputes it wins. */
     dispute_fighter_enabled: boolean;
     /** Share of the account's paid receipts that were disputed, as a percentage (`1.0` is 1%). Computed only on `list` for callers with `stats:read` on the account, and `null` otherwise. */
@@ -98,6 +96,8 @@ export interface Account {
     product_tax_code: Record<string, unknown> | null;
     /** DEPRECATED: Use the `GET /economic_intelligence?account_id={account_id}` endpoint instead. */
     recommended_actions: Whop.AccountRecommendedAction[] | null;
+    /** How many team members report to the business, directly and at every level. Present on single-account reads. */
+    reports?: Whop.TeamReports | undefined;
     /** Whether authorized users must enable two-factor authentication. */
     require_2fa: boolean;
     required_actions: Whop.AccountRequiredAction[] | null;

@@ -2608,6 +2608,7 @@ src/api/types/TaxTypes.ts
 src/api/types/TeamMember.ts
 src/api/types/TeamMemberAuthorizedRole.ts
 src/api/types/TeamMemberManager.ts
+src/api/types/TeamReports.ts
 src/api/types/TooManyRequestsErrorBody.ts
 src/api/types/Trade.ts
 src/api/types/TradingAccount.ts

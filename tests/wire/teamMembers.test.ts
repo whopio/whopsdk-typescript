@@ -31,12 +31,12 @@ describe("TeamMembersClient", () => {
                     },
                     authorized_role: { id: "aurl_xxxxxxxxxxxxxx", name: "community-moderators" },
                     created_at: "2026-01-01T12:00:00.000Z",
-                    direct_reports_count: 0,
                     email: "marcus@shinetime.example",
                     id: "ausr_xxxxxxxxxxxxxx",
                     is_agent: false,
                     is_partner: false,
                     legal_name: "legal_name",
+                    reports: { direct_count: 0, total_count: 0 },
                     reports_to_chain: [
                         {
                             id: "ausr_xxxxxxxxxxxxxx",
@@ -194,12 +194,12 @@ describe("TeamMembersClient", () => {
             },
             authorized_role: { id: "aurl_xxxxxxxxxxxxxx", name: "community-moderators" },
             created_at: "2026-01-01T12:00:00.000Z",
-            direct_reports_count: 0,
             email: "marcus@shinetime.example",
             id: "ausr_xxxxxxxxxxxxxx",
             is_agent: false,
             is_partner: false,
             legal_name: "legal_name",
+            reports: { direct_count: 0, total_count: 0 },
             reports_to_chain: [
                 {
                     id: "ausr_xxxxxxxxxxxxxx",
@@ -356,12 +356,12 @@ describe("TeamMembersClient", () => {
             },
             authorized_role: { id: "aurl_xxxxxxxxxxxxxx", name: "community-moderators" },
             created_at: "2026-01-01T12:00:00.000Z",
-            direct_reports_count: 0,
             email: "marcus@shinetime.example",
             id: "ausr_xxxxxxxxxxxxxx",
             is_agent: false,
             is_partner: false,
             legal_name: "legal_name",
+            reports: { direct_count: 0, total_count: 0 },
             reports_to_chain: [
                 {
                     id: "ausr_xxxxxxxxxxxxxx",
@@ -550,12 +550,12 @@ describe("TeamMembersClient", () => {
             },
             authorized_role: { id: "aurl_xxxxxxxxxxxxxx", name: "community-moderators" },
             created_at: "2026-01-01T12:00:00.000Z",
-            direct_reports_count: 0,
             email: "marcus@shinetime.example",
             id: "ausr_xxxxxxxxxxxxxx",
             is_agent: false,
             is_partner: false,
             legal_name: "legal_name",
+            reports: { direct_count: 0, total_count: 0 },
             reports_to_chain: [
                 {
                     id: "ausr_xxxxxxxxxxxxxx",

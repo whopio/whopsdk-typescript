@@ -9,8 +9,6 @@ export interface TeamMember {
     authorized_role: Whop.TeamMemberAuthorizedRole | null;
     /** When the member joined the team or the invite was sent, as an ISO 8601 timestamp. A member who was a customer first keeps the date they were given their role. */
     created_at: string;
-    /** How many team members report directly to this member. `null` for invites. */
-    direct_reports_count: number | null;
     /** The member's email address. For an invite to an email with no Whop account yet, this is the invited address. Otherwise it is `null` unless the caller holds the `company:authorized_user:email:read` scope. */
     email: string | null;
     /** Team member ID. Accepted members have an ID starting with `ausr_` or `mber_`, and pending invites one starting with `ausri_`. Treat it as opaque: both member prefixes are accepted wherever a team member ID is. */
@@ -21,6 +19,8 @@ export interface TeamMember {
     is_partner: boolean;
     /** The first and last name on the member's approved identity verification, set only when the member has no profile name. Returned to the account's own API key when listing or retrieving a partner account's team members. `null` when the member has a profile name or no approved verification, for invites, on write responses, and for other callers. */
     legal_name: string | null;
+    /** How many team members report to this member, directly and at every level. `null` for invites. */
+    reports: Whop.TeamReports | null;
     reports_to_chain: Whop.TeamMemberManager[] | null;
     /** The ID of the team member this member reports to, starting with `ausr_` or `mber_`; treat it as opaque. `null` when the member reports to the business directly, and for invites. */
     reports_to_id: string | null;
