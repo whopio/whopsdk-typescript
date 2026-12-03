@@ -545,7 +545,7 @@ export class AdGroupsClient {
     }
 
     /**
-     * Pauses delivery of an ad group.
+     * Pauses delivery of an ad group. Also pauses its ad campaign when every other ad group in the campaign is paused.
      *
      * @param {Whop.PauseAdGroupsRequest} request
      * @param {AdGroupsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -618,7 +618,7 @@ export class AdGroupsClient {
     }
 
     /**
-     * Resumes delivery of a paused ad group.
+     * Resumes delivery of a paused ad group and every paused ad in it. If its ad campaign is paused, resumes the campaign too.
      *
      * @param {Whop.UnpauseAdGroupsRequest} request
      * @param {AdGroupsClient.RequestOptions} requestOptions - Request-specific configuration.
