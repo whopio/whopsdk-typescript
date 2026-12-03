@@ -16,7 +16,7 @@ import type * as Whop from "../../../../../../index.js";
  *     }
  */
 export interface RetrieveTimeSeriesRequest {
-    /** The metric to retrieve, for example net_revenue. Use GET /stats/time_series to see every metric key. The metric sets the unit and the properties you can filter or break down by. */
+    /** The metric to retrieve, for example `net_revenue`. The Stats overview lists every metric key. The metric sets the unit and the properties you can filter or break down by. */
     metric: string;
     /** Account this query concerns, prefixed `biz_`, or `platform` for all of Whop. */
     account_id?: string;

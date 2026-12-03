@@ -28,6 +28,7 @@ describe("ChannelsClient", () => {
                     created_at: "2026-01-01T12:00:00.000Z",
                     deleted_at: "deleted_at",
                     experience_id: "exp_xxxxxxxxxxxxxx",
+                    external_id: "external_id",
                     icon: {
                         blurhash: null,
                         content_type: "application/pdf",
@@ -321,6 +322,7 @@ describe("ChannelsClient", () => {
             created_at: "2026-01-01T12:00:00.000Z",
             deleted_at: "deleted_at",
             experience_id: "experience_id",
+            external_id: "external_id",
             icon: {
                 blurhash: "blurhash",
                 content_type: "application/pdf",
@@ -542,6 +544,7 @@ describe("ChannelsClient", () => {
             created_at: "2026-01-01T12:00:00.000Z",
             deleted_at: "deleted_at",
             experience_id: "experience_id",
+            external_id: "external_id",
             icon: {
                 blurhash: "blurhash",
                 content_type: "application/pdf",
@@ -746,6 +749,7 @@ describe("ChannelsClient", () => {
             created_at: "2026-01-01T12:00:00.000Z",
             deleted_at: "deleted_at",
             experience_id: "experience_id",
+            external_id: "external_id",
             icon: {
                 blurhash: "blurhash",
                 content_type: "application/pdf",
@@ -1534,6 +1538,7 @@ describe("ChannelsClient", () => {
             created_at: "2026-01-01T12:00:00.000Z",
             deleted_at: "deleted_at",
             experience_id: "experience_id",
+            external_id: "external_id",
             icon: {
                 blurhash: "blurhash",
                 content_type: "application/pdf",
@@ -1699,6 +1704,7 @@ describe("ChannelsClient", () => {
             created_at: "2026-01-01T12:00:00.000Z",
             deleted_at: "deleted_at",
             experience_id: "experience_id",
+            external_id: "external_id",
             icon: {
                 blurhash: "blurhash",
                 content_type: "application/pdf",

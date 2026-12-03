@@ -29722,7 +29722,7 @@ await client.socialAccounts.refresh({
 <dl>
 <dd>
 
-Deprecated. Lists every metric without saying which ones you can chart. List chartable metrics with `GET /stats/time_series`, and aggregates that are not bucketed over time with `GET /stats/reports`.
+Lists the metrics that `GET /stats/time_series` and `GET /stats/reports` read, with the unit, intervals, aggregations, properties and modes of each.
 </dd>
 </dl>
 </dd>
@@ -36160,7 +36160,7 @@ await client.setupIntents.direct.create({
 </details>
 
 ## Stats Reports
-<details><summary><code>client.stats.reports.<a href="/src/api/resources/stats/resources/reports/client/Client.ts">list</a>() -> Whop.ListReportsResponse</code></summary>
+<details><summary><code>client.stats.reports.<a href="/src/api/resources/stats/resources/reports/client/Client.ts">build</a>({ ...params }) -> Whop.BuildReportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -36172,7 +36172,7 @@ await client.setupIntents.direct.create({
 <dl>
 <dd>
 
-Lists every report: the aggregates that are not bucketed over time, with the breakdowns and columns each one accepts. Use it to discover what a report can return before you retrieve it. For a bucketed series, use `GET /stats/time_series`.
+Builds a report of the metrics you name, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. To get a value for each interval, use `GET /stats/time_series`.
 </dd>
 </dl>
 </dd>
@@ -36187,7 +36187,9 @@ Lists every report: the aggregates that are not bucketed over time, with the bre
 <dd>
 
 ```typescript
-await client.stats.reports.list();
+await client.stats.reports.build({
+    metrics: "metrics"
+});
 
 ```
 </dd>
@@ -36199,6 +36201,14 @@ await client.stats.reports.list();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `Whop.stats.BuildReportsRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -36344,7 +36354,7 @@ await client.stats.reports.platformTrends();
 </details>
 
 ## Stats TimeSeries
-<details><summary><code>client.stats.timeSeries.<a href="/src/api/resources/stats/resources/timeSeries/client/Client.ts">list</a>() -> Whop.ListTimeSeriesResponse</code></summary>
+<details><summary><code>client.stats.timeSeries.<a href="/src/api/resources/stats/resources/timeSeries/client/Client.ts">build</a>({ ...params }) -> Whop.BuildTimeSeriesResponse</code></summary>
 <dl>
 <dd>
 
@@ -36356,7 +36366,7 @@ await client.stats.reports.platformTrends();
 <dl>
 <dd>
 
-Lists the metrics you can chart over time, with the unit each reports and the properties you can filter or break it down by. Aggregates that are not bucketed over time are reports, listed at `GET /stats/reports`.
+Builds a time series of the metrics you name. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/reports`.
 </dd>
 </dl>
 </dd>
@@ -36371,7 +36381,10 @@ Lists the metrics you can chart over time, with the unit each reports and the pr
 <dd>
 
 ```typescript
-await client.stats.timeSeries.list();
+await client.stats.timeSeries.build({
+    metrics: "metrics",
+    interval: "hour"
+});
 
 ```
 </dd>
@@ -36383,6 +36396,14 @@ await client.stats.timeSeries.list();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `Whop.stats.BuildTimeSeriesRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>

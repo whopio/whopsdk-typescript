@@ -25,6 +25,8 @@ export interface ListChannelsRequest {
     support_role?: Whop.ListChannelsRequestSupportRole;
     /** Filter channels by their owning account, prefixed `biz_`. Applies to private, community and support channels. */
     account_id?: string;
+    /** Return only the channel with this `external_id`. Requires `account_id`. */
+    external_id?: string;
     /** Return only channels whose name contains this text. Private and support channels also match a member's username or name. `%` and `_` match literally. */
     query?: string;
     /** Return only support channels with this resolution. Requires `kind` to be `support` alone. */

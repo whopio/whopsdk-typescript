@@ -1,5 +1,54 @@
 [
     {
+        "path": "GET /stats/reports",
+        "resource": ["stats", "reports"],
+        "read": "build",
+        "watch": "watchBuild",
+        "waitFor": "waitForBuild",
+        "sample": {
+            "metrics": "metrics 1/2&3",
+            "mode": "global",
+            "account_id": "account_id 1/2&3",
+            "account_ids": "account_ids 1/2&3",
+            "user_id": "user_id 1/2&3",
+            "period": "period 1/2&3",
+            "from": "from 1/2&3",
+            "to": "to 1/2&3",
+            "compare_to": "previous_period",
+            "breakdown_by": "breakdown_by 1/2&3",
+            "window": "window 1/2&3",
+            "aggregation": "sum",
+            "interval": "interval 1/2&3",
+            "order": "order 1/2&3",
+            "direction": "desc",
+            "first": 7,
+            "after": "after 1/2&3"
+        },
+        "unsampled": []
+    },
+    {
+        "path": "GET /stats/time_series",
+        "resource": ["stats", "timeSeries"],
+        "read": "build",
+        "watch": "watchBuild",
+        "waitFor": "waitForBuild",
+        "sample": {
+            "metrics": "metrics 1/2&3",
+            "mode": "global",
+            "account_id": "account_id 1/2&3",
+            "account_ids": "account_ids 1/2&3",
+            "user_id": "user_id 1/2&3",
+            "period": "period 1/2&3",
+            "from": "from 1/2&3",
+            "to": "to 1/2&3",
+            "compare_to": "previous_period",
+            "breakdown_by": "breakdown_by 1/2&3",
+            "window": "window 1/2&3",
+            "interval": "hour"
+        },
+        "unsampled": []
+    },
+    {
         "path": "GET /stats/time_series/{metric}",
         "resource": ["stats", "timeSeries"],
         "read": "retrieve",

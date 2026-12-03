@@ -5,7 +5,7 @@ import { BaseWhopClient } from "../../../src/Client";
 import { mockServerPool } from "../../mock-server/MockServerPool";
 
 describe("ReportsClient", () => {
-    test("list (1)", async () => {
+    test("build (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
             maxRetries: 0,
@@ -16,35 +16,65 @@ describe("ReportsClient", () => {
         });
 
         const rawResponseBody = {
-            data: [
-                {
-                    breakdowns: ["revenue_line"],
-                    columns: [
-                        {
-                            available_on: ["industry_type"],
-                            default: true,
-                            key: "revenue_line",
-                            name: "Revenue line",
-                            type: "property",
+            data: {
+                breakdown_by: "source",
+                columns: [{ key: "network_volume_usd", type: "property" }],
+                data_as_of: "2026-01-01T12:00:00.000Z",
+                periods: [
+                    {
+                        period: {
+                            from: "2026-01-01T12:00:00.000Z",
+                            key: "30d",
+                            time_zone: "Etc/UTC",
+                            to: "2026-01-01T12:00:00.000Z",
                         },
-                    ],
-                    description:
-                        "Payments across all of Whop, by business type, industry type, product category, account country or customer country.",
-                    key: "platform_trends",
-                    path: "/api/v1/stats/reports/platform_trends",
-                    window_field: "paid_at",
-                    window_kind: "range",
-                },
-            ],
+                        rows: [
+                            {
+                                network_volume_usd: {
+                                    amount: "300.00",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    display_decimals: 2,
+                                },
+                                source: { id: "payments", name: "Payments" },
+                            },
+                        ],
+                    },
+                ],
+            },
+            page_info: { end_cursor: "end_cursor", has_next_page: false, has_previous_page: false, start_cursor: "MQ" },
         };
 
         server.mockEndpoint().get("/stats/reports").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
 
-        const response = await client.stats.reports.list();
+        const response = await client.stats.reports.build({
+            metrics: "metrics",
+        });
         expect(response).toEqual(rawResponseBody);
     });
 
-    test("list (2)", async () => {
+    test("build (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().get("/stats/reports").respondWith().statusCode(400).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.stats.reports.build({
+                metrics: "metrics",
+            });
+        }).rejects.toThrow(Whop.BadRequestError);
+    });
+
+    test("build (3)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
             maxRetries: 0,
@@ -59,8 +89,31 @@ describe("ReportsClient", () => {
         server.mockEndpoint().get("/stats/reports").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
         await expect(async () => {
-            return await client.stats.reports.list();
+            return await client.stats.reports.build({
+                metrics: "metrics",
+            });
         }).rejects.toThrow(Whop.UnauthorizedError);
+    });
+
+    test("build (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().get("/stats/reports").respondWith().statusCode(403).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.stats.reports.build({
+                metrics: "metrics",
+            });
+        }).rejects.toThrow(Whop.ForbiddenError);
     });
 
     test("partnerRevenueLines (1)", async () => {

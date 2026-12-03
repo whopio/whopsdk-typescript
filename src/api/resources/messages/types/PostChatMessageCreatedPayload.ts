@@ -50,6 +50,7 @@ export namespace PostChatMessageCreatedPayload {
 
         export interface Channel {
             experience_id?: (string | null) | undefined;
+            external_id?: (string | null) | undefined;
             id: string;
             type: Channel.Type;
         }

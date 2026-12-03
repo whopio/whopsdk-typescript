@@ -23,32 +23,77 @@ export class ReportsClient {
     }
 
     /**
-     * Lists every report: the aggregates that are not bucketed over time, with the breakdowns and columns each one accepts. Use it to discover what a report can return before you retrieve it. For a bucketed series, use `GET /stats/time_series`.
+     * Builds a report of the metrics you name, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. To get a value for each interval, use `GET /stats/time_series`.
      *
+     * @param {Whop.stats.BuildReportsRequest} request
      * @param {ReportsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Whop.BadRequestError}
      * @throws {@link Whop.UnauthorizedError}
+     * @throws {@link Whop.ForbiddenError}
      * @throws {@link errors.WhopError}
      * @throws {@link errors.WhopTimeoutError}
      *
      * @example
-     *     await client.stats.reports.list()
+     *     await client.stats.reports.build({
+     *         metrics: "metrics"
+     *     })
      */
-    public list(
+    public build(
+        request: Whop.stats.BuildReportsRequest,
         requestOptions?: ReportsClient.RequestOptions,
-    ): core.HttpResponsePromise<Whop.stats.ListReportsResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__list(requestOptions));
+    ): core.HttpResponsePromise<Whop.stats.BuildReportsResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__build(request, requestOptions));
     }
 
-    private async __list(
+    private async __build(
+        request: Whop.stats.BuildReportsRequest,
         requestOptions?: ReportsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Whop.stats.ListReportsResponse>> {
+    ): Promise<core.WithRawResponse<Whop.stats.BuildReportsResponse>> {
+        const {
+            metrics,
+            mode,
+            account_id: accountId,
+            account_ids: accountIds,
+            user_id: userId,
+            period,
+            from: from_,
+            to,
+            compare_to: compareTo,
+            breakdown_by: breakdownBy,
+            window,
+            aggregation,
+            interval,
+            order,
+            direction,
+            first,
+            after,
+        } = request;
+        const _queryParams: Record<string, unknown> = {
+            metrics,
+            mode: mode != null ? mode : undefined,
+            account_id: accountId,
+            account_ids: accountIds,
+            user_id: userId,
+            period,
+            from: from_,
+            to,
+            compare_to: compareTo != null ? compareTo : undefined,
+            breakdown_by: breakdownBy,
+            window,
+            aggregation: aggregation != null ? aggregation : undefined,
+            interval,
+            order,
+            direction: direction != null ? direction : undefined,
+            first,
+            after,
+        };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-01",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-03",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,
@@ -62,7 +107,11 @@ export class ReportsClient {
             ),
             method: "GET",
             headers: _headers,
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -70,13 +119,17 @@ export class ReportsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Whop.stats.ListReportsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as Whop.stats.BuildReportsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 400:
+                    throw new Whop.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
                     throw new Whop.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new Whop.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WhopError({
                         statusCode: _response.error.statusCode,
@@ -151,7 +204,7 @@ export class ReportsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-01",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-03",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,
@@ -271,7 +324,7 @@ export class ReportsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-01",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-03",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,

@@ -11,6 +11,8 @@ export interface CreateChannelsRequest {
     account_id?: string;
     /** Customer ID, prefixed `user_`. Support channels only; requires support management permission. Omit to open your own support conversation. */
     customer_user_id?: string;
+    /** Your own identifier for the channel, for any channel kind. It must be unique among the account's live channels, and it requires an owning account. If a live channel on the account already has it, that channel is returned with status `200`. Another kind of channel with it returns `409`. */
+    external_id?: string;
     /** Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created. */
     icon?: CreateChannelsRequest.Icon;
     /** Channel kind. `private` is a one-to-one or group conversation, `community` creates a Chat experience on the account, and `support` opens a conversation between the account and a customer. */

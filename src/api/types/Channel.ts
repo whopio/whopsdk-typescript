@@ -11,6 +11,8 @@ export interface Channel {
     /** When the channel was deleted or removed from your channel list, as an ISO 8601 timestamp. Null for a live channel. */
     deleted_at: string | null;
     experience_id: string | null;
+    /** Your own identifier for the channel, set when it was created or updated. Null when no identifier is set. */
+    external_id: string | null;
     /** The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set. */
     icon: Whop.File_ | null;
     /** Existing public channel ID, preserved across REST and chat clients. */

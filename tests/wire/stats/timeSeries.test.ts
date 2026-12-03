@@ -5,7 +5,7 @@ import { BaseWhopClient } from "../../../src/Client";
 import { mockServerPool } from "../../mock-server/MockServerPool";
 
 describe("TimeSeriesClient", () => {
-    test("list (1)", async () => {
+    test("build (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
             maxRetries: 0,
@@ -16,28 +16,57 @@ describe("TimeSeriesClient", () => {
         });
 
         const rawResponseBody = {
-            data: [
-                {
-                    breakdowns: ["result_type"],
-                    description:
-                        "The average wait from a runner claiming and keeping an ad campaign to its first result of the kind it is set to get, by the day it was claimed. Campaigns set to get no result are left out. breakdown_by=result_type splits it by that kind. Campaigns with no result yet are left out, so a recent day's average can still rise. The total is the average over every campaign in the range.",
-                    key: "ad_xxxxxxxxxxxxxx_average_result_seconds",
-                    modes: ["global"],
-                    name: "Average seconds to an ad campaign getting a first result",
-                    properties: ["runner_ids"],
-                    unit: "count",
-                    windows: ["7d"],
-                },
-            ],
+            data: {
+                breakdown_by: "source",
+                columns: [{ key: "network_volume_usd", type: "property" }],
+                data_as_of: "2026-01-01T12:00:00.000Z",
+                interval: "day",
+                periods: [
+                    {
+                        period: {
+                            from: "2026-01-01T12:00:00.000Z",
+                            key: "30d",
+                            time_zone: "Etc/UTC",
+                            to: "2026-01-01T12:00:00.000Z",
+                        },
+                        rows: [{ interval_start: "2026-01-01T12:00:00.000Z" }],
+                    },
+                ],
+            },
         };
 
         server.mockEndpoint().get("/stats/time_series").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
 
-        const response = await client.stats.timeSeries.list();
+        const response = await client.stats.timeSeries.build({
+            metrics: "metrics",
+            interval: "hour",
+        });
         expect(response).toEqual(rawResponseBody);
     });
 
-    test("list (2)", async () => {
+    test("build (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().get("/stats/time_series").respondWith().statusCode(400).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.stats.timeSeries.build({
+                metrics: "metrics",
+                interval: "hour",
+            });
+        }).rejects.toThrow(Whop.BadRequestError);
+    });
+
+    test("build (3)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
             maxRetries: 0,
@@ -52,8 +81,33 @@ describe("TimeSeriesClient", () => {
         server.mockEndpoint().get("/stats/time_series").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
         await expect(async () => {
-            return await client.stats.timeSeries.list();
+            return await client.stats.timeSeries.build({
+                metrics: "metrics",
+                interval: "hour",
+            });
         }).rejects.toThrow(Whop.UnauthorizedError);
+    });
+
+    test("build (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().get("/stats/time_series").respondWith().statusCode(403).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.stats.timeSeries.build({
+                metrics: "metrics",
+                interval: "hour",
+            });
+        }).rejects.toThrow(Whop.ForbiddenError);
     });
 
     test("retrieve (1)", async () => {
