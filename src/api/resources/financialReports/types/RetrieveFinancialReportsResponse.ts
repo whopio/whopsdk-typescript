@@ -3,6 +3,8 @@
 import type * as Whop from "../../../index.js";
 
 export interface RetrieveFinancialReportsResponse {
+    /** Balances that make up the account total, each with its opening value, movements and closing value in USD. Set only on `balance_activity` reports in USD with no `line_types` or `direction` filter. The opening and closing values add up to `beginning_balance` and `ending_balance`. A balance with no value and no movement in the report is left out. */
+    balances?: RetrieveFinancialReportsResponse.Balances.Item[] | undefined;
     beginning_balance?: (number | null) | undefined;
     /** Cashflow currencies ordered by volume in the requested period. Includes lifetime currencies unless `period_only_currencies` is true. */
     currencies?: string[] | undefined;
@@ -19,6 +21,63 @@ export interface RetrieveFinancialReportsResponse {
 }
 
 export namespace RetrieveFinancialReportsResponse {
+    export type Balances = Balances.Item[];
+
+    export namespace Balances {
+        export interface Item {
+            /** Name of the balance. `treasury` holds USDT, `savings` holds whopUSD shares, and `card_collateral` funds the card. */
+            balance: Item.Balance;
+            /** Value of the balance at the end of the report, in USD. Savings shares use the share price at that time. */
+            closing_balance: Whop.Money;
+            /** Units in the balance at the end of the report, in the balance's currency. */
+            closing_units: Whop.Money;
+            /** Currency code of the units in the balance. `whop_usd` units are savings shares. */
+            currency: string;
+            /** Money that came into or went out of the balance during the report. Each item adds up one category in one direction. */
+            movements: Item.Movements.Item[];
+            /** Value of the balance at the start of the report, in USD. Savings shares use the share price at that time. */
+            opening_balance: Whop.Money;
+            /** Units in the balance at the start of the report, in the balance's currency. */
+            opening_units: Whop.Money;
+        }
+
+        export namespace Item {
+            /** Name of the balance. `treasury` holds USDT, `savings` holds whopUSD shares, and `card_collateral` funds the card. */
+            export const Balance = {
+                Main: "main",
+                Treasury: "treasury",
+                Savings: "savings",
+                CardCollateral: "card_collateral",
+            } as const;
+            export type Balance = (typeof Balance)[keyof typeof Balance];
+            export type Movements = Movements.Item[];
+
+            export namespace Movements {
+                export interface Item {
+                    /** Signed movement in USD. A savings movement uses the share price when it posted. */
+                    amount: Whop.Money;
+                    /** Other balance in a move between balances. `null` for all other movements. */
+                    counterpart_balance: Item.CounterpartBalance | null;
+                    /** Line category of the movement. `balance_transfer_in` and `balance_transfer_out` are moves between the account's balances. */
+                    line_category: string;
+                    /** Signed movement in the balance's currency. `savings_revaluation` has zero units. */
+                    units: Whop.Money;
+                }
+
+                export namespace Item {
+                    /** Other balance in a move between balances. `null` for all other movements. */
+                    export const CounterpartBalance = {
+                        Main: "main",
+                        Treasury: "treasury",
+                        Savings: "savings",
+                        CardCollateral: "card_collateral",
+                    } as const;
+                    export type CounterpartBalance = (typeof CounterpartBalance)[keyof typeof CounterpartBalance];
+                }
+            }
+        }
+    }
+
     export type PaymentFeeBreakdown = PaymentFeeBreakdown.Item[];
 
     export namespace PaymentFeeBreakdown {

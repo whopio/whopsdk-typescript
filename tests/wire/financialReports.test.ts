@@ -16,6 +16,24 @@ describe("FinancialReportsClient", () => {
         });
 
         const rawResponseBody = {
+            balances: [
+                {
+                    balance: "main",
+                    closing_balance: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    closing_units: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    currency: "usd",
+                    movements: [
+                        {
+                            amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                            counterpart_balance: null,
+                            line_category: "payment_gross",
+                            units: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                        },
+                    ],
+                    opening_balance: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    opening_units: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                },
+            ],
             beginning_balance: 11480.02,
             currencies: ["usd"],
             ending_balance: 23750.55,
