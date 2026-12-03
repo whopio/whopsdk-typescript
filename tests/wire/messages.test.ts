@@ -150,7 +150,7 @@ describe("MessagesClient", () => {
                     replying_to_message_id: "replying_to_message_id",
                     replying_to_user_id: "replying_to_user_id",
                     updated_at: "2026-01-01T12:00:00.000Z",
-                    view_count: 1,
+                    view_count: 0,
                 },
             ],
             page_info: {
@@ -410,7 +410,7 @@ describe("MessagesClient", () => {
             replying_to_message_id: "replying_to_message_id",
             replying_to_user_id: "replying_to_user_id",
             updated_at: "2026-01-01T12:00:00.000Z",
-            view_count: 1,
+            view_count: 0,
         };
 
         server
@@ -514,6 +514,274 @@ describe("MessagesClient", () => {
                 content: "content",
             });
         }).rejects.toThrow(Whop.ConflictError);
+    });
+
+    test("search (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            data: [
+                {
+                    attachments: [
+                        {
+                            blurhash: null,
+                            content_type: "application/pdf",
+                            created_at: "2026-01-01T12:00:00.000Z",
+                            duration_seconds: null,
+                            filename: "evidence.pdf",
+                            height: null,
+                            id: "file_xxxxxxxxxxxxxx",
+                            multipart_chunk_size: 5242880,
+                            multipart_upload_id: "upload-id",
+                            multipart_upload_urls: [
+                                {
+                                    part_number: 1,
+                                    url: "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
+                                },
+                            ],
+                            object: "file",
+                            optimized_url: null,
+                            removed_by_moderation: false,
+                            size: 9670,
+                            upload_headers: { key: "value" },
+                            upload_status: "pending",
+                            upload_url:
+                                "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
+                            url: "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                            visibility: "public",
+                            waveform_url: null,
+                            width: null,
+                        },
+                    ],
+                    author: {
+                        badges: [{ type: "whop_team" }],
+                        id: "user_xxxxxxxxxxxxxx",
+                        name: "Dana Whitfield",
+                        profile_picture: { url: "https://ui-avatars.com/api/" },
+                        username: "danawhitfield",
+                    },
+                    author_is_team_member: false,
+                    author_user_id: "user_xxxxxxxxxxxxxx",
+                    automation: { id: "id", name: "name" },
+                    channel_id: "feed_xxxxxxxxxxxxxxxxxxxxxx",
+                    content: "Which detailing service should we demonstrate next?",
+                    created_at: "2026-01-01T12:00:00.000Z",
+                    custom_author: {
+                        display_name: null,
+                        profile_picture: {
+                            blurhash: null,
+                            content_type: "application/pdf",
+                            created_at: "2026-01-01T12:00:00.000Z",
+                            duration_seconds: null,
+                            filename: "evidence.pdf",
+                            height: null,
+                            id: "file_xxxxxxxxxxxxxx",
+                            multipart_chunk_size: 5242880,
+                            multipart_upload_id: "upload-id",
+                            multipart_upload_urls: [
+                                {
+                                    part_number: 1,
+                                    url: "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
+                                },
+                            ],
+                            object: "file",
+                            optimized_url: null,
+                            removed_by_moderation: false,
+                            size: 9670,
+                            upload_headers: { key: "value" },
+                            upload_status: "pending",
+                            upload_url:
+                                "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
+                            url: "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                            visibility: "public",
+                            waveform_url: null,
+                            width: null,
+                        },
+                    },
+                    deleted_at: "deleted_at",
+                    edited: false,
+                    embeds: [
+                        {
+                            color: null,
+                            description: null,
+                            fields: [{ inline: true, name: "name", value: "value" }],
+                            footer: null,
+                            image: null,
+                            thumbnail: null,
+                            timestamp_at: null,
+                            title: null,
+                            url: null,
+                        },
+                    ],
+                    external_message: {
+                        from_address: null,
+                        id: "id",
+                        object: "email_message",
+                        status: "received",
+                        subject: null,
+                        to_address: null,
+                    },
+                    gifs: [
+                        {
+                            height: 1,
+                            original_url: "original_url",
+                            preview_url: "preview_url",
+                            slug: "slug",
+                            title: "title",
+                            url: "url",
+                            width: 1,
+                        },
+                    ],
+                    id: "post_xxxxxxxxxxxxxxxxxxxxxx",
+                    link_previews: [
+                        {
+                            description: null,
+                            favicon_url: null,
+                            footer: null,
+                            image_url: null,
+                            processing: true,
+                            title: null,
+                            url: "url",
+                        },
+                    ],
+                    mentioned_user_ids: ["mentioned_user_ids"],
+                    message_type: "regular",
+                    pinned: false,
+                    plain_content: "Which detailing service should we demonstrate next?",
+                    poll: { options: [{ id: "1", text: "Ceramic coating", vote_count: 0, voted: false }] },
+                    reaction_counts: [{ kind: "like", reacted: true, total_score: 1, user_count: 1, value: "❤️" }],
+                    reply_count: 0,
+                    replying_to_message_id: "replying_to_message_id",
+                    replying_to_user_id: "replying_to_user_id",
+                    updated_at: "2026-01-01T12:00:00.000Z",
+                    view_count: 0,
+                },
+            ],
+            page_info: {
+                end_cursor: "end_cursor",
+                has_next_page: false,
+                has_previous_page: false,
+                start_cursor: "WyJjdXJzb3IiLDFd",
+            },
+        };
+
+        server
+            .mockEndpoint({ once: false })
+            .get("/messages/search")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const expected = rawResponseBody;
+        const page = await client.messages.search();
+
+        expect(expected.data).toEqual(page.data);
+        expect(page.hasNextPage()).toBe(true);
+        const nextPage = await page.getNextPage();
+        expect(expected.data).toEqual(nextPage.data);
+    });
+
+    test("search (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().get("/messages/search").respondWith().statusCode(400).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.messages.search();
+        }).rejects.toThrow(Whop.BadRequestError);
+    });
+
+    test("search (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().get("/messages/search").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.messages.search();
+        }).rejects.toThrow(Whop.UnauthorizedError);
+    });
+
+    test("search (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().get("/messages/search").respondWith().statusCode(403).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.messages.search();
+        }).rejects.toThrow(Whop.ForbiddenError);
+    });
+
+    test("search (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().get("/messages/search").respondWith().statusCode(404).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.messages.search();
+        }).rejects.toThrow(Whop.NotFoundError);
+    });
+
+    test("search (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { error: { message: "message", type: "type" } };
+
+        server.mockEndpoint().get("/messages/search").respondWith().statusCode(503).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.messages.search();
+        }).rejects.toThrow(Whop.ServiceUnavailableError);
     });
 
     test("retrieve (1)", async () => {
@@ -659,7 +927,7 @@ describe("MessagesClient", () => {
             replying_to_message_id: "replying_to_message_id",
             replying_to_user_id: "replying_to_user_id",
             updated_at: "2026-01-01T12:00:00.000Z",
-            view_count: 1,
+            view_count: 0,
         };
 
         server.mockEndpoint().get("/messages/id").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
@@ -873,7 +1141,7 @@ describe("MessagesClient", () => {
             replying_to_message_id: "replying_to_message_id",
             replying_to_user_id: "replying_to_user_id",
             updated_at: "2026-01-01T12:00:00.000Z",
-            view_count: 1,
+            view_count: 0,
         };
 
         server
@@ -1062,7 +1330,7 @@ describe("MessagesClient", () => {
             replying_to_message_id: "replying_to_message_id",
             replying_to_user_id: "replying_to_user_id",
             updated_at: "2026-01-01T12:00:00.000Z",
-            view_count: 1,
+            view_count: 0,
         };
 
         server.mockEndpoint().post("/messages/id/pin").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
@@ -1279,7 +1547,7 @@ describe("MessagesClient", () => {
             replying_to_message_id: "replying_to_message_id",
             replying_to_user_id: "replying_to_user_id",
             updated_at: "2026-01-01T12:00:00.000Z",
-            view_count: 1,
+            view_count: 0,
         };
 
         server
@@ -1578,7 +1846,7 @@ describe("MessagesClient", () => {
             replying_to_message_id: "replying_to_message_id",
             replying_to_user_id: "replying_to_user_id",
             updated_at: "2026-01-01T12:00:00.000Z",
-            view_count: 1,
+            view_count: 0,
         };
 
         server
@@ -1819,7 +2087,7 @@ describe("MessagesClient", () => {
             replying_to_message_id: "replying_to_message_id",
             replying_to_user_id: "replying_to_user_id",
             updated_at: "2026-01-01T12:00:00.000Z",
-            view_count: 1,
+            view_count: 0,
         };
 
         server
@@ -2039,7 +2307,7 @@ describe("MessagesClient", () => {
             replying_to_message_id: "replying_to_message_id",
             replying_to_user_id: "replying_to_user_id",
             updated_at: "2026-01-01T12:00:00.000Z",
-            view_count: 1,
+            view_count: 0,
         };
 
         server

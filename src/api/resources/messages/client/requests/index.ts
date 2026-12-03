@@ -5,6 +5,7 @@ export type { ListReactionsMessagesRequest } from "./ListReactionsMessagesReques
 export type { PinMessagesRequest } from "./PinMessagesRequest.js";
 export type { ReactMessagesRequest } from "./ReactMessagesRequest.js";
 export type { RetrieveMessagesRequest } from "./RetrieveMessagesRequest.js";
+export type { SearchMessagesRequest } from "./SearchMessagesRequest.js";
 export type { UnpinMessagesRequest } from "./UnpinMessagesRequest.js";
 export type { UnreactMessagesRequest } from "./UnreactMessagesRequest.js";
 export type { UpdateMessagesRequest } from "./UpdateMessagesRequest.js";

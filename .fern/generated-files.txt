@@ -1105,6 +1105,7 @@ src/api/resources/messages/client/requests/ListReactionsMessagesRequest.ts
 src/api/resources/messages/client/requests/PinMessagesRequest.ts
 src/api/resources/messages/client/requests/ReactMessagesRequest.ts
 src/api/resources/messages/client/requests/RetrieveMessagesRequest.ts
+src/api/resources/messages/client/requests/SearchMessagesRequest.ts
 src/api/resources/messages/client/requests/UnpinMessagesRequest.ts
 src/api/resources/messages/client/requests/UnreactMessagesRequest.ts
 src/api/resources/messages/client/requests/UpdateMessagesRequest.ts
@@ -1117,6 +1118,12 @@ src/api/resources/messages/types/ListMessagesRequestOrder.ts
 src/api/resources/messages/types/ListMessagesResponse.ts
 src/api/resources/messages/types/ListReactionsMessagesResponse.ts
 src/api/resources/messages/types/PostChatMessageCreatedPayload.ts
+src/api/resources/messages/types/SearchMessagesRequestContentTypesItem.ts
+src/api/resources/messages/types/SearchMessagesRequestDirection.ts
+src/api/resources/messages/types/SearchMessagesRequestKindItem.ts
+src/api/resources/messages/types/SearchMessagesRequestMessageType.ts
+src/api/resources/messages/types/SearchMessagesRequestOrder.ts
+src/api/resources/messages/types/SearchMessagesResponse.ts
 src/api/resources/messages/types/index.ts
 src/api/resources/notifications/client/Client.ts
 src/api/resources/notifications/client/index.ts

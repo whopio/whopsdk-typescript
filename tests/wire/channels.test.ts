@@ -185,7 +185,7 @@ describe("ChannelsClient", () => {
                         replying_to_message_id: null,
                         replying_to_user_id: null,
                         updated_at: "2026-01-01T12:00:00.000Z",
-                        view_count: null,
+                        view_count: 0,
                     },
                     last_message_at: "2026-01-01T12:00:00.000Z",
                     last_message_id: "post_xxxxxxxxxxxxxxxxxxxxxx",

@@ -20,6 +20,8 @@ export declare namespace MessagesClient {
  * A Message is one post in a channel. It holds Markdown content and can carry attachments, a poll, or a reply to another message.
  *
  * Use the Messages API to [send](/api-reference/messages/send-message), [edit](/api-reference/messages/update-message), [delete](/api-reference/messages/delete-message) and [pin](/api-reference/messages/pin-message) messages. [List a channel's messages](/api-reference/messages/list-messages) to read its history and to sync edits and deletions. You can also [react](/api-reference/messages/react-to-message) with an emoji, [list who reacted](/api-reference/messages/list-message-reactions), and [vote](/api-reference/messages/vote-on-message) once on a poll. Each message shows its reaction and vote counts and whether you reacted or voted, but not who else voted.
+ *
+ * [Search messages](/api-reference/messages/search-messages) across your chats and direct messages with optional account, experience, or channel filters. An account filter includes only chat messages and direct messages belonging to that account.
  */
 export class MessagesClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<MessagesClient.Options>;
@@ -243,6 +245,145 @@ export class MessagesClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/messages");
+    }
+
+    /**
+     * Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than `first` messages, or no messages, even when `has_next_page` is `true`. Continue with `end_cursor` and the same filters while `has_next_page` is `true`.
+     *
+     * @param {Whop.SearchMessagesRequest} request
+     * @param {MessagesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Whop.BadRequestError}
+     * @throws {@link Whop.UnauthorizedError}
+     * @throws {@link Whop.ForbiddenError}
+     * @throws {@link Whop.NotFoundError}
+     * @throws {@link Whop.ServiceUnavailableError}
+     * @throws {@link errors.WhopError}
+     * @throws {@link errors.WhopTimeoutError}
+     *
+     * @example
+     *     await client.messages.search()
+     */
+    public async search(
+        request: Whop.SearchMessagesRequest = {},
+        requestOptions?: MessagesClient.RequestOptions,
+    ): Promise<core.Page<Whop.ChatMessage, Whop.SearchMessagesResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (request: Whop.SearchMessagesRequest): Promise<core.WithRawResponse<Whop.SearchMessagesResponse>> => {
+                const {
+                    kind,
+                    query,
+                    account_id: accountId,
+                    experience_id: experienceId,
+                    channel_id: channelId,
+                    author_user_id: authorUserId,
+                    mentioned_user_ids: mentionedUserIds,
+                    content_types: contentTypes,
+                    pinned,
+                    message_type: messageType,
+                    created_after: createdAfter,
+                    created_before: createdBefore,
+                    order,
+                    direction,
+                    first,
+                    after,
+                } = request;
+                const _queryParams: Record<string, unknown> = {
+                    kind: Array.isArray(kind) ? kind.map((item) => item) : kind != null ? kind : undefined,
+                    query,
+                    account_id: accountId,
+                    experience_id: experienceId,
+                    channel_id: channelId,
+                    author_user_id: authorUserId,
+                    mentioned_user_ids: mentionedUserIds,
+                    content_types: Array.isArray(contentTypes)
+                        ? contentTypes.map((item) => item)
+                        : contentTypes != null
+                          ? contentTypes
+                          : undefined,
+                    pinned,
+                    message_type: messageType != null ? messageType : undefined,
+                    created_after: createdAfter,
+                    created_before: createdBefore,
+                    order: order != null ? order : undefined,
+                    direction: direction != null ? direction : undefined,
+                    first,
+                    after,
+                };
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        "Api-Version-Date":
+                            requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-01",
+                        "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (
+                                (await core.Supplier.get(this._options.environment)) ??
+                                environments.WhopEnvironment.Production
+                            ).api,
+                        "messages/search",
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return { data: _response.body as Whop.SearchMessagesResponse, rawResponse: _response.rawResponse };
+                }
+                if (_response.error.reason === "status-code") {
+                    switch (_response.error.statusCode) {
+                        case 400:
+                            throw new Whop.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                        case 401:
+                            throw new Whop.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                        case 403:
+                            throw new Whop.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                        case 404:
+                            throw new Whop.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                        case 503:
+                            throw new Whop.ServiceUnavailableError(
+                                _response.error.body as Whop.V1ErrorResponse,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.WhopError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
+                }
+                return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/messages/search");
+            },
+        );
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<Whop.ChatMessage, Whop.SearchMessagesResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.page_info.end_cursor != null &&
+                !(typeof response?.page_info.end_cursor === "string" && response?.page_info.end_cursor === ""),
+            getItems: (response) => response?.data ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "after", response?.page_info.end_cursor));
+            },
+        });
     }
 
     /**
