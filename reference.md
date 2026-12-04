@@ -29736,7 +29736,7 @@ await client.socialAccounts.refresh({
 <dl>
 <dd>
 
-Lists the metrics that `GET /stats/time_series` and `GET /stats/reports` read, with the unit, intervals, aggregations, properties and modes of each.
+Lists the metrics that `GET /stats/time_series`, `GET /stats/reports` and `GET /stats/cohorts` read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
 </dd>
 </dl>
 </dd>
@@ -36162,6 +36162,75 @@ await client.setupIntents.direct.create({
 <dd>
 
 **requestOptions:** `DirectClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Stats Cohorts
+<details><summary><code>client.stats.cohorts.<a href="/src/api/resources/stats/resources/cohorts/client/Client.ts">build</a>({ ...params }) -> Whop.BuildCohortsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Builds cohorts of the metrics you name. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.stats.cohorts.build({
+    metrics: "metrics",
+    anchor: "first_network_volume_usd",
+    interval: "day",
+    ages: "0,1,2,3,6"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Whop.stats.BuildCohortsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CohortsClient.RequestOptions` 
     
 </dd>
 </dl>

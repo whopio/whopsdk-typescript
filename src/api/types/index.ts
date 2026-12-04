@@ -600,6 +600,7 @@ export * from "./ShippingAddressChangedWebhookReplyShippingOption.js";
 export * from "./SocialAccount.js";
 export * from "./SocialAccountParent.js";
 export * from "./SpecificFeeOrigins.js";
+export * from "./StatsCohorts.js";
 export * from "./StatsColumn.js";
 export * from "./StatsPageInfo.js";
 export * from "./StatsPeriod.js";

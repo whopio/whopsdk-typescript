@@ -12,6 +12,8 @@ export namespace ListStatsResponse {
         export interface Item {
             /** Aggregations of the metric over a period. The first is the default. Empty when the metric has one value for the full period. */
             aggregations: Item.Aggregations.Item[];
+            /** Cohorts that `GET /stats/cohorts` builds from the metric. Empty when it builds none. */
+            cohort_anchors: Item.CohortAnchors.Item[];
             /** Values of `window` that the metric takes. Empty when it takes none. */
             cumulative_windows: string[];
             /** What the metric measures. */
@@ -38,6 +40,31 @@ export namespace ListStatsResponse {
                     Last: "last",
                 } as const;
                 export type Item = (typeof Item)[keyof typeof Item];
+            }
+
+            export type CohortAnchors = CohortAnchors.Item[];
+
+            export namespace CohortAnchors {
+                export interface Item {
+                    /** Value of `anchor`: the event that puts an owner in a cohort. */
+                    anchor: string;
+                    /** Values of `interval` that the cohorts take. */
+                    intervals: string[];
+                    /** Value of `mode` that the cohorts take. */
+                    mode: Item.Mode;
+                }
+
+                export namespace Item {
+                    /** Value of `mode` that the cohorts take. */
+                    export const Mode = {
+                        Global: "global",
+                        Owner: "owner",
+                        Partners: "partners",
+                        Platforms: "platforms",
+                        Public: "public",
+                    } as const;
+                    export type Mode = (typeof Mode)[keyof typeof Mode];
+                }
             }
 
             export type Properties = Properties.Item[];

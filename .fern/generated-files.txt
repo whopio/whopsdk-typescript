@@ -1063,6 +1063,7 @@ src/api/resources/members/types/ListMembersRequestMembershipStatus.ts
 src/api/resources/members/types/ListMembersRequestMostRecentActionsItem.ts
 src/api/resources/members/types/ListMembersRequestOrder.ts
 src/api/resources/members/types/ListMembersRequestStatus.ts
+src/api/resources/members/types/ListMembersRequestSupportStatus.ts
 src/api/resources/members/types/ListMembersResponse.ts
 src/api/resources/members/types/PostMemberCreatedPayload.ts
 src/api/resources/members/types/PostMemberUpdatedPayload.ts
@@ -1678,6 +1679,16 @@ src/api/resources/stats/client/requests/RetrieveStatsRequest.ts
 src/api/resources/stats/client/requests/index.ts
 src/api/resources/stats/exports.ts
 src/api/resources/stats/index.ts
+src/api/resources/stats/resources/cohorts/client/Client.ts
+src/api/resources/stats/resources/cohorts/client/index.ts
+src/api/resources/stats/resources/cohorts/client/requests/BuildCohortsRequest.ts
+src/api/resources/stats/resources/cohorts/client/requests/index.ts
+src/api/resources/stats/resources/cohorts/exports.ts
+src/api/resources/stats/resources/cohorts/index.ts
+src/api/resources/stats/resources/cohorts/types/BuildCohortsRequestInterval.ts
+src/api/resources/stats/resources/cohorts/types/BuildCohortsRequestMode.ts
+src/api/resources/stats/resources/cohorts/types/BuildCohortsResponse.ts
+src/api/resources/stats/resources/cohorts/types/index.ts
 src/api/resources/stats/resources/index.ts
 src/api/resources/stats/resources/reports/client/Client.ts
 src/api/resources/stats/resources/reports/client/index.ts
@@ -2589,6 +2600,7 @@ src/api/types/ShippingAddressChangedWebhookReplyShippingOption.ts
 src/api/types/SocialAccount.ts
 src/api/types/SocialAccountParent.ts
 src/api/types/SpecificFeeOrigins.ts
+src/api/types/StatsCohorts.ts
 src/api/types/StatsColumn.ts
 src/api/types/StatsPageInfo.ts
 src/api/types/StatsPeriod.ts
@@ -2871,6 +2883,7 @@ tests/wire/setupIntents/direct.test.ts
 tests/wire/shipments.test.ts
 tests/wire/socialAccounts.test.ts
 tests/wire/stats.test.ts
+tests/wire/stats/cohorts.test.ts
 tests/wire/stats/reports.test.ts
 tests/wire/stats/timeSeries.test.ts
 tests/wire/suspensionAppeals.test.ts

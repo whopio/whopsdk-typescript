@@ -3,15 +3,26 @@
 // and answer the read's answer.
 
 import { expectTypeOf, test } from "vitest";
-import type { ReportsClient as Generated0 } from "../../../src/api/resources/stats/resources/reports/client/Client";
-import type { TimeSeriesClient as Generated1 } from "../../../src/api/resources/stats/resources/timeSeries/client/Client";
+import type { CohortsClient as Generated0 } from "../../../src/api/resources/stats/resources/cohorts/client/Client";
+import type { ReportsClient as Generated1 } from "../../../src/api/resources/stats/resources/reports/client/Client";
+import type { TimeSeriesClient as Generated2 } from "../../../src/api/resources/stats/resources/timeSeries/client/Client";
 import type { WhopClient } from "../../../src/index";
 import type { LiveStream } from "../../../src/live/runtime";
 import type { Answer, LiveOptionKey, RequestOptionsOf, WaitForParameters, WatchParameters } from "./expected";
 
+test("GET /stats/cohorts: watchBuild and waitForBuild take build's parameters and answer its answer", () => {
+    type Live = WhopClient["stats"]["cohorts"];
+    type Read = Generated0["build"];
+    expectTypeOf<Parameters<Live["watchBuild"]>>().toEqualTypeOf<WatchParameters<Read>>();
+    expectTypeOf<ReturnType<Live["watchBuild"]>>().toEqualTypeOf<LiveStream<Answer<Read>>>();
+    expectTypeOf<Parameters<Live["waitForBuild"]>>().toEqualTypeOf<WaitForParameters<Read>>();
+    expectTypeOf<ReturnType<Live["waitForBuild"]>>().toEqualTypeOf<Promise<Answer<Read>>>();
+    expectTypeOf<Extract<keyof RequestOptionsOf<Read>, LiveOptionKey>>().toBeNever();
+});
+
 test("GET /stats/reports: watchBuild and waitForBuild take build's parameters and answer its answer", () => {
     type Live = WhopClient["stats"]["reports"];
-    type Read = Generated0["build"];
+    type Read = Generated1["build"];
     expectTypeOf<Parameters<Live["watchBuild"]>>().toEqualTypeOf<WatchParameters<Read>>();
     expectTypeOf<ReturnType<Live["watchBuild"]>>().toEqualTypeOf<LiveStream<Answer<Read>>>();
     expectTypeOf<Parameters<Live["waitForBuild"]>>().toEqualTypeOf<WaitForParameters<Read>>();
@@ -21,7 +32,7 @@ test("GET /stats/reports: watchBuild and waitForBuild take build's parameters an
 
 test("GET /stats/time_series: watchBuild and waitForBuild take build's parameters and answer its answer", () => {
     type Live = WhopClient["stats"]["timeSeries"];
-    type Read = Generated1["build"];
+    type Read = Generated2["build"];
     expectTypeOf<Parameters<Live["watchBuild"]>>().toEqualTypeOf<WatchParameters<Read>>();
     expectTypeOf<ReturnType<Live["watchBuild"]>>().toEqualTypeOf<LiveStream<Answer<Read>>>();
     expectTypeOf<Parameters<Live["waitForBuild"]>>().toEqualTypeOf<WaitForParameters<Read>>();
@@ -31,7 +42,7 @@ test("GET /stats/time_series: watchBuild and waitForBuild take build's parameter
 
 test("GET /stats/time_series/{metric}: watch and waitFor take retrieve's parameters and answer its answer", () => {
     type Live = WhopClient["stats"]["timeSeries"];
-    type Read = Generated1["retrieve"];
+    type Read = Generated2["retrieve"];
     expectTypeOf<Parameters<Live["watch"]>>().toEqualTypeOf<WatchParameters<Read>>();
     expectTypeOf<ReturnType<Live["watch"]>>().toEqualTypeOf<LiveStream<Answer<Read>>>();
     expectTypeOf<Parameters<Live["waitFor"]>>().toEqualTypeOf<WaitForParameters<Read>>();

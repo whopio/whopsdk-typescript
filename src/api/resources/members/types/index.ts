@@ -4,6 +4,7 @@ export * from "./ListMembersRequestMembershipStatus.js";
 export * from "./ListMembersRequestMostRecentActionsItem.js";
 export * from "./ListMembersRequestOrder.js";
 export * from "./ListMembersRequestStatus.js";
+export * from "./ListMembersRequestSupportStatus.js";
 export * from "./ListMembersResponse.js";
 export * from "./PostMemberCreatedPayload.js";
 export * from "./PostMemberUpdatedPayload.js";

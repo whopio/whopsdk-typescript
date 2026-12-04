@@ -1,5 +1,25 @@
 [
     {
+        "path": "GET /stats/cohorts",
+        "resource": ["stats", "cohorts"],
+        "read": "build",
+        "watch": "watchBuild",
+        "waitFor": "waitForBuild",
+        "sample": {
+            "metrics": "metrics 1/2&3",
+            "mode": "global",
+            "account_id": "account_id 1/2&3",
+            "user_id": "user_id 1/2&3",
+            "period": "period 1/2&3",
+            "from": "from 1/2&3",
+            "to": "to 1/2&3",
+            "anchor": "anchor 1/2&3",
+            "interval": "day",
+            "ages": "ages 1/2&3"
+        },
+        "unsampled": []
+    },
+    {
         "path": "GET /stats/reports",
         "resource": ["stats", "reports"],
         "read": "build",
