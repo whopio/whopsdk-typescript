@@ -80,7 +80,7 @@ export class ApiLogsClient {
                     this._options?.headers,
                     mergeOnlyDefinedHeaders({
                         "Api-Version-Date":
-                            requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-03-3",
+                            requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-04",
                         "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
                     }),
                     requestOptions?.headers,
