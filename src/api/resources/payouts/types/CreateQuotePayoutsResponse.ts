@@ -24,6 +24,8 @@ export interface CreateQuotePayoutsResponse {
     /** Amount remaining after fees. */
     net_amount: Whop.Money;
     object: CreateQuotePayoutsResponse.Object_;
+    /** The payout method the quote is for: the one you passed, or the account's default when you omit it. */
+    payout_method_id: string;
     /** Server-signed quote token to submit to POST /payouts. */
     quote_token: string;
     /** An optional payout method to connect for estimated savings. The quote still uses the requested saved method. */

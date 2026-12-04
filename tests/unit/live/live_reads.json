@@ -47,6 +47,32 @@
         "unsampled": []
     },
     {
+        "path": "GET /stats/reports/platform_trends",
+        "resource": ["stats", "reports"],
+        "read": "platformTrends",
+        "watch": "watchPlatformTrends",
+        "waitFor": "waitForPlatformTrends",
+        "sample": {
+            "breakdown_by": "business_type",
+            "columns": "columns 1/2&3",
+            "windows": "windows 1/2&3",
+            "time_zone": "time_zone 1/2&3",
+            "order": "gross_revenue",
+            "direction": "asc",
+            "convert_to": "convert_to 1/2&3",
+            "business_type": "business_type 1/2&3",
+            "industry_type": "industry_type 1/2&3",
+            "product_category": "product_category 1/2&3",
+            "account_country": "account_country 1/2&3",
+            "customer_country": "customer_country 1/2&3",
+            "blueprint": "blueprint 1/2&3",
+            "first": 7,
+            "after": "after 1/2&3",
+            "mode": "global"
+        },
+        "unsampled": []
+    },
+    {
         "path": "GET /stats/time_series",
         "resource": ["stats", "timeSeries"],
         "read": "build",

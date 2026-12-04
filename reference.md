@@ -1517,7 +1517,7 @@ await client.adCampaigns.pause({
 <dl>
 <dd>
 
-Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
+Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account. A new account that pays by card can get a temporary hold of up to one day of budget when it resumes. A declined hold refuses the request.
 </dd>
 </dl>
 </dd>
@@ -29199,7 +29199,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Attaches a carrier tracking number to a payment and begins tracking it.
+Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
 </dd>
 </dl>
 </dd>
@@ -29396,7 +29396,7 @@ await client.shipments.retrieve({
 <dl>
 <dd>
 
-Updates a shipment's tracking number and re-tracks it with the carrier.
+Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
 </dd>
 </dl>
 </dd>

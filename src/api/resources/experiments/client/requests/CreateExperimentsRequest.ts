@@ -31,6 +31,8 @@ export interface CreateExperimentsRequest {
     related_resource?: Whop.ExperimentResourceReference;
     /** The measures the experiment sets out to move, as the stats API reads them. Only an account's experiment takes them. */
     target_stats?: Whop.ExperimentStat[];
+    /** Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies. Must be empty for a `beforeafter` experiment. */
+    targeting_rules?: CreateExperimentsRequest.TargetingRules.Item[];
     /** Treatment arms to create. Users outside every arm form the implicit `control` group. Required unless `feature_flag_only` is `true`. */
     variants?: CreateExperimentsRequest.Variants.Item[];
 }
@@ -60,6 +62,65 @@ export namespace CreateExperimentsRequest {
         Beforeafter: "beforeafter",
     } as const;
     export type Kind = (typeof Kind)[keyof typeof Kind];
+    export type TargetingRules = TargetingRules.Item[];
+
+    export namespace TargetingRules {
+        export interface Item {
+            /** Conditions of the rule. Must not be empty. The rule matches a subject only when all of its conditions match. */
+            conditions: Item.Conditions.Item[];
+            /** Percentage of matching subjects that this rule lets in, from 0 to 100. Omit it to let in every matching subject. Only `include` rules accept it. Raising it keeps every subject that the rule already lets in. */
+            pass_percentage?: number | undefined;
+            /** What the rule does to the subjects it matches. `include` lets them in. `exclude` keeps them out, even when an `include` rule matches them. Defaults to `include`. */
+            type?: Item.Type | undefined;
+        }
+
+        export namespace Item {
+            export type Conditions = Conditions.Item[];
+
+            export namespace Conditions {
+                export interface Item {
+                    /** Property name or flag key. Required when `type` is `property` or `flag`. */
+                    field?: (string | null) | undefined;
+                    /** Comparison to apply. `any` and `none` test whether the subject's value is in `value`. `eq` and `neq` test equality. `gt`, `gte`, `lt` and `lte` compare numbers, or `major.minor.patch` versions on `property` conditions. A condition never matches a subject that has no value for it. */
+                    operator: Item.Operator;
+                    /** What the condition matches. `user_id` matches the subject's user ID. `account_id` matches the subject's account ID, prefixed `biz_`. `property` matches the subject property that `field` names. `flag` matches whether the boolean flag that `field` names is on for the subject. Use `eq` with `true` or `false` for a `flag` condition. When that flag is not active, the experiment is off for every subject. */
+                    type: Item.Type;
+                    value?: unknown | undefined;
+                }
+
+                export namespace Item {
+                    /** Comparison to apply. `any` and `none` test whether the subject's value is in `value`. `eq` and `neq` test equality. `gt`, `gte`, `lt` and `lte` compare numbers, or `major.minor.patch` versions on `property` conditions. A condition never matches a subject that has no value for it. */
+                    export const Operator = {
+                        Any: "any",
+                        None: "none",
+                        Eq: "eq",
+                        Neq: "neq",
+                        Gt: "gt",
+                        Gte: "gte",
+                        Lt: "lt",
+                        Lte: "lte",
+                    } as const;
+                    export type Operator = (typeof Operator)[keyof typeof Operator];
+                    /** What the condition matches. `user_id` matches the subject's user ID. `account_id` matches the subject's account ID, prefixed `biz_`. `property` matches the subject property that `field` names. `flag` matches whether the boolean flag that `field` names is on for the subject. Use `eq` with `true` or `false` for a `flag` condition. When that flag is not active, the experiment is off for every subject. */
+                    export const Type = {
+                        UserId: "user_id",
+                        AccountId: "account_id",
+                        Property: "property",
+                        Flag: "flag",
+                    } as const;
+                    export type Type = (typeof Type)[keyof typeof Type];
+                }
+            }
+
+            /** What the rule does to the subjects it matches. `include` lets them in. `exclude` keeps them out, even when an `include` rule matches them. Defaults to `include`. */
+            export const Type = {
+                Include: "include",
+                Exclude: "exclude",
+            } as const;
+            export type Type = (typeof Type)[keyof typeof Type];
+        }
+    }
+
     export type Variants = Variants.Item[];
 
     export namespace Variants {

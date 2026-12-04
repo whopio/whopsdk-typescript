@@ -30,6 +30,16 @@ test("GET /stats/reports: watchBuild and waitForBuild take build's parameters an
     expectTypeOf<Extract<keyof RequestOptionsOf<Read>, LiveOptionKey>>().toBeNever();
 });
 
+test("GET /stats/reports/platform_trends: watchPlatformTrends and waitForPlatformTrends take platformTrends's parameters and answer its answer", () => {
+    type Live = WhopClient["stats"]["reports"];
+    type Read = Generated1["platformTrends"];
+    expectTypeOf<Parameters<Live["watchPlatformTrends"]>>().toEqualTypeOf<WatchParameters<Read>>();
+    expectTypeOf<ReturnType<Live["watchPlatformTrends"]>>().toEqualTypeOf<LiveStream<Answer<Read>>>();
+    expectTypeOf<Parameters<Live["waitForPlatformTrends"]>>().toEqualTypeOf<WaitForParameters<Read>>();
+    expectTypeOf<ReturnType<Live["waitForPlatformTrends"]>>().toEqualTypeOf<Promise<Answer<Read>>>();
+    expectTypeOf<Extract<keyof RequestOptionsOf<Read>, LiveOptionKey>>().toBeNever();
+});
+
 test("GET /stats/time_series: watchBuild and waitForBuild take build's parameters and answer its answer", () => {
     type Live = WhopClient["stats"]["timeSeries"];
     type Read = Generated2["build"];

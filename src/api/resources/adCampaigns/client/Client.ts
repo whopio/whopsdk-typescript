@@ -698,7 +698,7 @@ export class AdCampaignsClient {
     }
 
     /**
-     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
+     * Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account. A new account that pays by card can get a temporary hold of up to one day of budget when it resumes. A declined hold refuses the request.
      *
      * @param {Whop.UnpauseAdCampaignsRequest} request
      * @param {AdCampaignsClient.RequestOptions} requestOptions - Request-specific configuration.

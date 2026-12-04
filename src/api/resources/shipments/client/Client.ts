@@ -153,7 +153,7 @@ export class ShipmentsClient {
     }
 
     /**
-     * Attaches a carrier tracking number to a payment and begins tracking it.
+     * Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
      *
      * @param {Whop.CreateShipmentsRequest} request
      * @param {ShipmentsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -397,7 +397,7 @@ export class ShipmentsClient {
     }
 
     /**
-     * Updates a shipment's tracking number and re-tracks it with the carrier.
+     * Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
      *
      * @param {Whop.UpdateShipmentsRequest} request
      * @param {ShipmentsClient.RequestOptions} requestOptions - Request-specific configuration.
