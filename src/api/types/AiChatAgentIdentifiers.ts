@@ -5,5 +5,6 @@ export const AiChatAgentIdentifiers = {
     General: "general",
     Support: "support",
     AutomationEditor: "automation_editor",
+    CustomerAgent: "customer_agent",
 } as const;
 export type AiChatAgentIdentifiers = (typeof AiChatAgentIdentifiers)[keyof typeof AiChatAgentIdentifiers];
