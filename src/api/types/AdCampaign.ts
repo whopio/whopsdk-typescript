@@ -87,7 +87,7 @@ export interface AdCampaign {
     leads: number;
     /** Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform. */
     link_clicks: number;
-    /** When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the campaign, and runners must not deliver it. `null` when it has no schedule. */
+    /** When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule` and Whop pauses the campaign. `null` when it has no schedule. */
     next_schedule_change_at: string | null;
     /** The goal the campaign optimizes toward. `awareness` optimizes for impressions. `engagement` appears only on campaigns created before it was retired. */
     objective: AdCampaign.Objective | null;
