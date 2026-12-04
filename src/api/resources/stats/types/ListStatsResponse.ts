@@ -20,10 +20,10 @@ export namespace ListStatsResponse {
             description: string | null;
             /** Intervals of a time series of the metric. Empty when the metric has no time series. */
             intervals: string[];
+            /** Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With `breakdown_by` or the `average` aggregation, a live update reads the values again after a change. */
+            is_live: boolean;
             /** Key of the metric. Pass it in `metrics`. */
             key: string;
-            /** Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With `breakdown_by` or the `average` aggregation, a live update reads the values again after a change. */
-            live: boolean;
             /** Params that each value of `mode` takes to name whose figures a read covers. */
             mode_params: Item.ModeParams.Item[];
             /** Values of `mode` that the metric takes. */
