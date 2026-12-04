@@ -234,6 +234,8 @@ export namespace LedgerActivity {
         LevelsRebate: "levels_rebate",
         MarketingExpense: "marketing_expense",
         PlatformBalanceTransferOutgoing: "platform_balance_transfer_outgoing",
+        SubaccountNegativeBalanceSettlementOutgoing: "subaccount_negative_balance_settlement_outgoing",
+        SubaccountNegativeBalanceSettlementIncoming: "subaccount_negative_balance_settlement_incoming",
         PlatformBalanceTransferIncoming: "platform_balance_transfer_incoming",
         InternalBalanceTransferOutgoing: "internal_balance_transfer_outgoing",
         InternalBalanceTransferIncoming: "internal_balance_transfer_incoming",

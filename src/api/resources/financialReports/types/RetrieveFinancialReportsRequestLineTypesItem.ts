@@ -144,6 +144,8 @@ export const RetrieveFinancialReportsRequestLineTypesItem = {
     SoftwareRentalTransaction: "software_rental_transaction",
     StripeDomesticProcessingFee: "stripe_domestic_processing_fee",
     StripeInternationalProcessingFee: "stripe_international_processing_fee",
+    SubaccountNegativeBalanceSettlementIncoming: "subaccount_negative_balance_settlement_incoming",
+    SubaccountNegativeBalanceSettlementOutgoing: "subaccount_negative_balance_settlement_outgoing",
     SwapFee: "swap_fee",
     ThreeDsFixedFee: "three_ds_fixed_fee",
     Topup: "topup",
