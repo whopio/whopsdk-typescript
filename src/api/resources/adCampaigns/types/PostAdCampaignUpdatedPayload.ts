@@ -45,6 +45,8 @@ export namespace PostAdCampaignUpdatedPayload {
         campaign_type: Data.CampaignType;
         /** When the campaign was created, as an ISO 8601 timestamp. */
         created_at: string;
+        /** Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the campaign off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour. */
+        delivery_schedule: Whop.AdGroupDeliverySchedule | null;
         /** Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned. */
         delivery_status: Data.DeliveryStatus;
         /** The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set. */
@@ -54,6 +56,8 @@ export namespace PostAdCampaignUpdatedPayload {
         /** Unique identifier for the ad campaign, prefixed `adcamp_`. */
         id: string;
         issues: Whop.AdPlatformIssue[];
+        /** When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the campaign, and runners must not deliver it. `null` when it has no schedule. */
+        next_schedule_change_at: string | null;
         /** The goal the campaign optimizes toward. `awareness` optimizes for impressions. `engagement` appears only on campaigns created before it was retired. */
         objective: Data.Objective | null;
         special_ad_categories: Data.SpecialAdCategories.Item[];
@@ -104,6 +108,7 @@ export namespace PostAdCampaignUpdatedPayload {
             Issues: "issues",
             Scheduled: "scheduled",
             Completed: "completed",
+            OffSchedule: "off_schedule",
             Active: "active",
         } as const;
         export type DeliveryStatus = (typeof DeliveryStatus)[keyof typeof DeliveryStatus];

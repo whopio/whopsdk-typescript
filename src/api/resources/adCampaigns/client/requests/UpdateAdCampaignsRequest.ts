@@ -19,6 +19,8 @@ export interface UpdateAdCampaignsRequest {
     budget_type?: UpdateAdCampaignsRequest.BudgetType;
     /** Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation. */
     campaign_type?: UpdateAdCampaignsRequest.CampaignType;
+    /** Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves. */
+    delivery_schedule?: UpdateAdCampaignsRequest.DeliverySchedule | null;
     /** The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it. */
     desired_cost_per_result?: number | null;
     /** When the campaign stops delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget. */
@@ -53,6 +55,106 @@ export namespace UpdateAdCampaignsRequest {
         Physical: "physical",
     } as const;
     export type CampaignType = (typeof CampaignType)[keyof typeof CampaignType];
+
+    /**
+     * Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves.
+     */
+    export interface DeliverySchedule {
+        /** Windows the campaign runs in on Friday. */
+        friday?: DeliverySchedule.Friday.Item[] | undefined;
+        /** Windows the campaign runs in on Monday. */
+        monday?: DeliverySchedule.Monday.Item[] | undefined;
+        /** Windows the campaign runs in on Saturday. */
+        saturday?: DeliverySchedule.Saturday.Item[] | undefined;
+        /** Windows the campaign runs in on Sunday. */
+        sunday?: DeliverySchedule.Sunday.Item[] | undefined;
+        /** Windows the campaign runs in on Thursday. */
+        thursday?: DeliverySchedule.Thursday.Item[] | undefined;
+        /** Windows the campaign runs in on Tuesday. */
+        tuesday?: DeliverySchedule.Tuesday.Item[] | undefined;
+        /** Windows the campaign runs in on Wednesday. */
+        wednesday?: DeliverySchedule.Wednesday.Item[] | undefined;
+    }
+
+    export namespace DeliverySchedule {
+        export type Friday = Friday.Item[];
+
+        export namespace Friday {
+            export interface Item {
+                /** When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`. */
+                end: string;
+                /** When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`. */
+                start: string;
+            }
+        }
+
+        export type Monday = Monday.Item[];
+
+        export namespace Monday {
+            export interface Item {
+                /** When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`. */
+                end: string;
+                /** When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`. */
+                start: string;
+            }
+        }
+
+        export type Saturday = Saturday.Item[];
+
+        export namespace Saturday {
+            export interface Item {
+                /** When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`. */
+                end: string;
+                /** When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`. */
+                start: string;
+            }
+        }
+
+        export type Sunday = Sunday.Item[];
+
+        export namespace Sunday {
+            export interface Item {
+                /** When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`. */
+                end: string;
+                /** When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`. */
+                start: string;
+            }
+        }
+
+        export type Thursday = Thursday.Item[];
+
+        export namespace Thursday {
+            export interface Item {
+                /** When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`. */
+                end: string;
+                /** When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`. */
+                start: string;
+            }
+        }
+
+        export type Tuesday = Tuesday.Item[];
+
+        export namespace Tuesday {
+            export interface Item {
+                /** When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`. */
+                end: string;
+                /** When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`. */
+                start: string;
+            }
+        }
+
+        export type Wednesday = Wednesday.Item[];
+
+        export namespace Wednesday {
+            export interface Item {
+                /** When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`. */
+                end: string;
+                /** When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`. */
+                start: string;
+            }
+        }
+    }
+
     export type SpecialAdCategories = SpecialAdCategories.Item[];
 
     export namespace SpecialAdCategories {

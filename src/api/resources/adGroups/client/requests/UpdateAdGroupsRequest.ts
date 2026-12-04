@@ -22,7 +22,7 @@ export interface UpdateAdGroupsRequest {
     /** Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget. */
     budget_type?: UpdateAdGroupsRequest.BudgetType;
     conversion_event?: Whop.ConversionEvent | null;
-    /** Hours the ad group delivers in each week, keyed by day. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. `null` delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it. */
+    /** Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Can't be set while the ad group's campaign runs on its own schedule. */
     delivery_schedule?: UpdateAdGroupsRequest.DeliverySchedule | null;
     /** Age, gender, and automatic-audience targeting. */
     demographics?: Whop.AdGroupDemographicsBody;
@@ -64,22 +64,22 @@ export namespace UpdateAdGroupsRequest {
     export type BudgetType = (typeof BudgetType)[keyof typeof BudgetType];
 
     /**
-     * Hours the ad group delivers in each week, keyed by day. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. `null` delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
+     * Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Can't be set while the ad group's campaign runs on its own schedule.
      */
     export interface DeliverySchedule {
-        /** Windows the ad group delivers in on Friday. */
+        /** Windows the ad group runs in on Friday. */
         friday?: DeliverySchedule.Friday.Item[] | undefined;
-        /** Windows the ad group delivers in on Monday. */
+        /** Windows the ad group runs in on Monday. */
         monday?: DeliverySchedule.Monday.Item[] | undefined;
-        /** Windows the ad group delivers in on Saturday. */
+        /** Windows the ad group runs in on Saturday. */
         saturday?: DeliverySchedule.Saturday.Item[] | undefined;
-        /** Windows the ad group delivers in on Sunday. */
+        /** Windows the ad group runs in on Sunday. */
         sunday?: DeliverySchedule.Sunday.Item[] | undefined;
-        /** Windows the ad group delivers in on Thursday. */
+        /** Windows the ad group runs in on Thursday. */
         thursday?: DeliverySchedule.Thursday.Item[] | undefined;
-        /** Windows the ad group delivers in on Tuesday. */
+        /** Windows the ad group runs in on Tuesday. */
         tuesday?: DeliverySchedule.Tuesday.Item[] | undefined;
-        /** Windows the ad group delivers in on Wednesday. */
+        /** Windows the ad group runs in on Wednesday. */
         wednesday?: DeliverySchedule.Wednesday.Item[] | undefined;
     }
 

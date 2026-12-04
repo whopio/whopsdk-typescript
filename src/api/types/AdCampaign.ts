@@ -66,6 +66,8 @@ export interface AdCampaign {
     custom_event_counts: Record<string, unknown>;
     /** Conversion value attributed to each custom event, keyed by event name like custom_event_counts. Sums the value passed to whop.track, normalized to USD; events fired without a value contribute 0. */
     custom_event_values: Record<string, unknown>;
+    /** Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the campaign off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour. */
+    delivery_schedule: Whop.AdGroupDeliverySchedule | null;
     /** Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned. */
     delivery_status: AdCampaign.DeliveryStatus;
     /** The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set. */
@@ -85,6 +87,8 @@ export interface AdCampaign {
     leads: number;
     /** Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform. */
     link_clicks: number;
+    /** When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the campaign, and runners must not deliver it. `null` when it has no schedule. */
+    next_schedule_change_at: string | null;
     /** The goal the campaign optimizes toward. `awareness` optimizes for impressions. `engagement` appears only on campaigns created before it was retired. */
     objective: AdCampaign.Objective | null;
     /** USD value of pixel-attributed purchases. */
@@ -169,6 +173,7 @@ export namespace AdCampaign {
         Issues: "issues",
         Scheduled: "scheduled",
         Completed: "completed",
+        OffSchedule: "off_schedule",
         Active: "active",
     } as const;
     export type DeliveryStatus = (typeof DeliveryStatus)[keyof typeof DeliveryStatus];

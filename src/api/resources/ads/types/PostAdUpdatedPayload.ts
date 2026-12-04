@@ -110,6 +110,7 @@ export namespace PostAdUpdatedPayload {
             ReviseContent: "revise_content",
             Issues: "issues",
             Scheduled: "scheduled",
+            OffSchedule: "off_schedule",
             Learning: "learning",
             Active: "active",
         } as const;

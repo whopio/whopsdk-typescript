@@ -45,7 +45,7 @@ export namespace PostAdGroupUpdatedPayload {
         conversion_event: Whop.ConversionEvent | null;
         /** When the ad group was created, as an ISO 8601 timestamp. */
         created_at: string;
-        /** Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver are omitted. `null` when it delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it. */
+        /** Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the ad group off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour. */
         delivery_schedule: Whop.AdGroupDeliverySchedule | null;
         /** Whether ads in this ad group are delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned. */
         delivery_status: Data.DeliveryStatus;
@@ -66,6 +66,8 @@ export namespace PostAdGroupUpdatedPayload {
         learning_progress: Whop.AdGroupLearningProgress | null;
         /** The object that shows the ad group's ads. `null` outside a `physical` campaign. */
         medium: Data.Medium | null;
+        /** When the ad group next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule`: Whop pauses the ad group, and runners must not deliver it. `null` when it has no schedule. */
+        next_schedule_change_at: string | null;
         /** Locations targeted and excluded. */
         regions: Whop.AdGroupRegions;
         /** When the ad group starts delivering, as an ISO 8601 timestamp. `null` when it starts as soon as it's active. */
@@ -103,6 +105,7 @@ export namespace PostAdGroupUpdatedPayload {
             Issues: "issues",
             Scheduled: "scheduled",
             Completed: "completed",
+            OffSchedule: "off_schedule",
             Learning: "learning",
             Active: "active",
         } as const;
