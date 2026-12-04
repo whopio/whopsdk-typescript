@@ -11,6 +11,7 @@ export const ListEarningsRequestIncomeSourceItem = {
     PartnerReward: "partner_reward",
     VerifiedPartnerReferralPayback: "verified_partner_referral_payback",
     CommissionAdvance: "commission_advance",
+    Invest: "invest",
 } as const;
 export type ListEarningsRequestIncomeSourceItem =
     (typeof ListEarningsRequestIncomeSourceItem)[keyof typeof ListEarningsRequestIncomeSourceItem];

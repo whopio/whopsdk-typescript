@@ -97,6 +97,7 @@ export namespace ListEarningsResponse {
                 PartnerReward: "partner_reward",
                 VerifiedPartnerReferralPayback: "verified_partner_referral_payback",
                 CommissionAdvance: "commission_advance",
+                Invest: "invest",
             } as const;
             export type IncomeSource = (typeof IncomeSource)[keyof typeof IncomeSource];
             export const Object_ = {
@@ -174,7 +175,8 @@ export namespace ListEarningsResponse {
                           | "onboarding_reward"
                           | "partner_reward"
                           | "verified_partner_referral_payback"
-                          | "commission_advance";
+                          | "commission_advance"
+                          | "invest";
                       object: "commission";
                   };
             /** Current status of the earning. */
