@@ -55,6 +55,7 @@ export namespace PaymentFee {
         RevsharePercentageFee: "revshare_percentage_fee",
         ApplicationFee: "application_fee",
         HighRiskMerchantFee: "high_risk_merchant_fee",
+        DisputeInsuranceFee: "dispute_insurance_fee",
         EconomicIntelligencePercentageFee: "economic_intelligence_percentage_fee",
         PaymentReturnFee: "payment_return_fee",
     } as const;

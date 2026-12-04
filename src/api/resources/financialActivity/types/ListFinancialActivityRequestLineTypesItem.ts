@@ -44,6 +44,7 @@ export const ListFinancialActivityRequestLineTypesItem = {
     CurrencyConversionOutgoing: "currency_conversion_outgoing",
     DisputeAlertFee: "dispute_alert_fee",
     DisputeHoldAdjustment: "dispute_hold_adjustment",
+    DisputeInsuranceFee: "dispute_insurance_fee",
     DisputeRepresentmentFee: "dispute_representment_fee",
     EconomicIntelligencePercentageFee: "economic_intelligence_percentage_fee",
     ExternalCardLoadDeposit: "external_card_load_deposit",

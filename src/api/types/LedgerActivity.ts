@@ -89,6 +89,7 @@ export namespace LedgerActivity {
         WhopProcessingFee: "whop_processing_fee",
         EconomicIntelligencePercentageFee: "economic_intelligence_percentage_fee",
         HighRiskMerchantFee: "high_risk_merchant_fee",
+        DisputeInsuranceFee: "dispute_insurance_fee",
         FraudPreventionFee: "fraud_prevention_fee",
         BuyerFee: "buyer_fee",
         SalesTaxFee: "sales_tax_fee",

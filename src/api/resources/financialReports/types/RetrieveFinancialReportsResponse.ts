@@ -261,6 +261,7 @@ export namespace RetrieveFinancialReportsResponse {
                 DisputeHold: "dispute_hold",
                 DisputeHoldAdjustment: "dispute_hold_adjustment",
                 DisputeHoldBlocked: "dispute_hold_blocked",
+                DisputeInsuranceFee: "dispute_insurance_fee",
                 DisputeManagementFee: "dispute_management_fee",
                 DisputePayableClearing: "dispute_payable_clearing",
                 DisputePayableReversal: "dispute_payable_reversal",
