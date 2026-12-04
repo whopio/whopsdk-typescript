@@ -67,4 +67,8 @@ const series = await client.stats.timeSeries.waitFor(
 Both also take the read's request options, `maxBackoffMs` (the longest wait between reconnects)
 and `onDisconnect` (called on each drop).
 
+`watch` asks the API to send only what changed and applies it, so each answer is still the whole
+answer. An answer shares the parts that did not change with the one before it: read answers, but
+don't change them in place.
+
 [API reference](reference.md) · [API guide](https://docs.whop.com/developer/quickstart)

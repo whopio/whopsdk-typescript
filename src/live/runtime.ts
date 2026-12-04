@@ -44,8 +44,19 @@
  * - a client error throws the error the read throws for it, as the server ends a read on one; 408, 429,
  *   a server error, a network error (a response's body failing partway included) or a timeout is a drop. A server certificate that fails
  *   verification throws, since every reconnect would fail it again.
- * - an event whose data is not a JSON object throws a `WhopError` carrying the data as its `body`.
+ * - a `stream.snapshot` or `stream.closed` event whose data is not a JSON object throws a `WhopError` carrying
+ *   the data as its `body`.
  * - a success that is not an event stream is the read's one answer: it is yielded, then the iteration ends.
+ *
+ * Each connection asks for changes as JSON Patch (`Prefer: stream-patch="application/json-patch+json"`).
+ * A server that honors it sends the answer as a `stream.snapshot`, then each change as a `stream.patch`:
+ * an RFC 6902 operations array that applies to the answer the event before it built, its SSE `id` one
+ * past that event's. `watch` applies each one (src/live/patch.ts) and yields the whole patched answer, as
+ * it yields a snapshot; a snapshot may still come at any time and replaces the answer. A server that does
+ * not honor the preference sends snapshots alone. A patched answer shares what the patch did not change
+ * with the answer before it, so neither may be changed in place. A patch whose id does not follow the
+ * event before it, whose data is not JSON, or that cannot be applied is a drop (`StreamOutOfSyncError`):
+ * `watch` reconnects for a fresh snapshot.
  *
  * Reconnects back off: the first waits a random 0 to 1 second (at most `maxBackoffMs`), each after it
  * 1 second doubling up to `maxBackoffMs`, plus up to 25% jitter. The count starts over only after a
@@ -58,9 +69,13 @@ import { Headers } from "../core/fetcher/Headers.js";
 import { toRawResponse } from "../core/fetcher/RawResponse.js";
 import { fromJson } from "../core/json.js";
 import { WhopError } from "../errors/WhopError.js";
+import { applyPatch } from "./patch.js";
 
 export const SNAPSHOT_EVENT = "stream.snapshot";
 export const CLOSED_EVENT = "stream.closed";
+export const PATCH_EVENT = "stream.patch";
+/** The preference each connection sends: updates as JSON Patch where the server supports them. */
+export const PATCH_PREFERENCE = 'stream-patch="application/json-patch+json"';
 export const EVENT_STREAM = "text/event-stream";
 export const DEFAULT_MAX_BACKOFF_MS = 30_000;
 export const DEFAULT_WAIT_FOR_TIMEOUT_MS = 30_000;
@@ -161,6 +176,18 @@ export class StreamIdleError extends Error {
         super(`The stream received nothing for ${idleMs}ms`);
         this.name = "StreamIdleError";
         this.idleMs = idleMs;
+    }
+}
+
+/** What `onDisconnect` gets when a `stream.patch` event does not follow the event before it or cannot be
+ *  applied to its answer; `watch` reconnects for a fresh snapshot. */
+export class StreamOutOfSyncError extends Error {
+    readonly error: unknown;
+
+    constructor(message: string, error?: unknown) {
+        super(message);
+        this.name = "StreamOutOfSyncError";
+        this.error = error;
     }
 }
 
@@ -315,13 +342,16 @@ async function* answers<A, R extends LiveRequestOptions>(
                     return;
                 }
                 idle.heard();
+                // The answer the connection's events built so far, and the id of the event that built it.
+                let current: { answer: unknown; id: string | undefined } | undefined;
                 for await (const event of events(opened.response, opened.body, connection.signal, idle.heard)) {
                     if (event.kind === "closed") {
                         if (endsQuietly(event)) return;
                         break;
                     }
+                    current = { answer: event.kind === "patch" ? patched(current, event) : event.answer, id: event.id };
                     idle.pause();
-                    yield event.answer as A;
+                    yield current.answer as A;
                     idle.resume();
                 }
             } catch (error) {
@@ -374,6 +404,8 @@ async function connect<A, R extends LiveRequestOptions>(
     const standIn: Fetch = async (input, init) => {
         const headers = new Headers(init?.headers);
         headers.set("Accept", EVENT_STREAM);
+        const prefer = headers.get("Prefer");
+        headers.set("Prefer", prefer ? `${prefer}, ${PATCH_PREFERENCE}` : PATCH_PREFERENCE);
         let response: Response;
         try {
             response = await sendFetch(input, { ...init, headers });
@@ -433,6 +465,7 @@ function isEventStream(response: Response): boolean {
 function dropOf(error: unknown): unknown {
     if (error instanceof Dropped) return error.error;
     if (error instanceof StreamEndedError) return error;
+    if (error instanceof StreamOutOfSyncError) return error;
     if (error instanceof WhopError) {
         const status = error.statusCode;
         if (status === undefined || (status >= 200 && status < 300)) return undefined;
@@ -468,7 +501,28 @@ async function readsError<A, R extends LiveRequestOptions>(
 }
 
 type Closed = { kind: "closed"; reason: string; status: number | undefined };
-type Event = { kind: "snapshot"; answer: unknown } | Closed;
+type Patch = { kind: "patch"; operations: unknown; id: string | undefined };
+type Event = { kind: "snapshot"; answer: unknown; id: string | undefined } | Patch | Closed;
+
+// The answer `patch` makes of the one before it, which its id must follow by one.
+function patched(current: { answer: unknown; id: string | undefined } | undefined, patch: Patch): unknown {
+    if (current === undefined) throw new StreamOutOfSyncError("The stream sent a stream.patch before any answer");
+    if (!follows(patch.id, current.id)) {
+        throw new StreamOutOfSyncError(
+            `The stream sent a stream.patch with id ${patch.id ?? "(none)"} after the event with id ${current.id ?? "(none)"}`,
+        );
+    }
+    try {
+        return applyPatch(current.answer, patch.operations);
+    } catch (error) {
+        throw new StreamOutOfSyncError("The stream sent a stream.patch that does not apply to its answer", error);
+    }
+}
+
+function follows(id: string | undefined, previous: string | undefined): boolean {
+    if (id === undefined || previous === undefined || !/^[0-9]+$/.test(id) || !/^[0-9]+$/.test(previous)) return false;
+    return Number.isSafeInteger(Number(id)) && Number(id) === Number(previous) + 1;
+}
 
 function endsQuietly(closed: Closed): boolean {
     const { reason, status } = closed;
@@ -485,9 +539,11 @@ async function* events(
 ): AsyncGenerator<Event, void, undefined> {
     let name = "";
     let data: string[] = [];
+    // The SSE last event id: an event without an id field keeps the one before it.
+    let id: string | undefined;
     for await (const line of lines(body, signal, heard)) {
         if (line === "") {
-            const event = data.length === 0 ? undefined : eventOf(name || "message", data.join("\n"), response);
+            const event = data.length === 0 ? undefined : eventOf(name || "message", data.join("\n"), response, id);
             name = "";
             data = [];
             if (event !== undefined) yield event;
@@ -499,11 +555,12 @@ async function* events(
         const value = colon === -1 ? "" : line.slice(line[colon + 1] === " " ? colon + 2 : colon + 1);
         if (field === "event") name = value;
         else if (field === "data") data.push(value);
+        else if (field === "id" && !value.includes("\0")) id = value;
     }
     throw new StreamEndedError();
 }
 
-function eventOf(name: string, data: string, response: Response): Event | undefined {
+function eventOf(name: string, data: string, response: Response, id: string | undefined): Event | undefined {
     if (name === CLOSED_EVENT) {
         const { reason, status } = objectOf(name, data, response);
         return {
@@ -512,9 +569,16 @@ function eventOf(name: string, data: string, response: Response): Event | undefi
             status: typeof status === "number" ? status : undefined,
         };
     }
+    if (name === PATCH_EVENT) {
+        try {
+            return { kind: "patch", operations: fromJson(data), id };
+        } catch (error) {
+            throw new StreamOutOfSyncError("The stream sent a stream.patch whose data is not JSON", error);
+        }
+    }
     if (name !== SNAPSHOT_EVENT) return undefined;
     const { event: _event, ...answer } = objectOf(name, data, response);
-    return { kind: "snapshot", answer };
+    return { kind: "snapshot", answer, id };
 }
 
 // An event's data, a JSON object, or the error the read throws for an answer it cannot parse.

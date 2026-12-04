@@ -5,6 +5,7 @@ export {
     StreamClosedError,
     StreamEndedError,
     StreamIdleError,
+    StreamOutOfSyncError,
     type WaitForOptions,
     WaitForAbortedError,
     WaitForFailedError,

@@ -4,8 +4,8 @@ import { describe, expect, it } from "vitest";
 import { WhopClient } from "../../../src/index.js";
 
 // Each live read's `watch` and `waitFor` send exactly the request the read sends, with
-// `Accept: text/event-stream`. live_reads.json lists the live reads, with a sample for every
-// parameter the read takes; the pipeline writes it from the spec.
+// `Accept: text/event-stream` and the JSON Patch preference. live_reads.json lists the live reads,
+// with a sample for every parameter the read takes; the pipeline writes it from the spec.
 
 interface LiveRead {
     path: string;
@@ -68,8 +68,8 @@ function argumentsOf(live: LiveRead, options: object): unknown[] {
     return live.sample === null ? [options] : [live.sample, options];
 }
 
-function withoutAccept({ headers, ...rest }: Sent): Sent {
-    return { ...rest, headers: headers.filter(([name]) => name !== "accept") };
+function withoutStreamHeaders({ headers, ...rest }: Sent): Sent {
+    return { ...rest, headers: headers.filter(([name]) => name !== "accept" && name !== "prefer") };
 }
 
 describe.each(LIVE_READS.map((live) => [live.path, live] as const))("%s", (_path, live) => {
@@ -80,7 +80,7 @@ describe.each(LIVE_READS.map((live) => [live.path, live] as const))("%s", (_path
     it.each([
         ["no request options", {}],
         ["request options", REQUEST_OPTIONS],
-    ])(`${live.watch} and ${live.waitFor} send the request ${live.read} sends, asking for the event stream, with %s`, async (_name, options) => {
+    ])(`${live.watch} and ${live.waitFor} send the request ${live.read} sends, asking for the event stream and patches, with %s`, async (_name, options) => {
         const { sent, client } = recording();
         const methods = methodsOf(client, live);
 
@@ -99,7 +99,8 @@ describe.each(LIVE_READS.map((live) => [live.path, live] as const))("%s", (_path
         expect(sent).toHaveLength(3);
         for (const each of [watched, waited]) {
             expect(each.headers).toContainEqual(["accept", "text/event-stream"]);
-            expect(withoutAccept(each)).toEqual(withoutAccept(read));
+            expect(each.headers).toContainEqual(["prefer", 'stream-patch="application/json-patch+json"']);
+            expect(withoutStreamHeaders(each)).toEqual(withoutStreamHeaders(read));
         }
     });
 });

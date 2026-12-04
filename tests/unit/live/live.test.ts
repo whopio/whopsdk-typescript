@@ -12,12 +12,14 @@ import {
     StreamClosedError,
     StreamEndedError,
     StreamIdleError,
+    StreamOutOfSyncError,
     WaitForAbortedError,
     WaitForFailedError,
     WaitForTimeoutError,
     WhopClient,
 } from "../../../src/index.js";
-import { backoffMs, timing } from "../../../src/live/runtime.js";
+import { PatchError } from "../../../src/live/patch.js";
+import { backoffMs, PATCH_PREFERENCE, timing } from "../../../src/live/runtime.js";
 
 const API_VERSION = "2026-01-01";
 const BASE_URL = "https://api.example.test/api/v1";
@@ -32,6 +34,10 @@ function answer(timestamp: number): Answer {
 
 function snapshot(timestamp: number): string {
     return `id: ${timestamp}\nevent: stream.snapshot\ndata: ${JSON.stringify({ ...answer(timestamp), event: "stream.snapshot" })}\n\n`;
+}
+
+function patch(id: number, operations: unknown[]): string {
+    return `id: ${id}\nevent: stream.patch\ndata: ${JSON.stringify(operations)}\n\n`;
 }
 
 function closed(reason: string, status: number | null = null): string {
@@ -56,6 +62,16 @@ function events(frames: string[], end: "close" | "hold" | Error = "close"): Repl
             }),
             { status: 200, headers: { "content-type": "text/event-stream" } },
         );
+}
+
+/** `events`, answered as a server that honors the patch preference answers. */
+function negotiated(frames: string[], end: "close" | "hold" | Error = "close"): Reply {
+    return async (init) => {
+        const response = await events(frames, end)(init);
+        response.headers.set("preference-applied", PATCH_PREFERENCE);
+        response.headers.set("vary", "Prefer");
+        return response;
+    };
 }
 
 function status(code: number): Reply {
@@ -167,7 +183,10 @@ describe("watch", () => {
         expect([watched.method, watched.url]).toEqual([read.method, read.url]);
         expect(new URL(watched.url).searchParams.get("from")).toBe("2026-11-01");
         expect(watched.headers.get("accept")).toBe("text/event-stream");
+        expect(watched.headers.get("prefer")).toBe('stream-patch="application/json-patch+json"');
+        expect(read.headers.get("prefer")).toBeNull();
         watched.headers.delete("accept");
+        watched.headers.delete("prefer");
         read.headers.delete("accept");
         expect([...watched.headers]).toEqual([...read.headers]);
         expect(watched.headers.get("authorization")).toBe("Bearer sk_test");
@@ -520,6 +539,181 @@ describe("watch", () => {
             [],
         );
         expect(server.requests).toHaveLength(0);
+    });
+});
+
+describe("watch, with JSON Patch updates", () => {
+    const valued = (timestamp: number, value: number): Answer => ({ data: { points: [{ timestamp, value }] } });
+
+    it("asks every connection for patches and keeps any preference the read sends", async () => {
+        const server = new Server(
+            events([snapshot(1), closed("reconnect")]),
+            events([snapshot(2), closed("not_live")]),
+        );
+
+        await collect(
+            server.client().stats.timeSeries.watch(REQUEST, { headers: { Prefer: "respond-async" }, ...FAST }),
+        );
+
+        expect(server.requests.map((request) => request.headers.get("prefer"))).toEqual([
+            `respond-async, ${PATCH_PREFERENCE}`,
+            `respond-async, ${PATCH_PREFERENCE}`,
+        ]);
+    });
+
+    it("yields each patch's whole answer, as a snapshot would, and leaves the answers before it as they were", async () => {
+        const server = new Server(
+            negotiated([
+                snapshot(1),
+                patch(2, [{ op: "replace", path: "/data/points/0/value", value: 2.5 }]),
+                KEEP_ALIVE,
+                patch(3, [{ op: "add", path: "/data/points/-", value: { timestamp: 3, value: 4 } }]),
+                closed("not_live", 200),
+            ]),
+        );
+
+        expect(await collect(server.client().stats.timeSeries.watch(REQUEST))).toEqual([
+            answer(1),
+            valued(1, 2.5),
+            {
+                data: {
+                    points: [
+                        { timestamp: 1, value: 2.5 },
+                        { timestamp: 3, value: 4 },
+                    ],
+                },
+            },
+        ]);
+    });
+
+    it("shares what a patch did not change with the answer before it", async () => {
+        const server = new Server(
+            negotiated([
+                snapshot(1),
+                patch(2, [{ op: "add", path: "/data/points/-", value: { timestamp: 2, value: 1 } }]),
+                closed("not_live", 200),
+            ]),
+        );
+
+        const [before, after] = await collect(server.client().stats.timeSeries.watch(REQUEST));
+
+        expect(after).not.toBe(before);
+        expect(after.data.points).not.toBe(before.data.points);
+        expect(after.data.points[0]).toBe(before.data.points[0]);
+    });
+
+    it("applies every operation: add, remove, replace, move, copy and test", async () => {
+        const server = new Server(
+            negotiated([
+                snapshot(1),
+                patch(2, [
+                    { op: "test", path: "/data/points/0/timestamp", value: 1 },
+                    { op: "copy", from: "/data/points/0", path: "/data/points/-" },
+                    { op: "replace", path: "/data/points/1/timestamp", value: 2 },
+                    { op: "add", path: "/data/total", value: 3 },
+                    { op: "move", from: "/data/total", path: "/data/sum" },
+                    { op: "remove", path: "/data/points/0" },
+                ]),
+                closed("not_live", 200),
+            ]),
+        );
+
+        const answers = await collect(server.client().stats.timeSeries.watch(REQUEST));
+
+        expect(answers.at(-1)).toEqual({ data: { points: [{ timestamp: 2, value: 1.5 }], sum: 3 } });
+    });
+
+    it("takes a snapshot mid-stream as the whole answer, and applies the patches after it to it", async () => {
+        const server = new Server(
+            negotiated([
+                snapshot(1),
+                patch(2, [{ op: "replace", path: "/data/points/0/value", value: 2 }]),
+                snapshot(3),
+                patch(4, [{ op: "replace", path: "/data/points/0/value", value: 9 }]),
+                closed("not_live", 200),
+            ]),
+        );
+
+        expect(await collect(server.client().stats.timeSeries.watch(REQUEST))).toEqual([
+            answer(1),
+            valued(1, 2),
+            answer(3),
+            valued(3, 9),
+        ]);
+    });
+
+    it.each([
+        ["skips an id", [snapshot(1), patch(3, [{ op: "replace", path: "/data/points/0/value", value: 2 }])]],
+        ["repeats an id", [snapshot(1), patch(1, [{ op: "replace", path: "/data/points/0/value", value: 2 }])]],
+        [
+            "has no id",
+            [snapshot(1), `event: stream.patch\ndata: ${JSON.stringify([{ op: "remove", path: "/data" }])}\n\n`],
+        ],
+        ["comes before any snapshot", [patch(1, [{ op: "replace", path: "/data/points/0/value", value: 2 }])]],
+        ["is not JSON", [snapshot(1), "id: 2\nevent: stream.patch\ndata: [{\n\n"]],
+    ])("reconnects for a fresh snapshot when a patch %s", async (_name, frames) => {
+        const server = new Server(negotiated(frames, "hold"), negotiated([snapshot(5), closed("not_live", 200)]));
+        const drops: unknown[] = [];
+
+        const answers = await collect(
+            server.client().stats.timeSeries.watch(REQUEST, { onDisconnect: (error) => drops.push(error), ...FAST }),
+        );
+
+        expect(answers.at(-1)).toEqual(answer(5));
+        expect(answers).not.toContainEqual(valued(1, 2));
+        expect(drops).toHaveLength(1);
+        expect(drops[0]).toBeInstanceOf(StreamOutOfSyncError);
+        expect(server.requests).toHaveLength(2);
+        expect(server.requests[0].signal?.aborted).toBe(true);
+    });
+
+    it.each([
+        ["a path that does not exist", [{ op: "remove", path: "/data/missing" }]],
+        ["a test that fails", [{ op: "test", path: "/data/points/0/timestamp", value: 2 }]],
+        ["data that is not an array of operations", { op: "remove", path: "/data" }],
+    ])("reconnects for a fresh snapshot when a patch does not apply: %s", async (_name, operations) => {
+        const server = new Server(
+            negotiated([snapshot(1), `id: 2\nevent: stream.patch\ndata: ${JSON.stringify(operations)}\n\n`], "hold"),
+            negotiated([snapshot(5), closed("not_live", 200)]),
+        );
+        const drops: unknown[] = [];
+
+        const answers = await collect(
+            server.client().stats.timeSeries.watch(REQUEST, { onDisconnect: (error) => drops.push(error), ...FAST }),
+        );
+
+        expect(answers).toEqual([answer(1), answer(5)]);
+        expect(drops).toHaveLength(1);
+        expect(drops[0]).toBeInstanceOf(StreamOutOfSyncError);
+        expect((drops[0] as StreamOutOfSyncError).error).toBeInstanceOf(PatchError);
+    });
+
+    it("keeps working with a server that never honors the preference, whatever its snapshots' ids", async () => {
+        const server = new Server(
+            events([snapshot(100), snapshot(250), KEEP_ALIVE, snapshot(240), closed("not_live", 200)]),
+        );
+        const drops: unknown[] = [];
+
+        const answers = await collect(
+            server.client().stats.timeSeries.watch(REQUEST, { onDisconnect: (error) => drops.push(error), ...FAST }),
+        );
+
+        expect(answers).toEqual([answer(100), answer(250), answer(240)]);
+        expect(drops).toEqual([]);
+        expect(server.requests).toHaveLength(1);
+    });
+
+    it("waitFor matches a patched answer", async () => {
+        const server = new Server(
+            negotiated([snapshot(1), patch(2, [{ op: "replace", path: "/data/points/0/value", value: 7 }])], "hold"),
+        );
+
+        const found = await server.client().stats.timeSeries.waitFor(REQUEST, {
+            until: (each) => each.data.points[0].value === 7,
+        });
+
+        expect(found).toEqual(valued(1, 7));
+        expect(server.requests[0].signal?.aborted).toBe(true);
     });
 });
 
