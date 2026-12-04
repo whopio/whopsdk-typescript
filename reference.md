@@ -27180,6 +27180,71 @@ const response = page.response;
 </dl>
 </details>
 
+<details><summary><code>client.recommendedActions.<a href="/src/api/resources/recommendedActions/client/Client.ts">generate</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Dismisses all of the account's ready actions and generates new ones considering the prompt. Refused while the account has no ready action.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.recommendedActions.generate({
+    account_id: "biz_xxxxxxxxxxxxxx"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Whop.GenerateRecommendedActionsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RecommendedActionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.recommendedActions.<a href="/src/api/resources/recommendedActions/client/Client.ts">retrieve</a>({ ...params }) -> Whop.RecommendedAction</code></summary>
 <dl>
 <dd>

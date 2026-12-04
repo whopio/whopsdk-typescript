@@ -1521,6 +1521,7 @@ src/api/resources/recommendedActions/client/Client.ts
 src/api/resources/recommendedActions/client/index.ts
 src/api/resources/recommendedActions/client/requests/DismissRecommendedActionsRequest.ts
 src/api/resources/recommendedActions/client/requests/ExecuteRecommendedActionsRequest.ts
+src/api/resources/recommendedActions/client/requests/GenerateRecommendedActionsRequest.ts
 src/api/resources/recommendedActions/client/requests/ListRecommendedActionsRequest.ts
 src/api/resources/recommendedActions/client/requests/RetrieveRecommendedActionsRequest.ts
 src/api/resources/recommendedActions/client/requests/UpdateRecommendedActionsRequest.ts
