@@ -25,9 +25,16 @@ describe("StatsClient", () => {
                         "Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires.",
                     intervals: ["week"],
                     key: "gross_profit_usd",
+                    live: true,
+                    mode_params: [{ mode: "global", params: ["account_id"] }],
                     modes: ["global"],
                     properties: [
-                        { description: "Business type of the account, such as `education`.", key: "business_type" },
+                        {
+                            breakdown_modes: ["public"],
+                            description: "Member of the team of a partner organization, prefixed `mber_`.",
+                            key: "member",
+                            modes: ["public"],
+                        },
                     ],
                     unit: "count",
                 },

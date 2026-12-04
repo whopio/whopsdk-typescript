@@ -22,9 +22,13 @@ export namespace ListStatsResponse {
             intervals: string[];
             /** Key of the metric. Pass it in `metrics`. */
             key: string;
+            /** Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With `breakdown_by` or the `average` aggregation, a live update reads the values again after a change. */
+            live: boolean;
+            /** Params that each value of `mode` takes to name whose figures a read covers. */
+            mode_params: Item.ModeParams.Item[];
             /** Values of `mode` that the metric takes. */
             modes: string[];
-            /** Properties that filter the metric or break it down. */
+            /** Properties that filter the metric or break it down. A filter by one property with a breakdown by another can return a 400 error. */
             properties: Item.Properties.Item[];
             /** Unit of the values of the metric. */
             unit: Item.Unit;
@@ -67,14 +71,51 @@ export namespace ListStatsResponse {
                 }
             }
 
+            export type ModeParams = ModeParams.Item[];
+
+            export namespace ModeParams {
+                export interface Item {
+                    /** Value of `mode`. */
+                    mode: Item.Mode;
+                    /** Params that name the account or user whose figures a read in the mode covers. Empty when the mode takes no account. Pass one of them, unless the credential acts for one account. `account_ids` takes 1 to 50 accounts. */
+                    params: Item.Params.Item[];
+                }
+
+                export namespace Item {
+                    /** Value of `mode`. */
+                    export const Mode = {
+                        Global: "global",
+                        Owner: "owner",
+                        Partners: "partners",
+                        Platforms: "platforms",
+                        Public: "public",
+                    } as const;
+                    export type Mode = (typeof Mode)[keyof typeof Mode];
+                    export type Params = Params.Item[];
+
+                    export namespace Params {
+                        export const Item = {
+                            AccountId: "account_id",
+                            AccountIds: "account_ids",
+                            UserId: "user_id",
+                        } as const;
+                        export type Item = (typeof Item)[keyof typeof Item];
+                    }
+                }
+            }
+
             export type Properties = Properties.Item[];
 
             export namespace Properties {
                 export interface Item {
+                    /** Values of `mode` in which `breakdown_by` takes the property. The property breaks the metric down only in these modes. Empty when the metric cannot be broken down. */
+                    breakdown_modes: string[];
                     /** What the property is. */
                     description: string | null;
                     /** Key of the property. Pass it as `breakdown_by`, or as a filter with a comma-separated list of values. */
                     key: string;
+                    /** Values of `mode` in which the property filters the metric. A read in another mode that filters by it returns a 400 error. */
+                    modes: string[];
                 }
             }
 
