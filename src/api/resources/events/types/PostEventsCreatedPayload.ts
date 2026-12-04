@@ -57,7 +57,7 @@ export namespace PostEventsCreatedPayload {
                 related?: Item.Related | undefined;
                 /** The page title. */
                 title?: (string | null) | undefined;
-                /** The page the event happened on. */
+                /** The page the event happened on. On `checkout_started`, a link that reopens the cart on any device. */
                 url?: (string | null) | undefined;
                 /** Who the event was about, as far as the page knew. Keys the event did not carry are left out. */
                 user: Item.User;
