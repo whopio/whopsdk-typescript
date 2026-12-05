@@ -3,23 +3,8 @@
 import type * as Whop from "../index.js";
 
 /**
- * The change a recommended action makes when it runs, to show before running it. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know.
+ * The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. New shapes can be added, so skip a preview you do not recognize.
  */
 export type RecommendedActionPreview =
-    | Whop.RecommendedActionPreview.CheckoutChange
-    | Whop.RecommendedActionPreview.WebsiteAbTest
-    | Whop.RecommendedActionPreview.WebsiteChange;
-
-export namespace RecommendedActionPreview {
-    export interface CheckoutChange extends Whop.RecommendedActionCheckoutChangePreview {
-        type: "checkout_change";
-    }
-
-    export interface WebsiteAbTest extends Whop.RecommendedActionWebsiteAbTestPreview {
-        type: "website_ab_test";
-    }
-
-    export interface WebsiteChange extends Whop.RecommendedActionWebsiteChangePreview {
-        type: "website_change";
-    }
-}
+    | Whop.RecommendedActionWebsitePreview
+    | Whop.RecommendedActionCheckoutChangePreview;

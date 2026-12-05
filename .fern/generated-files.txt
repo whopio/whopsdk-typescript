@@ -2548,8 +2548,7 @@ src/api/types/RecommendedActionCheckoutChangePreview.ts
 src/api/types/RecommendedActionCheckoutPreviewSide.ts
 src/api/types/RecommendedActionPreview.ts
 src/api/types/RecommendedActionStat.ts
-src/api/types/RecommendedActionWebsiteAbTestPreview.ts
-src/api/types/RecommendedActionWebsiteChangePreview.ts
+src/api/types/RecommendedActionWebsitePreview.ts
 src/api/types/RecommendedActionWorkflow.ts
 src/api/types/RecommendedActionWorkflowStep.ts
 src/api/types/Refund.ts

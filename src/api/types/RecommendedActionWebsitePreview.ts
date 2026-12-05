@@ -2,7 +2,7 @@
 
 import type * as Whop from "../index.js";
 
-export interface RecommendedActionWebsiteChangePreview {
+export interface RecommendedActionWebsitePreview {
     /** App ID of the website, prefixed `app_`. */
     app_id: string;
     /** App build ID of the live build the draft was made from, prefixed `apbu_`. `null` when the website has no live build. */
@@ -11,4 +11,6 @@ export interface RecommendedActionWebsiteChangePreview {
     /** App build ID of the drafted build, prefixed `apbu_`. */
     draft_build_id: string;
     page_paths: string[];
+    /** Percentage of visitors who see the drafted build during the test, such as `50`. `null` when running the action publishes the drafted build to every visitor. */
+    traffic_percent: number | null;
 }
