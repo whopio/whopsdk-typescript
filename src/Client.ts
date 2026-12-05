@@ -55,6 +55,7 @@ import { FinancingApplicationsClient } from "./api/resources/financingApplicatio
 import { ForumPostsClient } from "./api/resources/forumPosts/client/Client.js";
 import { ForumsClient } from "./api/resources/forums/client/Client.js";
 import { IdentityProfilesClient } from "./api/resources/identityProfiles/client/Client.js";
+import { ImportsClient } from "./api/resources/imports/client/Client.js";
 import { InvoicesClient } from "./api/resources/invoices/client/Client.js";
 import { LedgerAccountsClient } from "./api/resources/ledgerAccounts/client/Client.js";
 import { LivestreamsClient } from "./api/resources/livestreams/client/Client.js";
@@ -169,6 +170,7 @@ export class BaseWhopClient {
     protected _forumPosts: ForumPostsClient | undefined;
     protected _forums: ForumsClient | undefined;
     protected _identityProfiles: IdentityProfilesClient | undefined;
+    protected _imports: ImportsClient | undefined;
     protected _invoices: InvoicesClient | undefined;
     protected _ledgerAccounts: LedgerAccountsClient | undefined;
     protected _livestreams: LivestreamsClient | undefined;
@@ -438,6 +440,10 @@ export class BaseWhopClient {
 
     public get identityProfiles(): IdentityProfilesClient {
         return (this._identityProfiles ??= new IdentityProfilesClient(this._options));
+    }
+
+    public get imports(): ImportsClient {
+        return (this._imports ??= new ImportsClient(this._options));
     }
 
     public get invoices(): InvoicesClient {
