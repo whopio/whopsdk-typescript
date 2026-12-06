@@ -32,6 +32,8 @@ export interface Automation {
     total_enrollments_count: number;
     /** The webhook event that enrolls the member it's about, such as `payment.succeeded`. `null` for an automation that only `POST /automations/{id}/trigger` enrolls into. Fixed once the automation has been published. */
     trigger_event: Automation.TriggerEvent | null;
+    /** Webhook body fields the triggering event must match to enroll its member. `null` for every event. */
+    trigger_filter: Record<string, unknown> | null;
     /** When the automation was last updated, as an ISO 8601 timestamp. */
     updated_at: string;
 }

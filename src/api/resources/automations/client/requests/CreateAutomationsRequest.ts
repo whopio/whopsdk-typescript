@@ -13,6 +13,8 @@ export interface CreateAutomationsRequest {
     name: string;
     /** The webhook event that enrolls the member it's about, such as `payment.succeeded`. `null` for an automation that only `POST /automations/{id}/trigger` enrolls into. Fixed once the automation has been published. */
     trigger_event?: CreateAutomationsRequest.TriggerEvent | null;
+    /** Webhook body fields the triggering event must match to enroll its member. `null` for every event. Each key is a dotted path into the trigger event's webhook `data`, such as `product.id`, and takes a value or a list of values. An event must match one value of every path. For `events.created`, paths go into one entry of the webhook's `events`. */
+    trigger_filter?: Record<string, CreateAutomationsRequest.TriggerFilter.Value | null> | null;
 }
 
 export namespace CreateAutomationsRequest {
@@ -35,4 +37,8 @@ export namespace CreateAutomationsRequest {
         EventsCreated: "events.created",
     } as const;
     export type TriggerEvent = (typeof TriggerEvent)[keyof typeof TriggerEvent];
+
+    export namespace TriggerFilter {
+        export type Value = string | number | boolean | ((string | number | boolean) | null)[];
+    }
 }

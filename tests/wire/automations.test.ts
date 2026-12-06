@@ -33,6 +33,7 @@ describe("AutomationsClient", () => {
                     status: "active",
                     total_enrollments_count: 0,
                     trigger_event: "payment.succeeded",
+                    trigger_filter: { key: "value" },
                     updated_at: "2026-01-01T12:00:00.000Z",
                 },
             ],
@@ -144,6 +145,7 @@ describe("AutomationsClient", () => {
             status: "active",
             total_enrollments_count: 0,
             trigger_event: "payment.succeeded",
+            trigger_filter: { key: "value" },
             updated_at: "2026-01-01T12:00:00.000Z",
         };
 
@@ -272,6 +274,7 @@ describe("AutomationsClient", () => {
             status: "active",
             total_enrollments_count: 0,
             trigger_event: "payment.succeeded",
+            trigger_filter: { key: "value" },
             updated_at: "2026-01-01T12:00:00.000Z",
         };
 
@@ -330,6 +333,7 @@ describe("AutomationsClient", () => {
             status: "active",
             total_enrollments_count: 0,
             trigger_event: "payment.succeeded",
+            trigger_filter: { key: "value" },
             updated_at: "2026-01-01T12:00:00.000Z",
         };
 
@@ -388,6 +392,7 @@ describe("AutomationsClient", () => {
             status: "active",
             total_enrollments_count: 0,
             trigger_event: "payment.succeeded",
+            trigger_filter: { key: "value" },
             updated_at: "2026-01-01T12:00:00.000Z",
         };
 
@@ -488,6 +493,7 @@ describe("AutomationsClient", () => {
             status: "active",
             total_enrollments_count: 0,
             trigger_event: "payment.succeeded",
+            trigger_filter: { key: "value" },
             updated_at: "2026-01-01T12:00:00.000Z",
         };
 
@@ -612,6 +618,7 @@ describe("AutomationsClient", () => {
             status: "active",
             total_enrollments_count: 0,
             trigger_event: "payment.succeeded",
+            trigger_filter: { key: "value" },
             updated_at: "2026-01-01T12:00:00.000Z",
         };
 
