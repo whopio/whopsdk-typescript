@@ -229,6 +229,8 @@ export namespace ListMethodsResponse {
      * The live per-speed payout caps for the account in the requested currency — the numbers a payout request is validated against at submit time, so clients can cap an amount input at a value the request will accept. Only present when include_limits is true.
      */
     export interface Limits {
+        /** Caps for an instant deposit from this balance to the account's own Whop card. A card deposit has its own daily allowance and restrictions, separate from a payout that leaves Whop. Null when the account has no approved card. */
+        card_deposit: Limits.CardDeposit | null;
         /** The currency the caps are denominated in. */
         currency: string;
         /** Caps for instant-speed payouts, which additionally draw on pending funds. */
@@ -239,6 +241,33 @@ export namespace ListMethodsResponse {
     }
 
     export namespace Limits {
+        /**
+         * Caps for an instant deposit from this balance to the account's own Whop card. A card deposit has its own daily allowance and restrictions, separate from a payout that leaves Whop. Null when the account has no approved card.
+         */
+        export interface CardDeposit {
+            /** How much of the account's daily card deposit allowance is left, in the requested currency. Null when the account is exempt from the daily cap. */
+            daily_amount_remaining: number | null;
+            /** Why instant card deposits are unavailable for this account, or null when they are available. */
+            error_code: CardDeposit.ErrorCode | null;
+            /** Human-readable form of error_code, or null when instant card deposits are available. */
+            error_message: string | null;
+            /** The maximum amount an instant card deposit can move right now, in whole currency units. Already bounded by the remaining daily card deposit allowance, and by settled funds alone for an account that cannot yet use pending funds. */
+            max_amount: number;
+            /** When the daily card deposit allowance resets, or null when the account is exempt from the daily cap. */
+            resets_at: string | null;
+        }
+
+        export namespace CardDeposit {
+            /** Why instant card deposits are unavailable for this account, or null when they are available. */
+            export const ErrorCode = {
+                AmountTooHigh: "amount_too_high",
+                AccountDailyLimitReached: "account_daily_limit_reached",
+                RestrictedAccount: "restricted_account",
+                FeatureDisabled: "feature_disabled",
+            } as const;
+            export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];
+        }
+
         /**
          * Caps for instant-speed payouts, which additionally draw on pending funds.
          */

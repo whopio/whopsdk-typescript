@@ -67,6 +67,13 @@ describe("MethodsClient", () => {
                 },
             ],
             limits: {
+                card_deposit: {
+                    daily_amount_remaining: 49999,
+                    error_code: "amount_too_high",
+                    error_message: "error_message",
+                    max_amount: 21295.13,
+                    resets_at: "2026-01-01T12:00:00Z",
+                },
                 currency: "usd",
                 instant: {
                     daily_amount_remaining: 9999,
