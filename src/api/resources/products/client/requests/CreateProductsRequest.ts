@@ -53,7 +53,7 @@ export interface CreateProductsRequest {
     redirect_purchase_url?: string | null;
     /** The URL slug for the product's public link. */
     route?: string | null;
-    /** Whether to send an automated welcome message via support chat when a user joins this product. Defaults to true. */
+    /** Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product. */
     send_welcome_message?: boolean | null;
     /** The display name of the product. Maximum 80 characters. */
     title: string;
