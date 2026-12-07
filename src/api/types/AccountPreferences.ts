@@ -38,6 +38,8 @@ export interface AccountPreferences {
     dispute_alert_auto_refund_threshold_usd: number;
     /** Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins. */
     dispute_fighter_enabled: boolean;
+    /** Where the account's dispute insurance stands. `inactive`: the account is not enrolled. `training`: the account is enrolled and the insurer is learning its payments, so no dispute is covered yet. `active`: fraud disputes on payments the insurer approved are covered. Set it to `training` to enroll the account and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. It cannot be set back, and only Whop moves it to `active`. `null` when dispute insurance is not available to the account. */
+    dispute_insurance_status: AccountPreferences.DisputeInsuranceStatus | null;
     /** Whether Economic Intelligence is on for the account. It turns off automatically at `economic_intelligence_ends_at`. While it is off, the account can't activate an experiment or run a recommendation. */
     economic_intelligence: boolean;
     /** Whether Economic Intelligence renews itself every period, with no end date. Set it to `true` to turn Economic Intelligence on. Set it to `false` to stop renewing: Economic Intelligence stays on, and its fee is charged, until the end of the current period, shown in `economic_intelligence_ends_at`. Set it back to `true` before then to keep renewing. */
@@ -83,6 +85,13 @@ export namespace AccountPreferences {
         Company: "company",
     } as const;
     export type AppleIapFeePayer = (typeof AppleIapFeePayer)[keyof typeof AppleIapFeePayer];
+    /** Where the account's dispute insurance stands. `inactive`: the account is not enrolled. `training`: the account is enrolled and the insurer is learning its payments, so no dispute is covered yet. `active`: fraud disputes on payments the insurer approved are covered. Set it to `training` to enroll the account and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. It cannot be set back, and only Whop moves it to `active`. `null` when dispute insurance is not available to the account. */
+    export const DisputeInsuranceStatus = {
+        Inactive: "inactive",
+        Training: "training",
+        Active: "active",
+    } as const;
+    export type DisputeInsuranceStatus = (typeof DisputeInsuranceStatus)[keyof typeof DisputeInsuranceStatus];
     /** The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `account` means the account is the merchant of record. */
     export const MerchantOfRecord = {
         Whop: "whop",
