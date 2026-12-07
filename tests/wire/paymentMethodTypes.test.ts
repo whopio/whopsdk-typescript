@@ -136,10 +136,10 @@ describe("PaymentMethodTypesClient", () => {
         const rawResponseBody = {
             object: "payment_method_type_session",
             session: {
-                location_id: "tml_abc",
+                location_id: "reader_location",
                 on_behalf_of_account: "on_behalf_of_account",
                 platform: "ios",
-                secret: "pst_test_abc",
+                secret: "reader_session_secret",
             },
             type: "card_present",
         };
