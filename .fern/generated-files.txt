@@ -2223,6 +2223,7 @@ src/api/types/CoursesAssessmentQuestionTypes.ts
 src/api/types/CreateAimerceExternalAccount.ts
 src/api/types/CreateFacebookExternalAccount.ts
 src/api/types/CreateKlaviyoExternalAccount.ts
+src/api/types/CreateShopifyExternalAccount.ts
 src/api/types/CreateTiktokExternalAccount.ts
 src/api/types/Currencies.ts
 src/api/types/CustomCtas.ts

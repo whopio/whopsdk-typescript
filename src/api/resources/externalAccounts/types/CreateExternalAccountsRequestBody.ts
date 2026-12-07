@@ -6,6 +6,7 @@ export type CreateExternalAccountsRequestBody =
     | Whop.CreateExternalAccountsRequestBody.Aimerce
     | Whop.CreateExternalAccountsRequestBody.Facebook
     | Whop.CreateExternalAccountsRequestBody.Klaviyo
+    | Whop.CreateExternalAccountsRequestBody.Shopify
     | Whop.CreateExternalAccountsRequestBody.Tiktok;
 
 export namespace CreateExternalAccountsRequestBody {
@@ -19,6 +20,10 @@ export namespace CreateExternalAccountsRequestBody {
 
     export interface Klaviyo extends Whop.CreateKlaviyoExternalAccount {
         platform: "klaviyo";
+    }
+
+    export interface Shopify extends Whop.CreateShopifyExternalAccount {
+        platform: "shopify";
     }
 
     export interface Tiktok extends Whop.CreateTiktokExternalAccount {

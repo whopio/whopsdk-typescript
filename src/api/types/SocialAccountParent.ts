@@ -33,6 +33,7 @@ export namespace SocialAccountParent {
         Quickbooks: "quickbooks",
         Aimerce: "aimerce",
         Stripe: "stripe",
+        Shopify: "shopify",
     } as const;
     export type Platform = (typeof Platform)[keyof typeof Platform];
 }

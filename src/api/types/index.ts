@@ -209,6 +209,7 @@ export * from "./CourseVisibilities.js";
 export * from "./CreateAimerceExternalAccount.js";
 export * from "./CreateFacebookExternalAccount.js";
 export * from "./CreateKlaviyoExternalAccount.js";
+export * from "./CreateShopifyExternalAccount.js";
 export * from "./CreateTiktokExternalAccount.js";
 export * from "./Currencies.js";
 export * from "./CustomCtas.js";
