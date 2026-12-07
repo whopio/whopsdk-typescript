@@ -2606,6 +2606,7 @@ src/api/types/SetupStatus.ts
 src/api/types/Shipment.ts
 src/api/types/ShipmentCheckpoint.ts
 src/api/types/ShipmentLegacy.ts
+src/api/types/ShipmentLineItem.ts
 src/api/types/ShipmentListItem.ts
 src/api/types/ShipmentLookup.ts
 src/api/types/ShipmentProduct.ts

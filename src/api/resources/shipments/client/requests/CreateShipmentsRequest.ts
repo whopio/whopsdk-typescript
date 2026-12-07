@@ -3,15 +3,30 @@
 /**
  * @example
  *     {
- *         payment_id: "pay_xxxxxxxxxxxxxx",
+ *         line_items: [{
+ *                 line_item_id: "li_xxxxxxxxxxxxxx"
+ *             }],
  *         tracking_number: "1Z999AA10123456784"
  *     }
  */
 export interface CreateShipmentsRequest {
     /** The unique identifier of the account, prefixed `biz_`. */
     account_id?: string;
-    /** The payment to attach the shipment to, prefixed `pay_`. */
-    payment_id: string;
+    /** The payment lines this box carries. The payments come from these lines. */
+    line_items: CreateShipmentsRequest.LineItems.Item[];
     /** The carrier-assigned tracking number. */
     tracking_number: string;
+}
+
+export namespace CreateShipmentsRequest {
+    export type LineItems = LineItems.Item[];
+
+    export namespace LineItems {
+        export interface Item {
+            /** The payment line item to ship, prefixed `li_`. */
+            line_item_id: string;
+            /** How many units of the line to ship. Defaults to the line's units that are not yet in a shipment or refunded. */
+            quantity?: (number | null) | undefined;
+        }
+    }
 }

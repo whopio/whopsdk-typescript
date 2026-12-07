@@ -591,6 +591,7 @@ export * from "./SetupStatus.js";
 export * from "./Shipment.js";
 export * from "./ShipmentCheckpoint.js";
 export * from "./ShipmentLegacy.js";
+export * from "./ShipmentLineItem.js";
 export * from "./ShipmentListItem.js";
 export * from "./ShipmentLookup.js";
 export * from "./ShipmentProduct.js";
