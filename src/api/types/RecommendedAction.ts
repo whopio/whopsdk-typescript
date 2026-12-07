@@ -54,6 +54,7 @@ export namespace RecommendedAction {
         ImproveLandingPage: "improve_landing_page",
         FixBrokenWebsite: "fix_broken_website",
         CloneAndAbTestSite: "clone_and_ab_test_site",
+        CreateWebsite: "create_website",
         OptimizeCheckout: "optimize_checkout",
     } as const;
     export type Type = (typeof Type)[keyof typeof Type];
