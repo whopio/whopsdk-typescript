@@ -77,14 +77,18 @@ export namespace PostEventsCreatedPayload {
                     ad_campaign_id?: (string | null) | undefined;
                     ad_id?: (string | null) | undefined;
                     ad_set_id?: (string | null) | undefined;
+                    alart?: (string | null) | undefined;
+                    aleid?: (string | null) | undefined;
                     fbclid?: (string | null) | undefined;
                     gbraid?: (string | null) | undefined;
                     gclid?: (string | null) | undefined;
                     ig_sid?: (string | null) | undefined;
                     li_fat_id?: (string | null) | undefined;
                     msclkid?: (string | null) | undefined;
+                    newsbreak_cid?: (string | null) | undefined;
                     rdt_cid?: (string | null) | undefined;
                     sccid?: (string | null) | undefined;
+                    tblci?: (string | null) | undefined;
                     ttclid?: (string | null) | undefined;
                     twclid?: (string | null) | undefined;
                     utm_campaign?: (string | null) | undefined;

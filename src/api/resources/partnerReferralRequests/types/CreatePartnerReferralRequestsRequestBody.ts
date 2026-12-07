@@ -27,12 +27,13 @@ export type CreatePartnerReferralRequestsRequestBody =
           target_email: string;
       }
     /**
-     * Create your own referral link with an optional custom code and redemption limit. Without configuration, returns your oldest saved link for the selected team membership, or your personal context when `authorized_user_id` is omitted, creating a random code when none exists. */
+     * Create your own referral link with an optional name, custom code and redemption limit. Send none of them to get your oldest saved link instead. That is the link for the selected team membership, or your personal link when `authorized_user_id` is omitted. When no saved link exists, a link with a random code is created. */
     | {
           authorized_user_id?: string | undefined;
           code?: string | undefined;
           max_redemptions?: (number | null) | undefined;
           member_id?: string | undefined;
+          name?: (string | null) | undefined;
           partner_id?: string | undefined;
           request_type: "link";
       };

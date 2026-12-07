@@ -189,6 +189,7 @@ export const PermissionAction = {
     PartnerReferralRequestCreate: "partner:referral_request:create",
     PartnerReferralRequestDecline: "partner:referral_request:decline",
     PartnerReferralRequestRead: "partner:referral_request:read",
+    PartnerReferralRequestUpdate: "partner:referral_request:update",
     PaymentBasicExport: "payment:basic:export",
     PaymentBasicRead: "payment:basic:read",
     PaymentCharge: "payment:charge",

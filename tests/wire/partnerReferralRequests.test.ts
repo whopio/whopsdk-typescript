@@ -27,7 +27,7 @@ describe("PartnerReferralRequestsClient", () => {
                         title: "Shine Time Auto Detailing",
                     },
                     authorized_user_id: "authorized_user_id",
-                    code: "code",
+                    code: "named-link",
                     created_at: "2026-01-01T12:00:00.000Z",
                     expires_at: "expires_at",
                     id: "prfr_xxxxxxxxxxxxxx",
@@ -55,6 +55,7 @@ describe("PartnerReferralRequestsClient", () => {
                     },
                     max_redemptions: 1,
                     member_id: "member_id",
+                    name: "Prerit's Link 1",
                     partner: {
                         badges: [{ type: "whop_team" }],
                         id: "user_xxxxxxxxxxxxxx",
@@ -211,7 +212,7 @@ describe("PartnerReferralRequestsClient", () => {
                 title: "Shine Time Auto Detailing",
             },
             authorized_user_id: "authorized_user_id",
-            code: "code",
+            code: "named-link",
             created_at: "2026-01-01T12:00:00.000Z",
             expires_at: "expires_at",
             id: "prfr_xxxxxxxxxxxxxx",
@@ -239,6 +240,7 @@ describe("PartnerReferralRequestsClient", () => {
             },
             max_redemptions: 1,
             member_id: "member_id",
+            name: "Prerit's Link 1",
             partner: {
                 badges: [{ type: "whop_team" }],
                 id: "user_xxxxxxxxxxxxxx",
@@ -445,7 +447,7 @@ describe("PartnerReferralRequestsClient", () => {
                 title: "Shine Time Auto Detailing",
             },
             authorized_user_id: "authorized_user_id",
-            code: "code",
+            code: "named-link",
             created_at: "2026-01-01T12:00:00.000Z",
             expires_at: "expires_at",
             id: "prfr_xxxxxxxxxxxxxx",
@@ -473,6 +475,7 @@ describe("PartnerReferralRequestsClient", () => {
             },
             max_redemptions: 1,
             member_id: "member_id",
+            name: "Prerit's Link 1",
             partner: {
                 badges: [{ type: "whop_team" }],
                 id: "user_xxxxxxxxxxxxxx",
@@ -599,7 +602,7 @@ describe("PartnerReferralRequestsClient", () => {
         }).rejects.toThrow(Whop.NotFoundError);
     });
 
-    test("accept (1)", async () => {
+    test("update (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
             maxRetries: 0,
@@ -608,7 +611,7 @@ describe("PartnerReferralRequestsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-
+        const rawRequestBody = {};
         const rawResponseBody = {
             account: {
                 banner_image_url: "banner_image_url",
@@ -619,7 +622,7 @@ describe("PartnerReferralRequestsClient", () => {
                 title: "Shine Time Auto Detailing",
             },
             authorized_user_id: "authorized_user_id",
-            code: "code",
+            code: "named-link",
             created_at: "2026-01-01T12:00:00.000Z",
             expires_at: "expires_at",
             id: "prfr_xxxxxxxxxxxxxx",
@@ -647,6 +650,214 @@ describe("PartnerReferralRequestsClient", () => {
             },
             max_redemptions: 1,
             member_id: "member_id",
+            name: "Prerit's Link 1",
+            partner: {
+                badges: [{ type: "whop_team" }],
+                id: "user_xxxxxxxxxxxxxx",
+                name: "Dana Whitfield",
+                profile_picture: { url: "https://ui-avatars.com/api/" },
+                username: "danawhitfield",
+            },
+            referring_account: { id: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
+            request_type: "manual",
+            rewards: [
+                {
+                    bot_qualification_type: "sales",
+                    id: "id",
+                    qualification_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    recipient: "business",
+                    recipient_id: "recipient_id",
+                    reward_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                },
+            ],
+            status: "pending",
+            status_reason: "expired",
+            updated_at: "2026-01-01T12:00:00.000Z",
+            user: {
+                badges: [{ type: "whop_team" }],
+                id: "user_xxxxxxxxxxxxxx",
+                name: "Dana Whitfield",
+                profile_picture: { url: "https://ui-avatars.com/api/" },
+                username: "danawhitfield",
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .patch("/partner_referral_requests/id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.partnerReferralRequests.update({
+            id: "id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("update (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/partner_referral_requests/id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.partnerReferralRequests.update({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.BadRequestError);
+    });
+
+    test("update (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/partner_referral_requests/id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.partnerReferralRequests.update({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.UnauthorizedError);
+    });
+
+    test("update (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/partner_referral_requests/id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.partnerReferralRequests.update({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.ForbiddenError);
+    });
+
+    test("update (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/partner_referral_requests/id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.partnerReferralRequests.update({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.NotFoundError);
+    });
+
+    test("accept (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            account: {
+                banner_image_url: "banner_image_url",
+                id: "biz_xxxxxxxxxxxxxx",
+                logo_url:
+                    "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                route: "shine-time-auto-detailing",
+                title: "Shine Time Auto Detailing",
+            },
+            authorized_user_id: "authorized_user_id",
+            code: "named-link",
+            created_at: "2026-01-01T12:00:00.000Z",
+            expires_at: "expires_at",
+            id: "prfr_xxxxxxxxxxxxxx",
+            lead: {
+                business_type: "business_type",
+                country: "country",
+                industry_type: {
+                    business_type: { id: "education", name: "Education" },
+                    id: "equity_research",
+                    name: "Equity research",
+                },
+                migrating_from: "migrating_from",
+                owner: {
+                    badges: [{ type: "whop_team" }],
+                    id: "user_xxxxxxxxxxxxxx",
+                    name: "Dana Whitfield",
+                    profile_picture: { url: "https://ui-avatars.com/api/" },
+                    username: "danawhitfield",
+                },
+                owner_email: "owner_email",
+                owner_phone: "owner_phone",
+                revenue_band: "revenue_band",
+                signed_up_at: "signed_up_at",
+                website: "website",
+            },
+            max_redemptions: 1,
+            member_id: "member_id",
+            name: "Prerit's Link 1",
             partner: {
                 badges: [{ type: "whop_team" }],
                 id: "user_xxxxxxxxxxxxxx",
@@ -820,7 +1031,7 @@ describe("PartnerReferralRequestsClient", () => {
                 title: "Shine Time Auto Detailing",
             },
             authorized_user_id: "authorized_user_id",
-            code: "code",
+            code: "named-link",
             created_at: "2026-01-01T12:00:00.000Z",
             expires_at: "expires_at",
             id: "prfr_xxxxxxxxxxxxxx",
@@ -848,6 +1059,7 @@ describe("PartnerReferralRequestsClient", () => {
             },
             max_redemptions: 1,
             member_id: "member_id",
+            name: "Prerit's Link 1",
             partner: {
                 badges: [{ type: "whop_team" }],
                 id: "user_xxxxxxxxxxxxxx",
@@ -1021,7 +1233,7 @@ describe("PartnerReferralRequestsClient", () => {
                 title: "Shine Time Auto Detailing",
             },
             authorized_user_id: "authorized_user_id",
-            code: "code",
+            code: "named-link",
             created_at: "2026-01-01T12:00:00.000Z",
             expires_at: "expires_at",
             id: "prfr_xxxxxxxxxxxxxx",
@@ -1049,6 +1261,7 @@ describe("PartnerReferralRequestsClient", () => {
             },
             max_redemptions: 1,
             member_id: "member_id",
+            name: "Prerit's Link 1",
             partner: {
                 badges: [{ type: "whop_team" }],
                 id: "user_xxxxxxxxxxxxxx",

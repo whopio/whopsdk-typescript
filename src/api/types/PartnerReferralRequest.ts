@@ -21,6 +21,8 @@ export interface PartnerReferralRequest {
     max_redemptions: number | null;
     /** The partner's member record this referral was created for, prefixed `mber_`, when their role on that business is held on their member record. `null` otherwise. */
     member_id: string | null;
+    /** Name of the referral link, up to 255 characters. `null` when the link has no name or the request is not a link. */
+    name: string | null;
     /** Public profile of the partner associated with this referral request. */
     partner: Whop.UserSummary;
     /** The partner's team account that this referral counts toward. `null` for a personal referral. A lead offer counts toward the partner-mode team where the partner earned the most in the last 30 days, or the newest on a tie. It is set when the offer is made. */

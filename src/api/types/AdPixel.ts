@@ -11,7 +11,7 @@ export interface AdPixel {
     created_at: string;
     /** Why the ad platform rejected the last delivery. Null unless `status` is `errored`. */
     error_message: string | null;
-    /** The pixel's ID on the ad platform: a Meta pixel or dataset ID, TikTok pixel code, Google Ads customer ID, or Thrad tag ID. */
+    /** The pixel's ID on Meta, TikTok, Google, Thrad, AppLovin, Taboola, or NewsBreak. */
     external_id: string;
     /** Ad pixel ID, prefixed `adpx_`. */
     id: string;
@@ -32,6 +32,9 @@ export namespace AdPixel {
         Tiktok: "tiktok",
         Google: "google",
         Thrad: "thrad",
+        Applovin: "applovin",
+        Taboola: "taboola",
+        Newsbreak: "newsbreak",
     } as const;
     export type Platform = (typeof Platform)[keyof typeof Platform];
     /** `active` receives conversions. `errored` stopped because the ad platform rejected the access token; update the token to resume. `disabled` was turned off by Whop. */

@@ -1171,6 +1171,7 @@ src/api/resources/partnerReferralRequests/client/requests/CancelPartnerReferralR
 src/api/resources/partnerReferralRequests/client/requests/DeclinePartnerReferralRequestsRequest.ts
 src/api/resources/partnerReferralRequests/client/requests/ListPartnerReferralRequestsRequest.ts
 src/api/resources/partnerReferralRequests/client/requests/RetrievePartnerReferralRequestsRequest.ts
+src/api/resources/partnerReferralRequests/client/requests/UpdatePartnerReferralRequestsRequest.ts
 src/api/resources/partnerReferralRequests/client/requests/index.ts
 src/api/resources/partnerReferralRequests/exports.ts
 src/api/resources/partnerReferralRequests/index.ts

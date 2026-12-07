@@ -21975,6 +21975,71 @@ await client.partnerReferralRequests.retrieve({
 </dl>
 </details>
 
+<details><summary><code>client.partnerReferralRequests.<a href="/src/api/resources/partnerReferralRequests/client/Client.ts">update</a>({ ...params }) -> Whop.PartnerReferralRequest</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates the name of one of your referral links. Only the partner who owns the link can update it. The partner must be enrolled and not suspended. Other request types return a `400`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.partnerReferralRequests.update({
+    id: "id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Whop.UpdatePartnerReferralRequestsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PartnerReferralRequestsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.partnerReferralRequests.<a href="/src/api/resources/partnerReferralRequests/client/Client.ts">accept</a>({ ...params }) -> Whop.PartnerReferralRequest</code></summary>
 <dl>
 <dd>
