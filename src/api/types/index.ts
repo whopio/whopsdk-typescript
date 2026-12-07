@@ -532,6 +532,7 @@ export * from "./RecommendedAction.js";
 export * from "./RecommendedActionChangedResource.js";
 export * from "./RecommendedActionCheckoutChangePreview.js";
 export * from "./RecommendedActionCheckoutPreviewSide.js";
+export * from "./RecommendedActionEmailPreview.js";
 export * from "./RecommendedActionPreview.js";
 export * from "./RecommendedActionStat.js";
 export * from "./RecommendedActionWebsitePreview.js";

@@ -50,6 +50,7 @@ export namespace RecommendedAction {
     export const Type = {
         AddCancelOffer: "add_cancel_offer",
         CreateMessageAutomation: "create_message_automation",
+        CreateEmailAutomation: "create_email_automation",
         ImproveLandingPage: "improve_landing_page",
         FixBrokenWebsite: "fix_broken_website",
         CloneAndAbTestSite: "clone_and_ab_test_site",

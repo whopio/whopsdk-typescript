@@ -2546,6 +2546,7 @@ src/api/types/RecommendedAction.ts
 src/api/types/RecommendedActionChangedResource.ts
 src/api/types/RecommendedActionCheckoutChangePreview.ts
 src/api/types/RecommendedActionCheckoutPreviewSide.ts
+src/api/types/RecommendedActionEmailPreview.ts
 src/api/types/RecommendedActionPreview.ts
 src/api/types/RecommendedActionStat.ts
 src/api/types/RecommendedActionWebsitePreview.ts
