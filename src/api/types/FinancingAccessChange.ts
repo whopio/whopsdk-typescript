@@ -29,6 +29,7 @@ export namespace FinancingAccessChange {
             Claritypay: "claritypay",
             FlexPay: "flex_pay",
             Klarna: "klarna",
+            KlarnaPayLater: "klarna_pay_later",
             Kriya: "kriya",
             Kueski: "kueski",
             Mondu: "mondu",

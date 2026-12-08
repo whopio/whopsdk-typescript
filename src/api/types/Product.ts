@@ -50,12 +50,16 @@ export interface Product {
     metadata: Record<string, unknown> | null;
     /** User who owns the account selling this product. */
     owner_user: Record<string, unknown> | null;
-    /** Tax classification code for this product, or `null` if no tax code is set. */
+    /** Tax classification code for this product, or `null` if no tax code is set. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. See [Tax Categories](/api-reference/products/tax-categories). */
     product_tax_code: Record<string, unknown> | null;
     /** Published customer reviews for this product. */
     published_reviews_count: number;
     /** URL slug for the product's public link. */
     route: string;
+    /** What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. `null` until a category is set. */
+    tax_category: Product.TaxCategory | null;
+    /** Who set `tax_category`. `self` means the account set it and can change it. `whop` means Whop set it, and an update that sends a different category returns a `409`. `null` when `tax_category` is `null`. */
+    tax_category_set_by: Product.TaxCategorySetBy | null;
     /** Product display name shown to customers. */
     title: string;
     /** When the product was last updated, as an ISO 8601 timestamp. */
@@ -108,4 +112,32 @@ export namespace Product {
         Disabled: "disabled",
     } as const;
     export type MemberAffiliateStatus = (typeof MemberAffiliateStatus)[keyof typeof MemberAffiliateStatus];
+    /** What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. `null` until a category is set. */
+    export const TaxCategory = {
+        Community: "community",
+        Prerecorded: "prerecorded",
+        Downloads: "downloads",
+        Newsletter: "newsletter",
+        Bundle: "bundle",
+        LivestreamBusiness: "livestream_business",
+        LivestreamPersonal: "livestream_personal",
+        LearningMembershipWithLibrary: "learning_membership_with_library",
+        LearningMembershipLiveOnly: "learning_membership_live_only",
+        CoachingBusiness: "coaching_business",
+        CoachingPersonal: "coaching_personal",
+        SoftwareBusiness: "software_business",
+        SoftwarePersonal: "software_personal",
+        DoneForYou: "done_for_you",
+        InPersonBusiness: "in_person_business",
+        InPersonSocial: "in_person_social",
+        Physical: "physical",
+        PhysicalBundle: "physical_bundle",
+    } as const;
+    export type TaxCategory = (typeof TaxCategory)[keyof typeof TaxCategory];
+    /** Who set `tax_category`. `self` means the account set it and can change it. `whop` means Whop set it, and an update that sends a different category returns a `409`. `null` when `tax_category` is `null`. */
+    export const TaxCategorySetBy = {
+        Self: "self",
+        Whop: "whop",
+    } as const;
+    export type TaxCategorySetBy = (typeof TaxCategorySetBy)[keyof typeof TaxCategorySetBy];
 }

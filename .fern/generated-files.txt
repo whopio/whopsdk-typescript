@@ -2024,6 +2024,7 @@ src/api/types/AccountBalanceBreakdown.ts
 src/api/types/AccountBalanceSettlement.ts
 src/api/types/AccountBalanceToken.ts
 src/api/types/AccountCapabilities.ts
+src/api/types/AccountCardPresentReadiness.ts
 src/api/types/AccountCards.ts
 src/api/types/AccountCompanyFormation.ts
 src/api/types/AccountCompanyFormationDocument.ts

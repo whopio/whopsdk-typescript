@@ -14798,7 +14798,7 @@ await client.experiments.create({
 <dl>
 <dd>
 
-Evaluates experiments and feature flags for a subject and records an exposure. Pass `flag_key` to evaluate one flag, or omit it to evaluate every active flag in the account and related resource scope. Requires no authentication; when a credential resolves, its authentication method, API key ID, and signed-in user ID are recorded on the exposure event.
+Evaluates experiments and feature flags for a subject and records an exposure. Pass `flag_key` to evaluate one flag, or `flag_keys` to evaluate several flags in one request. Omit both to evaluate every active flag in the account and related resource scope. Requires no authentication. When a credential resolves, the exposure event records its authentication method, API key ID, and signed-in user ID.
 </dd>
 </dl>
 </dd>
@@ -24271,7 +24271,7 @@ await client.payments.retrieve({
 <dl>
 <dd>
 
-Updates a payment's `shipping_address` or `return_url`.
+Updates a payment's `shipping_address`, `return_url` or `line_items`. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment.
 </dd>
 </dl>
 </dd>

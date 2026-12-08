@@ -9,6 +9,7 @@ export * from "./AccountBalanceBreakdown.js";
 export * from "./AccountBalanceSettlement.js";
 export * from "./AccountBalanceToken.js";
 export * from "./AccountCapabilities.js";
+export * from "./AccountCardPresentReadiness.js";
 export * from "./AccountCards.js";
 export * from "./AccountCompanyFormation.js";
 export * from "./AccountCompanyFormationDocument.js";

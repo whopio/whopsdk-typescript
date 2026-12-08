@@ -95,6 +95,7 @@ describe("AccountsClient", () => {
                         standard_payout: "active",
                         transfer: "active",
                     },
+                    card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
                     cards: { decline_reason: null, kind: null, status: "approved" },
                     collect_vat_id: false,
                     company_formation: {
@@ -748,6 +749,7 @@ describe("AccountsClient", () => {
                 standard_payout: "active",
                 transfer: "active",
             },
+            card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
             cards: { decline_reason: "compromised_identity", kind: "individual", status: "approved" },
             collect_vat_id: false,
             company_formation: {
@@ -1370,6 +1372,7 @@ describe("AccountsClient", () => {
                 standard_payout: "active",
                 transfer: "active",
             },
+            card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
             cards: { decline_reason: "compromised_identity", kind: "individual", status: "approved" },
             collect_vat_id: false,
             company_formation: {
@@ -2007,6 +2010,7 @@ describe("AccountsClient", () => {
                 standard_payout: "active",
                 transfer: "active",
             },
+            card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
             cards: { decline_reason: "compromised_identity", kind: "individual", status: "approved" },
             collect_vat_id: false,
             company_formation: {
@@ -2687,6 +2691,7 @@ describe("AccountsClient", () => {
                 standard_payout: "active",
                 transfer: "active",
             },
+            card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
             cards: { decline_reason: "compromised_identity", kind: "individual", status: "approved" },
             collect_vat_id: false,
             company_formation: {
@@ -4085,6 +4090,7 @@ describe("AccountsClient", () => {
                 standard_payout: "active",
                 transfer: "active",
             },
+            card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
             cards: { decline_reason: "compromised_identity", kind: "individual", status: "approved" },
             collect_vat_id: false,
             company_formation: {

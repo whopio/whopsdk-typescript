@@ -256,6 +256,8 @@ describe("ProductsClient", () => {
             product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
             published_reviews_count: 0,
             route: "interior-deep-clean",
+            tax_category: "community",
+            tax_category_set_by: "self",
             title: "Interior Deep Clean",
             updated_at: "2026-01-01T12:00:00.000Z",
             variant_attributes: { color: ["Red", "Blue"], size: ["M", "S"] },
@@ -372,6 +374,34 @@ describe("ProductsClient", () => {
             .post("/products")
             .jsonBody(rawRequestBody)
             .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.products.create({
+                title: "title",
+            });
+        }).rejects.toThrow(Whop.BadRequestError);
+    });
+
+    test("create (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { title: "title" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/products")
+            .jsonBody(rawRequestBody)
+            .respondWith()
             .statusCode(401)
             .jsonBody(rawResponseBody)
             .build();
@@ -383,7 +413,7 @@ describe("ProductsClient", () => {
         }).rejects.toThrow(Whop.UnauthorizedError);
     });
 
-    test("create (3)", async () => {
+    test("create (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
             maxRetries: 0,
@@ -478,6 +508,8 @@ describe("ProductsClient", () => {
             product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
             published_reviews_count: 0,
             route: "interior-deep-clean",
+            tax_category: "community",
+            tax_category_set_by: "self",
             title: "Interior Deep Clean",
             updated_at: "2026-01-01T12:00:00.000Z",
             variant_attributes: { color: ["Red", "Blue"], size: ["M", "S"] },
@@ -710,6 +742,8 @@ describe("ProductsClient", () => {
             product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
             published_reviews_count: 0,
             route: "interior-deep-clean",
+            tax_category: "community",
+            tax_category_set_by: "self",
             title: "Interior Deep Clean",
             updated_at: "2026-01-01T12:00:00.000Z",
             variant_attributes: { color: ["Red", "Blue"], size: ["M", "S"] },
@@ -820,6 +854,34 @@ describe("ProductsClient", () => {
             .patch("/products/id")
             .jsonBody(rawRequestBody)
             .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.products.update({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.BadRequestError);
+    });
+
+    test("update (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/products/id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
             .statusCode(401)
             .jsonBody(rawResponseBody)
             .build();
@@ -831,7 +893,7 @@ describe("ProductsClient", () => {
         }).rejects.toThrow(Whop.UnauthorizedError);
     });
 
-    test("update (3)", async () => {
+    test("update (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
             maxRetries: 0,
@@ -857,6 +919,34 @@ describe("ProductsClient", () => {
                 id: "id",
             });
         }).rejects.toThrow(Whop.NotFoundError);
+    });
+
+    test("update (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/products/id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.products.update({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.ConflictError);
     });
 
     test("publish (1)", async () => {
@@ -926,6 +1016,8 @@ describe("ProductsClient", () => {
             product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
             published_reviews_count: 0,
             route: "interior-deep-clean",
+            tax_category: "community",
+            tax_category_set_by: "self",
             title: "Interior Deep Clean",
             updated_at: "2026-01-01T12:00:00.000Z",
             variant_attributes: { color: ["Red", "Blue"], size: ["M", "S"] },
@@ -1162,6 +1254,8 @@ describe("ProductsClient", () => {
             product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
             published_reviews_count: 0,
             route: "interior-deep-clean",
+            tax_category: "community",
+            tax_category_set_by: "self",
             title: "Interior Deep Clean",
             updated_at: "2026-01-01T12:00:00.000Z",
             variant_attributes: { color: ["Red", "Blue"], size: ["M", "S"] },

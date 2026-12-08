@@ -13,6 +13,8 @@ export interface ExposuresExperimentsRequest {
     related_resource?: Whop.ExperimentResourceReference;
     /** Flag or experiment to evaluate — the flag_key handle or the `expt_` id. Omit to return all flags the caller qualifies for. */
     flag_key?: string;
+    /** Flags or experiments to evaluate in one request, as flag_key handles or `expt_` IDs. Each key gets the same evaluation and exposure as `flag_key`. The response leaves out a key it cannot assign to the subject. Do not send it with `flag_key`. */
+    flag_keys?: string | string[];
     /** Owning account ID. Required when evaluating by flag_key or in a batch; optional for an expt_ ID. */
     account_id?: string;
     /** JSON-encoded scalar values that property targeting conditions match against. Numeric and boolean strings are coerced. Nested query keys such as properties[variant]=pro remain accepted for existing callers. */

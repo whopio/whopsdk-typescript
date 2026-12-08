@@ -33,7 +33,7 @@ export namespace ListEarningsResponse {
             product: Item.Product | null;
             /** Estimated commission while awaiting settlement. Zero when a funded commission advance covers the earning. Null when no estimate is available or the earning has settled. */
             projected_commission_amount_usd: Whop.Money | null;
-            /** The resource that generated the earning. For sales and ad spend earnings, it is the customer payment receipt. For transfer earnings, it is the balance transfer. For withdrawal earnings, it is the withdrawal. For card interchange earnings, it is the card transaction. For fixed reward earnings, it is the qualifying reward. For business referral earnings, it is the referred partner business's own commission. */
+            /** The resource that generated the earning. For sales and ad spend earnings, it is the customer payment receipt. For transfer earnings, it is the balance transfer. For withdrawal earnings, it is the withdrawal. For card interchange earnings, it is the card transaction. For Invest earnings, it is the trade. For fixed reward earnings, it is the qualifying reward. For business referral earnings, it is the referred partner business's own commission. */
             resource: Item.Resource | null;
             /** Whether this earning is a second-tier (grandparent) commission. */
             second_tier: boolean;
@@ -112,7 +112,7 @@ export namespace ListEarningsResponse {
             }
 
             /**
-             * The resource that generated the earning. For sales and ad spend earnings, it is the customer payment receipt. For transfer earnings, it is the balance transfer. For withdrawal earnings, it is the withdrawal. For card interchange earnings, it is the card transaction. For fixed reward earnings, it is the qualifying reward. For business referral earnings, it is the referred partner business's own commission.
+             * The resource that generated the earning. For sales and ad spend earnings, it is the customer payment receipt. For transfer earnings, it is the balance transfer. For withdrawal earnings, it is the withdrawal. For card interchange earnings, it is the card transaction. For Invest earnings, it is the trade. For fixed reward earnings, it is the qualifying reward. For business referral earnings, it is the referred partner business's own commission.
              */
             export type Resource =
                 | {
@@ -148,6 +148,11 @@ export namespace ListEarningsResponse {
                       id: string;
                       merchant_name: string | null;
                       object: "card_transaction";
+                  }
+                | {
+                      created_at: string;
+                      id: string;
+                      object: "trade";
                   }
                 | {
                       business_id: string;

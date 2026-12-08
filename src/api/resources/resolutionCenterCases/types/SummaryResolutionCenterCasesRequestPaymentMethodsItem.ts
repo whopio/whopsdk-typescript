@@ -105,6 +105,7 @@ export const SummaryResolutionCenterCasesRequestPaymentMethodsItem = {
     InternationalBankWire: "international_bank_wire",
     KakaoPay: "kakao_pay",
     Klarna: "klarna",
+    KlarnaPayLater: "klarna_pay_later",
     KlarnaPayNow: "klarna_pay_now",
     Konbini: "konbini",
     KrCard: "kr_card",

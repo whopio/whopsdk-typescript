@@ -20,6 +20,7 @@ export interface Account {
     cancellation_policy: Whop.File_ | null;
     /** Payment rails enabled for this account, each `active`, `inactive`, or `pending` (onboarding or review in progress). Computed only on `retrieve` and `me` for callers with `company:balance:read` scope; `null` otherwise. */
     capabilities: Whop.AccountCapabilities | null;
+    card_present_readiness: Whop.AccountCardPresentReadiness[] | null;
     /** Whop Cards application details for the account. Returned on `list`, `retrieve`, and `me` for callers with `company:balance:read` scope; `null` otherwise, or when the account has no card application or blocking application review. */
     cards: Whop.AccountCards | null;
     /** The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase. */

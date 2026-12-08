@@ -27,10 +27,12 @@ export interface UpdateProductsRequest {
     labels?: string[] | null;
     /** Custom key-value pairs to store on the product. */
     metadata?: Record<string, unknown> | null;
-    /** The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories). */
+    /** The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. */
     product_tax_code_id?: string | null;
     /** Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product. */
     send_welcome_message?: boolean | null;
+    /** What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to keep the current category. Once set, a category can't be cleared, so `null` returns a `400`. Returns a `409` (`tax_category_set_by_whop`) when Whop set a different category. */
+    tax_category?: UpdateProductsRequest.TaxCategory;
     /** The display name of the product. Maximum 80 characters. */
     title?: string;
     /** Whether the product is visible to customers. */
@@ -86,6 +88,29 @@ export namespace UpdateProductsRequest {
             id?: string | undefined;
         }
     }
+
+    /** What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to keep the current category. Once set, a category can't be cleared, so `null` returns a `400`. Returns a `409` (`tax_category_set_by_whop`) when Whop set a different category. */
+    export const TaxCategory = {
+        Community: "community",
+        Prerecorded: "prerecorded",
+        Downloads: "downloads",
+        Newsletter: "newsletter",
+        Bundle: "bundle",
+        LivestreamBusiness: "livestream_business",
+        LivestreamPersonal: "livestream_personal",
+        LearningMembershipWithLibrary: "learning_membership_with_library",
+        LearningMembershipLiveOnly: "learning_membership_live_only",
+        CoachingBusiness: "coaching_business",
+        CoachingPersonal: "coaching_personal",
+        SoftwareBusiness: "software_business",
+        SoftwarePersonal: "software_personal",
+        DoneForYou: "done_for_you",
+        InPersonBusiness: "in_person_business",
+        InPersonSocial: "in_person_social",
+        Physical: "physical",
+        PhysicalBundle: "physical_bundle",
+    } as const;
+    export type TaxCategory = (typeof TaxCategory)[keyof typeof TaxCategory];
 
     /**
      * Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.

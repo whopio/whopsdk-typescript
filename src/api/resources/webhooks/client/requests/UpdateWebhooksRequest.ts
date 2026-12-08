@@ -110,6 +110,7 @@ export namespace UpdateWebhooksRequest {
             AdCampaignDeleted: "ad_campaign.deleted",
             AdCampaignClaimEnded: "ad_campaign.claim_ended",
             AdCampaignClaimEnding: "ad_campaign.claim_ending",
+            AdCampaignChangesSuggested: "ad_campaign.changes_suggested",
             AdGroupCreated: "ad_group.created",
             AdGroupUpdated: "ad_group.updated",
             AdGroupDeleted: "ad_group.deleted",

@@ -7,7 +7,7 @@ export interface AccountCapabilities {
     accept_bnpl_payments: AccountCapabilities.AcceptBnplPayments;
     /** Card payins, including Apple Pay and Google Pay */
     accept_card_payments: AccountCapabilities.AcceptCardPayments;
-    /** In-person card payments with Tap to Pay. Use the Tap to Pay readiness check for the status on a specific platform. */
+    /** In-person card payments with Tap to Pay. Read `card_present_readiness` on the account for the status on each platform. */
     accept_card_present_payments: AccountCapabilities.AcceptCardPresentPayments;
     /** Deposits by bank wire or ACH to the account's virtual bank account */
     bank_deposit: AccountCapabilities.BankDeposit;
@@ -51,7 +51,7 @@ export namespace AccountCapabilities {
         Pending: "pending",
     } as const;
     export type AcceptCardPayments = (typeof AcceptCardPayments)[keyof typeof AcceptCardPayments];
-    /** In-person card payments with Tap to Pay. Use the Tap to Pay readiness check for the status on a specific platform. */
+    /** In-person card payments with Tap to Pay. Read `card_present_readiness` on the account for the status on each platform. */
     export const AcceptCardPresentPayments = {
         Active: "active",
         Inactive: "inactive",

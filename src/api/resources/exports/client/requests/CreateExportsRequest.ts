@@ -15,6 +15,8 @@ export interface CreateExportsRequest {
     filters?: Record<string, unknown>;
     /** The resource to export, e.g. `payouts`, `receipts`, or `members`. */
     resource: CreateExportsRequest.Resource;
+    /** Whether to send an email when the export is ready. Defaults to `true`. */
+    send_email?: boolean;
     /** IANA timezone for date columns, e.g. `America/New_York`. Defaults to `UTC`. */
     timezone?: string;
 }
