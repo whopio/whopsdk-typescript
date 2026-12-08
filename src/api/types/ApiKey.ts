@@ -164,6 +164,7 @@ export namespace ApiKey {
         TwoThousandTwentySix12042: "2026-12-04-2",
         TwoThousandTwentySix12043: "2026-12-04-3",
         TwoThousandTwentySix1207: "2026-12-07",
+        TwoThousandTwentySix1208: "2026-12-08",
     } as const;
     export type ApiVersionDate = (typeof ApiVersionDate)[keyof typeof ApiVersionDate];
     /** System role the key inherits its permissions from, or `null` when it uses an explicit permissions policy. Only account API keys can use a system role. */

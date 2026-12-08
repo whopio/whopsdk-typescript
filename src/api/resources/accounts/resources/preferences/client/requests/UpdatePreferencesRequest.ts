@@ -25,6 +25,8 @@ export interface UpdatePreferencesRequest {
     apple_iap_fee_payer?: UpdatePreferencesRequest.AppleIapFeePayer;
     /** Whether Whop emails members when their membership is canceled or terminated. Set it to `false` to stop these emails while keeping the account's other customer emails. Requires the `company:update` scope on your API key. */
     cancellation_emails?: boolean;
+    /** Set it to `true` to turn on Tap to Pay for the account. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. Setting it to `false` is not supported and returns a `400`. Requires the `payout:account:update` scope on your API key. */
+    card_present_enabled?: boolean;
     /** The card surcharge a point of sale adds to credit card payments, replaced as a whole. You can always turn it off. You can turn it on only when `card_surcharge.maximum_percentage` is not null. Requires the `company:update` scope on your API key. */
     card_surcharge?: UpdatePreferencesRequest.CardSurcharge;
     /** Whether incoming funds are automatically moved to the account's cards balance. Requires a cards balance on the account and the `payout:account:update` scope on your API key. */
