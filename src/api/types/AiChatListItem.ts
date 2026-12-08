@@ -2,9 +2,6 @@
 
 import type * as Whop from "../index.js";
 
-/**
- * An AI-powered chat conversation belonging to a user, with optional scheduled automation.
- */
 export interface AiChatListItem {
     /** The AI agent that handles this chat. Set when the chat is created and fixed for its lifetime. */
     agent_identifier: Whop.AiChatAgentIdentifiers;
@@ -25,15 +22,5 @@ export interface AiChatListItem {
     /** The datetime the ai chat was last updated. */
     updated_at: string;
     /** The user who owns this AI chat conversation. */
-    user: AiChatListItem.User;
-}
-
-export namespace AiChatListItem {
-    /**
-     * The user who owns this AI chat conversation.
-     */
-    export interface User {
-        /** The unique identifier for the user. */
-        id: string;
-    }
+    user: Whop.AiChatListItemUser;
 }

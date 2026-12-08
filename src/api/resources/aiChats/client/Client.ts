@@ -26,27 +26,17 @@ export class AiChatsClient {
     /**
      * Returns a paginated list of AI chat threads for the current authenticated user.
      *
-     * Required permissions:
-     *  - `ai_chat:read`
-     *
      * @param {Whop.ListAiChatsRequest} request
      * @param {AiChatsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Whop.BadRequestError}
      * @throws {@link Whop.UnauthorizedError}
      * @throws {@link Whop.ForbiddenError}
-     * @throws {@link Whop.NotFoundError}
-     * @throws {@link Whop.UnprocessableEntityError}
-     * @throws {@link Whop.TooManyRequestsError}
-     * @throws {@link Whop.InternalServerError}
      * @throws {@link errors.WhopError}
      * @throws {@link errors.WhopTimeoutError}
      *
      * @example
-     *     await client.aiChats.list({
-     *         first: 42,
-     *         last: 42
-     *     })
+     *     await client.aiChats.list()
      */
     public async list(
         request: Whop.ListAiChatsRequest = {},
@@ -55,19 +45,19 @@ export class AiChatsClient {
         const list = core.HttpResponsePromise.interceptFunction(
             async (request: Whop.ListAiChatsRequest): Promise<core.WithRawResponse<Whop.ListAiChatsResponse>> => {
                 const {
-                    after,
-                    before,
                     first,
+                    after,
                     last,
+                    before,
                     agent_identifier: agentIdentifier,
                     account_id: accountId,
                     only_active_crons: onlyActiveCrons,
                 } = request;
                 const _queryParams: Record<string, unknown> = {
-                    after,
-                    before,
                     first,
+                    after,
                     last,
+                    before,
                     agent_identifier: agentIdentifier != null ? agentIdentifier : undefined,
                     account_id: accountId,
                     only_active_crons: onlyActiveCrons,
@@ -116,20 +106,6 @@ export class AiChatsClient {
                             throw new Whop.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                         case 403:
                             throw new Whop.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
-                        case 404:
-                            throw new Whop.NotFoundError(_response.error.body as unknown, _response.rawResponse);
-                        case 422:
-                            throw new Whop.UnprocessableEntityError(
-                                _response.error.body as Whop.UnprocessableEntityErrorBody,
-                                _response.rawResponse,
-                            );
-                        case 429:
-                            throw new Whop.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
-                        case 500:
-                            throw new Whop.InternalServerError(
-                                _response.error.body as Whop.InternalServerErrorBody,
-                                _response.rawResponse,
-                            );
                         default:
                             throw new errors.WhopError({
                                 statusCode: _response.error.statusCode,

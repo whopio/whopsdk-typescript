@@ -19,22 +19,22 @@ describe("AiChatsClient", () => {
             data: [
                 {
                     agent_identifier: "general",
-                    blended_token_usage: "123.45",
-                    created_at: "2023-12-01T05:00:00Z",
-                    id: "aich_xxxxxxxxxxxxx",
-                    last_message_at: "2023-12-01T05:00:00Z",
-                    message_count: 42,
+                    blended_token_usage: "1200",
+                    created_at: "2026-01-01T12:00:00Z",
+                    id: "aich_xxxxxxxxxxxxxx",
+                    last_message_at: "2026-01-01T12:00:00Z",
+                    message_count: 4,
                     notification_preference: "all",
-                    title: "Weekly Revenue Analysis",
-                    updated_at: "2023-12-01T05:00:00Z",
-                    user: { id: "user_xxxxxxxxxxxxx" },
+                    title: "Refund help",
+                    updated_at: "2026-01-01T12:00:00Z",
+                    user: { id: "user_xxxxxxxxxxxxxx" },
                 },
             ],
             page_info: {
                 end_cursor: "end_cursor",
-                has_next_page: true,
-                has_previous_page: true,
-                start_cursor: "start_cursor",
+                has_next_page: false,
+                has_previous_page: false,
+                start_cursor: "WyJjdXJzb3IiLDFd",
             },
         };
 
@@ -47,10 +47,7 @@ describe("AiChatsClient", () => {
             .build();
 
         const expected = rawResponseBody;
-        const page = await client.aiChats.list({
-            first: 42,
-            last: 42,
-        });
+        const page = await client.aiChats.list();
 
         expect(expected.data).toEqual(page.data);
         expect(page.hasNextPage()).toBe(true);
@@ -113,82 +110,6 @@ describe("AiChatsClient", () => {
         await expect(async () => {
             return await client.aiChats.list();
         }).rejects.toThrow(Whop.ForbiddenError);
-    });
-
-    test("list (5)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server.mockEndpoint().get("/ai_chats").respondWith().statusCode(404).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.aiChats.list();
-        }).rejects.toThrow(Whop.NotFoundError);
-    });
-
-    test("list (6)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { error: { message: "message", type: "type" } };
-
-        server.mockEndpoint().get("/ai_chats").respondWith().statusCode(422).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.aiChats.list();
-        }).rejects.toThrow(Whop.UnprocessableEntityError);
-    });
-
-    test("list (7)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server.mockEndpoint().get("/ai_chats").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.aiChats.list();
-        }).rejects.toThrow(Whop.TooManyRequestsError);
-    });
-
-    test("list (8)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { error: { message: "message", type: "type" } };
-
-        server.mockEndpoint().get("/ai_chats").respondWith().statusCode(500).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.aiChats.list();
-        }).rejects.toThrow(Whop.InternalServerError);
     });
 
     test("create (1)", async () => {

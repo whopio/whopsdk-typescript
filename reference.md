@@ -3540,9 +3540,6 @@ await client.affiliates.unarchive({
 <dd>
 
 Returns a paginated list of AI chat threads for the current authenticated user.
-
-Required permissions:
- - `ai_chat:read`
 </dd>
 </dl>
 </dd>
@@ -3557,19 +3554,13 @@ Required permissions:
 <dd>
 
 ```typescript
-const pageableResponse = await client.aiChats.list({
-    first: 42,
-    last: 42
-});
+const pageableResponse = await client.aiChats.list();
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.aiChats.list({
-    first: 42,
-    last: 42
-});
+let page = await client.aiChats.list();
 while (page.hasNextPage()) {
     page = page.getNextPage();
 }

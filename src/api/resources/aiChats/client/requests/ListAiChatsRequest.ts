@@ -4,20 +4,18 @@ import type * as Whop from "../../../../index.js";
 
 /**
  * @example
- *     {
- *         first: 42,
- *         last: 42
- *     }
+ *     {}
  */
 export interface ListAiChatsRequest {
-    /** Returns the elements in the list that come after the specified cursor. */
-    after?: string;
-    /** Returns the elements in the list that come before the specified cursor. */
-    before?: string;
-    /** Returns the first _n_ elements from the list. */
+    /** Number of results to return from the start of the range. */
     first?: number;
-    /** Returns the last _n_ elements from the list. */
+    /** Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page. */
+    after?: string;
+    /** Number of results to return from the end of the range. */
     last?: number;
+    /** Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page. */
+    before?: string;
+    /** Only return chats handled by this agent. */
     agent_identifier?: Whop.AiChatAgentIdentifiers;
     /** Only return chats associated with this business account. */
     account_id?: string;

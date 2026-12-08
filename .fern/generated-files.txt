@@ -2108,6 +2108,7 @@ src/api/types/AffiliatesSortableColumns.ts
 src/api/types/AiChat.ts
 src/api/types/AiChatAgentIdentifiers.ts
 src/api/types/AiChatListItem.ts
+src/api/types/AiChatListItemUser.ts
 src/api/types/AiChatMessageSourceTypes.ts
 src/api/types/AiChatNotificationPreferences.ts
 src/api/types/ApiKey.ts

@@ -93,6 +93,7 @@ export * from "./AffiliatesSortableColumns.js";
 export * from "./AiChat.js";
 export * from "./AiChatAgentIdentifiers.js";
 export * from "./AiChatListItem.js";
+export * from "./AiChatListItemUser.js";
 export * from "./AiChatMessageSourceTypes.js";
 export * from "./AiChatNotificationPreferences.js";
 export * from "./ApiKey.js";
