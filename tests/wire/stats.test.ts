@@ -30,10 +30,11 @@ describe("StatsClient", () => {
                     modes: ["global"],
                     properties: [
                         {
-                            breakdown_modes: ["public"],
-                            description: "Member of the team of a partner organization, prefixed `mber_`.",
-                            key: "member",
-                            modes: ["public"],
+                            breakdown_modes: ["global"],
+                            description:
+                                "Business that the figures came from, prefixed `biz_`. Figures of users, and figures that came from no business, have no account.",
+                            key: "account",
+                            modes: ["global"],
                         },
                     ],
                     unit: "count",
