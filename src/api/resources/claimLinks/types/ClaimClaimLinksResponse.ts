@@ -8,6 +8,8 @@ import type * as Whop from "../../../index.js";
 export interface ClaimClaimLinksResponse {
     /** Amount each claim receives. */
     amount: string;
+    /** Your claim of this link. `succeeded` means the money is in your balance. `pending` means an on-chain send is still finishing. `in_review` means Whop is checking the payment. After the check, the money reaches your balance, or the claim fails and the money goes back to the sender. */
+    claim_status: ClaimClaimLinksResponse.ClaimStatus;
     /** Shareable claim URL. Null when retrieving by ID without claim-link management access. */
     claim_url: string | null;
     /** Whether this link can currently be claimed. */
@@ -34,6 +36,13 @@ export interface ClaimClaimLinksResponse {
 }
 
 export namespace ClaimClaimLinksResponse {
+    /** Your claim of this link. `succeeded` means the money is in your balance. `pending` means an on-chain send is still finishing. `in_review` means Whop is checking the payment. After the check, the money reaches your balance, or the claim fails and the money goes back to the sender. */
+    export const ClaimStatus = {
+        Succeeded: "succeeded",
+        Pending: "pending",
+        InReview: "in_review",
+    } as const;
+    export type ClaimStatus = (typeof ClaimStatus)[keyof typeof ClaimStatus];
     export const Object_ = {
         ClaimLink: "claim_link",
     } as const;

@@ -122,6 +122,7 @@ describe("ClaimLinksClient", () => {
 
         const rawResponseBody = {
             amount: "25.00",
+            claim_status: "succeeded",
             claim_url: "https://whop.com/claim",
             claimable: false,
             code: "demoClaim123",
