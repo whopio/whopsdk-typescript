@@ -32576,6 +32576,71 @@ await client.verifications.retrieve({
 </dl>
 </details>
 
+<details><summary><code>client.verifications.<a href="/src/api/resources/verifications/client/Client.ts">delete</a>({ ...params }) -> Whop.DeleteVerificationsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its `available_actions` include `unlink`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.verifications.delete({
+    id: "id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Whop.DeleteVerificationsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `VerificationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.verifications.<a href="/src/api/resources/verifications/client/Client.ts">update</a>({ ...params }) -> Whop.UpdateVerificationsResponse</code></summary>
 <dl>
 <dd>

@@ -16,6 +16,8 @@ export namespace ListVerificationsResponse {
             account_ids: string[];
             /** Address on the verification profile. `null` when no address is set. */
             address?: (Item.Address | null) | undefined;
+            /** Actions you can take on this verification. Use `DELETE` to unlink it when the list includes `unlink`. Use `PATCH` to edit approved details when the list includes `update_details`. */
+            available_actions: Item.AvailableActions.Item[];
             /** Legal business name. */
             business_name?: (string | null) | undefined;
             /** Legal entity structure of the business, such as `private_corporation` or `sole_proprietorship`. Supported values vary by country of incorporation — see [Business structures](/developer/verification/business-structures). */
@@ -75,6 +77,16 @@ export namespace ListVerificationsResponse {
                 postal_code?: (string | null) | undefined;
                 /** State, province, or region code, for example `CA`. */
                 state?: (string | null) | undefined;
+            }
+
+            export type AvailableActions = AvailableActions.Item[];
+
+            export namespace AvailableActions {
+                export const Item = {
+                    Unlink: "unlink",
+                    UpdateDetails: "update_details",
+                } as const;
+                export type Item = (typeof Item)[keyof typeof Item];
             }
 
             /**
