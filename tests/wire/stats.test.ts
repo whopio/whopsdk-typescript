@@ -19,7 +19,16 @@ describe("StatsClient", () => {
             data: [
                 {
                     aggregations: ["sum"],
-                    cohort_anchors: [{ anchor: "first_network_volume_usd", intervals: ["week"], mode: "global" }],
+                    cohort_anchors: [
+                        {
+                            anchor: "first_network_volume_usd",
+                            intervals: ["week"],
+                            is_overlapping: false,
+                            mode: "global",
+                            one_value_properties: ["one_value_properties"],
+                            properties: ["daily_budget_band"],
+                        },
+                    ],
                     cumulative_windows: ["cumulative_windows"],
                     description:
                         "Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires.",

@@ -54,8 +54,14 @@ export namespace ListStatsResponse {
                     anchor: string;
                     /** Values of `interval` that the cohorts take. */
                     intervals: string[];
+                    /** Whether an owner can be in more than one cohort, such as each interval it is active in. When true, the values of different cohorts must not be added up. */
+                    is_overlapping: boolean;
                     /** Value of `mode` that the cohorts take. */
                     mode: Item.Mode;
+                    /** Keys in `properties` that a filter must name one value of. Filtered by one of them, the cohorts start an owner at its own time in that value. For `source`, that is its first network volume from that source. Without the filter, they start an owner at its time in any value. */
+                    one_value_properties: string[];
+                    /** Keys of the properties that filter the cohorts. A cohort read that filters by another property returns a 400 error. Empty when the cohorts take no filter. */
+                    properties: string[];
                 }
 
                 export namespace Item {
