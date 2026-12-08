@@ -17,9 +17,9 @@ export declare namespace ShipmentsClient {
 }
 
 /**
- * A Shipment is one parcel with a carrier tracking number. It carries line items from the payments of one order. It follows the package from label creation to delivery, with the delivery status and a tracking URL for the customer.
+ * A Shipment attaches a carrier tracking number to a payment and follows the package from label creation to delivery, exposing the current delivery status and a customer-facing tracking URL.
  *
- * Use the Shipments API to list an account's shipments and retrieve one by its ID or by a payment it carries. You can also ship line items with a tracking number, and change a shipment's tracking number or contents.
+ * Use the Shipments API to list an account's shipments, retrieve one by its ID or the payment it fulfills, attach a tracking number to a payment, and update the tracking number on an existing shipment.
  */
 export class ShipmentsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<ShipmentsClient.Options>;
@@ -44,7 +44,6 @@ export class ShipmentsClient {
      * @example
      *     await client.shipments.list({
      *         payment_id: ["pay_xxxxxxxxxxxxxx"],
-     *         membership_id: "mem_xxxxxxxxxxxxxx",
      *         user_id: "me"
      *     })
      */
@@ -58,7 +57,6 @@ export class ShipmentsClient {
                     account_id: accountId,
                     status,
                     payment_id: paymentId,
-                    membership_id: membershipId,
                     user_id: userId,
                     created_before: createdBefore,
                     created_after: createdAfter,
@@ -73,7 +71,6 @@ export class ShipmentsClient {
                     account_id: accountId,
                     status: status != null ? status : undefined,
                     payment_id: paymentId,
-                    membership_id: membershipId,
                     user_id: userId,
                     created_before: createdBefore,
                     created_after: createdAfter,
@@ -90,7 +87,7 @@ export class ShipmentsClient {
                     this._options?.headers,
                     mergeOnlyDefinedHeaders({
                         "Api-Version-Date":
-                            requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-07",
+                            requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-04-3",
                         "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
                     }),
                     requestOptions?.headers,
@@ -156,7 +153,7 @@ export class ShipmentsClient {
     }
 
     /**
-     * Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose `id` is `null` can't be shipped.
+     * Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
      *
      * @param {Whop.CreateShipmentsRequest} request
      * @param {ShipmentsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -170,9 +167,7 @@ export class ShipmentsClient {
      *
      * @example
      *     await client.shipments.create({
-     *         line_items: [{
-     *                 line_item_id: "li_xxxxxxxxxxxxxx"
-     *             }],
+     *         payment_id: "pay_xxxxxxxxxxxxxx",
      *         tracking_number: "1Z999AA10123456784"
      *     })
      */
@@ -192,7 +187,7 @@ export class ShipmentsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-07",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-04-3",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,
@@ -274,7 +269,7 @@ export class ShipmentsClient {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-07",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-04-3",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,
@@ -356,7 +351,7 @@ export class ShipmentsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-07",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-04-3",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,
@@ -402,7 +397,7 @@ export class ShipmentsClient {
     }
 
     /**
-     * Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries.
+     * Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
      *
      * @param {Whop.UpdateShipmentsRequest} request
      * @param {ShipmentsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -411,13 +406,13 @@ export class ShipmentsClient {
      * @throws {@link Whop.UnauthorizedError}
      * @throws {@link Whop.ForbiddenError}
      * @throws {@link Whop.NotFoundError}
-     * @throws {@link Whop.ConflictError}
      * @throws {@link errors.WhopError}
      * @throws {@link errors.WhopTimeoutError}
      *
      * @example
      *     await client.shipments.update({
-     *         id: "id"
+     *         id: "id",
+     *         tracking_number: "9400111899223456789012"
      *     })
      */
     public update(
@@ -437,7 +432,7 @@ export class ShipmentsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-07",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-04-3",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,
@@ -475,8 +470,6 @@ export class ShipmentsClient {
                     throw new Whop.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Whop.NotFoundError(_response.error.body as unknown, _response.rawResponse);
-                case 409:
-                    throw new Whop.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WhopError({
                         statusCode: _response.error.statusCode,

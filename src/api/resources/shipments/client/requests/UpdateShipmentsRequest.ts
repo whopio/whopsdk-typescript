@@ -3,27 +3,13 @@
 /**
  * @example
  *     {
- *         id: "id"
+ *         id: "id",
+ *         tracking_number: "9400111899223456789012"
  *     }
  */
 export interface UpdateShipmentsRequest {
     /** The shipment id (`ship_`), or the payment id (`pay_`) it fulfills. */
     id: string;
-    /** The lines this box carries, replaced as a whole. Each line must be on a paid payment of the shipment's order. */
-    line_items?: UpdateShipmentsRequest.LineItems.Item[];
     /** The new carrier-assigned tracking number. */
-    tracking_number?: string;
-}
-
-export namespace UpdateShipmentsRequest {
-    export type LineItems = LineItems.Item[];
-
-    export namespace LineItems {
-        export interface Item {
-            /** The payment line item to ship, prefixed `li_`. */
-            line_item_id: string;
-            /** How many units of the line to ship. Defaults to the line's units that are not yet in a shipment or refunded. */
-            quantity?: (number | null) | undefined;
-        }
-    }
+    tracking_number: string;
 }

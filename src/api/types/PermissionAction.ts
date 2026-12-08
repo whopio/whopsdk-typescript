@@ -180,6 +180,7 @@ export const PermissionAction = {
     PartnerCommissionAdvanceAccept: "partner:commission_advance:accept",
     PartnerCommissionAdvanceUpdate: "partner:commission_advance:update",
     PartnerCreate: "partner:create",
+    PartnerDealParticipantsUpdate: "partner:deal_participants:update",
     PartnerEmailRead: "partner:email:read",
     PartnerFeesUpdate: "partner:fees:update",
     PartnerHandoff: "partner:handoff",
