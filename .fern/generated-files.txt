@@ -2293,6 +2293,7 @@ src/api/types/Export.ts
 src/api/types/ExposuresExperimentsRequestSubject.ts
 src/api/types/ExternalAccount.ts
 src/api/types/ExternalAccountParent.ts
+src/api/types/ExternalMessage.ts
 src/api/types/ExternalMessageEmail.ts
 src/api/types/FeeMarkup.ts
 src/api/types/FeeMarkupListItem.ts
