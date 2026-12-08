@@ -22801,7 +22801,7 @@ await client.paymentMethodDomains.verify({
 </dl>
 </details>
 
-## Payment Method Types
+## PaymentMethodTypes
 <details><summary><code>client.paymentMethodTypes.<a href="/src/api/resources/paymentMethodTypes/client/Client.ts">retrieveCardPresentOnboarding</a>({ ...params }) -> Whop.CardPresentOnboarding</code></summary>
 <dl>
 <dd>

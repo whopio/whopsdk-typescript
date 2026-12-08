@@ -16,11 +16,6 @@ export declare namespace PaymentMethodTypesClient {
     export interface RequestOptions extends BaseRequestOptions {}
 }
 
-/**
- * A Payment Method Type is one way a buyer can pay an account. Examples are a card, a wallet, and a card tapped on the seller's phone (`card_present`).
- *
- * Use the Payment Method Types API to [check whether an account can take in-person payments](/api-reference/payment-method-types/retrieve-card-present-onboarding) with Tap to Pay. When the answer is `needs_onboarding`, set `card_present_enabled` to `true` with [Update Account Preferences](/api-reference/accounts/update-account-preferences). Then [create the short-lived credentials](/api-reference/payment-method-types/create-card-present-session) that a reader connects with. After the reader connects, [create a payment](/api-reference/payments/create-payment) with a `card_present` payment method. To send the buyer a receipt, [attach their email](/api-reference/payments/attach-a-buyer-to-an-in-person-payment).
- */
 export class PaymentMethodTypesClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<PaymentMethodTypesClient.Options>;
 
