@@ -2032,6 +2032,7 @@ src/api/types/AccountCompanyFormationSignatures.ts
 src/api/types/AccountCoveredPayoutFees.ts
 src/api/types/AccountCustomerTracking.ts
 src/api/types/AccountDisputeAlertAutoRefundControl.ts
+src/api/types/AccountDisputeInsurance.ts
 src/api/types/AccountEconomicIntelligenceOffer.ts
 src/api/types/AccountEconomicIntelligencePreviousPeriod.ts
 src/api/types/AccountFee.ts

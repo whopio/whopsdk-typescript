@@ -17,6 +17,7 @@ export * from "./AccountCompanyFormationSignatures.js";
 export * from "./AccountCoveredPayoutFees.js";
 export * from "./AccountCustomerTracking.js";
 export * from "./AccountDisputeAlertAutoRefundControl.js";
+export * from "./AccountDisputeInsurance.js";
 export * from "./AccountEconomicIntelligenceOffer.js";
 export * from "./AccountEconomicIntelligencePreviousPeriod.js";
 export * from "./AccountFee.js";

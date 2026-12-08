@@ -37,8 +37,8 @@ export interface UpdatePreferencesRequest {
     customer_tracking?: UpdatePreferencesRequest.CustomerTracking | null;
     /** Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins. Requires the `payment:dispute` scope on your API key. */
     dispute_fighter_enabled?: boolean;
-    /** Set it to `training` to enroll the account in dispute insurance and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. Any other value is rejected. Not available to all accounts yet. Whop describes the business to the insurer from what it already knows about it. Requires the `payment:dispute` scope on your API key. */
-    dispute_insurance_status?: UpdatePreferencesRequest.DisputeInsuranceStatus;
+    /** The account's dispute insurance. Not available to all accounts yet. Requires the `payment:dispute` scope on your API key. */
+    dispute_insurance?: UpdatePreferencesRequest.DisputeInsurance;
     /** `false` stops renewing: Economic Intelligence stays on until the end of the current period, and the fee is charged until then. `true` keeps it renewing again before then, or turns it on like the `3_days` offer. Can't be combined with `economic_intelligence_duration_key`. Requires the `company:update` scope on your API key. */
     economic_intelligence_auto_renew?: boolean;
     /** Turns on Economic Intelligence with the offer that has this `key` in `economic_intelligence_offers`, at that offer's fee. Only `3_days`, the auto-renew offer, is accepted. Any other key is rejected. Returns `403` for an account Economic Intelligence is not offered to. Requires the `company:update` scope on your API key. */
@@ -215,11 +215,14 @@ export namespace UpdatePreferencesRequest {
         support_url?: (string | null) | undefined;
     }
 
-    /** Set it to `training` to enroll the account in dispute insurance and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. Any other value is rejected. Not available to all accounts yet. Whop describes the business to the insurer from what it already knows about it. Requires the `payment:dispute` scope on your API key. */
-    export const DisputeInsuranceStatus = {
-        Training: "training",
-    } as const;
-    export type DisputeInsuranceStatus = (typeof DisputeInsuranceStatus)[keyof typeof DisputeInsuranceStatus];
+    /**
+     * The account's dispute insurance. Not available to all accounts yet. Requires the `payment:dispute` scope on your API key.
+     */
+    export interface DisputeInsurance {
+        /** Set it to `true` to enroll the account in dispute insurance and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. Whop also describes the business to the insurer from what it already knows. Set it to `false` to leave. */
+        enrolled?: boolean | undefined;
+    }
+
     /** Turns on Economic Intelligence with the offer that has this `key` in `economic_intelligence_offers`, at that offer's fee. Only `3_days`, the auto-renew offer, is accepted. Any other key is rejected. Returns `403` for an account Economic Intelligence is not offered to. Requires the `company:update` scope on your API key. */
     export const EconomicIntelligenceDurationKey = {
         ThreeDays: "3_days",

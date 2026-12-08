@@ -7,6 +7,8 @@ export interface AccountPaymentControls {
     dispute_alert_auto_refund: Whop.AccountDisputeAlertAutoRefundControl;
     /** Fee charged for each dispute alert in USD. `null` when unavailable. */
     dispute_alert_fee_usd: number | null;
+    /** The account's dispute insurance. Enroll or leave with `dispute_insurance` on `PATCH /accounts/{id}/preferences`. `null` when dispute insurance is not available to the account. */
+    dispute_insurance: Whop.AccountDisputeInsurance | null;
     /** Whether 3-D Secure is forced on every card payment at checkout. The account cannot bypass it while set. */
     enforce_3ds: boolean;
     /** Whether payment health controls explicitly disable financing. This is independent of financing approval in `capabilities.accept_bnpl_payments`. */

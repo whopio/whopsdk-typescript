@@ -216,6 +216,7 @@ describe("AccountsClient", () => {
                     payment_controls: {
                         dispute_alert_auto_refund: { locked: false, threshold_usd: 500 },
                         dispute_alert_fee_usd: 29,
+                        dispute_insurance: null,
                         enforce_3ds: false,
                         financing_disabled: false,
                         high_risk_processing_fee_percentage: 0,
@@ -867,6 +868,7 @@ describe("AccountsClient", () => {
             payment_controls: {
                 dispute_alert_auto_refund: { locked: false, threshold_usd: 500 },
                 dispute_alert_fee_usd: 29,
+                dispute_insurance: { enrolled: true, status: "calibrating" },
                 enforce_3ds: false,
                 financing_disabled: false,
                 high_risk_processing_fee_percentage: 0,
@@ -1487,6 +1489,7 @@ describe("AccountsClient", () => {
             payment_controls: {
                 dispute_alert_auto_refund: { locked: false, threshold_usd: 500 },
                 dispute_alert_fee_usd: 29,
+                dispute_insurance: { enrolled: true, status: "calibrating" },
                 enforce_3ds: false,
                 financing_disabled: false,
                 high_risk_processing_fee_percentage: 0,
@@ -2122,6 +2125,7 @@ describe("AccountsClient", () => {
             payment_controls: {
                 dispute_alert_auto_refund: { locked: false, threshold_usd: 500 },
                 dispute_alert_fee_usd: 29,
+                dispute_insurance: { enrolled: true, status: "calibrating" },
                 enforce_3ds: false,
                 financing_disabled: false,
                 high_risk_processing_fee_percentage: 0,
@@ -2800,6 +2804,7 @@ describe("AccountsClient", () => {
             payment_controls: {
                 dispute_alert_auto_refund: { locked: false, threshold_usd: 500 },
                 dispute_alert_fee_usd: 29,
+                dispute_insurance: { enrolled: true, status: "calibrating" },
                 enforce_3ds: false,
                 financing_disabled: false,
                 high_risk_processing_fee_percentage: 0,
@@ -4196,6 +4201,7 @@ describe("AccountsClient", () => {
             payment_controls: {
                 dispute_alert_auto_refund: { locked: false, threshold_usd: 500 },
                 dispute_alert_fee_usd: 29,
+                dispute_insurance: { enrolled: true, status: "calibrating" },
                 enforce_3ds: false,
                 financing_disabled: false,
                 high_risk_processing_fee_percentage: 0,
