@@ -13,7 +13,7 @@ export interface WebhookListItem {
     created_at: string;
     /** When Whop automatically disabled this webhook, as an ISO 8601 timestamp. `null` unless the webhook was disabled by Whop; a webhook you disabled yourself has `enabled: false` and a `null` `disabled_at`. */
     disabled_at: string | null;
-    /** Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `null` when `disabled_at` is `null`. */
+    /** Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `blocked_destination` means the URL resolved to a private or internal network address, which Whop never delivers to. `null` when `disabled_at` is `null`. */
     disabled_reason: WebhookListItem.DisabledReason | null;
     /** Whether this webhook endpoint is currently active and receiving events. */
     enabled: boolean;
@@ -42,9 +42,10 @@ export namespace WebhookListItem {
         V5: "v5",
     } as const;
     export type ApiVersion = (typeof ApiVersion)[keyof typeof ApiVersion];
-    /** Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `null` when `disabled_at` is `null`. */
+    /** Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `blocked_destination` means the URL resolved to a private or internal network address, which Whop never delivers to. `null` when `disabled_at` is `null`. */
     export const DisabledReason = {
         DeliveryFailures: "delivery_failures",
+        BlockedDestination: "blocked_destination",
     } as const;
     export type DisabledReason = (typeof DisabledReason)[keyof typeof DisabledReason];
     export type Events = Events.Item[];
