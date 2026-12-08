@@ -53,7 +53,7 @@ export namespace PostCardCanceledPayload {
         secrets?: (Data.Secrets | null) | undefined;
         /** Total spend in the last 30 days, in cents. */
         spent_last_month: number | null;
-        /** The card status. `denied` means the issuer declined the cardholder, so the card will never be issued. */
+        /** The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued. */
         status: Data.Status | null;
         /** The card type. */
         type: Data.Type | null;
@@ -131,12 +131,14 @@ export namespace PostCardCanceledPayload {
             pin: string | null;
         }
 
-        /** The card status. `denied` means the issuer declined the cardholder, so the card will never be issued. */
+        /** The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued. */
         export const Status = {
             Active: "active",
             Frozen: "frozen",
             Canceled: "canceled",
             Invited: "invited",
+            Pending: "pending",
+            ManualReview: "manual_review",
             Denied: "denied",
         } as const;
         export type Status = (typeof Status)[keyof typeof Status];
