@@ -29,6 +29,7 @@ describe("CohortsClient", () => {
                                 to: "2026-01-01T12:00:00.000Z",
                             },
                         ],
+                        size: null,
                     },
                 ],
                 columns: [{ key: "network_volume_usd", type: "property" }],

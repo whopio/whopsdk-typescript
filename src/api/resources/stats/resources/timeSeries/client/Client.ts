@@ -62,6 +62,7 @@ export class TimeSeriesClient {
             to,
             compare_to: compareTo,
             breakdown_by: breakdownBy,
+            breakdown_limit: breakdownLimit,
             window,
             interval,
         } = request;
@@ -76,6 +77,7 @@ export class TimeSeriesClient {
             to,
             compare_to: compareTo != null ? compareTo : undefined,
             breakdown_by: breakdownBy,
+            breakdown_limit: breakdownLimit,
             window,
             interval,
         };

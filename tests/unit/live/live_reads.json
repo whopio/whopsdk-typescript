@@ -36,6 +36,7 @@
             "to": "to 1/2&3",
             "compare_to": "previous_period",
             "breakdown_by": "breakdown_by 1/2&3",
+            "breakdown_limit": 7,
             "window": "window 1/2&3",
             "aggregation": "sum",
             "interval": "interval 1/2&3",
@@ -89,6 +90,7 @@
             "to": "to 1/2&3",
             "compare_to": "previous_period",
             "breakdown_by": "breakdown_by 1/2&3",
+            "breakdown_limit": 7,
             "window": "window 1/2&3",
             "interval": "hour"
         },

@@ -24,6 +24,8 @@ export namespace StatsCohorts {
             cohort: string;
             /** One point for each age that the cohort has reached, by column key. A metric with no rows for the cohort is `null`. In a cohort it has rows for, an age with no rows is `0`. */
             points: Item.Points.Item[];
+            /** How many accounts the cohort holds: those whose anchor falls in it and, with filters, that have rows of the metric in the values named. `null` across Whop (`mode=global`), for an anchor whose cohorts overlap, and for a read with filters that names several metrics. A live read does not update it. */
+            size: number | null;
         }
 
         export namespace Item {

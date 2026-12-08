@@ -74,6 +74,7 @@ describe("InvoicesClient", () => {
                         include_platform_defaults: true,
                     },
                     payment_method_id: "payt_xxxxxxxxxxxxxx",
+                    pdf_download_url: "https://whop.com/api/invoice_pdf/",
                     quote: {
                         accepted_at: "2026-01-01T12:00:00.000Z",
                         amount_paid: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
@@ -267,6 +268,7 @@ describe("InvoicesClient", () => {
             paid_at: "paid_at",
             payment_method_configuration: { disabled: ["card"], enabled: ["card"], include_platform_defaults: true },
             payment_method_id: "payt_xxxxxxxxxxxxxx",
+            pdf_download_url: "https://whop.com/api/invoice_pdf/",
             quote: {
                 accepted_at: "2026-01-01T12:00:00.000Z",
                 amount_paid: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
@@ -489,6 +491,7 @@ describe("InvoicesClient", () => {
             paid_at: "paid_at",
             payment_method_configuration: { disabled: ["card"], enabled: ["card"], include_platform_defaults: true },
             payment_method_id: "payt_xxxxxxxxxxxxxx",
+            pdf_download_url: "https://whop.com/api/invoice_pdf/",
             quote: {
                 accepted_at: "2026-01-01T12:00:00.000Z",
                 amount_paid: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
@@ -754,6 +757,7 @@ describe("InvoicesClient", () => {
             paid_at: "paid_at",
             payment_method_configuration: { disabled: ["card"], enabled: ["card"], include_platform_defaults: true },
             payment_method_id: "payt_xxxxxxxxxxxxxx",
+            pdf_download_url: "https://whop.com/api/invoice_pdf/",
             quote: {
                 accepted_at: "2026-01-01T12:00:00.000Z",
                 amount_paid: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
@@ -943,6 +947,7 @@ describe("InvoicesClient", () => {
             paid_at: "paid_at",
             payment_method_configuration: { disabled: ["card"], enabled: ["card"], include_platform_defaults: true },
             payment_method_id: "payt_xxxxxxxxxxxxxx",
+            pdf_download_url: "https://whop.com/api/invoice_pdf/",
             quote: {
                 accepted_at: "2026-01-01T12:00:00.000Z",
                 amount_paid: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
@@ -1330,6 +1335,7 @@ describe("InvoicesClient", () => {
             paid_at: "paid_at",
             payment_method_configuration: { disabled: ["card"], enabled: ["card"], include_platform_defaults: true },
             payment_method_id: "payt_xxxxxxxxxxxxxx",
+            pdf_download_url: "https://whop.com/api/invoice_pdf/",
             quote: {
                 accepted_at: "2026-01-01T12:00:00.000Z",
                 amount_paid: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
@@ -1575,6 +1581,7 @@ describe("InvoicesClient", () => {
             paid_at: "paid_at",
             payment_method_configuration: { disabled: ["card"], enabled: ["card"], include_platform_defaults: true },
             payment_method_id: "payt_xxxxxxxxxxxxxx",
+            pdf_download_url: "https://whop.com/api/invoice_pdf/",
             quote: {
                 accepted_at: "2026-01-01T12:00:00.000Z",
                 amount_paid: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
@@ -1787,6 +1794,7 @@ describe("InvoicesClient", () => {
             paid_at: "paid_at",
             payment_method_configuration: { disabled: ["card"], enabled: ["card"], include_platform_defaults: true },
             payment_method_id: "payt_xxxxxxxxxxxxxx",
+            pdf_download_url: "https://whop.com/api/invoice_pdf/",
             quote: {
                 accepted_at: "2026-01-01T12:00:00.000Z",
                 amount_paid: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
@@ -1976,6 +1984,7 @@ describe("InvoicesClient", () => {
             paid_at: "paid_at",
             payment_method_configuration: { disabled: ["card"], enabled: ["card"], include_platform_defaults: true },
             payment_method_id: "payt_xxxxxxxxxxxxxx",
+            pdf_download_url: "https://whop.com/api/invoice_pdf/",
             quote: {
                 accepted_at: "2026-01-01T12:00:00.000Z",
                 amount_paid: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
@@ -2134,6 +2143,7 @@ describe("InvoicesClient", () => {
             paid_at: "paid_at",
             payment_method_configuration: { disabled: ["card"], enabled: ["card"], include_platform_defaults: true },
             payment_method_id: "payt_xxxxxxxxxxxxxx",
+            pdf_download_url: "https://whop.com/api/invoice_pdf/",
             quote: {
                 accepted_at: "2026-01-01T12:00:00.000Z",
                 amount_paid: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },

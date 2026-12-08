@@ -60,6 +60,8 @@ export interface BuildTimeSeriesRequest {
      * | `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |
      */
     breakdown_by?: string;
+    /** With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`. */
+    breakdown_limit?: number;
     /** Trailing span that each value includes, such as `30d`. Each metric must have the window. */
     window?: string;
     /** Length of each row of the series. Each metric must have the interval. */

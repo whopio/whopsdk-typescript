@@ -109,6 +109,7 @@ export namespace CreateWebhooksRequest {
             AdCampaignEvents: "ad_campaign.events",
             AdCampaignDeleted: "ad_campaign.deleted",
             AdCampaignClaimEnded: "ad_campaign.claim_ended",
+            AdCampaignClaimEnding: "ad_campaign.claim_ending",
             AdGroupCreated: "ad_group.created",
             AdGroupUpdated: "ad_group.updated",
             AdGroupDeleted: "ad_group.deleted",

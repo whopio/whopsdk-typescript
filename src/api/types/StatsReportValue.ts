@@ -5,4 +5,4 @@ import type * as Whop from "../index.js";
 /**
  * One column of a stats row. A property is an object with its `id` and `name`. A `currency` metric is a Money object. Other metrics are numbers. `null` when a metric has no value for the row.
  */
-export type StatsReportValue = Whop.StatsPropertyValue | Whop.Money | number;
+export type StatsReportValue = Whop.Money | Whop.StatsPropertyValue | number;
