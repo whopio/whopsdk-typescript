@@ -93,7 +93,7 @@ export interface Account {
     platform_credits: Whop.Money[];
     /** The account's privacy policy document, or `null` if they have not published one. */
     privacy_policy: Whop.File_ | null;
-    /** Tax classification code applied by default to the account's products, with `id`, `name`, and `product_type`. `null` when no default is set. */
+    /** Default tax code for the account's products. `null` when the account has no default tax code. */
     product_tax_code: Record<string, unknown> | null;
     /** DEPRECATED: Use the `GET /economic_intelligence?account_id={account_id}` endpoint instead. */
     recommended_actions: Whop.AccountRecommendedAction[] | null;

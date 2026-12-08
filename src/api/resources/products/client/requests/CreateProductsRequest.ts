@@ -47,7 +47,7 @@ export interface CreateProductsRequest {
     member_affiliate_status?: CreateProductsRequest.MemberAffiliateStatus;
     /** Custom key-value pairs to store on the product. */
     metadata?: Record<string, unknown> | null;
-    /** The tax code ID (`ptc_`), or the tax code itself, such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. */
+    /** Tax code ID, prefixed `ptc_`, or a tax code such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. Send `null` to remove the code. See [Product Tax Codes](/api-reference/products/tax-codes). */
     product_tax_code_id?: string | null;
     /** A URL to redirect the customer to after purchase. */
     redirect_purchase_url?: string | null;
@@ -55,7 +55,7 @@ export interface CreateProductsRequest {
     route?: string | null;
     /** Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product. */
     send_welcome_message?: boolean | null;
-    /** What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to leave it unset. `null` returns a `400`. */
+    /** Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. If you omit it, the product has no category. A `null` value returns a `400`. */
     tax_category?: CreateProductsRequest.TaxCategory;
     /** The display name of the product. Maximum 80 characters. */
     title: string;
@@ -133,7 +133,7 @@ export namespace CreateProductsRequest {
         Disabled: "disabled",
     } as const;
     export type MemberAffiliateStatus = (typeof MemberAffiliateStatus)[keyof typeof MemberAffiliateStatus];
-    /** What the product sells, which Whop uses to choose its tax code. See [Tax Categories](/api-reference/products/tax-categories) for what each value means. Omit to leave it unset. `null` returns a `400`. */
+    /** Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. If you omit it, the product has no category. A `null` value returns a `400`. */
     export const TaxCategory = {
         Community: "community",
         Prerecorded: "prerecorded",
