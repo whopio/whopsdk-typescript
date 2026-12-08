@@ -12,8 +12,10 @@ export interface Shipment {
     created_at: string;
     /** Shipment ID, prefixed `ship_`. */
     id: string;
-    /** The payment this shipment fulfills, prefixed `pay_`. */
-    payment_id: string;
+    line_items: Whop.ShipmentLineItem[];
+    /** The membership of the order this parcel ships, prefixed `mem_`. `null` when the payment has no membership. */
+    membership_id: string | null;
+    payment_ids: string[];
     /** The product bought with the payment this shipment fulfills. `null` when the payment has no product. */
     product: Whop.ShipmentProduct | null;
     /** The current delivery status of this shipment. */

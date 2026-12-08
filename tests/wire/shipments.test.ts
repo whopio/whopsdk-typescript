@@ -30,7 +30,19 @@ describe("ShipmentsClient", () => {
                     ],
                     created_at: "2026-01-01T12:00:00.000Z",
                     id: "ship_xxxxxxxxxxxxxx",
-                    payment_id: "pay_xxxxxxxxxxxxxx",
+                    line_items: [
+                        {
+                            id: "id",
+                            label: null,
+                            product_id: null,
+                            product_title: null,
+                            quantity: 1.1,
+                            variant_id: null,
+                            variant_title: null,
+                        },
+                    ],
+                    membership_id: "mem_xxxxxxxxxxxxxx",
+                    payment_ids: ["pay_xxxxxxxxxxxxxx"],
                     product: { id: "prod_xxxxxxxxxxxxxx", image_url: null, title: "Persevering actuating local..." },
                     status: "unknown",
                     tracking_number: "1Z999AA10123456784",
@@ -57,6 +69,7 @@ describe("ShipmentsClient", () => {
         const expected = rawResponseBody;
         const page = await client.shipments.list({
             payment_id: ["pay_xxxxxxxxxxxxxx"],
+            membership_id: "mem_xxxxxxxxxxxxxx",
             user_id: "me",
         });
 
@@ -151,7 +164,10 @@ describe("ShipmentsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { payment_id: "pay_xxxxxxxxxxxxxx", tracking_number: "1Z999AA10123456784" };
+        const rawRequestBody = {
+            line_items: [{ line_item_id: "li_xxxxxxxxxxxxxx" }],
+            tracking_number: "1Z999AA10123456784",
+        };
         const rawResponseBody = {
             account_id: "biz_xxxxxxxxxxxxxx",
             carrier: "ups",
@@ -165,7 +181,19 @@ describe("ShipmentsClient", () => {
             ],
             created_at: "2026-01-01T12:00:00.000Z",
             id: "ship_xxxxxxxxxxxxxx",
-            payment_id: "pay_xxxxxxxxxxxxxx",
+            line_items: [
+                {
+                    id: "id",
+                    label: "label",
+                    product_id: "product_id",
+                    product_title: "product_title",
+                    quantity: 1.1,
+                    variant_id: "variant_id",
+                    variant_title: "variant_title",
+                },
+            ],
+            membership_id: "mem_xxxxxxxxxxxxxx",
+            payment_ids: ["pay_xxxxxxxxxxxxxx"],
             product: { id: "prod_xxxxxxxxxxxxxx", image_url: "image_url", title: "Persevering actuating local..." },
             status: "unknown",
             tracking_number: "1Z999AA10123456784",
@@ -183,7 +211,11 @@ describe("ShipmentsClient", () => {
             .build();
 
         const response = await client.shipments.create({
-            payment_id: "pay_xxxxxxxxxxxxxx",
+            line_items: [
+                {
+                    line_item_id: "li_xxxxxxxxxxxxxx",
+                },
+            ],
             tracking_number: "1Z999AA10123456784",
         });
         expect(response).toEqual(rawResponseBody);
@@ -198,7 +230,10 @@ describe("ShipmentsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { payment_id: "payment_id", tracking_number: "tracking_number" };
+        const rawRequestBody = {
+            line_items: [{ line_item_id: "line_item_id" }, { line_item_id: "line_item_id" }],
+            tracking_number: "tracking_number",
+        };
         const rawResponseBody = { key: "value" };
 
         server
@@ -212,7 +247,14 @@ describe("ShipmentsClient", () => {
 
         await expect(async () => {
             return await client.shipments.create({
-                payment_id: "payment_id",
+                line_items: [
+                    {
+                        line_item_id: "line_item_id",
+                    },
+                    {
+                        line_item_id: "line_item_id",
+                    },
+                ],
                 tracking_number: "tracking_number",
             });
         }).rejects.toThrow(Whop.BadRequestError);
@@ -227,7 +269,10 @@ describe("ShipmentsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { payment_id: "payment_id", tracking_number: "tracking_number" };
+        const rawRequestBody = {
+            line_items: [{ line_item_id: "line_item_id" }, { line_item_id: "line_item_id" }],
+            tracking_number: "tracking_number",
+        };
         const rawResponseBody = { key: "value" };
 
         server
@@ -241,7 +286,14 @@ describe("ShipmentsClient", () => {
 
         await expect(async () => {
             return await client.shipments.create({
-                payment_id: "payment_id",
+                line_items: [
+                    {
+                        line_item_id: "line_item_id",
+                    },
+                    {
+                        line_item_id: "line_item_id",
+                    },
+                ],
                 tracking_number: "tracking_number",
             });
         }).rejects.toThrow(Whop.UnauthorizedError);
@@ -256,7 +308,10 @@ describe("ShipmentsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { payment_id: "payment_id", tracking_number: "tracking_number" };
+        const rawRequestBody = {
+            line_items: [{ line_item_id: "line_item_id" }, { line_item_id: "line_item_id" }],
+            tracking_number: "tracking_number",
+        };
         const rawResponseBody = { key: "value" };
 
         server
@@ -270,7 +325,14 @@ describe("ShipmentsClient", () => {
 
         await expect(async () => {
             return await client.shipments.create({
-                payment_id: "payment_id",
+                line_items: [
+                    {
+                        line_item_id: "line_item_id",
+                    },
+                    {
+                        line_item_id: "line_item_id",
+                    },
+                ],
                 tracking_number: "tracking_number",
             });
         }).rejects.toThrow(Whop.ForbiddenError);
@@ -285,7 +347,10 @@ describe("ShipmentsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { payment_id: "payment_id", tracking_number: "tracking_number" };
+        const rawRequestBody = {
+            line_items: [{ line_item_id: "line_item_id" }, { line_item_id: "line_item_id" }],
+            tracking_number: "tracking_number",
+        };
         const rawResponseBody = { key: "value" };
 
         server
@@ -299,7 +364,14 @@ describe("ShipmentsClient", () => {
 
         await expect(async () => {
             return await client.shipments.create({
-                payment_id: "payment_id",
+                line_items: [
+                    {
+                        line_item_id: "line_item_id",
+                    },
+                    {
+                        line_item_id: "line_item_id",
+                    },
+                ],
                 tracking_number: "tracking_number",
             });
         }).rejects.toThrow(Whop.ConflictError);
@@ -330,7 +402,19 @@ describe("ShipmentsClient", () => {
                 ],
                 created_at: "2026-01-01T12:00:00.000Z",
                 id: "ship_xxxxxxxxxxxxxx",
-                payment_id: "pay_xxxxxxxxxxxxxx",
+                line_items: [
+                    {
+                        id: "id",
+                        label: null,
+                        product_id: null,
+                        product_title: null,
+                        quantity: 1.1,
+                        variant_id: null,
+                        variant_title: null,
+                    },
+                ],
+                membership_id: "mem_xxxxxxxxxxxxxx",
+                payment_ids: ["pay_xxxxxxxxxxxxxx"],
                 product: { id: "prod_xxxxxxxxxxxxxx", image_url: "image_url", title: "Persevering actuating local..." },
                 status: "unknown",
                 tracking_number: "1Z999AA10123456784",
@@ -465,7 +549,19 @@ describe("ShipmentsClient", () => {
             ],
             created_at: "2026-01-01T12:00:00.000Z",
             id: "ship_xxxxxxxxxxxxxx",
-            payment_id: "pay_xxxxxxxxxxxxxx",
+            line_items: [
+                {
+                    id: "id",
+                    label: "label",
+                    product_id: "product_id",
+                    product_title: "product_title",
+                    quantity: 1.1,
+                    variant_id: "variant_id",
+                    variant_title: "variant_title",
+                },
+            ],
+            membership_id: "mem_xxxxxxxxxxxxxx",
+            payment_ids: ["pay_xxxxxxxxxxxxxx"],
             product: { id: "prod_xxxxxxxxxxxxxx", image_url: "image_url", title: "Persevering actuating local..." },
             status: "unknown",
             tracking_number: "1Z999AA10123456784",
@@ -553,7 +649,7 @@ describe("ShipmentsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { tracking_number: "9400111899223456789012" };
+        const rawRequestBody = {};
         const rawResponseBody = {
             account_id: "biz_xxxxxxxxxxxxxx",
             carrier: "ups",
@@ -567,7 +663,19 @@ describe("ShipmentsClient", () => {
             ],
             created_at: "2026-01-01T12:00:00.000Z",
             id: "ship_xxxxxxxxxxxxxx",
-            payment_id: "pay_xxxxxxxxxxxxxx",
+            line_items: [
+                {
+                    id: "id",
+                    label: "label",
+                    product_id: "product_id",
+                    product_title: "product_title",
+                    quantity: 1.1,
+                    variant_id: "variant_id",
+                    variant_title: "variant_title",
+                },
+            ],
+            membership_id: "mem_xxxxxxxxxxxxxx",
+            payment_ids: ["pay_xxxxxxxxxxxxxx"],
             product: { id: "prod_xxxxxxxxxxxxxx", image_url: "image_url", title: "Persevering actuating local..." },
             status: "unknown",
             tracking_number: "1Z999AA10123456784",
@@ -586,7 +694,6 @@ describe("ShipmentsClient", () => {
 
         const response = await client.shipments.update({
             id: "id",
-            tracking_number: "9400111899223456789012",
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -600,7 +707,7 @@ describe("ShipmentsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { tracking_number: "tracking_number" };
+        const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
         server
@@ -615,7 +722,6 @@ describe("ShipmentsClient", () => {
         await expect(async () => {
             return await client.shipments.update({
                 id: "id",
-                tracking_number: "tracking_number",
             });
         }).rejects.toThrow(Whop.BadRequestError);
     });
@@ -629,7 +735,7 @@ describe("ShipmentsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { tracking_number: "tracking_number" };
+        const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
         server
@@ -644,7 +750,6 @@ describe("ShipmentsClient", () => {
         await expect(async () => {
             return await client.shipments.update({
                 id: "id",
-                tracking_number: "tracking_number",
             });
         }).rejects.toThrow(Whop.UnauthorizedError);
     });
@@ -658,7 +763,7 @@ describe("ShipmentsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { tracking_number: "tracking_number" };
+        const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
         server
@@ -673,7 +778,6 @@ describe("ShipmentsClient", () => {
         await expect(async () => {
             return await client.shipments.update({
                 id: "id",
-                tracking_number: "tracking_number",
             });
         }).rejects.toThrow(Whop.ForbiddenError);
     });
@@ -687,7 +791,7 @@ describe("ShipmentsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { tracking_number: "tracking_number" };
+        const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
         server
@@ -702,8 +806,35 @@ describe("ShipmentsClient", () => {
         await expect(async () => {
             return await client.shipments.update({
                 id: "id",
-                tracking_number: "tracking_number",
             });
         }).rejects.toThrow(Whop.NotFoundError);
+    });
+
+    test("update (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/shipments/id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.shipments.update({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.ConflictError);
     });
 });
