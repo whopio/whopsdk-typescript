@@ -26,6 +26,8 @@ export interface UpdateMembershipsRequest {
     billing_period_days?: number;
     /** `true` cancels at the end of the current billing period (the customer keeps access until then); `false` reverses a pending cancellation. */
     cancel_at_period_end?: boolean;
+    /** The date after which the membership stops renewing, as an ISO 8601 timestamp. Renewals due before it still charge, and the membership cancels at the first renewal on or after it. It must be in the future. Pass `null` to remove the date. Only for active, trialing, or past-due renewing memberships billed by Whop that are not already canceling at period end. Canceling at period end later ends the membership sooner and keeps the date, which applies again if that cancellation is reversed. Requires the `member:manage` permission. Cannot be combined with `cancel_at_period_end`. */
+    cancels_at?: string | null;
     /** When the next renewal charges, as an ISO 8601 timestamp. A date without a time means midnight UTC. It must fall after today in UTC. Later renewals follow on from this date. Automatic renewals on a variant billed every 30, 60, 90 … 360 or 365 days stay on this day of the month, in UTC. When a month is shorter, they fall on its last day. Only for active or trialing renewing memberships billed by Whop whose payments are not paused. Can be combined only with `renewal_price`. */
     current_period_end?: string;
     /** Key-value pairs to merge into the membership's metadata. Pass an empty object to clear it. */
