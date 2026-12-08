@@ -88,6 +88,8 @@ export namespace LedgerActivity {
         ThreeDsFixedFee: "three_ds_fixed_fee",
         WhopProcessingFee: "whop_processing_fee",
         EconomicIntelligencePercentageFee: "economic_intelligence_percentage_fee",
+        EconomicIntelligenceIncomeExpense: "economic_intelligence_income_expense",
+        EconomicIntelligenceIncomeReceipt: "economic_intelligence_income_receipt",
         HighRiskMerchantFee: "high_risk_merchant_fee",
         DisputeInsuranceFee: "dispute_insurance_fee",
         FraudPreventionFee: "fraud_prevention_fee",

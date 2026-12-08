@@ -270,6 +270,8 @@ export namespace RetrieveFinancialReportsResponse {
                 DisputeSettlementReversal: "dispute_settlement_reversal",
                 DisputeUnreconciledClearing: "dispute_unreconciled_clearing",
                 DisputeUnreconciledReversal: "dispute_unreconciled_reversal",
+                EconomicIntelligenceIncomeExpense: "economic_intelligence_income_expense",
+                EconomicIntelligenceIncomeReceipt: "economic_intelligence_income_receipt",
                 EconomicIntelligencePercentageFee: "economic_intelligence_percentage_fee",
                 ExternalAccountConnectionFee: "external_account_connection_fee",
                 ExternalCardLoadDeposit: "external_card_load_deposit",
