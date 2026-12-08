@@ -2094,6 +2094,7 @@ src/api/types/AdIssue.ts
 src/api/types/AdPixel.ts
 src/api/types/AdPlatformIssue.ts
 src/api/types/AdStat.ts
+src/api/types/AdStatBreakdown.ts
 src/api/types/AdText.ts
 src/api/types/AdsCertification.ts
 src/api/types/Affiliate.ts

@@ -239,6 +239,14 @@ describe("AdsClient", () => {
             ad_campaign_id: "adcamp_xxxxxxxxxxxxxx",
             ad_group_id: "adgrp_xxxxxxxxxxxxxx",
             ad_id: "ad_xxxxxxxxxxxxxx",
+            breakdowns: [
+                {
+                    dimension: "age",
+                    impressions: 2400,
+                    spend: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    value: "male",
+                },
+            ],
             clicks: 0,
             hour_started_at: "2026-01-01T12:00:00.000Z",
             impressions: 6000,

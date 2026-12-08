@@ -11,6 +11,8 @@
 export interface ReportStatsAdsRequest {
     /** The ad's ID, prefixed `ad_`: the campaign's ad or the runner's copy of it. */
     ad_id: string;
+    /** The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more. */
+    breakdowns?: ReportStatsAdsRequest.Breakdowns.Item[];
     /** Start of the hour, on the hour, for an hour that has already started. */
     hour_started_at: string;
     /** The ad's impressions in the hour so far. Zero when left out. */
@@ -20,6 +22,42 @@ export interface ReportStatsAdsRequest {
 }
 
 export namespace ReportStatsAdsRequest {
+    export type Breakdowns = Breakdowns.Item[];
+
+    export namespace Breakdowns {
+        export interface Item {
+            /** What the entry is broken down by. */
+            dimension: Item.Dimension;
+            /** This value's impressions in the hour so far. Zero when left out. */
+            impressions?: Item.Impressions | undefined;
+            /** The USD to be paid for this value in the hour so far, to the cent, like the hour's own `spend`. */
+            spend: Item.Spend;
+            /** One of Whop's values for the dimension, such as `female` or `25-34`. Send a country as its ISO 3166-1 alpha-2 code. A value outside the list is refused, and the error names the values the dimension takes. */
+            value: string;
+        }
+
+        export namespace Item {
+            /** What the entry is broken down by. */
+            export const Dimension = {
+                Age: "age",
+                Gender: "gender",
+                Country: "country",
+                Device: "device",
+                OperatingSystem: "operating_system",
+                Placement: "placement",
+            } as const;
+            export type Dimension = (typeof Dimension)[keyof typeof Dimension];
+            /**
+             * This value's impressions in the hour so far. Zero when left out.
+             */
+            export type Impressions = number | string;
+            /**
+             * The USD to be paid for this value in the hour so far, to the cent, like the hour's own `spend`.
+             */
+            export type Spend = number | string;
+        }
+    }
+
     /**
      * The ad's impressions in the hour so far. Zero when left out.
      */

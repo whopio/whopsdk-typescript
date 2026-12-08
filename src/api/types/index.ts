@@ -79,6 +79,7 @@ export * from "./AdIssue.js";
 export * from "./AdPixel.js";
 export * from "./AdPlatformIssue.js";
 export * from "./AdStat.js";
+export * from "./AdStatBreakdown.js";
 export * from "./AdsCertification.js";
 export * from "./AdText.js";
 export * from "./Affiliate.js";
