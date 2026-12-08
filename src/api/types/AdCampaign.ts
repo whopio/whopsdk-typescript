@@ -10,6 +10,8 @@ export interface AdCampaign {
     added_to_cart_value: number;
     /** Whop pixel-attributed add-to-cart events, last-click. */
     added_to_carts: number;
+    /** Whether Whop's ads engine can add creatives and adjust targeting on this campaign. */
+    allows_optimizations: boolean;
     /** The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead. */
     budget_amount: number | null;
     /** The same budget stated in `budget_currency` at today's exchange rate, for display in the account's ads reporting currency. `null` when `budget_amount` is. */

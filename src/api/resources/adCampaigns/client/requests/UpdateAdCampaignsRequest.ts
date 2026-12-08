@@ -9,6 +9,8 @@
 export interface UpdateAdCampaignsRequest {
     /** The ad campaign ID. */
     id: string;
+    /** Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Set to `false` to run only your own ads. */
+    allows_optimizations?: boolean;
     /** The campaign budget in USD, which is what it is stored and billed in. Spent per day, or over the campaign's full run when its `budget_type` is `lifetime`. */
     budget_amount?: number;
     /** The campaign budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount; an amount equal to the current budget_amount_local keeps the stored USD budget as is. Provide this or budget_amount, not both. */

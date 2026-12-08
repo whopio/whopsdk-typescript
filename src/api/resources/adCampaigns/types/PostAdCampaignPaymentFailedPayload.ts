@@ -31,6 +31,8 @@ export namespace PostAdCampaignPaymentFailedPayload {
         /** The business running this campaign, with the name and logo its ads show. */
         account: Whop.StorefrontAccount | null;
         account_ads_certifications: Whop.AdsCertification[];
+        /** Whether Whop's ads engine can add creatives and adjust targeting on this campaign. */
+        allows_optimizations: boolean;
         /** The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead. */
         budget_amount: number | null;
         /** The same budget stated in `budget_currency` at today's exchange rate, for display in the account's ads reporting currency. `null` when `budget_amount` is. */
