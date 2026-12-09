@@ -36,6 +36,7 @@ export namespace FinancingProvider {
         Addi: "addi",
         Klarna: "klarna",
         Oney: "oney",
+        Alma: "alma",
         Splitit: "splitit",
         Claritypay: "claritypay",
         FlexPay: "flex_pay",

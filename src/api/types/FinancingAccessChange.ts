@@ -24,6 +24,8 @@ export namespace FinancingAccessChange {
             Affirm: "affirm",
             AfterpayClearpay: "afterpay_clearpay",
             Alma: "alma",
+            Alma3X: "alma_3x",
+            Alma4X: "alma_4x",
             Billie: "billie",
             CapchasePay: "capchase_pay",
             Claritypay: "claritypay",

@@ -58,6 +58,8 @@ export const SummaryPaymentsRequestPaymentMethodsItem = {
     Alipay: "alipay",
     Alipayhk: "alipayhk",
     Alma: "alma",
+    Alma3X: "alma_3x",
+    Alma4X: "alma_4x",
     AmazonPay: "amazon_pay",
     Apple: "apple",
     ApplePay: "apple_pay",

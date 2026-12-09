@@ -67,6 +67,8 @@ export namespace AccountPaymentControls {
             CardInstallmentsTwelve: "card_installments_twelve",
             Oney3X: "oney_3x",
             Oney4X: "oney_4x",
+            Alma3X: "alma_3x",
+            Alma4X: "alma_4x",
             KlarnaPayNow: "klarna_pay_now",
             UsBankAccount: "us_bank_account",
             SepaDebit: "sepa_debit",
