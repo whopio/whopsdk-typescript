@@ -21,7 +21,7 @@ export interface CreateExperimentsRequest {
     flag_key: string;
     /** Required for full experiments; rejected on feature flags. Structure it as "If we [change] for [cohort], then [measurable behavior] will [increase/decrease], resulting in [business outcome], because [evidence]. Created by [name]." Evidence should be something real — a baseline number, a funnel breakdown — not a guess, and [name] is you, not something to leave blank. */
     hypothesis?: string | null;
-    /** `experiment` assigns its subjects to arms and takes `variants`. `beforeafter` compares a change with the period before it: it assigns nobody and needs `target_stats`. Defaults to `experiment`. */
+    /** `experiment` assigns its subjects to arms and takes `variants`. `beforeafter` compares a change with the period before it: it assigns nobody and reads `target_stats`, or its `related_resource`'s primary stats when left out. Defaults to `experiment`. */
     kind?: CreateExperimentsRequest.Kind;
     /** Up to 20 key-value pairs you can attach to the experiment for your own use, such as which pages it changes. Keys are at most 40 characters and values at most 500. */
     metadata?: Record<string, string>;
@@ -57,7 +57,7 @@ export namespace CreateExperimentsRequest {
         RequireApproval: "require_approval",
     } as const;
     export type DecisionMode = (typeof DecisionMode)[keyof typeof DecisionMode];
-    /** `experiment` assigns its subjects to arms and takes `variants`. `beforeafter` compares a change with the period before it: it assigns nobody and needs `target_stats`. Defaults to `experiment`. */
+    /** `experiment` assigns its subjects to arms and takes `variants`. `beforeafter` compares a change with the period before it: it assigns nobody and reads `target_stats`, or its `related_resource`'s primary stats when left out. Defaults to `experiment`. */
     export const Kind = {
         Experiment: "experiment",
         Beforeafter: "beforeafter",

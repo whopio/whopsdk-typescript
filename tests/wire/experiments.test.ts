@@ -37,7 +37,22 @@ describe("ExperimentsClient", () => {
                     related_resource: { id: "id", object: "app" },
                     started_at: "2026-01-01T12:00:00.000Z",
                     status: "draft",
-                    target_stats: [{ direction: "up", estimate: null, metric: "metric", params: { key: "value" } }],
+                    target_stats: [
+                        {
+                            direction: "up",
+                            estimate: null,
+                            metric: "funnel",
+                            params: {
+                                breakdown_by: "variant",
+                                compare_to: "control",
+                                confidence_level: "0.95",
+                                conversion_window: "24h",
+                                mature_only: "true",
+                                "steps[1][event]": "experiment.exposure",
+                                "steps[2][event]": "payment.completed",
+                            },
+                        },
+                    ],
                     targeting_rules: [{ conditions: [] }],
                     updated_at: "2026-01-01T12:00:00Z",
                     variants: [{ name: "treatment", weight: 50 }],
@@ -118,7 +133,22 @@ describe("ExperimentsClient", () => {
             related_resource: { id: "id", object: "app" },
             started_at: "2026-01-01T12:00:00.000Z",
             status: "draft",
-            target_stats: [{ direction: "up", estimate: 1.1, metric: "metric", params: { key: "value" } }],
+            target_stats: [
+                {
+                    direction: "up",
+                    estimate: 1.1,
+                    metric: "funnel",
+                    params: {
+                        breakdown_by: "variant",
+                        compare_to: "control",
+                        confidence_level: "0.95",
+                        conversion_window: "24h",
+                        mature_only: "true",
+                        "steps[1][event]": "experiment.exposure",
+                        "steps[2][event]": "payment.completed",
+                    },
+                },
+            ],
             targeting_rules: [{ conditions: [], pass_percentage: 1.1, type: "include" }],
             updated_at: "2026-01-01T12:00:00Z",
             variants: [
@@ -233,7 +263,22 @@ describe("ExperimentsClient", () => {
             related_resource: { id: "id", object: "app" },
             started_at: "2026-01-01T12:00:00.000Z",
             status: "draft",
-            target_stats: [{ direction: "up", estimate: 1.1, metric: "metric", params: { key: "value" } }],
+            target_stats: [
+                {
+                    direction: "up",
+                    estimate: 1.1,
+                    metric: "funnel",
+                    params: {
+                        breakdown_by: "variant",
+                        compare_to: "control",
+                        confidence_level: "0.95",
+                        conversion_window: "24h",
+                        mature_only: "true",
+                        "steps[1][event]": "experiment.exposure",
+                        "steps[2][event]": "payment.completed",
+                    },
+                },
+            ],
             targeting_rules: [{ conditions: [], pass_percentage: 1.1, type: "include" }],
             updated_at: "2026-01-01T12:00:00Z",
             variants: [
@@ -301,7 +346,22 @@ describe("ExperimentsClient", () => {
             related_resource: { id: "id", object: "app" },
             started_at: "2026-01-01T12:00:00.000Z",
             status: "draft",
-            target_stats: [{ direction: "up", estimate: 1.1, metric: "metric", params: { key: "value" } }],
+            target_stats: [
+                {
+                    direction: "up",
+                    estimate: 1.1,
+                    metric: "funnel",
+                    params: {
+                        breakdown_by: "variant",
+                        compare_to: "control",
+                        confidence_level: "0.95",
+                        conversion_window: "24h",
+                        mature_only: "true",
+                        "steps[1][event]": "experiment.exposure",
+                        "steps[2][event]": "payment.completed",
+                    },
+                },
+            ],
             targeting_rules: [{ conditions: [], pass_percentage: 1.1, type: "include" }],
             updated_at: "2026-01-01T12:00:00Z",
             variants: [
@@ -383,7 +443,22 @@ describe("ExperimentsClient", () => {
             related_resource: { id: "id", object: "app" },
             started_at: "2026-01-01T12:00:00.000Z",
             status: "draft",
-            target_stats: [{ direction: "up", estimate: 1.1, metric: "metric", params: { key: "value" } }],
+            target_stats: [
+                {
+                    direction: "up",
+                    estimate: 1.1,
+                    metric: "funnel",
+                    params: {
+                        breakdown_by: "variant",
+                        compare_to: "control",
+                        confidence_level: "0.95",
+                        conversion_window: "24h",
+                        mature_only: "true",
+                        "steps[1][event]": "experiment.exposure",
+                        "steps[2][event]": "payment.completed",
+                    },
+                },
+            ],
             targeting_rules: [{ conditions: [], pass_percentage: 1.1, type: "include" }],
             updated_at: "2026-01-01T12:00:00Z",
             variants: [
@@ -493,7 +568,22 @@ describe("ExperimentsClient", () => {
             related_resource: { id: "id", object: "app" },
             started_at: "2026-01-01T12:00:00.000Z",
             status: "draft",
-            target_stats: [{ direction: "up", estimate: 1.1, metric: "metric", params: { key: "value" } }],
+            target_stats: [
+                {
+                    direction: "up",
+                    estimate: 1.1,
+                    metric: "funnel",
+                    params: {
+                        breakdown_by: "variant",
+                        compare_to: "control",
+                        confidence_level: "0.95",
+                        conversion_window: "24h",
+                        mature_only: "true",
+                        "steps[1][event]": "experiment.exposure",
+                        "steps[2][event]": "payment.completed",
+                    },
+                },
+            ],
             targeting_rules: [{ conditions: [], pass_percentage: 1.1, type: "include" }],
             updated_at: "2026-01-01T12:00:00Z",
             variants: [
@@ -606,7 +696,22 @@ describe("ExperimentsClient", () => {
             related_resource: { id: "id", object: "app" },
             started_at: "2026-01-01T12:00:00.000Z",
             status: "draft",
-            target_stats: [{ direction: "up", estimate: 1.1, metric: "metric", params: { key: "value" } }],
+            target_stats: [
+                {
+                    direction: "up",
+                    estimate: 1.1,
+                    metric: "funnel",
+                    params: {
+                        breakdown_by: "variant",
+                        compare_to: "control",
+                        confidence_level: "0.95",
+                        conversion_window: "24h",
+                        mature_only: "true",
+                        "steps[1][event]": "experiment.exposure",
+                        "steps[2][event]": "payment.completed",
+                    },
+                },
+            ],
             targeting_rules: [{ conditions: [], pass_percentage: 1.1, type: "include" }],
             updated_at: "2026-01-01T12:00:00Z",
             variants: [

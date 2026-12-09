@@ -58,6 +58,8 @@ export namespace AutomationEnrollment {
         ResolutionCenterCaseDecided: "resolution_center_case.decided",
         CourseLessonInteractionCompleted: "course_lesson_interaction.completed",
         EventsCreated: "events.created",
+        ShipmentCreated: "shipment.created",
+        ShipmentUpdated: "shipment.updated",
     } as const;
     export type TriggerEvent = (typeof TriggerEvent)[keyof typeof TriggerEvent];
 }
