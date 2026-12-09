@@ -258,7 +258,7 @@ export class ReportsClient {
     }
 
     /**
-     * Builds a report of the metric in the path and any `additional_metrics`, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. To get a value for each interval, use `GET /stats/{metric}/time_series`.
+     * Builds a report of the metric in the path and any `additional_metrics`, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. Filtering by one cohort, as `{anchor}_{interval}={start date}`, and breaking down by `account` lists that cohort's members. To get a value for each interval, use `GET /stats/{metric}/time_series`.
      *
      * @param {Whop.stats.BuildReportsRequest} request
      * @param {ReportsClient.RequestOptions} requestOptions - Request-specific configuration.
