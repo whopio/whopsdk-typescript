@@ -5,12 +5,12 @@ import type * as Whop from "../../../../../../index.js";
 /**
  * @example
  *     {
- *         metrics: "metrics"
+ *         metric: "metric"
  *     }
  */
 export interface BuildReportsRequest {
     /**
-     * Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.
+     * Key of the primary metric to read. List the metrics with `GET /stats`.
      *
      * | Metric | Description |
      * | --- | --- |
@@ -22,7 +22,9 @@ export interface BuildReportsRequest {
      * | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |
      * | `partners_payouts_usd` | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |
      */
-    metrics: string;
+    metric: string;
+    /** Comma-separated keys of additional metrics to read alongside `metric`. A request can read at most 10 metrics in total, including `metric`. */
+    additional_metrics?: string;
     /** Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named. */
     mode?: Whop.stats.BuildReportsRequestMode;
     /** Account to read, prefixed `biz_`. Defaults to the account of your credential. */
@@ -67,7 +69,7 @@ export interface BuildReportsRequest {
     aggregation?: Whop.stats.BuildReportsRequestAggregation;
     /** Interval that `aggregation=average` divides by, such as `day`. Required with `average`. Not used with other aggregations. */
     interval?: string;
-    /** Metric that ranks the rows, by its value in the first period. Defaults to the first metric. */
+    /** Metric that ranks the rows, by its value in the first period. Defaults to the path metric. */
     order?: string;
     /** Direction of the ranking. Defaults to `desc`. */
     direction?: Whop.stats.BuildReportsRequestDirection;

@@ -23,119 +23,6 @@ export class TimeSeriesClient {
     }
 
     /**
-     * Builds a time series of the metrics you name. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/reports`.
-     *
-     * @param {Whop.stats.BuildTimeSeriesRequest} request
-     * @param {TimeSeriesClient.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link Whop.BadRequestError}
-     * @throws {@link Whop.UnauthorizedError}
-     * @throws {@link Whop.ForbiddenError}
-     * @throws {@link errors.WhopError}
-     * @throws {@link errors.WhopTimeoutError}
-     *
-     * @example
-     *     await client.stats.timeSeries.build({
-     *         metrics: "metrics",
-     *         interval: "hour"
-     *     })
-     */
-    public build(
-        request: Whop.stats.BuildTimeSeriesRequest,
-        requestOptions?: TimeSeriesClient.RequestOptions,
-    ): core.HttpResponsePromise<Whop.stats.BuildTimeSeriesResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__build(request, requestOptions));
-    }
-
-    private async __build(
-        request: Whop.stats.BuildTimeSeriesRequest,
-        requestOptions?: TimeSeriesClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Whop.stats.BuildTimeSeriesResponse>> {
-        const {
-            metrics,
-            mode,
-            account_id: accountId,
-            account_ids: accountIds,
-            user_id: userId,
-            period,
-            from: from_,
-            to,
-            compare_to: compareTo,
-            breakdown_by: breakdownBy,
-            breakdown_limit: breakdownLimit,
-            window,
-            interval,
-        } = request;
-        const _queryParams: Record<string, unknown> = {
-            metrics,
-            mode: mode != null ? mode : undefined,
-            account_id: accountId,
-            account_ids: accountIds,
-            user_id: userId,
-            period,
-            from: from_,
-            to,
-            compare_to: compareTo != null ? compareTo : undefined,
-            breakdown_by: breakdownBy,
-            breakdown_limit: breakdownLimit,
-            window,
-            interval,
-        };
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-08-3",
-                "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
-            }),
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    ((await core.Supplier.get(this._options.environment)) ?? environments.WhopEnvironment.Production)
-                        .api,
-                "stats/time_series",
-            ),
-            method: "GET",
-            headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return { data: _response.body as Whop.stats.BuildTimeSeriesResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 400:
-                    throw new Whop.BadRequestError(_response.error.body as unknown, _response.rawResponse);
-                case 401:
-                    throw new Whop.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
-                case 403:
-                    throw new Whop.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
-                default:
-                    throw new errors.WhopError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/stats/time_series");
-    }
-
-    /**
      * Retrieves a metric as a series of points over a time range for an account or user. For an aggregate that is not bucketed over time, use a report from `GET /stats/reports`. The `market_prices` metric and `mode=public` reads are public and require no authentication. Each metric takes its own scope: most need `stats:read`, the earnings, markup revenue and `platform_markup_amount` metrics need `company:balance:read`, `markup_earning_estimate` needs `company:update_child_fees`, `ad_delivery`, `ad_campaign_score`, `people` and `events` also accept `ad_campaign:read`, and `cashback` and `cashback_qualified_spend` also accept `payout:account:read`.
      *
      * @param {Whop.stats.RetrieveTimeSeriesRequest} request
@@ -347,7 +234,7 @@ export class TimeSeriesClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-08-3",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-08-4",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,
@@ -399,5 +286,119 @@ export class TimeSeriesClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/stats/time_series/{metric}");
+    }
+
+    /**
+     * Builds a time series of the metric in the path and any `additional_metrics`. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/{metric}/reports`.
+     *
+     * @param {Whop.stats.BuildTimeSeriesRequest} request
+     * @param {TimeSeriesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Whop.BadRequestError}
+     * @throws {@link Whop.UnauthorizedError}
+     * @throws {@link Whop.ForbiddenError}
+     * @throws {@link errors.WhopError}
+     * @throws {@link errors.WhopTimeoutError}
+     *
+     * @example
+     *     await client.stats.timeSeries.build({
+     *         metric: "metric",
+     *         interval: "hour"
+     *     })
+     */
+    public build(
+        request: Whop.stats.BuildTimeSeriesRequest,
+        requestOptions?: TimeSeriesClient.RequestOptions,
+    ): core.HttpResponsePromise<Whop.stats.BuildTimeSeriesResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__build(request, requestOptions));
+    }
+
+    private async __build(
+        request: Whop.stats.BuildTimeSeriesRequest,
+        requestOptions?: TimeSeriesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Whop.stats.BuildTimeSeriesResponse>> {
+        const {
+            metric,
+            additional_metrics: additionalMetrics,
+            mode,
+            account_id: accountId,
+            account_ids: accountIds,
+            user_id: userId,
+            period,
+            from: from_,
+            to,
+            compare_to: compareTo,
+            breakdown_by: breakdownBy,
+            breakdown_limit: breakdownLimit,
+            window,
+            interval,
+        } = request;
+        const _queryParams: Record<string, unknown> = {
+            additional_metrics: additionalMetrics,
+            mode: mode != null ? mode : undefined,
+            account_id: accountId,
+            account_ids: accountIds,
+            user_id: userId,
+            period,
+            from: from_,
+            to,
+            compare_to: compareTo != null ? compareTo : undefined,
+            breakdown_by: breakdownBy,
+            breakdown_limit: breakdownLimit,
+            window,
+            interval,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-08-4",
+                "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.WhopEnvironment.Production)
+                        .api,
+                `stats/${core.url.encodePathParam(metric)}/time_series`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Whop.stats.BuildTimeSeriesResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Whop.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new Whop.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new Whop.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.WhopError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/stats/{metric}/time_series");
     }
 }

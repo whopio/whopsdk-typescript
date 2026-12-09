@@ -25,16 +25,12 @@ export declare namespace StatsClient {
  */
 export class StatsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<StatsClient.Options>;
-    protected _cohorts: CohortsClient | undefined;
     protected _reports: ReportsClient | undefined;
     protected _timeSeries: TimeSeriesClient | undefined;
+    protected _cohorts: CohortsClient | undefined;
 
     constructor(options: StatsClient.Options = {}) {
         this._options = normalizeClientOptionsWithAuth(options);
-    }
-
-    public get cohorts(): CohortsClient {
-        return (this._cohorts ??= new CohortsClient(this._options));
     }
 
     public get reports(): ReportsClient {
@@ -45,8 +41,12 @@ export class StatsClient {
         return (this._timeSeries ??= new TimeSeriesClient(this._options));
     }
 
+    public get cohorts(): CohortsClient {
+        return (this._cohorts ??= new CohortsClient(this._options));
+    }
+
     /**
-     * Lists the metrics that `GET /stats/time_series`, `GET /stats/reports` and `GET /stats/cohorts` read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
+     * Lists the metrics that `GET /stats/{metric}/time_series`, `GET /stats/{metric}/reports` and `GET /stats/{metric}/cohorts` read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
      *
      * @param {StatsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -69,7 +69,7 @@ export class StatsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-08-3",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-08-4",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,
@@ -320,7 +320,7 @@ export class StatsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-08-3",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-08-4",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,

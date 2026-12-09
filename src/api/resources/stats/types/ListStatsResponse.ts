@@ -12,7 +12,7 @@ export namespace ListStatsResponse {
         export interface Item {
             /** Aggregations of the metric over a period. The first is the default. Empty when the metric has one value for the full period. */
             aggregations: Item.Aggregations.Item[];
-            /** Cohorts that `GET /stats/cohorts` builds from the metric. Empty when it builds none. */
+            /** Cohorts that `GET /stats/{metric}/cohorts` builds from the metric. Empty when it builds none. */
             cohort_anchors: Item.CohortAnchors.Item[];
             /** Values of `window` that the metric takes. Empty when it takes none. */
             cumulative_windows: string[];
@@ -22,7 +22,7 @@ export namespace ListStatsResponse {
             intervals: string[];
             /** Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With `breakdown_by` or the `average` aggregation, a live update reads the values again after a change. */
             is_live: boolean;
-            /** Key of the metric. Pass it in `metrics`. */
+            /** Key of the metric. Pass it as `metric` in the path, or in `additional_metrics`. */
             key: string;
             /** Params that each value of `mode` takes to name whose figures a read covers. */
             mode_params: Item.ModeParams.Item[];

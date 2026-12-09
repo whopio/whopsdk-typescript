@@ -10,7 +10,7 @@ import type { WhopClient } from "../../../src/index";
 import type { LiveStream } from "../../../src/live/runtime";
 import type { Answer, LiveOptionKey, RequestOptionsOf, WaitForParameters, WatchParameters } from "./expected";
 
-test("GET /stats/cohorts: watchBuild and waitForBuild take build's parameters and answer its answer", () => {
+test("GET /stats/{metric}/cohorts: watchBuild and waitForBuild take build's parameters and answer its answer", () => {
     type Live = WhopClient["stats"]["cohorts"];
     type Read = Generated0["build"];
     expectTypeOf<Parameters<Live["watchBuild"]>>().toEqualTypeOf<WatchParameters<Read>>();
@@ -20,7 +20,7 @@ test("GET /stats/cohorts: watchBuild and waitForBuild take build's parameters an
     expectTypeOf<Extract<keyof RequestOptionsOf<Read>, LiveOptionKey>>().toBeNever();
 });
 
-test("GET /stats/reports: watchBuild and waitForBuild take build's parameters and answer its answer", () => {
+test("GET /stats/{metric}/reports: watchBuild and waitForBuild take build's parameters and answer its answer", () => {
     type Live = WhopClient["stats"]["reports"];
     type Read = Generated1["build"];
     expectTypeOf<Parameters<Live["watchBuild"]>>().toEqualTypeOf<WatchParameters<Read>>();
@@ -40,7 +40,7 @@ test("GET /stats/reports/platform_trends: watchPlatformTrends and waitForPlatfor
     expectTypeOf<Extract<keyof RequestOptionsOf<Read>, LiveOptionKey>>().toBeNever();
 });
 
-test("GET /stats/time_series: watchBuild and waitForBuild take build's parameters and answer its answer", () => {
+test("GET /stats/{metric}/time_series: watchBuild and waitForBuild take build's parameters and answer its answer", () => {
     type Live = WhopClient["stats"]["timeSeries"];
     type Read = Generated2["build"];
     expectTypeOf<Parameters<Live["watchBuild"]>>().toEqualTypeOf<WatchParameters<Read>>();

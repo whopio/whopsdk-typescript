@@ -1382,17 +1382,6 @@
             },
             "default": "./dist/cjs/api/resources/setupIntents/resources/direct/exports.js"
         },
-        "./stats/cohorts": {
-            "import": {
-                "types": "./dist/esm/api/resources/stats/resources/cohorts/exports.d.mts",
-                "default": "./dist/esm/api/resources/stats/resources/cohorts/exports.mjs"
-            },
-            "require": {
-                "types": "./dist/cjs/api/resources/stats/resources/cohorts/exports.d.ts",
-                "default": "./dist/cjs/api/resources/stats/resources/cohorts/exports.js"
-            },
-            "default": "./dist/cjs/api/resources/stats/resources/cohorts/exports.js"
-        },
         "./stats/reports": {
             "import": {
                 "types": "./dist/esm/api/resources/stats/resources/reports/exports.d.mts",
@@ -1414,6 +1403,17 @@
                 "default": "./dist/cjs/api/resources/stats/resources/timeSeries/exports.js"
             },
             "default": "./dist/cjs/api/resources/stats/resources/timeSeries/exports.js"
+        },
+        "./stats/cohorts": {
+            "import": {
+                "types": "./dist/esm/api/resources/stats/resources/cohorts/exports.d.mts",
+                "default": "./dist/esm/api/resources/stats/resources/cohorts/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/stats/resources/cohorts/exports.d.ts",
+                "default": "./dist/cjs/api/resources/stats/resources/cohorts/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/stats/resources/cohorts/exports.js"
         },
         "./trades/candles": {
             "import": {

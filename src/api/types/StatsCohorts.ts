@@ -7,7 +7,7 @@ export interface StatsCohorts {
     anchor: string;
     /** One entry for each cohort that has data, oldest first. */
     cohorts: StatsCohorts.Cohorts.Item[];
-    /** Each requested metric, in the order of `metrics`. */
+    /** The path metric first, then any `additional_metrics` in order. */
     columns: Whop.StatsColumn[];
     /** When the data was read, as an ISO 8601 timestamp. */
     data_as_of: string;

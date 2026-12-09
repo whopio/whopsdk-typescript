@@ -1,12 +1,13 @@
 [
     {
-        "path": "GET /stats/cohorts",
+        "path": "GET /stats/{metric}/cohorts",
         "resource": ["stats", "cohorts"],
         "read": "build",
         "watch": "watchBuild",
         "waitFor": "waitForBuild",
         "sample": {
-            "metrics": "metrics 1/2&3",
+            "metric": "metric 1/2&3",
+            "additional_metrics": "additional_metrics 1/2&3",
             "mode": "global",
             "account_id": "account_id 1/2&3",
             "user_id": "user_id 1/2&3",
@@ -20,13 +21,14 @@
         "unsampled": []
     },
     {
-        "path": "GET /stats/reports",
+        "path": "GET /stats/{metric}/reports",
         "resource": ["stats", "reports"],
         "read": "build",
         "watch": "watchBuild",
         "waitFor": "waitForBuild",
         "sample": {
-            "metrics": "metrics 1/2&3",
+            "metric": "metric 1/2&3",
+            "additional_metrics": "additional_metrics 1/2&3",
             "mode": "global",
             "account_id": "account_id 1/2&3",
             "account_ids": "account_ids 1/2&3",
@@ -74,13 +76,14 @@
         "unsampled": []
     },
     {
-        "path": "GET /stats/time_series",
+        "path": "GET /stats/{metric}/time_series",
         "resource": ["stats", "timeSeries"],
         "read": "build",
         "watch": "watchBuild",
         "waitFor": "waitForBuild",
         "sample": {
-            "metrics": "metrics 1/2&3",
+            "metric": "metric 1/2&3",
+            "additional_metrics": "additional_metrics 1/2&3",
             "mode": "global",
             "account_id": "account_id 1/2&3",
             "account_ids": "account_ids 1/2&3",

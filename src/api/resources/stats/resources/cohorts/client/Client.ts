@@ -23,7 +23,7 @@ export class CohortsClient {
     }
 
     /**
-     * Builds cohorts of the metrics you name. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
+     * Builds cohorts of the metric in the path and any `additional_metrics`. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
      *
      * @param {Whop.stats.BuildCohortsRequest} request
      * @param {CohortsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -36,7 +36,7 @@ export class CohortsClient {
      *
      * @example
      *     await client.stats.cohorts.build({
-     *         metrics: "metrics",
+     *         metric: "metric",
      *         anchor: "first_network_volume_usd",
      *         interval: "day",
      *         ages: "0,1,2,3,6"
@@ -54,7 +54,8 @@ export class CohortsClient {
         requestOptions?: CohortsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Whop.stats.BuildCohortsResponse>> {
         const {
-            metrics,
+            metric,
+            additional_metrics: additionalMetrics,
             mode,
             account_id: accountId,
             user_id: userId,
@@ -66,7 +67,7 @@ export class CohortsClient {
             ages,
         } = request;
         const _queryParams: Record<string, unknown> = {
-            metrics,
+            additional_metrics: additionalMetrics,
             mode: mode != null ? mode : undefined,
             account_id: accountId,
             user_id: userId,
@@ -82,7 +83,7 @@ export class CohortsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-08-3",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-08-4",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,
@@ -92,7 +93,7 @@ export class CohortsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     ((await core.Supplier.get(this._options.environment)) ?? environments.WhopEnvironment.Production)
                         .api,
-                "stats/cohorts",
+                `stats/${core.url.encodePathParam(metric)}/cohorts`,
             ),
             method: "GET",
             headers: _headers,
@@ -128,6 +129,6 @@ export class CohortsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/stats/cohorts");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/stats/{metric}/cohorts");
     }
 }

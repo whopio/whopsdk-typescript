@@ -5,117 +5,6 @@ import { BaseWhopClient } from "../../../src/Client";
 import { mockServerPool } from "../../mock-server/MockServerPool";
 
 describe("ReportsClient", () => {
-    test("build (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = {
-            data: {
-                breakdown_by: "source",
-                columns: [{ key: "network_volume_usd", type: "property" }],
-                data_as_of: "2026-01-01T12:00:00.000Z",
-                periods: [
-                    {
-                        period: {
-                            from: "2026-01-01T12:00:00.000Z",
-                            key: "30d",
-                            time_zone: "Etc/UTC",
-                            to: "2026-01-01T12:00:00.000Z",
-                        },
-                        rows: [
-                            {
-                                network_volume_usd: {
-                                    amount: "300.00",
-                                    currency: "usd",
-                                    decimals: 2,
-                                    display_decimals: 2,
-                                },
-                                source: { id: "payments", name: "Payments" },
-                            },
-                        ],
-                    },
-                ],
-            },
-            page_info: { end_cursor: "end_cursor", has_next_page: false, has_previous_page: false, start_cursor: "MQ" },
-        };
-
-        server.mockEndpoint().get("/stats/reports").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
-
-        const response = await client.stats.reports.build({
-            metrics: "metrics",
-        });
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("build (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server.mockEndpoint().get("/stats/reports").respondWith().statusCode(400).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.stats.reports.build({
-                metrics: "metrics",
-            });
-        }).rejects.toThrow(Whop.BadRequestError);
-    });
-
-    test("build (3)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server.mockEndpoint().get("/stats/reports").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.stats.reports.build({
-                metrics: "metrics",
-            });
-        }).rejects.toThrow(Whop.UnauthorizedError);
-    });
-
-    test("build (4)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server.mockEndpoint().get("/stats/reports").respondWith().statusCode(403).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.stats.reports.build({
-                metrics: "metrics",
-            });
-        }).rejects.toThrow(Whop.ForbiddenError);
-    });
-
     test("partnerRevenueLines (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
@@ -417,5 +306,140 @@ describe("ReportsClient", () => {
         await expect(async () => {
             return await client.stats.reports.platformTrends();
         }).rejects.toThrow(Whop.BadRequestError);
+    });
+
+    test("build (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            data: {
+                breakdown_by: "source",
+                columns: [{ key: "network_volume_usd", type: "property" }],
+                data_as_of: "2026-01-01T12:00:00.000Z",
+                periods: [
+                    {
+                        period: {
+                            from: "2026-01-01T12:00:00.000Z",
+                            key: "30d",
+                            time_zone: "Etc/UTC",
+                            to: "2026-01-01T12:00:00.000Z",
+                        },
+                        rows: [
+                            {
+                                network_volume_usd: {
+                                    amount: "300.00",
+                                    currency: "usd",
+                                    decimals: 2,
+                                    display_decimals: 2,
+                                },
+                                source: { id: "payments", name: "Payments" },
+                            },
+                        ],
+                    },
+                ],
+            },
+            page_info: { end_cursor: "end_cursor", has_next_page: false, has_previous_page: false, start_cursor: "MQ" },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/stats/metric/reports")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.stats.reports.build({
+            metric: "metric",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("build (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/stats/metric/reports")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.stats.reports.build({
+                metric: "metric",
+            });
+        }).rejects.toThrow(Whop.BadRequestError);
+    });
+
+    test("build (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/stats/metric/reports")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.stats.reports.build({
+                metric: "metric",
+            });
+        }).rejects.toThrow(Whop.UnauthorizedError);
+    });
+
+    test("build (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/stats/metric/reports")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.stats.reports.build({
+                metric: "metric",
+            });
+        }).rejects.toThrow(Whop.ForbiddenError);
     });
 });

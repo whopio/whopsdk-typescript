@@ -38,10 +38,16 @@ describe("CohortsClient", () => {
             },
         };
 
-        server.mockEndpoint().get("/stats/cohorts").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
+        server
+            .mockEndpoint()
+            .get("/stats/metric/cohorts")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
 
         const response = await client.stats.cohorts.build({
-            metrics: "metrics",
+            metric: "metric",
             anchor: "first_network_volume_usd",
             interval: "day",
             ages: "0,1,2,3,6",
@@ -61,11 +67,17 @@ describe("CohortsClient", () => {
 
         const rawResponseBody = { key: "value" };
 
-        server.mockEndpoint().get("/stats/cohorts").respondWith().statusCode(400).jsonBody(rawResponseBody).build();
+        server
+            .mockEndpoint()
+            .get("/stats/metric/cohorts")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
 
         await expect(async () => {
             return await client.stats.cohorts.build({
-                metrics: "metrics",
+                metric: "metric",
                 anchor: "anchor",
                 interval: "day",
             });
@@ -84,11 +96,17 @@ describe("CohortsClient", () => {
 
         const rawResponseBody = { key: "value" };
 
-        server.mockEndpoint().get("/stats/cohorts").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
+        server
+            .mockEndpoint()
+            .get("/stats/metric/cohorts")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
 
         await expect(async () => {
             return await client.stats.cohorts.build({
-                metrics: "metrics",
+                metric: "metric",
                 anchor: "anchor",
                 interval: "day",
             });
@@ -107,11 +125,17 @@ describe("CohortsClient", () => {
 
         const rawResponseBody = { key: "value" };
 
-        server.mockEndpoint().get("/stats/cohorts").respondWith().statusCode(403).jsonBody(rawResponseBody).build();
+        server
+            .mockEndpoint()
+            .get("/stats/metric/cohorts")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
 
         await expect(async () => {
             return await client.stats.cohorts.build({
-                metrics: "metrics",
+                metric: "metric",
                 anchor: "anchor",
                 interval: "day",
             });

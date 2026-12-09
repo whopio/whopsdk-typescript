@@ -5,111 +5,6 @@ import { BaseWhopClient } from "../../../src/Client";
 import { mockServerPool } from "../../mock-server/MockServerPool";
 
 describe("TimeSeriesClient", () => {
-    test("build (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = {
-            data: {
-                breakdown_by: "source",
-                columns: [{ key: "network_volume_usd", type: "property" }],
-                data_as_of: "2026-01-01T12:00:00.000Z",
-                interval: "day",
-                periods: [
-                    {
-                        period: {
-                            from: "2026-01-01T12:00:00.000Z",
-                            key: "30d",
-                            time_zone: "Etc/UTC",
-                            to: "2026-01-01T12:00:00.000Z",
-                        },
-                        rows: [{ interval_start: "2026-01-01T12:00:00.000Z" }],
-                    },
-                ],
-            },
-        };
-
-        server.mockEndpoint().get("/stats/time_series").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
-
-        const response = await client.stats.timeSeries.build({
-            metrics: "metrics",
-            interval: "hour",
-        });
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("build (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server.mockEndpoint().get("/stats/time_series").respondWith().statusCode(400).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.stats.timeSeries.build({
-                metrics: "metrics",
-                interval: "hour",
-            });
-        }).rejects.toThrow(Whop.BadRequestError);
-    });
-
-    test("build (3)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server.mockEndpoint().get("/stats/time_series").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.stats.timeSeries.build({
-                metrics: "metrics",
-                interval: "hour",
-            });
-        }).rejects.toThrow(Whop.UnauthorizedError);
-    });
-
-    test("build (4)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server.mockEndpoint().get("/stats/time_series").respondWith().statusCode(403).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.stats.timeSeries.build({
-                metrics: "metrics",
-                interval: "hour",
-            });
-        }).rejects.toThrow(Whop.ForbiddenError);
-    });
-
     test("retrieve (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
@@ -274,5 +169,134 @@ describe("TimeSeriesClient", () => {
                 to: "to",
             });
         }).rejects.toThrow(Whop.NotFoundError);
+    });
+
+    test("build (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            data: {
+                breakdown_by: "source",
+                columns: [{ key: "network_volume_usd", type: "property" }],
+                data_as_of: "2026-01-01T12:00:00.000Z",
+                interval: "day",
+                periods: [
+                    {
+                        period: {
+                            from: "2026-01-01T12:00:00.000Z",
+                            key: "30d",
+                            time_zone: "Etc/UTC",
+                            to: "2026-01-01T12:00:00.000Z",
+                        },
+                        rows: [{ interval_start: "2026-01-01T12:00:00.000Z" }],
+                    },
+                ],
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/stats/metric/time_series")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.stats.timeSeries.build({
+            metric: "metric",
+            interval: "hour",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("build (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/stats/metric/time_series")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.stats.timeSeries.build({
+                metric: "metric",
+                interval: "hour",
+            });
+        }).rejects.toThrow(Whop.BadRequestError);
+    });
+
+    test("build (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/stats/metric/time_series")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.stats.timeSeries.build({
+                metric: "metric",
+                interval: "hour",
+            });
+        }).rejects.toThrow(Whop.UnauthorizedError);
+    });
+
+    test("build (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/stats/metric/time_series")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.stats.timeSeries.build({
+                metric: "metric",
+                interval: "hour",
+            });
+        }).rejects.toThrow(Whop.ForbiddenError);
     });
 });

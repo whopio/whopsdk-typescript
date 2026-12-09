@@ -30071,7 +30071,7 @@ await client.socialAccounts.refresh({
 <dl>
 <dd>
 
-Lists the metrics that `GET /stats/time_series`, `GET /stats/reports` and `GET /stats/cohorts` read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
+Lists the metrics that `GET /stats/{metric}/time_series`, `GET /stats/{metric}/reports` and `GET /stats/{metric}/cohorts` read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each.
 </dd>
 </dl>
 </dd>
@@ -36573,141 +36573,7 @@ await client.setupIntents.direct.create({
 </dl>
 </details>
 
-## Stats Cohorts
-<details><summary><code>client.stats.cohorts.<a href="/src/api/resources/stats/resources/cohorts/client/Client.ts">build</a>({ ...params }) -> Whop.BuildCohortsResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Builds cohorts of the metrics you name. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.stats.cohorts.build({
-    metrics: "metrics",
-    anchor: "first_network_volume_usd",
-    interval: "day",
-    ages: "0,1,2,3,6"
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Whop.stats.BuildCohortsRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CohortsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 ## Stats Reports
-<details><summary><code>client.stats.reports.<a href="/src/api/resources/stats/resources/reports/client/Client.ts">build</a>({ ...params }) -> Whop.BuildReportsResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Builds a report of the metrics you name, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. To get a value for each interval, use `GET /stats/time_series`.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.stats.reports.build({
-    metrics: "metrics"
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Whop.stats.BuildReportsRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `ReportsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 <details><summary><code>client.stats.reports.<a href="/src/api/resources/stats/resources/reports/client/Client.ts">partnerRevenueLines</a>({ ...params }) -> Whop.PartnerRevenueLinesReportsResponse</code></summary>
 <dl>
 <dd>
@@ -36836,8 +36702,7 @@ await client.stats.reports.platformTrends();
 </dl>
 </details>
 
-## Stats TimeSeries
-<details><summary><code>client.stats.timeSeries.<a href="/src/api/resources/stats/resources/timeSeries/client/Client.ts">build</a>({ ...params }) -> Whop.BuildTimeSeriesResponse</code></summary>
+<details><summary><code>client.stats.reports.<a href="/src/api/resources/stats/resources/reports/client/Client.ts">build</a>({ ...params }) -> Whop.BuildReportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -36849,7 +36714,7 @@ await client.stats.reports.platformTrends();
 <dl>
 <dd>
 
-Builds a time series of the metrics you name. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/reports`.
+Builds a report of the metric in the path and any `additional_metrics`, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. To get a value for each interval, use `GET /stats/{metric}/time_series`.
 </dd>
 </dl>
 </dd>
@@ -36864,9 +36729,8 @@ Builds a time series of the metrics you name. Each period has one row for each i
 <dd>
 
 ```typescript
-await client.stats.timeSeries.build({
-    metrics: "metrics",
-    interval: "hour"
+await client.stats.reports.build({
+    metric: "metric"
 });
 
 ```
@@ -36883,7 +36747,7 @@ await client.stats.timeSeries.build({
 <dl>
 <dd>
 
-**request:** `Whop.stats.BuildTimeSeriesRequest` 
+**request:** `Whop.stats.BuildReportsRequest` 
     
 </dd>
 </dl>
@@ -36891,7 +36755,7 @@ await client.stats.timeSeries.build({
 <dl>
 <dd>
 
-**requestOptions:** `TimeSeriesClient.RequestOptions` 
+**requestOptions:** `ReportsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -36903,6 +36767,7 @@ await client.stats.timeSeries.build({
 </dl>
 </details>
 
+## Stats TimeSeries
 <details><summary><code>client.stats.timeSeries.<a href="/src/api/resources/stats/resources/timeSeries/client/Client.ts">retrieve</a>({ ...params }) -> Whop.RetrieveTimeSeriesResponse</code></summary>
 <dl>
 <dd>
@@ -36964,6 +36829,141 @@ await client.stats.timeSeries.retrieve({
 <dd>
 
 **requestOptions:** `TimeSeriesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.stats.timeSeries.<a href="/src/api/resources/stats/resources/timeSeries/client/Client.ts">build</a>({ ...params }) -> Whop.BuildTimeSeriesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Builds a time series of the metric in the path and any `additional_metrics`. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/{metric}/reports`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.stats.timeSeries.build({
+    metric: "metric",
+    interval: "hour"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Whop.stats.BuildTimeSeriesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TimeSeriesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Stats Cohorts
+<details><summary><code>client.stats.cohorts.<a href="/src/api/resources/stats/resources/cohorts/client/Client.ts">build</a>({ ...params }) -> Whop.BuildCohortsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Builds cohorts of the metric in the path and any `additional_metrics`. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.stats.cohorts.build({
+    metric: "metric",
+    anchor: "first_network_volume_usd",
+    interval: "day",
+    ages: "0,1,2,3,6"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Whop.stats.BuildCohortsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CohortsClient.RequestOptions` 
     
 </dd>
 </dl>
