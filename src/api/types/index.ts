@@ -106,8 +106,6 @@ export * from "./App.js";
 export * from "./AppApiKey.js";
 export * from "./AppBannerImage.js";
 export * from "./AppBuild.js";
-export * from "./AppBuildListItem.js";
-export * from "./AppBuildPlatforms.js";
 export * from "./AppBuildStatuses.js";
 export * from "./AppCategory.js";
 export * from "./AppCreator.js";

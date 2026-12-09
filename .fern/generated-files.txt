@@ -2123,8 +2123,6 @@ src/api/types/App.ts
 src/api/types/AppApiKey.ts
 src/api/types/AppBannerImage.ts
 src/api/types/AppBuild.ts
-src/api/types/AppBuildListItem.ts
-src/api/types/AppBuildPlatforms.ts
 src/api/types/AppBuildStatuses.ts
 src/api/types/AppCategory.ts
 src/api/types/AppCreator.ts
