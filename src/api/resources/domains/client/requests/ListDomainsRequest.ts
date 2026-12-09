@@ -51,4 +51,6 @@ export interface ListDomainsRequest {
     email?: Whop.ListDomainsRequestEmail;
     /** Only domains with transfer in this state, such as `ready`, or `any` for every domain that has transfer. */
     transfer?: Whop.ListDomainsRequestTransfer;
+    /** Only domains with a finished audit of this kind, such as `pixel`. */
+    audit_type?: Whop.ListDomainsRequestAuditType;
 }

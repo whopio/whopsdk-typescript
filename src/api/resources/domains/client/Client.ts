@@ -75,6 +75,7 @@ export class DomainsClient {
                     pixel,
                     email,
                     transfer,
+                    audit_type: auditType,
                 } = request;
                 const _queryParams: Record<string, unknown> = {
                     account_id: accountId,
@@ -98,6 +99,7 @@ export class DomainsClient {
                     pixel: pixel != null ? pixel : undefined,
                     email: email != null ? email : undefined,
                     transfer: transfer != null ? transfer : undefined,
+                    audit_type: auditType != null ? auditType : undefined,
                 };
                 const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -485,7 +487,7 @@ export class DomainsClient {
     }
 
     /**
-     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. Returns the domain as saved; retrieve it again to see the result.
+     * Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. Returns the domain as saved. Retrieve it again to see the result. With `domain:read` instead of `domain:manage`, it only starts the pixel audit.
      *
      * @param {Whop.CheckDomainsRequest} request
      * @param {DomainsClient.RequestOptions} requestOptions - Request-specific configuration.

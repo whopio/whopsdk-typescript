@@ -1,4 +1,5 @@
 export * from "./ListDomainsRequestApplePay.js";
+export * from "./ListDomainsRequestAuditType.js";
 export * from "./ListDomainsRequestDirection.js";
 export * from "./ListDomainsRequestEmail.js";
 export * from "./ListDomainsRequestOrder.js";

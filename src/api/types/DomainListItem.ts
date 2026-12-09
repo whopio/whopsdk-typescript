@@ -22,7 +22,7 @@ export interface DomainListItem {
     metadata: Record<string, unknown>;
     /** The account that has proven it owns this hostname on Whop, which can be your own. `null` when no account has. */
     owned_by: Whop.DomainOwner | null;
-    /** Tracking page views on the domain with the Whop pixel. `null` when not tracked or not visible to you. */
+    /** Tracking page views on the domain with the Whop pixel, and its latest audit. `null` when neither is on the domain or not visible to you. */
     pixel: Whop.DomainPixel | null;
     /** An address on a zone Whop runs, such as example.whop.site, that follows its app's route. `null` for other domains or when not visible to you. */
     platform: Whop.DomainPlatform | null;

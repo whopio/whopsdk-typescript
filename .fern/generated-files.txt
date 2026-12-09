@@ -700,6 +700,7 @@ src/api/resources/domains/client/requests/index.ts
 src/api/resources/domains/exports.ts
 src/api/resources/domains/index.ts
 src/api/resources/domains/types/ListDomainsRequestApplePay.ts
+src/api/resources/domains/types/ListDomainsRequestAuditType.ts
 src/api/resources/domains/types/ListDomainsRequestDirection.ts
 src/api/resources/domains/types/ListDomainsRequestEmail.ts
 src/api/resources/domains/types/ListDomainsRequestOrder.ts
@@ -2260,6 +2261,9 @@ src/api/types/DomainIssue.ts
 src/api/types/DomainListItem.ts
 src/api/types/DomainOwner.ts
 src/api/types/DomainPixel.ts
+src/api/types/DomainPixelAudit.ts
+src/api/types/DomainPixelAuditFix.ts
+src/api/types/DomainPixelAuditRecording.ts
 src/api/types/DomainPlatform.ts
 src/api/types/DomainPublicRecord.ts
 src/api/types/DomainRegistrant.ts
