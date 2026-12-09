@@ -19,7 +19,7 @@ export namespace ListTransfersResponse {
             amount: Whop.Money | null;
             /** When the transfer was created. */
             created_at: string;
-            /** Business account or user receiving the transfer. */
+            /** Business account or user receiving the transfer. Null on Capital funding transfers. */
             destination: Item.Destination | null;
             /** Recorded failure time. Null unless the transfer has failed. */
             failed_at: string | null;
@@ -37,7 +37,7 @@ export namespace ListTransfersResponse {
             notes: string | null;
             /** The object type. */
             object: Item.Object_;
-            /** Business account or user sending the transfer. */
+            /** Business account or user sending the transfer. Null on Capital funding transfers. */
             origin: Item.Origin | null;
             /** Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final. */
             status: Item.Status;
@@ -51,7 +51,7 @@ export namespace ListTransfersResponse {
 
         export namespace Item {
             /**
-             * Business account or user receiving the transfer.
+             * Business account or user receiving the transfer. Null on Capital funding transfers.
              */
             export interface Destination {
                 /** Account or user ID. */
@@ -80,7 +80,7 @@ export namespace ListTransfersResponse {
             export type Object_ = (typeof Object_)[keyof typeof Object_];
 
             /**
-             * Business account or user sending the transfer.
+             * Business account or user sending the transfer. Null on Capital funding transfers.
              */
             export interface Origin {
                 /** Account or user ID. */

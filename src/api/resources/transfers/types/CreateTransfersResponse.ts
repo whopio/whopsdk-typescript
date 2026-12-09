@@ -17,7 +17,7 @@ export namespace CreateTransfersResponse {
         amount: Whop.Money | null;
         /** When the transfer was created. */
         created_at: string;
-        /** Business account or user receiving the transfer. */
+        /** Business account or user receiving the transfer. Null on Capital funding transfers. */
         destination: CreateTransfersResponseTransfer.Destination | null;
         /** Recorded failure time. Null unless the transfer has failed. */
         failed_at: string | null;
@@ -33,7 +33,7 @@ export namespace CreateTransfersResponse {
         metadata: Record<string, unknown>;
         /** Transfer note. */
         notes: string | null;
-        /** Business account or user sending the transfer. */
+        /** Business account or user sending the transfer. Null on Capital funding transfers. */
         origin: CreateTransfersResponseTransfer.Origin | null;
         /** Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final. */
         status: CreateTransfersResponseTransfer.Status;
@@ -47,7 +47,7 @@ export namespace CreateTransfersResponse {
 
     export namespace CreateTransfersResponseTransfer {
         /**
-         * Business account or user receiving the transfer.
+         * Business account or user receiving the transfer. Null on Capital funding transfers.
          */
         export interface Destination {
             /** Account or user ID. */
@@ -70,7 +70,7 @@ export namespace CreateTransfersResponse {
         }
 
         /**
-         * Business account or user sending the transfer.
+         * Business account or user sending the transfer. Null on Capital funding transfers.
          */
         export interface Origin {
             /** Account or user ID. */

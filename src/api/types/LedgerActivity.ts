@@ -631,7 +631,7 @@ export namespace LedgerActivity {
         payout_destination?: (Source.PayoutDestination | null) | undefined;
         /** Saved payout destination nickname (payout sources only). */
         payout_token_nickname?: (string | null) | undefined;
-        /** Why the activity happened. On transfer sources this is the transfer reason, for example pool_top_up or bounty_return. On payout sources it explains why the payout was canceled, denied, or failed (requires payout:withdrawal:read); null while the payout is progressing normally. */
+        /** Why the activity happened. On transfer sources this is the transfer reason, for example pool_top_up or bounty_return. A capital_transfer reason marks Capital funding, whose counterparty resource is null. On payout sources it explains why the payout was canceled, denied, or failed (requires payout:withdrawal:read), and it is null while the payout is progressing normally. */
         reason?: (string | null) | undefined;
         /** Whether this payout is currently held for manual risk review (payout sources only; requires payout:withdrawal:read). */
         risk_review_hold?: (boolean | null) | undefined;
