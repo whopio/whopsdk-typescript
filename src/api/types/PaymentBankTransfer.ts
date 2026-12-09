@@ -23,6 +23,8 @@ export interface PaymentBankTransfer {
     bank_code_label?: string | undefined;
     /** The receiving bank's name. */
     bank_name?: string | undefined;
+    /** The account holder's address, which the buyer's bank may ask for alongside `beneficiary_name`. */
+    beneficiary_address?: string | undefined;
     /** The account holder's tax or identity document number, where the local system needs it to send. */
     beneficiary_document?: string | undefined;
     /** What kind of document `beneficiary_document` is, in the local system's own vocabulary. */
