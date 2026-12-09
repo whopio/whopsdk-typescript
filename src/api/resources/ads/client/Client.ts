@@ -29,7 +29,7 @@ export class AdsClient {
     }
 
     /**
-     * Reports why one of a runner's ads or ad groups can't deliver yet, and replaces what the runner reported for it before. The account running the campaign sees each issue, with what to change when it can fix it. An empty `issues` list clears the object's issues, and they also clear when the runner stops holding the campaign. Takes the runner's Whop session, a user API key, or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403, and anyone not holding the whole campaign gets a 404.
+     * Reports why a claimed ad or ad group cannot deliver yet, and replaces what the caller reported for it before. The account running the campaign sees each issue, with what to change when it can fix it. An empty `issues` list clears the caller's issues on that object. Issues also clear when the caller's claim ends. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the campaign or a share of it gets a 404.
      *
      * @param {Whop.ReportIssuesAdsRequest} request
      * @param {AdsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -118,7 +118,7 @@ export class AdsClient {
     }
 
     /**
-     * Records a runner's stats for one of their ads in one hour, and pays them for the spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the runner's first report on the campaign can be reported too. breakdowns can split the hour by audience or placement. They show how the hour spent and are never paid on their own. The spend is recorded and paid as sent, with no markup added. Send it with the runner's markup already applied. A day's spend can reach its budget plus 25%. That budget is the ad group's daily budget, or the campaign's when the campaign sets the budget. A report that would go past it is refused, and the error names the most the ad's hour can hold. Takes the runner's Whop session, a user API key, or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403, and anyone not holding the ad's campaign gets a 404.
+     * Records hourly stats for a claimed ad and pays the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the caller's first report on the campaign can be reported too. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never paid on their own. The spend is recorded and paid as sent, with no markup added. Send it with any markup already applied. A day's spend can reach its budget plus 25%. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404.
      *
      * @param {Whop.ReportStatsAdsRequest} request
      * @param {AdsClient.RequestOptions} requestOptions - Request-specific configuration.
