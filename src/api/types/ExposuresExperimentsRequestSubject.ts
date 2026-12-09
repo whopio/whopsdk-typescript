@@ -3,5 +3,6 @@
 export interface ExposuresExperimentsRequestSubject {
     account_id?: string | undefined;
     anonymous_id?: string | undefined;
+    member_id?: string | undefined;
     user_id?: string | undefined;
 }

@@ -12,7 +12,7 @@ import type * as Whop from "../../../../index.js";
 export interface CreateExperimentsRequest {
     /** Owning account ID. Required; ownership cannot change. */
     account_id: string;
-    /** Randomization unit, and the only identity the assignment is keyed on — evaluation fails rather than falling back to another. `user` (default) uses `subject[user_id]`; `account` uses `subject[account_id]`, so every user of an account gets the same arm; `anonymous` uses the anonymous id and survives sign-in. Fixed after creation. */
+    /** Randomization unit, and the only identity the assignment is keyed on. Evaluation fails rather than falling back to another identity. `user` (default) uses `subject[user_id]`. `account` uses `subject[account_id]`, so every user of an account gets the same arm. `anonymous` uses the anonymous id and survives sign-in. `member` uses `subject[member_id]`, the member of the account the subject is, with or without a user. Fixed after creation. */
     bucket_by?: CreateExperimentsRequest.BucketBy;
     control?: CreateExperimentsRequest.Control;
     /** How the experiment is decided. `autopilot` ends it as soon as a result is outside the margin of error, shipping the arm that won or keeping control if it lost. If its window passes with no clear result, `autopilot` keeps control. `require_approval` leaves every arm serving for the owner to end. Omit to leave it to the owner. Not accepted on feature flags. */
@@ -38,11 +38,12 @@ export interface CreateExperimentsRequest {
 }
 
 export namespace CreateExperimentsRequest {
-    /** Randomization unit, and the only identity the assignment is keyed on — evaluation fails rather than falling back to another. `user` (default) uses `subject[user_id]`; `account` uses `subject[account_id]`, so every user of an account gets the same arm; `anonymous` uses the anonymous id and survives sign-in. Fixed after creation. */
+    /** Randomization unit, and the only identity the assignment is keyed on. Evaluation fails rather than falling back to another identity. `user` (default) uses `subject[user_id]`. `account` uses `subject[account_id]`, so every user of an account gets the same arm. `anonymous` uses the anonymous id and survives sign-in. `member` uses `subject[member_id]`, the member of the account the subject is, with or without a user. Fixed after creation. */
     export const BucketBy = {
         User: "user",
         Account: "account",
         Anonymous: "anonymous",
+        Member: "member",
     } as const;
     export type BucketBy = (typeof BucketBy)[keyof typeof BucketBy];
 
