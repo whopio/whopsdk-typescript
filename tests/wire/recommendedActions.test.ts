@@ -580,7 +580,7 @@ describe("RecommendedActionsClient", () => {
                 },
             ],
             title: "Lead your home page with before and after detailing photos",
-            type: "add_cancel_offer",
+            type: "create_message_automation",
             updated_at: "2026-01-01T12:00:00.000Z",
             workflow: {
                 api_version: "2026-01-01",

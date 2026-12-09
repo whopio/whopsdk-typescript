@@ -48,12 +48,10 @@ export namespace RecommendedAction {
     export type Status = (typeof Status)[keyof typeof Status];
     /** What kind of change the action makes. New values can be added, so skip an action whose type you do not know. */
     export const Type = {
-        AddCancelOffer: "add_cancel_offer",
         CreateMessageAutomation: "create_message_automation",
         CreateEmailAutomation: "create_email_automation",
         ImproveLandingPage: "improve_landing_page",
         FixBrokenWebsite: "fix_broken_website",
-        CloneAndAbTestSite: "clone_and_ab_test_site",
         CreateWebsite: "create_website",
         OptimizeCheckout: "optimize_checkout",
     } as const;
