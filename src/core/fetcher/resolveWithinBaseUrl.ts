@@ -18,3 +18,12 @@ export function resolveWithinBaseUrl(url: string, baseUrl: string): string {
     }
     return resolved.toString();
 }
+
+/**
+ * Stands in for Fern's `join` in its passthrough fetch, under `join`'s own name and argument order,
+ * so pointing that file's import here is the whole patch and its call is Fern's line still
+ * (sdks/typescript/patches.ts in whop-monorepo).
+ */
+export function join(baseUrl: string, url: string): string {
+    return resolveWithinBaseUrl(url, baseUrl);
+}
