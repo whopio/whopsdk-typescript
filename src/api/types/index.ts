@@ -484,6 +484,8 @@ export * from "./PaymentRuleFieldOption.js";
 export * from "./PaymentRuleMatch.js";
 export * from "./PaymentStatus.js";
 export * from "./PaymentsApprovalStatuses.js";
+export * from "./PaymentTax.js";
+export * from "./PaymentTaxJurisdiction.js";
 export * from "./PaymentTransactionStatuses.js";
 export * from "./PaymentTransactionTypes.js";
 export * from "./PaymentVerificationChecks.js";

@@ -82,15 +82,13 @@ export interface Payment {
     payments_failed: number;
     /** How much has been refunded so far, in the currency presented to the buyer. Zero when nothing has been refunded. */
     presentment_refunded_amount: Whop.Money | null;
-    /** The sales tax or VAT collected, in the currency presented to the buyer. Null when no tax applied. */
-    presentment_tax_amount: Whop.Money | null;
     /** The account-facing total in the currency presented to the buyer, before conversion into the settlement currency. Excludes buyer fees. */
     presentment_total: Whop.Money | null;
     /** The product the variant belongs to, prefixed `prod_`. Null for a variant with no product. */
     product_id: string | null;
     /** The promo code applied at checkout, prefixed `promo_`, or null. */
     promo_code_id: string | null;
-    /** The payment quote this payment charged, prefixed `pq_`: its purchase, promo code and `tax_amount` are the quote's. Null when the payment named no quote and tax was calculated at charge time. */
+    /** The payment quote this payment charged, prefixed `pq_`: its purchase, promo code and `tax.amount` are the quote's. Null when the payment named no quote and tax was calculated at charge time. */
     quote_id: string | null;
     /** Whop-hosted URL where the buyer can sign in and complete 3D Secure for an off-session charge the bank challenged — a subscription renewal or a saved-card payment. Null when recovery is unavailable, you lack `member:basic:read`, or in list responses. Retrieve the payment for it. */
     recovery_url: string | null;
@@ -129,12 +127,8 @@ export interface Payment {
     subtotal: Whop.Money | null;
     /** The card surcharge the buyer pays for paying by credit card. It is included in `total` and `amount_charged`, and appears in `line_items` as a line of its own. Null when the payment has no surcharge. */
     surcharge: Whop.Money | null;
-    /** The sales tax or VAT collected. Null when no tax applied. */
-    tax_amount: Whop.Money | null;
-    /** Whether `tax_amount` was added on top of the price (`exclusive`) or was already inside it (`inclusive`). */
-    tax_behavior: Whop.ReceiptTaxBehaviors | null;
-    /** How much of the collected tax has been returned to the buyer so far. Zero when the payment carried no tax, or when nothing has been refunded. */
-    tax_refunded_amount: Whop.Money;
+    /** Tax details for the payment, including collected amounts, refunded tax, behavior, and jurisdiction breakdown. */
+    tax: Whop.PaymentTax;
     /** True when the buyer completed 3D Secure for this payment. */
     three_ds_verified: boolean;
     /** The account-facing total: the price after discounts, plus any tax added on top. Excludes buyer fees, which the buyer pays above this amount — so this is not necessarily what the buyer's statement shows; `amount_charged` is what the buyer is charged. */

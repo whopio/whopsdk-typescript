@@ -2500,6 +2500,8 @@ src/api/types/PaymentRuleField.ts
 src/api/types/PaymentRuleFieldOption.ts
 src/api/types/PaymentRuleMatch.ts
 src/api/types/PaymentStatus.ts
+src/api/types/PaymentTax.ts
+src/api/types/PaymentTaxJurisdiction.ts
 src/api/types/PaymentTransactionStatuses.ts
 src/api/types/PaymentTransactionTypes.ts
 src/api/types/PaymentVerificationChecks.ts
