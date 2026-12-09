@@ -22,12 +22,12 @@ export interface Import {
     source: Import.Source;
     /** When the import started writing, as an ISO 8601 timestamp. */
     started_at: string | null;
-    /** `previewing` reads the source. `ready` has a preview and waits for you to start it. `running` writes the data. `awaiting_transfer` is a Stripe import that wrote everything it could and waits for Stripe to send the saved cards, which subscriptions and payment methods need. `completed` and `failed` are final. */
+    /** `previewing` reads the source. `ready` has a preview and waits for you to start it. `running` writes the data. `completed` and `failed` are final. */
     status: Import.Status;
     types: Import.Types.Item[];
     /** When the import last changed, as an ISO 8601 timestamp. */
     updated_at: string;
-    /** The store or creator page address. Null for file and Stripe sources. */
+    /** The store or creator page address. Null for file sources. */
     url: string | null;
 }
 
@@ -38,7 +38,6 @@ export namespace Import {
         HousecallPro: "housecall_pro",
         Servicetitan: "servicetitan",
         CsvCustomers: "csv_customers",
-        Stripe: "stripe",
         Shopify: "shopify",
         Woocommerce: "woocommerce",
         Gumroad: "gumroad",
@@ -55,12 +54,11 @@ export namespace Import {
         StripeLinks: "stripe_links",
     } as const;
     export type Source = (typeof Source)[keyof typeof Source];
-    /** `previewing` reads the source. `ready` has a preview and waits for you to start it. `running` writes the data. `awaiting_transfer` is a Stripe import that wrote everything it could and waits for Stripe to send the saved cards, which subscriptions and payment methods need. `completed` and `failed` are final. */
+    /** `previewing` reads the source. `ready` has a preview and waits for you to start it. `running` writes the data. `completed` and `failed` are final. */
     export const Status = {
         Previewing: "previewing",
         Ready: "ready",
         Running: "running",
-        AwaitingTransfer: "awaiting_transfer",
         Completed: "completed",
         Failed: "failed",
     } as const;
@@ -75,7 +73,6 @@ export namespace Import {
             Quotes: "quotes",
             Invoices: "invoices",
             Subscriptions: "subscriptions",
-            PaymentMethods: "payment_methods",
         } as const;
         export type Item = (typeof Item)[keyof typeof Item];
     }

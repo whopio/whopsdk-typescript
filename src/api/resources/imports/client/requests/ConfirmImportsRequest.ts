@@ -25,7 +25,6 @@ export namespace ConfirmImportsRequest {
             Quotes: "quotes",
             Invoices: "invoices",
             Subscriptions: "subscriptions",
-            PaymentMethods: "payment_methods",
         } as const;
         export type Item = (typeof Item)[keyof typeof Item];
     }

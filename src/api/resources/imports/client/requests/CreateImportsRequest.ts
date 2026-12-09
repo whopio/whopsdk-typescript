@@ -14,22 +14,21 @@ export interface CreateImportsRequest {
     file_ids?: string[];
     /** Whether imported products are visible on the storefront. */
     products_visible?: boolean;
-    /** Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, store sources like `shopify` take `url`, and `stripe` takes neither. */
+    /** Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, and store sources like `shopify` take `url`. */
     source: CreateImportsRequest.Source;
     /** Which data types to preview. Defaults to all the source has. */
     types?: CreateImportsRequest.Types.Item[];
-    /** The store or creator page address. Required for store sources (every source except the file sources and `stripe`). */
+    /** The store or creator page address. Required for store sources (every source except the file sources). */
     url?: string;
 }
 
 export namespace CreateImportsRequest {
-    /** Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, store sources like `shopify` take `url`, and `stripe` takes neither. */
+    /** Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, and store sources like `shopify` take `url`. */
     export const Source = {
         Jobber: "jobber",
         HousecallPro: "housecall_pro",
         Servicetitan: "servicetitan",
         CsvCustomers: "csv_customers",
-        Stripe: "stripe",
         Shopify: "shopify",
         Woocommerce: "woocommerce",
         Gumroad: "gumroad",
@@ -55,7 +54,6 @@ export namespace CreateImportsRequest {
             Quotes: "quotes",
             Invoices: "invoices",
             Subscriptions: "subscriptions",
-            PaymentMethods: "payment_methods",
         } as const;
         export type Item = (typeof Item)[keyof typeof Item];
     }

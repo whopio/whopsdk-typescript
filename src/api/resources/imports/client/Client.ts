@@ -17,7 +17,7 @@ export declare namespace ImportsClient {
 }
 
 /**
- * An Import copies data from another tool into an account. Sources are export files, a customer CSV, a store or creator page, or a connected Stripe account. Creating an import reads the source and returns a preview. Starting it writes the data. Imports never email or charge customers.
+ * An Import copies data from another tool into an account. Sources are export files, a customer CSV, or a store or creator page. Creating an import reads the source and returns a preview. Starting it writes the data. Imports never email or charge customers.
  *
  * Use the Imports API to create an import, poll it until the preview is ready, start it, and poll it again until it completes. List an account's imports to show its history. Import IDs are prefixed `imp_`.
  */

@@ -17,7 +17,6 @@ export namespace ImportFailure {
         Quotes: "quotes",
         Invoices: "invoices",
         Subscriptions: "subscriptions",
-        PaymentMethods: "payment_methods",
     } as const;
     export type Type = (typeof Type)[keyof typeof Type];
 }
