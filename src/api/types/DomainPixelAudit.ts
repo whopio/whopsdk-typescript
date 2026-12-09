@@ -10,7 +10,7 @@ export interface DomainPixelAudit {
     fixes: Whop.DomainPixelAuditFix[];
     /** What the latest audit found, in one plain sentence for the account's owner, with the account's own numbers. */
     headline: string | null;
-    /** When checking the domain can start a new audit, as an ISO 8601 timestamp. A site is audited at most once an hour. `null` when the next check can start one now. */
+    /** When checking the domain with `pixel_audit` can start a new audit, as an ISO 8601 timestamp. A site is audited at most once an hour. `null` when the next check can start one now. */
     next_check_at: string | null;
     pages_checked: string[];
     recordings: Whop.DomainPixelAuditRecording[];

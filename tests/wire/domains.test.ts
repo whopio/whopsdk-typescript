@@ -839,7 +839,7 @@ describe("DomainsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-
+        const rawRequestBody = {};
         const rawResponseBody = {
             account_id: "biz_xxxxxxxxxxxxxx",
             apple_pay: { state: "pending" },
@@ -945,7 +945,14 @@ describe("DomainsClient", () => {
             },
         };
 
-        server.mockEndpoint().post("/domains/id/check").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
+        server
+            .mockEndpoint()
+            .post("/domains/id/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
 
         const response = await client.domains.check({
             id: "id",
@@ -962,10 +969,17 @@ describe("DomainsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-
+        const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
-        server.mockEndpoint().post("/domains/id/check").respondWith().statusCode(409).jsonBody(rawResponseBody).build();
+        server
+            .mockEndpoint()
+            .post("/domains/id/check")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
 
         await expect(async () => {
             return await client.domains.check({

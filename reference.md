@@ -986,7 +986,7 @@ await client.accounts.transferOwnership({
 <dl>
 <dd>
 
-Lists the ad campaigns for an account, with stats over the requested window.
+Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
 </dd>
 </dl>
 </dd>
@@ -13135,7 +13135,7 @@ await client.domains.update({
 <dl>
 <dd>
 
-Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. Returns the domain as saved. Retrieve it again to see the result. With `domain:read` instead of `domain:manage`, it only starts the pixel audit.
+Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. With `pixel_audit`, it also starts a new audit of the site's pixel. Returns the domain as saved. Retrieve it again to see the result.
 </dd>
 </dl>
 </dd>

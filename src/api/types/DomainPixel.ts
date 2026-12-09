@@ -3,7 +3,7 @@
 import type * as Whop from "../index.js";
 
 export interface DomainPixel {
-    /** The latest audit of what the domain's site reports to the Whop pixel about visits and sales, with what to fix. Checking the domain starts a new one. `null` when the site has no audit, or in a list of domains. */
+    /** The latest audit of what the domain's site reports to the Whop pixel about visits and sales, with what to fix. Checking the domain with `pixel_audit` starts a new one. `null` when the site has no audit, or in a list of domains. */
     audit: Whop.DomainPixelAudit | null;
     /** `ready` while the Whop pixel recorded a page view on the domain in the last 7 days. `pending` until a pixel you asked for records its first one, and `action_required` once it goes 7 days without one. Its issue says what to do. `null` when the domain keeps an audit but isn't tracked with the pixel. */
     state: DomainPixel.State | null;

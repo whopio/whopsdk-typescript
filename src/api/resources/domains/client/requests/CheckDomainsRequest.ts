@@ -9,4 +9,6 @@
 export interface CheckDomainsRequest {
     /** Domain ID, prefixed `dom_`. */
     id: string;
+    /** Whether to also start a new pixel audit of a site Whop has audited before. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. With `domain:read` but not `domain:manage`, the check only starts the audit. */
+    pixel_audit?: boolean;
 }

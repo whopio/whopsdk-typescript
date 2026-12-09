@@ -186,6 +186,25 @@ describe("AdCampaignsClient", () => {
         }).rejects.toThrow(Whop.UnauthorizedError);
     });
 
+    test("list (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().get("/ad_campaigns").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.adCampaigns.list();
+        }).rejects.toThrow(Whop.TooManyRequestsError);
+    });
+
     test("create (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
