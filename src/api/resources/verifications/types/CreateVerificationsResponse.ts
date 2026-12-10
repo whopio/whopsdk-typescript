@@ -30,6 +30,8 @@ export interface CreateVerificationsResponse {
     incorporation_date?: (string | null) | undefined;
     kind?: CreateVerificationsResponse.Kind | undefined;
     last_name?: (string | null) | undefined;
+    /** Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set. */
+    operating_address?: (CreateVerificationsResponse.OperatingAddress | null) | undefined;
     /** Owners of the business and the progress of each one's own verification. Empty for individual verifications. */
     owners: CreateVerificationsResponse.Owners.Item[];
     /** Phone number on the verification profile. */
@@ -115,6 +117,24 @@ export namespace CreateVerificationsResponse {
         Business: "business",
     } as const;
     export type Kind = (typeof Kind)[keyof typeof Kind];
+
+    /**
+     * Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set.
+     */
+    export interface OperatingAddress {
+        city?: (string | null) | undefined;
+        /** Two-letter ISO 3166-1 country code, for example `US`, `DE`, or `GB`. */
+        country?: (string | null) | undefined;
+        /** First line of the street address. */
+        line1?: string | undefined;
+        /** Second line of the street address. */
+        line2?: (string | null) | undefined;
+        /** Postal or ZIP code. */
+        postal_code?: (string | null) | undefined;
+        /** State, province, or region code, for example `CA`. */
+        state?: (string | null) | undefined;
+    }
+
     export type Owners = Owners.Item[];
 
     export namespace Owners {

@@ -118,6 +118,8 @@ export namespace CreateVerificationsRequestBody {
         incorporation_date?: string | undefined;
         /** Last name of the business representative, used to prefill the verification session. */
         last_name?: string | undefined;
+        /** Physical street address where the business operates, when it differs from the registered address (do not use a registered agent, virtual mailbox, or P.O. box). Send `null` when restarting to clear a previously saved operating address. */
+        operating_address?: (CreateVerificationsRequestBodyBusiness.OperatingAddress | null) | undefined;
         /** Owners of the business, up to 10 per request. Create Verification sends the business for review when the business details, business documents, and owners are in, and every new owner's documents are sent. It does this in the request that completes the set. It also does this when the last owner's documents finish sending in the background, or when you call it again after Update Verification. Owners can still be added, changed, or removed while the review waits on them. */
         owners?: CreateVerificationsRequestBodyBusiness.Owners.Item[] | undefined;
         /** State or region where the business is incorporated. Sent to the verification provider and returned in the response; `requested_information` asks for it while it is still missing. */
@@ -158,6 +160,23 @@ export namespace CreateVerificationsRequestBody {
             articles_of_incorporation?: string | undefined;
             /** File ID of the certificate of incorporation or formation, prefixed `file_`. */
             certificate_of_incorporation?: string | undefined;
+        }
+
+        /**
+         * Physical street address where the business operates, when it differs from the registered address (do not use a registered agent, virtual mailbox, or P.O. box). Send `null` when restarting to clear a previously saved operating address.
+         */
+        export interface OperatingAddress {
+            city?: (string | null) | undefined;
+            /** Two-letter ISO 3166-1 country code, for example `US`, `DE`, or `GB`. An address in a [sanctioned country or region](/trust-and-safety/trust-safety-overview/sanctioned-countries) is rejected with the error code `address_country_sanctioned`. */
+            country?: (string | null) | undefined;
+            /** First line of the street address. */
+            line1?: (string | null) | undefined;
+            /** Second line of the street address. */
+            line2?: (string | null) | undefined;
+            /** Postal or ZIP code. */
+            postal_code?: (string | null) | undefined;
+            /** State, province, or region code, for example `CA`. */
+            state?: (string | null) | undefined;
         }
 
         export type Owners = Owners.Item[];

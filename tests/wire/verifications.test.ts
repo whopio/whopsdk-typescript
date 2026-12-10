@@ -40,6 +40,14 @@ describe("VerificationsClient", () => {
                     incorporation_date: "2021-03-15",
                     kind: "individual",
                     last_name: "Webb",
+                    operating_address: {
+                        city: "Austin",
+                        country: "US",
+                        line1: "4180 Burnet Rd",
+                        line2: "Suite 2",
+                        postal_code: "78756",
+                        state: "TX",
+                    },
                     owners: [
                         {
                             date_of_birth: "1985-06-01",
@@ -237,6 +245,14 @@ describe("VerificationsClient", () => {
             incorporation_date: "2021-03-15",
             kind: "individual",
             last_name: "Webb",
+            operating_address: {
+                city: "Austin",
+                country: "US",
+                line1: "4180 Burnet Rd",
+                line2: "Suite 2",
+                postal_code: "78756",
+                state: "TX",
+            },
             owners: [
                 {
                     date_of_birth: "1985-06-01",
@@ -527,6 +543,14 @@ describe("VerificationsClient", () => {
             incorporation_date: "2021-03-15",
             kind: "individual",
             last_name: "Webb",
+            operating_address: {
+                city: "Austin",
+                country: "US",
+                line1: "4180 Burnet Rd",
+                line2: "Suite 2",
+                postal_code: "78756",
+                state: "TX",
+            },
             owners: [
                 {
                     date_of_birth: "1985-06-01",
@@ -834,6 +858,14 @@ describe("VerificationsClient", () => {
             incorporation_date: "2021-03-15",
             kind: "individual",
             last_name: "Webb",
+            operating_address: {
+                city: "Austin",
+                country: "US",
+                line1: "4180 Burnet Rd",
+                line2: "Suite 2",
+                postal_code: "78756",
+                state: "TX",
+            },
             owners: [
                 {
                     date_of_birth: "1985-06-01",

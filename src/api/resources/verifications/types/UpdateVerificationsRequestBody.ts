@@ -84,6 +84,16 @@ export type UpdateVerificationsRequestBody =
           first_name?: string | undefined;
           incorporation_date?: string | undefined;
           last_name?: string | undefined;
+          operating_address?:
+              | ({
+                    city?: (string | null) | undefined;
+                    country?: (string | null) | undefined;
+                    line1?: (string | null) | undefined;
+                    line2?: (string | null) | undefined;
+                    postal_code?: (string | null) | undefined;
+                    state?: (string | null) | undefined;
+                } | null)
+              | undefined;
           owners?:
               | {
                     address?:
