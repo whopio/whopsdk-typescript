@@ -404,7 +404,12 @@ describe("AccountsClient", () => {
                     target_audience: "Owners of new and enthusiast vehicles in Austin, TX",
                     tax_collection_enabled_states: ["AL"],
                     tax_identifiers: [
-                        { id: "txid_xxxxxxxxxxxxxx", tax_id_type: "ad_nrt", tax_id_value: "DE123456789" },
+                        {
+                            id: "txid_xxxxxxxxxxxxxx",
+                            tax_id_type: "ad_nrt",
+                            tax_id_value: "DE123456789",
+                            validation: { reason: null, status: "unverified" },
+                        },
                     ],
                     tax_remitted_by: "whop",
                     tax_type: "inclusive",
@@ -1043,7 +1048,14 @@ describe("AccountsClient", () => {
             },
             target_audience: "Owners of new and enthusiast vehicles in Austin, TX",
             tax_collection_enabled_states: ["AL"],
-            tax_identifiers: [{ id: "txid_xxxxxxxxxxxxxx", tax_id_type: "ad_nrt", tax_id_value: "DE123456789" }],
+            tax_identifiers: [
+                {
+                    id: "txid_xxxxxxxxxxxxxx",
+                    tax_id_type: "ad_nrt",
+                    tax_id_value: "DE123456789",
+                    validation: { reason: null, status: "unverified" },
+                },
+            ],
             tax_remitted_by: "whop",
             tax_type: "inclusive",
             terms_of_service: {
@@ -1666,7 +1678,14 @@ describe("AccountsClient", () => {
             },
             target_audience: "Owners of new and enthusiast vehicles in Austin, TX",
             tax_collection_enabled_states: ["AL"],
-            tax_identifiers: [{ id: "txid_xxxxxxxxxxxxxx", tax_id_type: "ad_nrt", tax_id_value: "DE123456789" }],
+            tax_identifiers: [
+                {
+                    id: "txid_xxxxxxxxxxxxxx",
+                    tax_id_type: "ad_nrt",
+                    tax_id_value: "DE123456789",
+                    validation: { reason: null, status: "unverified" },
+                },
+            ],
             tax_remitted_by: "whop",
             tax_type: "inclusive",
             terms_of_service: {
@@ -2304,7 +2323,14 @@ describe("AccountsClient", () => {
             },
             target_audience: "Owners of new and enthusiast vehicles in Austin, TX",
             tax_collection_enabled_states: ["AL"],
-            tax_identifiers: [{ id: "txid_xxxxxxxxxxxxxx", tax_id_type: "ad_nrt", tax_id_value: "DE123456789" }],
+            tax_identifiers: [
+                {
+                    id: "txid_xxxxxxxxxxxxxx",
+                    tax_id_type: "ad_nrt",
+                    tax_id_value: "DE123456789",
+                    validation: { reason: null, status: "unverified" },
+                },
+            ],
             tax_remitted_by: "whop",
             tax_type: "inclusive",
             terms_of_service: {
@@ -2985,7 +3011,14 @@ describe("AccountsClient", () => {
             },
             target_audience: "Owners of new and enthusiast vehicles in Austin, TX",
             tax_collection_enabled_states: ["AL"],
-            tax_identifiers: [{ id: "txid_xxxxxxxxxxxxxx", tax_id_type: "ad_nrt", tax_id_value: "DE123456789" }],
+            tax_identifiers: [
+                {
+                    id: "txid_xxxxxxxxxxxxxx",
+                    tax_id_type: "ad_nrt",
+                    tax_id_value: "DE123456789",
+                    validation: { reason: null, status: "unverified" },
+                },
+            ],
             tax_remitted_by: "whop",
             tax_type: "inclusive",
             terms_of_service: {
@@ -4384,7 +4417,14 @@ describe("AccountsClient", () => {
             },
             target_audience: "Owners of new and enthusiast vehicles in Austin, TX",
             tax_collection_enabled_states: ["AL"],
-            tax_identifiers: [{ id: "txid_xxxxxxxxxxxxxx", tax_id_type: "ad_nrt", tax_id_value: "DE123456789" }],
+            tax_identifiers: [
+                {
+                    id: "txid_xxxxxxxxxxxxxx",
+                    tax_id_type: "ad_nrt",
+                    tax_id_value: "DE123456789",
+                    validation: { reason: null, status: "unverified" },
+                },
+            ],
             tax_remitted_by: "whop",
             tax_type: "inclusive",
             terms_of_service: {

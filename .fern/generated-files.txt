@@ -2067,6 +2067,7 @@ src/api/types/AccountStorePageConfig.ts
 src/api/types/AccountSubaccountFeeMode.ts
 src/api/types/AccountSummary.ts
 src/api/types/AccountTaxIdentifier.ts
+src/api/types/AccountTaxValidation.ts
 src/api/types/AccountWallet.ts
 src/api/types/AccountWithdrawalScheduleControl.ts
 src/api/types/Ad.ts

@@ -50,6 +50,7 @@ export * from "./AccountStorePageConfig.js";
 export * from "./AccountSubaccountFeeMode.js";
 export * from "./AccountSummary.js";
 export * from "./AccountTaxIdentifier.js";
+export * from "./AccountTaxValidation.js";
 export * from "./AccountWallet.js";
 export * from "./AccountWithdrawalScheduleControl.js";
 export * from "./Ad.js";
