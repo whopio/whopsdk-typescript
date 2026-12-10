@@ -9,4 +9,8 @@
 export interface IdentityAccessTokensRequest {
     /** The service that verifies the token, as that service names itself. It becomes the `aud` claim. The service must reject a token with another audience. It must be a URL or a hostname, such as `https://database.example.com` or `sts.amazonaws.com`. */
     audience: string;
+    /** The permissions that the token lists in its `permissions` claim, such as `stats:read`. Your credential must hold each one on `resource_id`. Send it together with `resource_id`. */
+    permissions?: string[];
+    /** The resource that the token names in its `resource_id` claim: an account (`biz_`), product (`prod_`), experience (`exp_`), or app (`app_`). Send it together with `permissions`. */
+    resource_id?: string;
 }
