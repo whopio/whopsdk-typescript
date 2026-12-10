@@ -326,6 +326,8 @@ export namespace CreatePaymentsRequest {
             platform: CardPresent.Platform;
             /** The reader that collects the payment. Use `tap_to_pay` for the phone or tablet itself. Use `bluetooth_reader` for a card reader paired over Bluetooth. Use `smart_reader` for an internet-connected reader paired with a code. Omit it when the point of sale doesn't know. */
             reader?: CardPresent.Reader | undefined;
+            /** Whether Whop emails the receipt to the buyer without a request from the seller. Defaults to true. Whop finds the buyer by their card or by a claim of the sale. Pass false when the point of sale asks the buyer how to get their receipt. Whop still emails a buyer that `POST /payments/{id}/attach_buyer` names. */
+            send_receipt_email?: boolean | undefined;
         }
 
         export namespace CardPresent {
