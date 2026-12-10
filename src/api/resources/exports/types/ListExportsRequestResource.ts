@@ -39,5 +39,6 @@ export const ListExportsRequestResource = {
     ChildCompanies: "child_companies",
     LedgerLines: "ledger_lines",
     WithdrawalLines: "withdrawal_lines",
+    Wrapped: "wrapped",
 } as const;
 export type ListExportsRequestResource = (typeof ListExportsRequestResource)[keyof typeof ListExportsRequestResource];

@@ -60,6 +60,7 @@ export namespace Export {
         ChildCompanies: "child_companies",
         LedgerLines: "ledger_lines",
         WithdrawalLines: "withdrawal_lines",
+        Wrapped: "wrapped",
     } as const;
     export type Resource = (typeof Resource)[keyof typeof Resource];
     /** `pending` or `processing` while the file is generated, `completed` when the download is ready, `failed` if it errored, `expired` once the file has been deleted. */
