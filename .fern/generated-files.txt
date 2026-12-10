@@ -2394,6 +2394,7 @@ src/api/types/MemberUser.ts
 src/api/types/MembersSortableColumns.ts
 src/api/types/Membership.ts
 src/api/types/MembershipAffiliate.ts
+src/api/types/MembershipCancelDiscount.ts
 src/api/types/MembershipCancellationModes.ts
 src/api/types/MembershipExternalAccount.ts
 src/api/types/MembershipFeedbackOption.ts

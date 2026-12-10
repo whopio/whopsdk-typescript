@@ -375,6 +375,7 @@ export * from "./MemberNote.js";
 export * from "./MemberStatuses.js";
 export * from "./Membership.js";
 export * from "./MembershipAffiliate.js";
+export * from "./MembershipCancelDiscount.js";
 export * from "./MembershipCancellationModes.js";
 export * from "./MembershipExternalAccount.js";
 export * from "./MembershipFeedbackOption.js";

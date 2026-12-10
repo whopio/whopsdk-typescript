@@ -38,6 +38,19 @@ describe("MembershipsClient", () => {
                     },
                     billing_period_days: 30,
                     cancel_at_period_end: false,
+                    cancel_discount: {
+                        code: "code",
+                        discounted_payments: null,
+                        discounted_renewal_price: {
+                            amount: "-1234.56",
+                            currency: "usd",
+                            decimals: 2,
+                            display_decimals: 2,
+                        },
+                        percentage: null,
+                        promo_code_id: "promo_code_id",
+                        renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    },
                     cancel_option: "too_expensive",
                     canceled_at: "2026-01-01T12:00:00.000Z",
                     cancellation_reason: "Too expensive",
@@ -388,6 +401,14 @@ describe("MembershipsClient", () => {
             },
             billing_period_days: 30,
             cancel_at_period_end: false,
+            cancel_discount: {
+                code: "code",
+                discounted_payments: 1,
+                discounted_renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                percentage: 1,
+                promo_code_id: "promo_code_id",
+                renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            },
             cancel_option: "too_expensive",
             canceled_at: "2026-01-01T12:00:00.000Z",
             cancellation_reason: "Too expensive",
@@ -511,6 +532,14 @@ describe("MembershipsClient", () => {
             },
             billing_period_days: 30,
             cancel_at_period_end: false,
+            cancel_discount: {
+                code: "code",
+                discounted_payments: 1,
+                discounted_renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                percentage: 1,
+                promo_code_id: "promo_code_id",
+                renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            },
             cancel_option: "too_expensive",
             canceled_at: "2026-01-01T12:00:00.000Z",
             cancellation_reason: "Too expensive",
@@ -600,6 +629,14 @@ describe("MembershipsClient", () => {
             },
             billing_period_days: 30,
             cancel_at_period_end: false,
+            cancel_discount: {
+                code: "code",
+                discounted_payments: 1,
+                discounted_renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                percentage: 1,
+                promo_code_id: "promo_code_id",
+                renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            },
             cancel_option: "too_expensive",
             canceled_at: "2026-01-01T12:00:00.000Z",
             cancellation_reason: "Too expensive",
@@ -689,6 +726,14 @@ describe("MembershipsClient", () => {
             },
             billing_period_days: 30,
             cancel_at_period_end: false,
+            cancel_discount: {
+                code: "code",
+                discounted_payments: 1,
+                discounted_renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                percentage: 1,
+                promo_code_id: "promo_code_id",
+                renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            },
             cancel_option: "too_expensive",
             canceled_at: "2026-01-01T12:00:00.000Z",
             cancellation_reason: "Too expensive",
@@ -812,7 +857,7 @@ describe("MembershipsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { promo_code: "SAVE20" };
+        const rawRequestBody = { promo_code: "STAY40" };
         const rawResponseBody = {
             account: {
                 banner_image_url: "banner_image_url",
@@ -834,6 +879,14 @@ describe("MembershipsClient", () => {
             },
             billing_period_days: 30,
             cancel_at_period_end: false,
+            cancel_discount: {
+                code: "code",
+                discounted_payments: 1,
+                discounted_renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                percentage: 1,
+                promo_code_id: "promo_code_id",
+                renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            },
             cancel_option: "too_expensive",
             canceled_at: "2026-01-01T12:00:00.000Z",
             cancellation_reason: "Too expensive",
@@ -887,7 +940,7 @@ describe("MembershipsClient", () => {
 
         const response = await client.memberships.applyPromoCode({
             id: "id",
-            promo_code: "SAVE20",
+            promo_code: "STAY40",
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -996,6 +1049,35 @@ describe("MembershipsClient", () => {
             .post("/memberships/id/apply_promo_code")
             .jsonBody(rawRequestBody)
             .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.memberships.applyPromoCode({
+                id: "id",
+                promo_code: "promo_code",
+            });
+        }).rejects.toThrow(Whop.NotFoundError);
+    });
+
+    test("applyPromoCode (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { promo_code: "promo_code" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/memberships/id/apply_promo_code")
+            .jsonBody(rawRequestBody)
+            .respondWith()
             .statusCode(409)
             .jsonBody(rawResponseBody)
             .build();
@@ -1039,6 +1121,14 @@ describe("MembershipsClient", () => {
             },
             billing_period_days: 30,
             cancel_at_period_end: false,
+            cancel_discount: {
+                code: "code",
+                discounted_payments: 1,
+                discounted_renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                percentage: 1,
+                promo_code_id: "promo_code_id",
+                renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            },
             cancel_option: "too_expensive",
             canceled_at: "2026-01-01T12:00:00.000Z",
             cancellation_reason: "Too expensive",
@@ -1130,6 +1220,14 @@ describe("MembershipsClient", () => {
             },
             billing_period_days: 30,
             cancel_at_period_end: false,
+            cancel_discount: {
+                code: "code",
+                discounted_payments: 1,
+                discounted_renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                percentage: 1,
+                promo_code_id: "promo_code_id",
+                renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            },
             cancel_option: "too_expensive",
             canceled_at: "2026-01-01T12:00:00.000Z",
             cancellation_reason: "Too expensive",
@@ -1401,6 +1499,14 @@ describe("MembershipsClient", () => {
             },
             billing_period_days: 30,
             cancel_at_period_end: false,
+            cancel_discount: {
+                code: "code",
+                discounted_payments: 1,
+                discounted_renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                percentage: 1,
+                promo_code_id: "promo_code_id",
+                renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            },
             cancel_option: "too_expensive",
             canceled_at: "2026-01-01T12:00:00.000Z",
             cancellation_reason: "Too expensive",
@@ -1573,6 +1679,14 @@ describe("MembershipsClient", () => {
             },
             billing_period_days: 30,
             cancel_at_period_end: false,
+            cancel_discount: {
+                code: "code",
+                discounted_payments: 1,
+                discounted_renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                percentage: 1,
+                promo_code_id: "promo_code_id",
+                renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            },
             cancel_option: "too_expensive",
             canceled_at: "2026-01-01T12:00:00.000Z",
             cancellation_reason: "Too expensive",
@@ -1749,6 +1863,14 @@ describe("MembershipsClient", () => {
             },
             billing_period_days: 30,
             cancel_at_period_end: false,
+            cancel_discount: {
+                code: "code",
+                discounted_payments: 1,
+                discounted_renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                percentage: 1,
+                promo_code_id: "promo_code_id",
+                renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            },
             cancel_option: "too_expensive",
             canceled_at: "2026-01-01T12:00:00.000Z",
             cancellation_reason: "Too expensive",
@@ -1921,6 +2043,14 @@ describe("MembershipsClient", () => {
             },
             billing_period_days: 30,
             cancel_at_period_end: false,
+            cancel_discount: {
+                code: "code",
+                discounted_payments: 1,
+                discounted_renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                percentage: 1,
+                promo_code_id: "promo_code_id",
+                renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            },
             cancel_option: "too_expensive",
             canceled_at: "2026-01-01T12:00:00.000Z",
             cancellation_reason: "Too expensive",
@@ -2149,6 +2279,14 @@ describe("MembershipsClient", () => {
             },
             billing_period_days: 30,
             cancel_at_period_end: false,
+            cancel_discount: {
+                code: "code",
+                discounted_payments: 1,
+                discounted_renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                percentage: 1,
+                promo_code_id: "promo_code_id",
+                renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            },
             cancel_option: "too_expensive",
             canceled_at: "2026-01-01T12:00:00.000Z",
             cancellation_reason: "Too expensive",
@@ -2317,6 +2455,14 @@ describe("MembershipsClient", () => {
             },
             billing_period_days: 30,
             cancel_at_period_end: false,
+            cancel_discount: {
+                code: "code",
+                discounted_payments: 1,
+                discounted_renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                percentage: 1,
+                promo_code_id: "promo_code_id",
+                renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            },
             cancel_option: "too_expensive",
             canceled_at: "2026-01-01T12:00:00.000Z",
             cancellation_reason: "Too expensive",

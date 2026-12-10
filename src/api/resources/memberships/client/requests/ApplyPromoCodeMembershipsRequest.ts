@@ -4,12 +4,12 @@
  * @example
  *     {
  *         id: "id",
- *         promo_code: "SAVE20"
+ *         promo_code: "STAY40"
  *     }
  */
 export interface ApplyPromoCodeMembershipsRequest {
     /** Membership ID (`mem_` tag). */
     id: string;
-    /** The promo code to apply, as customers enter it at checkout (for example `SAVE20`). Its stock, variant eligibility, and expiry are checked as at checkout. */
+    /** The promo code to apply, as customers enter it at checkout (for example `SAVE20`). Its stock, variant eligibility, and expiry are checked as at checkout. A buyer sends the `code` from the membership's `cancel_discount`. That code gets the cancellation discount checks, not the checkout checks. */
     promo_code: string;
 }

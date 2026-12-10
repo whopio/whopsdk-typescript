@@ -11,6 +11,8 @@ export interface Membership {
     billing_period_days: number | null;
     /** Whether the membership is set to cancel when the current billing period ends. Only meaningful for recurring variants. */
     cancel_at_period_end: boolean;
+    /** Cancellation discount the buyer can accept instead of canceling. `null` unless the caller is the buyer, and always in webhooks. Also `null` when the membership can't take it now. For example, a cancellation is scheduled, a promo code is applied, or the buyer can't cancel an installment plan. */
+    cancel_discount: Whop.MembershipCancelDiscount | null;
     /** The category the member picked for why they canceled. `null` when no category was picked. */
     cancel_option: Membership.CancelOption | null;
     /** When cancellation was requested, or when the membership was canceled if no request time is recorded, as an ISO 8601 timestamp. `null` when neither is recorded. */
