@@ -265,6 +265,7 @@ export * from "./EmbedImage.js";
 export * from "./EmbedTypes.js";
 export * from "./Entry.js";
 export * from "./EntryStatus.js";
+export * from "./EventInput.js";
 export * from "./Experience.js";
 export * from "./ExperienceAccessLevels.js";
 export * from "./ExperienceListItem.js";

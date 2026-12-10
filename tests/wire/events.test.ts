@@ -238,8 +238,8 @@ describe("EventsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { account_id: "biz_xxxxxxxxxxxxxx", event_name: "coating_deposit_paid" };
-        const rawResponseBody = { id: "evnt_xxxxxxxxxxxxxx" };
+        const rawRequestBody = { account_id: "biz_xxxxxxxxxxxxxx", type: "view" };
+        const rawResponseBody = { id: "evnt_0193a1b2c3d47e5f8a9b0c1d2e3f4a5b" };
 
         server
             .mockEndpoint()
@@ -252,7 +252,7 @@ describe("EventsClient", () => {
 
         const response = await client.events.create({
             account_id: "biz_xxxxxxxxxxxxxx",
-            event_name: "coating_deposit_paid",
+            type: "view",
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -266,7 +266,65 @@ describe("EventsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { account_id: "account_id", event_name: "event_name" };
+        const rawRequestBody = { account_id: "x", type: "view" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/events")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.events.create({
+                account_id: "x",
+                type: "view",
+            });
+        }).rejects.toThrow(Whop.BadRequestError);
+    });
+
+    test("create (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { account_id: "x", type: "view" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/events")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.events.create({
+                account_id: "x",
+                type: "view",
+            });
+        }).rejects.toThrow(Whop.NotFoundError);
+    });
+
+    test("create (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { account_id: "x", type: "view" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -280,8 +338,8 @@ describe("EventsClient", () => {
 
         await expect(async () => {
             return await client.events.create({
-                account_id: "account_id",
-                event_name: "event_name",
+                account_id: "x",
+                type: "view",
             });
         }).rejects.toThrow(Whop.ConflictError);
     });

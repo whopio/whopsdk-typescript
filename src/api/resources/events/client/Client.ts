@@ -98,7 +98,7 @@ export class EventsClient {
                     this._options?.headers,
                     mergeOnlyDefinedHeaders({
                         "Api-Version-Date":
-                            requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-09",
+                            requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-09-1",
                         "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
                     }),
                     requestOptions?.headers,
@@ -160,11 +160,13 @@ export class EventsClient {
     }
 
     /**
-     * Tracks a conversion or engagement event for an account, such as a lead or a sign-up, so it can be attributed to the ads and links that drove it. Send server-side events with an API key that has `event:create`; the browser pixel calls this without authentication.
+     * Records what an actor did, such as a page view, a lead or a purchase. Whop attributes it to the ads and links that drove it. Send one event, or up to 100 events in `events`. Whop accepts all of them or none. A server sends events with an API key. A browser sends them with no credential, as the Whop Pixel does. Whop sets the event time, the IP address and the location.
      *
-     * @param {Whop.CreateEventsRequest} request
+     * @param {Whop.CreateEventsRequestBody} request
      * @param {EventsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Whop.BadRequestError}
+     * @throws {@link Whop.NotFoundError}
      * @throws {@link Whop.ConflictError}
      * @throws {@link errors.WhopError}
      * @throws {@link errors.WhopTimeoutError}
@@ -172,18 +174,18 @@ export class EventsClient {
      * @example
      *     await client.events.create({
      *         account_id: "biz_xxxxxxxxxxxxxx",
-     *         event_name: "coating_deposit_paid"
+     *         type: "view"
      *     })
      */
     public create(
-        request: Whop.CreateEventsRequest,
+        request: Whop.CreateEventsRequestBody,
         requestOptions?: EventsClient.RequestOptions,
     ): core.HttpResponsePromise<Whop.CreateEventsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__create(request, requestOptions));
     }
 
     private async __create(
-        request: Whop.CreateEventsRequest,
+        request: Whop.CreateEventsRequestBody,
         requestOptions?: EventsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Whop.CreateEventsResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
@@ -191,7 +193,7 @@ export class EventsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-09",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-09-1",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,
@@ -221,6 +223,10 @@ export class EventsClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 400:
+                    throw new Whop.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Whop.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
                     throw new Whop.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -265,7 +271,7 @@ export class EventsClient {
                     this._options?.headers,
                     mergeOnlyDefinedHeaders({
                         "Api-Version-Date":
-                            requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-09",
+                            requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-09-1",
                         "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
                     }),
                     requestOptions?.headers,
@@ -356,7 +362,7 @@ export class EventsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-09",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-09-1",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,

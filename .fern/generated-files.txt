@@ -754,13 +754,13 @@ src/api/resources/entries/types/PostEntryDeniedPayload.ts
 src/api/resources/entries/types/index.ts
 src/api/resources/events/client/Client.ts
 src/api/resources/events/client/index.ts
-src/api/resources/events/client/requests/CreateEventsRequest.ts
 src/api/resources/events/client/requests/ListEventsRequest.ts
 src/api/resources/events/client/requests/PulseEventsRequest.ts
 src/api/resources/events/client/requests/ValidatePixelEventsRequest.ts
 src/api/resources/events/client/requests/index.ts
 src/api/resources/events/exports.ts
 src/api/resources/events/index.ts
+src/api/resources/events/types/CreateEventsRequestBody.ts
 src/api/resources/events/types/CreateEventsResponse.ts
 src/api/resources/events/types/ListEventsRequestAttributionModel.ts
 src/api/resources/events/types/ListEventsRequestDirection.ts
@@ -2282,6 +2282,7 @@ src/api/types/EmbedImage.ts
 src/api/types/EmbedTypes.ts
 src/api/types/Entry.ts
 src/api/types/EntryStatus.ts
+src/api/types/EventInput.ts
 src/api/types/Experience.ts
 src/api/types/ExperienceAccessLevels.ts
 src/api/types/ExperienceListItem.ts
