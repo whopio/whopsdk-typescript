@@ -115,7 +115,7 @@ export class PreferencesClient {
      * - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.
      * - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.
      * - `payment:manage`: `off_session_payment_rules`.
-     * - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`.
+     * - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`.
      * - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.
      * - `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`.
      * - `affiliate:update`: `affiliate_program`.

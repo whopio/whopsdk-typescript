@@ -37,6 +37,8 @@ export interface UpdatePreferencesRequest {
     covers_subaccount_negative_balances?: boolean;
     /** Customer tracking settings for the hosted tracking page and Element, replaced as a whole: fields left out are reset to their defaults. Pass null to clear them, which turns tracking off. Requires the `company:manage_checkout` scope on your API key. */
     customer_tracking?: UpdatePreferencesRequest.CustomerTracking | null;
+    /** Whop refunds dispute alerts on payments under this amount in USD automatically, before they become chargebacks. A whole number of dollars, no lower than `dispute_alert_auto_refund_minimum_usd`. Returns a `403` when Whop has locked it. Requires the `payment:dispute` scope on your API key. */
+    dispute_alert_auto_refund_threshold_usd?: number;
     /** Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins. Requires the `payment:dispute` scope on your API key. */
     dispute_fighter_enabled?: boolean;
     /** The account's dispute insurance. Not available to all accounts yet. Requires the `payment:dispute` scope on your API key. */
