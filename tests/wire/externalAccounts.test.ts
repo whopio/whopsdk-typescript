@@ -281,7 +281,7 @@ describe("ExternalAccountsClient", () => {
             platform: "tiktok",
             redirect_url: "https://whop.com/dashboard/biz_xxxxxxxxxxxxxx/settings",
         };
-        const rawResponseBody = { authorize_url: "https://appcenter.intuit.com/connect/oauth2" };
+        const rawResponseBody = { authorize_url: "https://marketplace.stripe.com/oauth/v2/authorize" };
 
         server
             .mockEndpoint()
