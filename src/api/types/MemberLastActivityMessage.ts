@@ -13,14 +13,4 @@ export interface MemberLastActivityMessage {
     id: string;
     /** The message text without formatting. `null` when the message has no text, such as an attachment on its own. */
     plain_content: string | null;
-    /** Always `message`. */
-    type: MemberLastActivityMessage.Type;
-}
-
-export namespace MemberLastActivityMessage {
-    /** Always `message`. */
-    export const Type = {
-        Message: "message",
-    } as const;
-    export type Type = (typeof Type)[keyof typeof Type];
 }

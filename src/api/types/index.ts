@@ -363,6 +363,8 @@ export * from "./MediaAssetFile.js";
 export * from "./MediaAssetGeneration.js";
 export * from "./MediaAssetsAdVideo.js";
 export * from "./Member.js";
+export * from "./MemberLastActivity.js";
+export * from "./MemberLastActivityEvent.js";
 export * from "./MemberLastActivityMessage.js";
 export * from "./MemberLegacy.js";
 export * from "./MemberListItem.js";

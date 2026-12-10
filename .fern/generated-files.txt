@@ -2380,6 +2380,8 @@ src/api/types/MediaAssetFile.ts
 src/api/types/MediaAssetGeneration.ts
 src/api/types/MediaAssetsAdVideo.ts
 src/api/types/Member.ts
+src/api/types/MemberLastActivity.ts
+src/api/types/MemberLastActivityEvent.ts
 src/api/types/MemberLastActivityMessage.ts
 src/api/types/MemberLegacy.ts
 src/api/types/MemberListItem.ts
