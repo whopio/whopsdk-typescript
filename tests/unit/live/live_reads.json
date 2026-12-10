@@ -8,7 +8,7 @@
         "sample": {
             "metric": "metric 1/2&3",
             "additional_metrics": "additional_metrics 1/2&3",
-            "mode": "global",
+            "mode": "owner",
             "account_id": "account_id 1/2&3",
             "user_id": "user_id 1/2&3",
             "period": "period 1/2&3",
@@ -29,7 +29,7 @@
         "sample": {
             "metric": "metric 1/2&3",
             "additional_metrics": "additional_metrics 1/2&3",
-            "mode": "global",
+            "mode": "owner",
             "account_id": "account_id 1/2&3",
             "account_ids": "account_ids 1/2&3",
             "user_id": "user_id 1/2&3",
@@ -71,7 +71,7 @@
             "blueprint": "blueprint 1/2&3",
             "first": 7,
             "after": "after 1/2&3",
-            "mode": "global"
+            "mode": "public"
         },
         "unsampled": []
     },
@@ -84,7 +84,7 @@
         "sample": {
             "metric": "metric 1/2&3",
             "additional_metrics": "additional_metrics 1/2&3",
-            "mode": "global",
+            "mode": "owner",
             "account_id": "account_id 1/2&3",
             "account_ids": "account_ids 1/2&3",
             "user_id": "user_id 1/2&3",
@@ -186,7 +186,7 @@
             "first_sale_before": "first_sale_before 1/2&3",
             "income_source": "income_source 1/2&3",
             "breakdown_limit": 7,
-            "mode": "global",
+            "mode": "owner",
             "account_ids": ["account_ids 1/2&3", "account_ids again 1/2&3"],
             "runner_ids": ["runner_ids 1/2&3", "runner_ids again 1/2&3"]
         },
