@@ -175,6 +175,7 @@ export namespace Ad {
         ReviseContent: "revise_content",
         Issues: "issues",
         Scheduled: "scheduled",
+        Completed: "completed",
         OffSchedule: "off_schedule",
         Learning: "learning",
         Active: "active",
