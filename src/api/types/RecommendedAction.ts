@@ -52,6 +52,7 @@ export namespace RecommendedAction {
         CreateEmailAutomation: "create_email_automation",
         ImproveLandingPage: "improve_landing_page",
         FixBrokenWebsite: "fix_broken_website",
+        ImproveSeo: "improve_seo",
         CreateWebsite: "create_website",
         OptimizeCheckout: "optimize_checkout",
         AddPaymentMethod: "add_payment_method",
