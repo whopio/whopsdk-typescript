@@ -541,6 +541,7 @@ export * from "./ReceiptStatus.js";
 export * from "./ReceiptTaxBehaviors.js";
 export * from "./ReceiptV2Order.js";
 export * from "./RecommendedAction.js";
+export * from "./RecommendedActionAdVideoPreview.js";
 export * from "./RecommendedActionChangedResource.js";
 export * from "./RecommendedActionCheckoutChangePreview.js";
 export * from "./RecommendedActionCheckoutPreviewSide.js";

@@ -2558,6 +2558,7 @@ src/api/types/ReceiptStatus.ts
 src/api/types/ReceiptTaxBehaviors.ts
 src/api/types/ReceiptV2Order.ts
 src/api/types/RecommendedAction.ts
+src/api/types/RecommendedActionAdVideoPreview.ts
 src/api/types/RecommendedActionChangedResource.ts
 src/api/types/RecommendedActionCheckoutChangePreview.ts
 src/api/types/RecommendedActionCheckoutPreviewSide.ts
