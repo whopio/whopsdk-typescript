@@ -54,6 +54,8 @@ export namespace RecommendedAction {
         FixBrokenWebsite: "fix_broken_website",
         CreateWebsite: "create_website",
         OptimizeCheckout: "optimize_checkout",
+        AddPaymentMethod: "add_payment_method",
+        MakeCheckoutOnbrand: "make_checkout_onbrand",
     } as const;
     export type Type = (typeof Type)[keyof typeof Type];
 }
