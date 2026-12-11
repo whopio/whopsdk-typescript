@@ -8,6 +8,7 @@ export const ListPaymentsRequestBillingReason = {
     Manual: "manual",
     Subscription: "subscription",
     AddOn: "add_on",
+    VariantChange: "variant_change",
 } as const;
 export type ListPaymentsRequestBillingReason =
     (typeof ListPaymentsRequestBillingReason)[keyof typeof ListPaymentsRequestBillingReason];

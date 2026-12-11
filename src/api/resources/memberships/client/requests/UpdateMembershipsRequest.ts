@@ -9,6 +9,11 @@
  *
  * @example
  *     {
+ *         id: "id"
+ *     }
+ *
+ * @example
+ *     {
  *         id: "id",
  *         current_period_end: "2027-01-15T00:00:00Z"
  *     }
@@ -17,6 +22,12 @@
  *     {
  *         id: "id",
  *         renewal_price: 19.99
+ *     }
+ *
+ * @example
+ *     {
+ *         id: "id",
+ *         scheduled_variant_id: "plan_xxxxxxxxxxxxxx"
  *     }
  */
 export interface UpdateMembershipsRequest {
@@ -36,4 +47,6 @@ export interface UpdateMembershipsRequest {
     payment_method_id?: string;
     /** The amount future renewals charge, in the membership's renewal currency. It can only lower the current renewal price. Moves only this membership to the new price and emails the customer the change. Only for active or trialing renewing memberships billed by Whop whose payments are not paused. Can be combined only with `current_period_end`. */
     renewal_price?: number;
+    /** The ID of the variant to switch to at renewal, prefixed `plan_`. It must use the same currency and billing period. Pass `null` to clear the change. Send this field by itself. Requires the member:manage permission. */
+    scheduled_variant_id?: string | null;
 }

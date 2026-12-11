@@ -1088,6 +1088,7 @@ src/api/resources/memberships/client/index.ts
 src/api/resources/memberships/client/requests/ApplyPromoCodeMembershipsRequest.ts
 src/api/resources/memberships/client/requests/AssignAffiliateMembershipsRequest.ts
 src/api/resources/memberships/client/requests/CancelMembershipsRequest.ts
+src/api/resources/memberships/client/requests/ChangeVariantMembershipsRequest.ts
 src/api/resources/memberships/client/requests/ExtendMembershipsRequest.ts
 src/api/resources/memberships/client/requests/InviteMembershipsRequest.ts
 src/api/resources/memberships/client/requests/ListMembershipsRequest.ts
@@ -2355,6 +2356,7 @@ src/api/types/InvoiceSend.ts
 src/api/types/InvoiceStatuses.ts
 src/api/types/InvoicesSortableColumns.ts
 src/api/types/Languages.ts
+src/api/types/LatestMembershipVariantChange.ts
 src/api/types/LedgerAccount.ts
 src/api/types/LedgerAccountOwner.ts
 src/api/types/LedgerAccountOwnerCompany.ts

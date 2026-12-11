@@ -1,6 +1,7 @@
 export type { ApplyPromoCodeMembershipsRequest } from "./ApplyPromoCodeMembershipsRequest.js";
 export { AssignAffiliateMembershipsRequest } from "./AssignAffiliateMembershipsRequest.js";
 export type { CancelMembershipsRequest } from "./CancelMembershipsRequest.js";
+export { ChangeVariantMembershipsRequest } from "./ChangeVariantMembershipsRequest.js";
 export type { ExtendMembershipsRequest } from "./ExtendMembershipsRequest.js";
 export type { InviteMembershipsRequest } from "./InviteMembershipsRequest.js";
 export type { ListMembershipsRequest } from "./ListMembershipsRequest.js";

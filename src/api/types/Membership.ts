@@ -38,6 +38,8 @@ export interface Membership {
     id: string;
     /** The variant's current up-front price, in the variant's currency. A list price, not necessarily what the buyer paid. `amount` is `"0.00"` when the first charge is free. */
     initial_price: Whop.Money;
+    /** The most recent variant change that created a proration payment, with its outcome. `null` if the membership has never had one. */
+    latest_variant_change: Whop.LatestMembershipVariantChange | null;
     /** The software license key for this membership. Only present when the product includes a software licensing experience. */
     license_key: string | null;
     /** URL where the buyer can sign in to manage billing. `null` without a member record or unless the caller is the buyer or has `member:manage` on the account. */
@@ -62,6 +64,8 @@ export interface Membership {
     promo_code_id: string | null;
     /** The variant's renewal price, in the variant's currency, after any promo code that still applies. A membership billed in the buyer's local currency is charged this price converted at the exchange rate on each billing date. `null` for non-renewing memberships. */
     renewal_price: Whop.Money | null;
+    /** The variant scheduled to replace the current variant at renewal, prefixed `plan_`. `null` when no change is scheduled. */
+    scheduled_variant_id: string | null;
     /** Paid installments counted so far on a split pay membership. `null` when the membership is not on split pay, or before its first installment is counted. */
     split_pay_current_payments: number | null;
     /** Installment payments required before the membership stops billing. `null` when the membership is not on split pay. */

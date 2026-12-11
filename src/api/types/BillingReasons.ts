@@ -9,5 +9,6 @@ export const BillingReasons = {
     Manual: "manual",
     Subscription: "subscription",
     AddOn: "add_on",
+    VariantChange: "variant_change",
 } as const;
 export type BillingReasons = (typeof BillingReasons)[keyof typeof BillingReasons];

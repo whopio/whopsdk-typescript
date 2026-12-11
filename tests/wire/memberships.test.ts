@@ -66,6 +66,12 @@ describe("MembershipsClient", () => {
                     feedback_option: { label: "The wash club costs more than I can spend" },
                     id: "mem_xxxxxxxxxxxxxx",
                     initial_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    latest_variant_change: {
+                        created_at: "2026-01-01T12:00:00.000Z",
+                        payment_id: "pay_xxxxxxxxxxxxxx",
+                        status: "pending",
+                        variant_id: "plan_xxxxxxxxxxxxxx",
+                    },
                     license_key: "WHOP-XXXX-XXXX-XXXX",
                     manage_url: "https://whop.com/billing/manage/mber_xxxxxxxxxxxxxx",
                     member: {
@@ -87,6 +93,7 @@ describe("MembershipsClient", () => {
                     product_id: "prod_xxxxxxxxxxxxxx",
                     promo_code_id: "promo_xxxxxxxxxxxxxx",
                     renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    scheduled_variant_id: "scheduled_variant_id",
                     split_pay_current_payments: 1,
                     split_pay_required_payments: 1,
                     status: "trialing",
@@ -422,6 +429,12 @@ describe("MembershipsClient", () => {
             feedback_option: { label: "The wash club costs more than I can spend" },
             id: "mem_xxxxxxxxxxxxxx",
             initial_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            latest_variant_change: {
+                created_at: "2026-01-01T12:00:00.000Z",
+                payment_id: "pay_xxxxxxxxxxxxxx",
+                status: "pending",
+                variant_id: "plan_xxxxxxxxxxxxxx",
+            },
             license_key: "WHOP-XXXX-XXXX-XXXX",
             manage_url: "https://whop.com/billing/manage/mber_xxxxxxxxxxxxxx",
             member: {
@@ -443,6 +456,7 @@ describe("MembershipsClient", () => {
             product_id: "prod_xxxxxxxxxxxxxx",
             promo_code_id: "promo_xxxxxxxxxxxxxx",
             renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            scheduled_variant_id: "scheduled_variant_id",
             split_pay_current_payments: 1,
             split_pay_required_payments: 1,
             status: "trialing",
@@ -553,6 +567,12 @@ describe("MembershipsClient", () => {
             feedback_option: { label: "The wash club costs more than I can spend" },
             id: "mem_xxxxxxxxxxxxxx",
             initial_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            latest_variant_change: {
+                created_at: "2026-01-01T12:00:00.000Z",
+                payment_id: "pay_xxxxxxxxxxxxxx",
+                status: "pending",
+                variant_id: "plan_xxxxxxxxxxxxxx",
+            },
             license_key: "WHOP-XXXX-XXXX-XXXX",
             manage_url: "https://whop.com/billing/manage/mber_xxxxxxxxxxxxxx",
             member: {
@@ -574,6 +594,7 @@ describe("MembershipsClient", () => {
             product_id: "prod_xxxxxxxxxxxxxx",
             promo_code_id: "promo_xxxxxxxxxxxxxx",
             renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            scheduled_variant_id: "scheduled_variant_id",
             split_pay_current_payments: 1,
             split_pay_required_payments: 1,
             status: "trialing",
@@ -599,6 +620,109 @@ describe("MembershipsClient", () => {
     });
 
     test("update (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            account: {
+                banner_image_url: "banner_image_url",
+                id: "biz_xxxxxxxxxxxxxx",
+                logo_url:
+                    "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                route: "shine-time-auto-detailing",
+                title: "Shine Time Auto Detailing",
+            },
+            affiliate: {
+                applies_to_payments: "first_payment",
+                commission_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                commission_percentage: 1.1,
+                commission_source: "custom",
+                commission_type: "flat_fee",
+                enabled: true,
+                id: "id",
+                user_id: "user_id",
+            },
+            billing_period_days: 30,
+            cancel_at_period_end: false,
+            cancel_discount: {
+                code: "code",
+                discounted_payments: 1,
+                discounted_renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                percentage: 1,
+                promo_code_id: "promo_code_id",
+                renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            },
+            cancel_option: "too_expensive",
+            canceled_at: "2026-01-01T12:00:00.000Z",
+            cancellation_reason: "Too expensive",
+            cancels_at: "cancels_at",
+            collection_method: "charge_automatically",
+            created_at: "2026-01-01T12:00:00.000Z",
+            current_period_end: "2026-01-01T12:00:00.000Z",
+            current_period_start: "2026-01-01T12:00:00.000Z",
+            expires_at: "2026-01-01T12:00:00.000Z",
+            external_accounts: [{ external_id: "7012345678", platform: "discord", username: "telegram_username1" }],
+            feedback_option: { label: "The wash club costs more than I can spend" },
+            id: "mem_xxxxxxxxxxxxxx",
+            initial_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            latest_variant_change: {
+                created_at: "2026-01-01T12:00:00.000Z",
+                payment_id: "pay_xxxxxxxxxxxxxx",
+                status: "pending",
+                variant_id: "plan_xxxxxxxxxxxxxx",
+            },
+            license_key: "WHOP-XXXX-XXXX-XXXX",
+            manage_url: "https://whop.com/billing/manage/mber_xxxxxxxxxxxxxx",
+            member: {
+                access_level: "no_access",
+                last_accessed_at: "2026-01-01T12:00:00.000Z",
+                position: 1767268800000,
+            },
+            member_id: "mber_xxxxxxxxxxxxxx",
+            metadata: { seat: "1" },
+            most_recent_action: "canceled_on",
+            most_recent_action_at: "2026-01-01T12:00:00.000Z",
+            phone_number: "+xxxxxxxxxxx",
+            product: {
+                id: "prod_xxxxxxxxxxxxxx",
+                logo_url:
+                    "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                title: "Ceramic Coating Package",
+            },
+            product_id: "prod_xxxxxxxxxxxxxx",
+            promo_code_id: "promo_xxxxxxxxxxxxxx",
+            renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            scheduled_variant_id: "scheduled_variant_id",
+            split_pay_current_payments: 1,
+            split_pay_required_payments: 1,
+            status: "trialing",
+            updated_at: "2026-01-01T12:00:00.000Z",
+            user_id: "user_xxxxxxxxxxxxxx",
+            variant_id: "plan_xxxxxxxxxxxxxx",
+        };
+
+        server
+            .mockEndpoint()
+            .patch("/memberships/id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.memberships.update({
+            id: "id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("update (3)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
             maxRetries: 0,
@@ -650,6 +774,12 @@ describe("MembershipsClient", () => {
             feedback_option: { label: "The wash club costs more than I can spend" },
             id: "mem_xxxxxxxxxxxxxx",
             initial_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            latest_variant_change: {
+                created_at: "2026-01-01T12:00:00.000Z",
+                payment_id: "pay_xxxxxxxxxxxxxx",
+                status: "pending",
+                variant_id: "plan_xxxxxxxxxxxxxx",
+            },
             license_key: "WHOP-XXXX-XXXX-XXXX",
             manage_url: "https://whop.com/billing/manage/mber_xxxxxxxxxxxxxx",
             member: {
@@ -671,6 +801,7 @@ describe("MembershipsClient", () => {
             product_id: "prod_xxxxxxxxxxxxxx",
             promo_code_id: "promo_xxxxxxxxxxxxxx",
             renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            scheduled_variant_id: "scheduled_variant_id",
             split_pay_current_payments: 1,
             split_pay_required_payments: 1,
             status: "trialing",
@@ -695,7 +826,7 @@ describe("MembershipsClient", () => {
         expect(response).toEqual(rawResponseBody);
     });
 
-    test("update (3)", async () => {
+    test("update (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
             maxRetries: 0,
@@ -747,6 +878,12 @@ describe("MembershipsClient", () => {
             feedback_option: { label: "The wash club costs more than I can spend" },
             id: "mem_xxxxxxxxxxxxxx",
             initial_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            latest_variant_change: {
+                created_at: "2026-01-01T12:00:00.000Z",
+                payment_id: "pay_xxxxxxxxxxxxxx",
+                status: "pending",
+                variant_id: "plan_xxxxxxxxxxxxxx",
+            },
             license_key: "WHOP-XXXX-XXXX-XXXX",
             manage_url: "https://whop.com/billing/manage/mber_xxxxxxxxxxxxxx",
             member: {
@@ -768,6 +905,7 @@ describe("MembershipsClient", () => {
             product_id: "prod_xxxxxxxxxxxxxx",
             promo_code_id: "promo_xxxxxxxxxxxxxx",
             renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            scheduled_variant_id: "scheduled_variant_id",
             split_pay_current_payments: 1,
             split_pay_required_payments: 1,
             status: "trialing",
@@ -792,7 +930,111 @@ describe("MembershipsClient", () => {
         expect(response).toEqual(rawResponseBody);
     });
 
-    test("update (4)", async () => {
+    test("update (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { scheduled_variant_id: "plan_xxxxxxxxxxxxxx" };
+        const rawResponseBody = {
+            account: {
+                banner_image_url: "banner_image_url",
+                id: "biz_xxxxxxxxxxxxxx",
+                logo_url:
+                    "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                route: "shine-time-auto-detailing",
+                title: "Shine Time Auto Detailing",
+            },
+            affiliate: {
+                applies_to_payments: "first_payment",
+                commission_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                commission_percentage: 1.1,
+                commission_source: "custom",
+                commission_type: "flat_fee",
+                enabled: true,
+                id: "id",
+                user_id: "user_id",
+            },
+            billing_period_days: 30,
+            cancel_at_period_end: false,
+            cancel_discount: {
+                code: "code",
+                discounted_payments: 1,
+                discounted_renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                percentage: 1,
+                promo_code_id: "promo_code_id",
+                renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            },
+            cancel_option: "too_expensive",
+            canceled_at: "2026-01-01T12:00:00.000Z",
+            cancellation_reason: "Too expensive",
+            cancels_at: "cancels_at",
+            collection_method: "charge_automatically",
+            created_at: "2026-01-01T12:00:00.000Z",
+            current_period_end: "2026-01-01T12:00:00.000Z",
+            current_period_start: "2026-01-01T12:00:00.000Z",
+            expires_at: "2026-01-01T12:00:00.000Z",
+            external_accounts: [{ external_id: "7012345678", platform: "discord", username: "telegram_username1" }],
+            feedback_option: { label: "The wash club costs more than I can spend" },
+            id: "mem_xxxxxxxxxxxxxx",
+            initial_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            latest_variant_change: {
+                created_at: "2026-01-01T12:00:00.000Z",
+                payment_id: "pay_xxxxxxxxxxxxxx",
+                status: "pending",
+                variant_id: "plan_xxxxxxxxxxxxxx",
+            },
+            license_key: "WHOP-XXXX-XXXX-XXXX",
+            manage_url: "https://whop.com/billing/manage/mber_xxxxxxxxxxxxxx",
+            member: {
+                access_level: "no_access",
+                last_accessed_at: "2026-01-01T12:00:00.000Z",
+                position: 1767268800000,
+            },
+            member_id: "mber_xxxxxxxxxxxxxx",
+            metadata: { seat: "1" },
+            most_recent_action: "canceled_on",
+            most_recent_action_at: "2026-01-01T12:00:00.000Z",
+            phone_number: "+xxxxxxxxxxx",
+            product: {
+                id: "prod_xxxxxxxxxxxxxx",
+                logo_url:
+                    "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                title: "Ceramic Coating Package",
+            },
+            product_id: "prod_xxxxxxxxxxxxxx",
+            promo_code_id: "promo_xxxxxxxxxxxxxx",
+            renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            scheduled_variant_id: "scheduled_variant_id",
+            split_pay_current_payments: 1,
+            split_pay_required_payments: 1,
+            status: "trialing",
+            updated_at: "2026-01-01T12:00:00.000Z",
+            user_id: "user_xxxxxxxxxxxxxx",
+            variant_id: "plan_xxxxxxxxxxxxxx",
+        };
+
+        server
+            .mockEndpoint()
+            .patch("/memberships/id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.memberships.update({
+            id: "id",
+            scheduled_variant_id: "plan_xxxxxxxxxxxxxx",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("update (6)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
             maxRetries: 0,
@@ -820,7 +1062,7 @@ describe("MembershipsClient", () => {
         }).rejects.toThrow(Whop.BadRequestError);
     });
 
-    test("update (5)", async () => {
+    test("update (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
             maxRetries: 0,
@@ -900,6 +1142,12 @@ describe("MembershipsClient", () => {
             feedback_option: { label: "The wash club costs more than I can spend" },
             id: "mem_xxxxxxxxxxxxxx",
             initial_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            latest_variant_change: {
+                created_at: "2026-01-01T12:00:00.000Z",
+                payment_id: "pay_xxxxxxxxxxxxxx",
+                status: "pending",
+                variant_id: "plan_xxxxxxxxxxxxxx",
+            },
             license_key: "WHOP-XXXX-XXXX-XXXX",
             manage_url: "https://whop.com/billing/manage/mber_xxxxxxxxxxxxxx",
             member: {
@@ -921,6 +1169,7 @@ describe("MembershipsClient", () => {
             product_id: "prod_xxxxxxxxxxxxxx",
             promo_code_id: "promo_xxxxxxxxxxxxxx",
             renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            scheduled_variant_id: "scheduled_variant_id",
             split_pay_current_payments: 1,
             split_pay_required_payments: 1,
             status: "trialing",
@@ -1142,6 +1391,12 @@ describe("MembershipsClient", () => {
             feedback_option: { label: "The wash club costs more than I can spend" },
             id: "mem_xxxxxxxxxxxxxx",
             initial_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            latest_variant_change: {
+                created_at: "2026-01-01T12:00:00.000Z",
+                payment_id: "pay_xxxxxxxxxxxxxx",
+                status: "pending",
+                variant_id: "plan_xxxxxxxxxxxxxx",
+            },
             license_key: "WHOP-XXXX-XXXX-XXXX",
             manage_url: "https://whop.com/billing/manage/mber_xxxxxxxxxxxxxx",
             member: {
@@ -1163,6 +1418,7 @@ describe("MembershipsClient", () => {
             product_id: "prod_xxxxxxxxxxxxxx",
             promo_code_id: "promo_xxxxxxxxxxxxxx",
             renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            scheduled_variant_id: "scheduled_variant_id",
             split_pay_current_payments: 1,
             split_pay_required_payments: 1,
             status: "trialing",
@@ -1241,6 +1497,12 @@ describe("MembershipsClient", () => {
             feedback_option: { label: "The wash club costs more than I can spend" },
             id: "mem_xxxxxxxxxxxxxx",
             initial_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            latest_variant_change: {
+                created_at: "2026-01-01T12:00:00.000Z",
+                payment_id: "pay_xxxxxxxxxxxxxx",
+                status: "pending",
+                variant_id: "plan_xxxxxxxxxxxxxx",
+            },
             license_key: "WHOP-XXXX-XXXX-XXXX",
             manage_url: "https://whop.com/billing/manage/mber_xxxxxxxxxxxxxx",
             member: {
@@ -1262,6 +1524,7 @@ describe("MembershipsClient", () => {
             product_id: "prod_xxxxxxxxxxxxxx",
             promo_code_id: "promo_xxxxxxxxxxxxxx",
             renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            scheduled_variant_id: "scheduled_variant_id",
             split_pay_current_payments: 1,
             split_pay_required_payments: 1,
             status: "trialing",
@@ -1520,6 +1783,12 @@ describe("MembershipsClient", () => {
             feedback_option: { label: "The wash club costs more than I can spend" },
             id: "mem_xxxxxxxxxxxxxx",
             initial_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            latest_variant_change: {
+                created_at: "2026-01-01T12:00:00.000Z",
+                payment_id: "pay_xxxxxxxxxxxxxx",
+                status: "pending",
+                variant_id: "plan_xxxxxxxxxxxxxx",
+            },
             license_key: "WHOP-XXXX-XXXX-XXXX",
             manage_url: "https://whop.com/billing/manage/mber_xxxxxxxxxxxxxx",
             member: {
@@ -1541,6 +1810,7 @@ describe("MembershipsClient", () => {
             product_id: "prod_xxxxxxxxxxxxxx",
             promo_code_id: "promo_xxxxxxxxxxxxxx",
             renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            scheduled_variant_id: "scheduled_variant_id",
             split_pay_current_payments: 1,
             split_pay_required_payments: 1,
             status: "trialing",
@@ -1648,6 +1918,240 @@ describe("MembershipsClient", () => {
         }).rejects.toThrow(Whop.ConflictError);
     });
 
+    test("changeVariant (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { variant_id: "plan_xxxxxxxxxxxxxx" };
+        const rawResponseBody = {
+            account: {
+                banner_image_url: null,
+                id: "biz_xxxxxxxxxxxxxx",
+                logo_url: null,
+                route: "project-tools",
+                title: "Project Tools",
+            },
+            affiliate: null,
+            billing_period_days: 30,
+            cancel_at_period_end: false,
+            cancel_discount: null,
+            cancel_option: null,
+            canceled_at: null,
+            cancellation_reason: null,
+            cancels_at: null,
+            collection_method: "charge_automatically",
+            created_at: "2026-01-01T12:00:00.000Z",
+            current_period_end: "2026-01-31T12:00:00.000Z",
+            current_period_start: "2026-01-01T12:00:00.000Z",
+            expires_at: null,
+            external_accounts: null,
+            feedback_option: null,
+            id: "mem_xxxxxxxxxxxxxx",
+            initial_price: { amount: "0.00", currency: "usd", decimals: 2, display_decimals: 2 },
+            latest_variant_change: null,
+            license_key: null,
+            manage_url: "https://whop.com/billing/manage/mber_xxxxxxxxxxxxxx",
+            member: null,
+            member_id: "mber_xxxxxxxxxxxxxx",
+            metadata: { key: "value" },
+            most_recent_action: "renewing_on",
+            most_recent_action_at: "2026-01-01T12:00:00.000Z",
+            phone_number: null,
+            product: { id: "prod_xxxxxxxxxxxxxx", logo_url: null, title: "Project Management" },
+            product_id: "prod_xxxxxxxxxxxxxx",
+            promo_code_id: null,
+            renewal_price: { amount: "80.00", currency: "usd", decimals: 2, display_decimals: 2 },
+            scheduled_variant_id: null,
+            split_pay_current_payments: null,
+            split_pay_required_payments: null,
+            status: "active",
+            updated_at: "2026-01-11T12:00:00.000Z",
+            user_id: "user_xxxxxxxxxxxxxx",
+            variant_id: "plan_proxxxxxxxxxxx",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/memberships/id/change_variant")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.memberships.changeVariant({
+            id: "id",
+            variant_id: "plan_xxxxxxxxxxxxxx",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("changeVariant (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { proration_behavior: "charge_now", variant_id: "plan_xxxxxxxxxxxxxx" };
+        const rawResponseBody = {
+            account: {
+                banner_image_url: null,
+                id: "biz_xxxxxxxxxxxxxx",
+                logo_url: null,
+                route: "project-tools",
+                title: "Project Tools",
+            },
+            affiliate: null,
+            billing_period_days: 30,
+            cancel_at_period_end: false,
+            cancel_discount: null,
+            cancel_option: null,
+            canceled_at: null,
+            cancellation_reason: null,
+            cancels_at: null,
+            collection_method: "charge_automatically",
+            created_at: "2026-01-01T12:00:00.000Z",
+            current_period_end: "2026-01-31T12:00:00.000Z",
+            current_period_start: "2026-01-01T12:00:00.000Z",
+            expires_at: null,
+            external_accounts: null,
+            feedback_option: null,
+            id: "mem_xxxxxxxxxxxxxx",
+            initial_price: { amount: "0.00", currency: "usd", decimals: 2, display_decimals: 2 },
+            latest_variant_change: null,
+            license_key: null,
+            manage_url: "https://whop.com/billing/manage/mber_xxxxxxxxxxxxxx",
+            member: null,
+            member_id: "mber_xxxxxxxxxxxxxx",
+            metadata: { key: "value" },
+            most_recent_action: "renewing_on",
+            most_recent_action_at: "2026-01-01T12:00:00.000Z",
+            phone_number: null,
+            product: { id: "prod_xxxxxxxxxxxxxx", logo_url: null, title: "Project Management" },
+            product_id: "prod_xxxxxxxxxxxxxx",
+            promo_code_id: null,
+            renewal_price: { amount: "80.00", currency: "usd", decimals: 2, display_decimals: 2 },
+            scheduled_variant_id: null,
+            split_pay_current_payments: null,
+            split_pay_required_payments: null,
+            status: "active",
+            updated_at: "2026-01-11T12:00:00.000Z",
+            user_id: "user_xxxxxxxxxxxxxx",
+            variant_id: "plan_proxxxxxxxxxxx",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/memberships/id/change_variant")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.memberships.changeVariant({
+            id: "id",
+            proration_behavior: "charge_now",
+            variant_id: "plan_xxxxxxxxxxxxxx",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("changeVariant (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { variant_id: "variant_id" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/memberships/id/change_variant")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.memberships.changeVariant({
+                id: "id",
+                variant_id: "variant_id",
+            });
+        }).rejects.toThrow(Whop.BadRequestError);
+    });
+
+    test("changeVariant (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { variant_id: "variant_id" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/memberships/id/change_variant")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.memberships.changeVariant({
+                id: "id",
+                variant_id: "variant_id",
+            });
+        }).rejects.toThrow(Whop.ForbiddenError);
+    });
+
+    test("changeVariant (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { variant_id: "variant_id" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/memberships/id/change_variant")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.memberships.changeVariant({
+                id: "id",
+                variant_id: "variant_id",
+            });
+        }).rejects.toThrow(Whop.ConflictError);
+    });
+
     test("extend (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
@@ -1700,6 +2204,12 @@ describe("MembershipsClient", () => {
             feedback_option: { label: "The wash club costs more than I can spend" },
             id: "mem_xxxxxxxxxxxxxx",
             initial_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            latest_variant_change: {
+                created_at: "2026-01-01T12:00:00.000Z",
+                payment_id: "pay_xxxxxxxxxxxxxx",
+                status: "pending",
+                variant_id: "plan_xxxxxxxxxxxxxx",
+            },
             license_key: "WHOP-XXXX-XXXX-XXXX",
             manage_url: "https://whop.com/billing/manage/mber_xxxxxxxxxxxxxx",
             member: {
@@ -1721,6 +2231,7 @@ describe("MembershipsClient", () => {
             product_id: "prod_xxxxxxxxxxxxxx",
             promo_code_id: "promo_xxxxxxxxxxxxxx",
             renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            scheduled_variant_id: "scheduled_variant_id",
             split_pay_current_payments: 1,
             split_pay_required_payments: 1,
             status: "trialing",
@@ -1884,6 +2395,12 @@ describe("MembershipsClient", () => {
             feedback_option: { label: "The wash club costs more than I can spend" },
             id: "mem_xxxxxxxxxxxxxx",
             initial_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            latest_variant_change: {
+                created_at: "2026-01-01T12:00:00.000Z",
+                payment_id: "pay_xxxxxxxxxxxxxx",
+                status: "pending",
+                variant_id: "plan_xxxxxxxxxxxxxx",
+            },
             license_key: "WHOP-XXXX-XXXX-XXXX",
             manage_url: "https://whop.com/billing/manage/mber_xxxxxxxxxxxxxx",
             member: {
@@ -1905,6 +2422,7 @@ describe("MembershipsClient", () => {
             product_id: "prod_xxxxxxxxxxxxxx",
             promo_code_id: "promo_xxxxxxxxxxxxxx",
             renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            scheduled_variant_id: "scheduled_variant_id",
             split_pay_current_payments: 1,
             split_pay_required_payments: 1,
             status: "trialing",
@@ -2064,6 +2582,12 @@ describe("MembershipsClient", () => {
             feedback_option: { label: "The wash club costs more than I can spend" },
             id: "mem_xxxxxxxxxxxxxx",
             initial_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            latest_variant_change: {
+                created_at: "2026-01-01T12:00:00.000Z",
+                payment_id: "pay_xxxxxxxxxxxxxx",
+                status: "pending",
+                variant_id: "plan_xxxxxxxxxxxxxx",
+            },
             license_key: "WHOP-XXXX-XXXX-XXXX",
             manage_url: "https://whop.com/billing/manage/mber_xxxxxxxxxxxxxx",
             member: {
@@ -2085,6 +2609,7 @@ describe("MembershipsClient", () => {
             product_id: "prod_xxxxxxxxxxxxxx",
             promo_code_id: "promo_xxxxxxxxxxxxxx",
             renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            scheduled_variant_id: "scheduled_variant_id",
             split_pay_current_payments: 1,
             split_pay_required_payments: 1,
             status: "trialing",
@@ -2300,6 +2825,12 @@ describe("MembershipsClient", () => {
             feedback_option: { label: "The wash club costs more than I can spend" },
             id: "mem_xxxxxxxxxxxxxx",
             initial_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            latest_variant_change: {
+                created_at: "2026-01-01T12:00:00.000Z",
+                payment_id: "pay_xxxxxxxxxxxxxx",
+                status: "pending",
+                variant_id: "plan_xxxxxxxxxxxxxx",
+            },
             license_key: "WHOP-XXXX-XXXX-XXXX",
             manage_url: "https://whop.com/billing/manage/mber_xxxxxxxxxxxxxx",
             member: {
@@ -2321,6 +2852,7 @@ describe("MembershipsClient", () => {
             product_id: "prod_xxxxxxxxxxxxxx",
             promo_code_id: "promo_xxxxxxxxxxxxxx",
             renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            scheduled_variant_id: "scheduled_variant_id",
             split_pay_current_payments: 1,
             split_pay_required_payments: 1,
             status: "trialing",
@@ -2476,6 +3008,12 @@ describe("MembershipsClient", () => {
             feedback_option: { label: "The wash club costs more than I can spend" },
             id: "mem_xxxxxxxxxxxxxx",
             initial_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            latest_variant_change: {
+                created_at: "2026-01-01T12:00:00.000Z",
+                payment_id: "pay_xxxxxxxxxxxxxx",
+                status: "pending",
+                variant_id: "plan_xxxxxxxxxxxxxx",
+            },
             license_key: "WHOP-XXXX-XXXX-XXXX",
             manage_url: "https://whop.com/billing/manage/mber_xxxxxxxxxxxxxx",
             member: {
@@ -2497,6 +3035,7 @@ describe("MembershipsClient", () => {
             product_id: "prod_xxxxxxxxxxxxxx",
             promo_code_id: "promo_xxxxxxxxxxxxxx",
             renewal_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            scheduled_variant_id: "scheduled_variant_id",
             split_pay_current_payments: 1,
             split_pay_required_payments: 1,
             status: "trialing",

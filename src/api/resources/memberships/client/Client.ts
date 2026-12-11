@@ -340,7 +340,7 @@ export class MembershipsClient {
     }
 
     /**
-     * Updates a membership's metadata, scheduled cancellation, renewal payment method, renewal cadence, next renewal date, or renewal price.
+     * Updates a membership's metadata, scheduled variant change, scheduled cancellation, payment method, renewal cadence, next renewal date, or renewal price.
      *
      * @param {Whop.UpdateMembershipsRequest} request
      * @param {MembershipsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -358,6 +358,11 @@ export class MembershipsClient {
      *
      * @example
      *     await client.memberships.update({
+     *         id: "id"
+     *     })
+     *
+     * @example
+     *     await client.memberships.update({
      *         id: "id",
      *         current_period_end: "2027-01-15T00:00:00Z"
      *     })
@@ -366,6 +371,12 @@ export class MembershipsClient {
      *     await client.memberships.update({
      *         id: "id",
      *         renewal_price: 19.99
+     *     })
+     *
+     * @example
+     *     await client.memberships.update({
+     *         id: "id",
+     *         scheduled_variant_id: "plan_xxxxxxxxxxxxxx"
      *     })
      */
     public update(
@@ -715,6 +726,101 @@ export class MembershipsClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/memberships/{id}/cancel");
+    }
+
+    /**
+     * Immediately switches an active or trialing membership to another recurring variant on the same account. The new variant must use the same currency and billing period. It must have no initial price and must have unlimited stock. The membership keeps its renewal date and affiliate. A request with charge_now requires payment:charge and a saved card that can be charged without an authentication challenge. Clear any scheduled variant change before using charge_now. A 202 response means a prorated payment was created. Poll the membership to track the outcome in `latest_variant_change`. A higher renewal price without a proration charge requires advance notice. An immediate change with none clears any scheduled change. To switch at renewal, update scheduled_variant_id on the membership.
+     *
+     * @param {Whop.ChangeVariantMembershipsRequest} request
+     * @param {MembershipsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Whop.BadRequestError}
+     * @throws {@link Whop.ForbiddenError}
+     * @throws {@link Whop.ConflictError}
+     * @throws {@link errors.WhopError}
+     * @throws {@link errors.WhopTimeoutError}
+     *
+     * @example
+     *     await client.memberships.changeVariant({
+     *         id: "id",
+     *         variant_id: "plan_xxxxxxxxxxxxxx"
+     *     })
+     *
+     * @example
+     *     await client.memberships.changeVariant({
+     *         id: "id",
+     *         proration_behavior: "charge_now",
+     *         variant_id: "plan_xxxxxxxxxxxxxx"
+     *     })
+     */
+    public changeVariant(
+        request: Whop.ChangeVariantMembershipsRequest,
+        requestOptions?: MembershipsClient.RequestOptions,
+    ): core.HttpResponsePromise<Whop.Membership> {
+        return core.HttpResponsePromise.fromPromise(this.__changeVariant(request, requestOptions));
+    }
+
+    private async __changeVariant(
+        request: Whop.ChangeVariantMembershipsRequest,
+        requestOptions?: MembershipsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Whop.Membership>> {
+        const { id, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-09-1",
+                "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.WhopEnvironment.Production)
+                        .api,
+                `memberships/${core.url.encodePathParam(id)}/change_variant`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Whop.Membership, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Whop.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new Whop.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Whop.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.WhopError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/memberships/{id}/change_variant",
+        );
     }
 
     /**

@@ -337,6 +337,7 @@ export * from "./InvoiceSend.js";
 export * from "./InvoiceStatuses.js";
 export * from "./InvoicesSortableColumns.js";
 export * from "./Languages.js";
+export * from "./LatestMembershipVariantChange.js";
 export * from "./LedgerAccount.js";
 export * from "./LedgerAccountOwner.js";
 export * from "./LedgerAccountOwnerCompany.js";
