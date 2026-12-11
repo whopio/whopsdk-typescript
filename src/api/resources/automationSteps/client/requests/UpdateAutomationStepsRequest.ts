@@ -11,19 +11,20 @@ import type * as Whop from "../../../../index.js";
 export interface UpdateAutomationStepsRequest {
     /** Automation step ID, prefixed `atos_`. */
     id: string;
-    /** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` can't become a sending step, or the other way round. */
+    /** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round. */
     action_type?: UpdateAutomationStepsRequest.ActionType;
     config?: Whop.AutomationStepConfig;
-    /** An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()`, `message.skip()` or `message.exit()` from `whop:message`. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written. */
+    /** An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()` or `message.skip()` from `whop:message`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. A `logic_branch` step's code returns one of `config.branches`. Up to 64,000 characters. `null` on a `wait`, and until it is written. */
     source_code?: string | null;
 }
 
 export namespace UpdateAutomationStepsRequest {
-    /** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` can't become a sending step, or the other way round. */
+    /** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round. */
     export const ActionType = {
         Wait: "wait",
         Email: "email",
         Message: "message",
+        LogicBranch: "logic_branch",
     } as const;
     export type ActionType = (typeof ActionType)[keyof typeof ActionType];
 }

@@ -6311,7 +6311,7 @@ await client.automationEnrollments.cancel({
 <dl>
 <dd>
 
-Lists automation steps. With `automation_id`, lists one version of that automation in the order its steps run: the draft version unless `version` names another. Without it, lists the steps of every version of every automation, newest first. Steps get new IDs at every publish, so list them again afterwards and match them up by `key`.
+Lists automation steps. With `automation_id`, lists one version of that automation in the order its steps run: the draft version unless `version` names another. The steps on each branch of a `logic_branch` step come directly after it. Without it, lists the steps of every version of every automation, newest first. Steps get new IDs at every publish, so list them again afterwards and match them up by `key`.
 </dd>
 </dl>
 </dd>
@@ -6386,7 +6386,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Adds a step to an automation's draft version, directly after `previous_step_id`, or first when it's left out. The step that held that position now runs after the new one. Steps can't be moved, so add each one where it belongs. Setting `source_code` also needs every read permission listed for previewing a step, which the step's code reads the account with.
+Adds a step to an automation's draft version, directly after `previous_step_id`, or first when it's left out. The step that held that position now runs after the new one, on the first branch of a new `logic_branch` step. Steps can't be moved, so add each one where it belongs. Setting `source_code` also needs every read permission listed for previewing a step, which the step's code reads the account with.
 </dd>
 </dl>
 </dd>
@@ -6517,7 +6517,7 @@ await client.automationSteps.retrieve({
 <dl>
 <dd>
 
-Deletes a step of the draft version. The step after it runs in its place. Members already in the automation aren't affected until the draft is published.
+Deletes a step of the draft version. The step after it runs in its place. Deleting a `logic_branch` step also deletes the steps on its branches. Members already in the automation aren't affected until the draft is published.
 </dd>
 </dl>
 </dd>
@@ -6582,7 +6582,7 @@ await client.automationSteps.delete({
 <dl>
 <dd>
 
-Edits a step of the draft version. A published version's steps never change; edit the same `key` in the draft instead. `previous_step_id` can't change. Setting `source_code` also needs every read permission listed for previewing a step, which the step's code reads the account with.
+Edits a step of the draft version. A published version's steps never change. Edit the same `key` in the draft instead. `previous_step_id` and `previous_step_branch` can't change. Setting `source_code` also needs every read permission listed for previewing a step, which the step's code reads the account with.
 </dd>
 </dl>
 </dd>
@@ -6647,7 +6647,7 @@ await client.automationSteps.update({
 <dl>
 <dd>
 
-Runs an `email` or `message` step's code for one member, as if they had reached it, and returns what it would send. Nothing is sent. The step's code reads the account with every account-level `:read` permission that both the admin role and Whop AI hold except `payout:account:read`, so previewing, like setting `source_code`, needs `automation:write` and every one of those permissions. OAuth apps can't be granted all of them, so they can't preview or set step code.
+Runs an `email`, `message` or `logic_branch` step's code for one member, as if they had reached it. Returns what it would send, or the branch it would take. Nothing is sent. The step's code reads the account with every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`. So previewing, like setting `source_code`, needs `automation:write` and every one of those permissions. OAuth apps can't be granted all of them, so they can't preview or set step code.
 </dd>
 </dl>
 </dd>

@@ -2156,6 +2156,7 @@ src/api/types/Automation.ts
 src/api/types/AutomationActor.ts
 src/api/types/AutomationEnrollment.ts
 src/api/types/AutomationStep.ts
+src/api/types/AutomationStepBranchConfig.ts
 src/api/types/AutomationStepConfig.ts
 src/api/types/AutomationStepEmailAddressSender.ts
 src/api/types/AutomationStepEmailConfig.ts

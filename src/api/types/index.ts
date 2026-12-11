@@ -137,6 +137,7 @@ export * from "./Automation.js";
 export * from "./AutomationActor.js";
 export * from "./AutomationEnrollment.js";
 export * from "./AutomationStep.js";
+export * from "./AutomationStepBranchConfig.js";
 export * from "./AutomationStepConfig.js";
 export * from "./AutomationStepEmailAddressSender.js";
 export * from "./AutomationStepEmailConfig.js";
