@@ -16,6 +16,8 @@ export interface ListReviewsRequest {
     product_id?: string;
     /** The minimum star rating to include in results, from 1 to 5 inclusive. */
     min_stars?: number;
+    /** Whether to return only the reviews the account pinned to its store page, or only the reviews it did not pin. */
+    pinned?: boolean;
     /** The maximum star rating to include in results, from 1 to 5 inclusive. */
     max_stars?: number;
     /** Only return reviews created before this timestamp. */

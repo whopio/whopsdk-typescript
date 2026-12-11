@@ -202,6 +202,7 @@ describe("ProductsClient", () => {
         const rawResponseBody = {
             account: { id: "biz_xxxxxxxxxxxxxx", route: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
             average_review_rating: 0,
+            business_type: "software",
             collect_shipping_address: false,
             created_at: "2026-01-01T12:00:00.000Z",
             custom_cta: "get_access",
@@ -234,6 +235,7 @@ describe("ProductsClient", () => {
                 },
             ],
             external_identifier: "SHINE-CERAMIC-01",
+            faq: [{ answer: "Two years.", id: "faq_xxxxxxxxxxxxxx", question: "How long does it last?" }],
             gallery_images: [
                 {
                     content_type: "image/png",
@@ -245,6 +247,7 @@ describe("ProductsClient", () => {
             global_affiliate_status: "enabled",
             headline: "Steam, shampoo, and odor removal in one visit",
             id: "prod_xxxxxxxxxxxxxx",
+            industry_type: "activewear",
             labels: ["interior"],
             logo_url: "logo_url",
             marketplace_status: "not_available",
@@ -253,6 +256,12 @@ describe("ProductsClient", () => {
             member_count: 0,
             metadata: { bay: "1", duration_hours: "4" },
             owner_user: { id: "user_xxxxxxxxxxxxxx", name: "Marcus Webb", username: "marcuswebb" },
+            product_page_config: {
+                accent_color: "ruby",
+                show_reviews: false,
+                show_sale_banner: true,
+                strike_through_percentage: 20,
+            },
             product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
             published_reviews_count: 0,
             route: "interior-deep-clean",
@@ -454,6 +463,7 @@ describe("ProductsClient", () => {
         const rawResponseBody = {
             account: { id: "biz_xxxxxxxxxxxxxx", route: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
             average_review_rating: 0,
+            business_type: "software",
             collect_shipping_address: false,
             created_at: "2026-01-01T12:00:00.000Z",
             custom_cta: "get_access",
@@ -486,6 +496,7 @@ describe("ProductsClient", () => {
                 },
             ],
             external_identifier: "SHINE-CERAMIC-01",
+            faq: [{ answer: "Two years.", id: "faq_xxxxxxxxxxxxxx", question: "How long does it last?" }],
             gallery_images: [
                 {
                     content_type: "image/png",
@@ -497,6 +508,7 @@ describe("ProductsClient", () => {
             global_affiliate_status: "enabled",
             headline: "Steam, shampoo, and odor removal in one visit",
             id: "prod_xxxxxxxxxxxxxx",
+            industry_type: "activewear",
             labels: ["interior"],
             logo_url: "logo_url",
             marketplace_status: "not_available",
@@ -505,6 +517,12 @@ describe("ProductsClient", () => {
             member_count: 0,
             metadata: { bay: "1", duration_hours: "4" },
             owner_user: { id: "user_xxxxxxxxxxxxxx", name: "Marcus Webb", username: "marcuswebb" },
+            product_page_config: {
+                accent_color: "ruby",
+                show_reviews: false,
+                show_sale_banner: true,
+                strike_through_percentage: 20,
+            },
             product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
             published_reviews_count: 0,
             route: "interior-deep-clean",
@@ -688,6 +706,7 @@ describe("ProductsClient", () => {
         const rawResponseBody = {
             account: { id: "biz_xxxxxxxxxxxxxx", route: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
             average_review_rating: 0,
+            business_type: "software",
             collect_shipping_address: false,
             created_at: "2026-01-01T12:00:00.000Z",
             custom_cta: "get_access",
@@ -720,6 +739,7 @@ describe("ProductsClient", () => {
                 },
             ],
             external_identifier: "SHINE-CERAMIC-01",
+            faq: [{ answer: "Two years.", id: "faq_xxxxxxxxxxxxxx", question: "How long does it last?" }],
             gallery_images: [
                 {
                     content_type: "image/png",
@@ -731,6 +751,7 @@ describe("ProductsClient", () => {
             global_affiliate_status: "enabled",
             headline: "Steam, shampoo, and odor removal in one visit",
             id: "prod_xxxxxxxxxxxxxx",
+            industry_type: "activewear",
             labels: ["interior"],
             logo_url: "logo_url",
             marketplace_status: "not_available",
@@ -739,6 +760,12 @@ describe("ProductsClient", () => {
             member_count: 0,
             metadata: { bay: "1", duration_hours: "4" },
             owner_user: { id: "user_xxxxxxxxxxxxxx", name: "Marcus Webb", username: "marcuswebb" },
+            product_page_config: {
+                accent_color: "ruby",
+                show_reviews: false,
+                show_sale_banner: true,
+                strike_through_percentage: 20,
+            },
             product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
             published_reviews_count: 0,
             route: "interior-deep-clean",
@@ -962,6 +989,7 @@ describe("ProductsClient", () => {
         const rawResponseBody = {
             account: { id: "biz_xxxxxxxxxxxxxx", route: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
             average_review_rating: 0,
+            business_type: "software",
             collect_shipping_address: false,
             created_at: "2026-01-01T12:00:00.000Z",
             custom_cta: "get_access",
@@ -994,6 +1022,7 @@ describe("ProductsClient", () => {
                 },
             ],
             external_identifier: "SHINE-CERAMIC-01",
+            faq: [{ answer: "Two years.", id: "faq_xxxxxxxxxxxxxx", question: "How long does it last?" }],
             gallery_images: [
                 {
                     content_type: "image/png",
@@ -1005,6 +1034,7 @@ describe("ProductsClient", () => {
             global_affiliate_status: "enabled",
             headline: "Steam, shampoo, and odor removal in one visit",
             id: "prod_xxxxxxxxxxxxxx",
+            industry_type: "activewear",
             labels: ["interior"],
             logo_url: "logo_url",
             marketplace_status: "not_available",
@@ -1013,6 +1043,12 @@ describe("ProductsClient", () => {
             member_count: 0,
             metadata: { bay: "1", duration_hours: "4" },
             owner_user: { id: "user_xxxxxxxxxxxxxx", name: "Marcus Webb", username: "marcuswebb" },
+            product_page_config: {
+                accent_color: "ruby",
+                show_reviews: false,
+                show_sale_banner: true,
+                strike_through_percentage: 20,
+            },
             product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
             published_reviews_count: 0,
             route: "interior-deep-clean",
@@ -1200,6 +1236,7 @@ describe("ProductsClient", () => {
         const rawResponseBody = {
             account: { id: "biz_xxxxxxxxxxxxxx", route: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
             average_review_rating: 0,
+            business_type: "software",
             collect_shipping_address: false,
             created_at: "2026-01-01T12:00:00.000Z",
             custom_cta: "get_access",
@@ -1232,6 +1269,7 @@ describe("ProductsClient", () => {
                 },
             ],
             external_identifier: "SHINE-CERAMIC-01",
+            faq: [{ answer: "Two years.", id: "faq_xxxxxxxxxxxxxx", question: "How long does it last?" }],
             gallery_images: [
                 {
                     content_type: "image/png",
@@ -1243,6 +1281,7 @@ describe("ProductsClient", () => {
             global_affiliate_status: "enabled",
             headline: "Steam, shampoo, and odor removal in one visit",
             id: "prod_xxxxxxxxxxxxxx",
+            industry_type: "activewear",
             labels: ["interior"],
             logo_url: "logo_url",
             marketplace_status: "not_available",
@@ -1251,6 +1290,12 @@ describe("ProductsClient", () => {
             member_count: 0,
             metadata: { bay: "1", duration_hours: "4" },
             owner_user: { id: "user_xxxxxxxxxxxxxx", name: "Marcus Webb", username: "marcuswebb" },
+            product_page_config: {
+                accent_color: "ruby",
+                show_reviews: false,
+                show_sale_banner: true,
+                strike_through_percentage: 20,
+            },
             product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
             published_reviews_count: 0,
             route: "interior-deep-clean",

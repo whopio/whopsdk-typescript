@@ -5,6 +5,8 @@ import type * as Whop from "../index.js";
 export interface Account {
     /** Lifetime charged ad spend for the account, in USD. Computed only on `list` for callers with `stats:read` on the account, and `null` otherwise. */
     ads_spend_usd: number | null;
+    /** Average star rating across this account's published reviews, from `1.0` to `5.0`. Returns `0.0` when the account has no published reviews. */
+    average_review_rating: number;
     balances: Whop.AccountBalanceToken[];
     /** Account banner image URL. */
     banner_image_url: string | null;
@@ -95,6 +97,8 @@ export interface Account {
     privacy_policy: Whop.File_ | null;
     /** Default tax code for the account's products. `null` when the account has no default tax code. */
     product_tax_code: Record<string, unknown> | null;
+    /** Published customer reviews across this account's products. */
+    published_reviews_count: number;
     /** DEPRECATED: Use the `GET /economic_intelligence?account_id={account_id}` endpoint instead. */
     recommended_actions: Whop.AccountRecommendedAction[] | null;
     /** How many team members report to the business, directly and at every level. Present on single-account reads. */

@@ -7,6 +7,8 @@ export interface Product {
     account: Record<string, unknown> | null;
     /** Average star rating across published reviews for this product, from `1.0` to `5.0`. Returns `0.0` when no published-review rating is available. */
     average_review_rating: number;
+    /** Business type the product belongs to. It comes from the product's category, and is the account's own business type when the category allows it. See the [business types and industries glossary](/api-reference/accounts/account#business-types-and-industries-glossary) for valid values. `null` when neither is classified. */
+    business_type: string | null;
     /** Whether checkout collects a shipping address, so the product ships physically. Fulfillment apps use it to skip digital items in mixed carts. */
     collect_shipping_address: boolean;
     /** When the product was created, as an ISO 8601 timestamp. */
@@ -26,6 +28,7 @@ export interface Product {
     experiences: Whop.ProductExperience[];
     /** External identifier stored on the product for your own reference. */
     external_identifier: string | null;
+    faq: Whop.ProductFaq[];
     gallery_images: Whop.ProductGalleryImage[];
     /** Commission rate affiliates earn through the global affiliate program. */
     global_affiliate_percentage: number | null;
@@ -35,6 +38,8 @@ export interface Product {
     headline: string | null;
     /** Product ID, prefixed `prod_`. */
     id: string;
+    /** Industry type the product belongs to, within its `business_type`. It comes from the product's category, and is the account's own industry type when the category allows it. `null` when neither is classified. */
+    industry_type: string | null;
     labels: string[];
     /** Logo image URL shown on product pages and in search results. `null` when the product has no logo. */
     logo_url: string | null;
@@ -50,6 +55,8 @@ export interface Product {
     metadata: Record<string, unknown> | null;
     /** User who owns the account selling this product. */
     owner_user: Record<string, unknown> | null;
+    /** Display settings of the product page. */
+    product_page_config: Whop.ProductPageConfig;
     /** Tax code for this product. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. `null` when the product has no tax code. */
     product_tax_code: Record<string, unknown> | null;
     /** Published customer reviews for this product. */

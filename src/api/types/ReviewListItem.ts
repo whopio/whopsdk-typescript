@@ -14,6 +14,8 @@ export interface ReviewListItem {
     joined_at: string | null;
     /** Whether the reviewer paid for the product. Null if the payment status is unknown. */
     paid_for_product: boolean | null;
+    /** Whether the account pinned this review to its store page. */
+    pinned: boolean;
     /** When the review was published, as an ISO 8601 timestamp. Null if unknown. */
     published_at: string | null;
     /** The star rating given by the reviewer, from 1 to 5. */

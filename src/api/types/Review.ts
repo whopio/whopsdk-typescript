@@ -16,6 +16,8 @@ export interface Review {
     joined_at: string | null;
     /** Whether the reviewer paid for the product. Null if the payment status is unknown. */
     paid_for_product: boolean | null;
+    /** Whether the account pinned this review to its store page. */
+    pinned: boolean;
     /** The product that this review was written for. */
     product: Whop.ReviewProduct;
     /** When the review was published, as an ISO 8601 timestamp. Null if unknown. */

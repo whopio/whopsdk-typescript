@@ -19,6 +19,7 @@ describe("AccountsClient", () => {
             data: [
                 {
                     ads_spend_usd: 0,
+                    average_review_rating: 0,
                     balances: [
                         {
                             balance: "1500.0",
@@ -273,6 +274,7 @@ describe("AccountsClient", () => {
                         width: null,
                     },
                     product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
+                    published_reviews_count: 0,
                     recommended_actions: [
                         {
                             action: "theme_business",
@@ -678,6 +680,7 @@ describe("AccountsClient", () => {
         const rawRequestBody = {};
         const rawResponseBody = {
             ads_spend_usd: 0,
+            average_review_rating: 0,
             balances: [
                 {
                     balance: "1500.0",
@@ -928,6 +931,7 @@ describe("AccountsClient", () => {
                 width: 1,
             },
             product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
+            published_reviews_count: 0,
             recommended_actions: [
                 {
                     action: "theme_business",
@@ -1308,6 +1312,7 @@ describe("AccountsClient", () => {
 
         const rawResponseBody = {
             ads_spend_usd: 0,
+            average_review_rating: 0,
             balances: [
                 {
                     balance: "1500.0",
@@ -1558,6 +1563,7 @@ describe("AccountsClient", () => {
                 width: 1,
             },
             product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
+            published_reviews_count: 0,
             recommended_actions: [
                 {
                     action: "theme_business",
@@ -1953,6 +1959,7 @@ describe("AccountsClient", () => {
 
         const rawResponseBody = {
             ads_spend_usd: 0,
+            average_review_rating: 0,
             balances: [
                 {
                     balance: "1500.0",
@@ -2203,6 +2210,7 @@ describe("AccountsClient", () => {
                 width: 1,
             },
             product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
+            published_reviews_count: 0,
             recommended_actions: [
                 {
                     action: "theme_business",
@@ -2641,6 +2649,7 @@ describe("AccountsClient", () => {
         const rawRequestBody = {};
         const rawResponseBody = {
             ads_spend_usd: 0,
+            average_review_rating: 0,
             balances: [
                 {
                     balance: "1500.0",
@@ -2891,6 +2900,7 @@ describe("AccountsClient", () => {
                 width: 1,
             },
             product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
+            published_reviews_count: 0,
             recommended_actions: [
                 {
                     action: "theme_business",
@@ -4047,6 +4057,7 @@ describe("AccountsClient", () => {
 
         const rawResponseBody = {
             ads_spend_usd: 0,
+            average_review_rating: 0,
             balances: [
                 {
                     balance: "1500.0",
@@ -4297,6 +4308,7 @@ describe("AccountsClient", () => {
                 width: 1,
             },
             product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
+            published_reviews_count: 0,
             recommended_actions: [
                 {
                     action: "theme_business",
