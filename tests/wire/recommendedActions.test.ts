@@ -586,11 +586,16 @@ describe("RecommendedActionsClient", () => {
                 api_version: "2026-01-01",
                 steps: [
                     {
-                        arguments: { id: "plan_xxxxxxxxxxxxxx", visibility: "hidden" },
+                        arguments: {
+                            action_type: "message",
+                            automation_id: "{{steps[0].id}}",
+                            source_code:
+                                'import { message } from "whop:message";\nexport default () => message.send({"subject":"Your renewal is coming up","text":"Check your payment method."});',
+                        },
                         error: null,
-                        operation: "updatePlan",
+                        operation: "createAutomationStep",
                         status: "pending",
-                        title: "Offer the Ceramic Coating Package on the website",
+                        title: "Message · Renewal reminder",
                     },
                 ],
             },

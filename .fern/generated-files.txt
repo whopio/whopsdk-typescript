@@ -2569,6 +2569,8 @@ src/api/types/ReceiptV2Order.ts
 src/api/types/RecommendedAction.ts
 src/api/types/RecommendedActionAdVideoPreview.ts
 src/api/types/RecommendedActionAutomationPreview.ts
+src/api/types/RecommendedActionBlastAudience.ts
+src/api/types/RecommendedActionBlastPreview.ts
 src/api/types/RecommendedActionChangedResource.ts
 src/api/types/RecommendedActionCheckoutChangePreview.ts
 src/api/types/RecommendedActionCheckoutPreviewSide.ts

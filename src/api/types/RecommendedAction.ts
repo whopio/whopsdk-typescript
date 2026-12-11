@@ -50,6 +50,8 @@ export namespace RecommendedAction {
     export const Type = {
         CreateMessageAutomation: "create_message_automation",
         CreateEmailAutomation: "create_email_automation",
+        SendMessageBlast: "send_message_blast",
+        SendEmailBlast: "send_email_blast",
         OptimizeMessageAutomation: "optimize_message_automation",
         OptimizeEmailAutomation: "optimize_email_automation",
         ImproveLandingPage: "improve_landing_page",
