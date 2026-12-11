@@ -34,9 +34,9 @@
             }
         }
     },
-    "originGitCommit": "c83fc1c85d5c2209b21aa7e1dec39e4eec841810",
+    "originGitCommit": "626d5ac5de36499ceb179a4e8e29f569cf5f25c6",
     "invokedBy": "ci",
-    "requestedVersion": "2.8.1",
+    "requestedVersion": "2.9.0",
     "ciProvider": "unknown",
-    "sdkVersion": "2.8.1"
+    "sdkVersion": "2.9.0"
 }

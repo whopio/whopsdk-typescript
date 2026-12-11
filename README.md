@@ -7,7 +7,7 @@ Call the Whop API from TypeScript or JavaScript.
 Use Node.js 18 or later.
 
 ```sh
-npm install @whop/sdk@2.8.1
+npm install @whop/sdk@2.9.0
 ```
 
 ## Read products

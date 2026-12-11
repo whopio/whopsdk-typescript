@@ -73,8 +73,8 @@ export function normalizeClientOptions<T extends BaseClientOptions = BaseClientO
         {
             "X-Fern-Language": "JavaScript",
             "X-Fern-SDK-Name": "@whop/sdk",
-            "X-Fern-SDK-Version": "2.8.1",
-            "User-Agent": "@whop/sdk/2.8.1",
+            "X-Fern-SDK-Version": "2.9.0",
+            "User-Agent": "@whop/sdk/2.9.0",
             "X-Fern-Runtime": core.RUNTIME.type,
             "X-Fern-Runtime-Version": core.RUNTIME.version,
             "Api-Version-Date": options?.apiVersionDate ?? "2026-12-09-3",
