@@ -105,7 +105,6 @@ export interface UpdateAccountsRequest {
     website?: string | null;
     /** Set to `true` to turn on Whop Partner mode for the account, so its team can refer businesses and the account is paid partner commission on their sales. Recorded once; `false` is rejected. Only a verified Whop Partner can turn it on. */
     whop_partner_enabled?: boolean;
-    industry_type?: unknown;
 }
 
 export namespace UpdateAccountsRequest {

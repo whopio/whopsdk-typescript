@@ -165,7 +165,6 @@ describe("AppsClient", () => {
             api_key: {
                 created_at: "2026-01-01T12:00:00.000Z",
                 token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
-                id: "id",
             },
             app_store_description:
                 "Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off.",
@@ -453,7 +452,6 @@ describe("AppsClient", () => {
             api_key: {
                 created_at: "2026-01-01T12:00:00.000Z",
                 token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
-                id: "id",
             },
             app_store_description:
                 "Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off.",
@@ -698,7 +696,6 @@ describe("AppsClient", () => {
             api_key: {
                 created_at: "2026-01-01T12:00:00.000Z",
                 token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
-                id: "id",
             },
             app_store_description:
                 "Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off.",
@@ -1182,7 +1179,6 @@ describe("AppsClient", () => {
             api_key: {
                 created_at: "2026-01-01T12:00:00.000Z",
                 token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
-                id: "id",
             },
             app_store_description:
                 "Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off.",

@@ -5,6 +5,4 @@ export interface AppApiKey {
     created_at: string;
     /** The key's secret token, sent as a bearer token to authenticate requests on the app's behalf. */
     token: string;
-    /** The unique identifier for the private api key. */
-    id: string;
 }
