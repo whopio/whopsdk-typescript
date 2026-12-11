@@ -57,6 +57,8 @@ export interface UpdateAppsRequest {
     skills_path?: string | null;
     /** Controls whether the app is published on Whop discovery or accessible only through its direct link. Publishing requires a name, icon, and description. */
     status?: UpdateAppsRequest.Status;
+    /** The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it. */
+    website_script_url?: string | null;
 }
 
 export namespace UpdateAppsRequest {

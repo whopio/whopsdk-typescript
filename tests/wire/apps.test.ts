@@ -270,6 +270,7 @@ describe("AppsClient", () => {
             skills_path: "/skills",
             status: "live",
             verified: false,
+            website_script_url: "https://cdn.shinetime.example/pixel.js",
         };
 
         server
@@ -557,6 +558,7 @@ describe("AppsClient", () => {
             skills_path: "/skills",
             status: "live",
             verified: false,
+            website_script_url: "https://cdn.shinetime.example/pixel.js",
         };
 
         server.mockEndpoint().get("/apps/id").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
@@ -801,6 +803,7 @@ describe("AppsClient", () => {
             skills_path: "/skills",
             status: "live",
             verified: false,
+            website_script_url: "https://cdn.shinetime.example/pixel.js",
         };
 
         server
@@ -1284,6 +1287,7 @@ describe("AppsClient", () => {
             skills_path: "/skills",
             status: "live",
             verified: false,
+            website_script_url: "https://cdn.shinetime.example/pixel.js",
         };
 
         server

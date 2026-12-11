@@ -13,4 +13,18 @@ export interface UpdateAppInstallationsRequest {
     external_id?: string | null;
     /** Metadata keys to set, as string values. A key set to `null` is removed and keys you leave out don't change; an empty object clears every key. At most 50 keys; keys are at most 100 characters and values at most 500. */
     metadata?: Record<string, string | null>;
+    /** The account's choice of websites the app adds its script to. Only a signed-in team member of the account can change it, not the app. */
+    website_script?: UpdateAppInstallationsRequest.WebsiteScript;
+}
+
+export namespace UpdateAppInstallationsRequest {
+    /**
+     * The account's choice of websites the app adds its script to. Only a signed-in team member of the account can change it, not the app.
+     */
+    export interface WebsiteScript {
+        /** Add the app's script to every website of the account, including ones made later. */
+        all_websites: boolean;
+        /** When `all_websites` is `false`, the websites to add the script to, prefixed `app_`. An empty list removes it from all of them. */
+        website_ids?: string[] | undefined;
+    }
 }

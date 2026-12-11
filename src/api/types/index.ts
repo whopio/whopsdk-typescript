@@ -115,6 +115,7 @@ export * from "./AppDeployment.js";
 export * from "./AppDomain.js";
 export * from "./AppIcon.js";
 export * from "./AppInstallation.js";
+export * from "./AppInstallationWebsiteScript.js";
 export * from "./AppListItem.js";
 export * from "./AppMigratedFromWebsite.js";
 export * from "./AppOauthClientTypes.js";

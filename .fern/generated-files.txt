@@ -2133,6 +2133,7 @@ src/api/types/AppDeployment.ts
 src/api/types/AppDomain.ts
 src/api/types/AppIcon.ts
 src/api/types/AppInstallation.ts
+src/api/types/AppInstallationWebsiteScript.ts
 src/api/types/AppListItem.ts
 src/api/types/AppMigratedFromWebsite.ts
 src/api/types/AppOauthClientTypes.ts

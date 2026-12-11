@@ -112,6 +112,7 @@ export const PermissionAction = {
     DeveloperManageWebhook: "developer:manage_webhook",
     DeveloperUpdateApp: "developer:update_app",
     DeveloperUpdateAppAuthorization: "developer:update_app_authorization",
+    DeveloperWebsiteScriptCreate: "developer:website_script:create",
     DmsChannelManage: "dms:channel:manage",
     DmsMessageManage: "dms:message:manage",
     DmsRead: "dms:read",

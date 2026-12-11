@@ -19,4 +19,6 @@ export interface AppInstallation {
     requesting_reauthorization: boolean;
     /** When the installation last changed, such as a `metadata` update or the account changing the app's permissions, as an ISO 8601 timestamp. */
     updated_at: string;
+    /** The websites of the account this app adds its script to. `null` when the app adds no script. */
+    website_script: Whop.AppInstallationWebsiteScript | null;
 }

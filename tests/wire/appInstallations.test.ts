@@ -31,6 +31,7 @@ describe("AppInstallationsClient", () => {
                     metadata: { last_synced_at: "2026-01-01T12:00:00.000Z", quickbooks_realm_id: "9341452712" },
                     requesting_reauthorization: false,
                     updated_at: "2026-01-01T12:00:00.000Z",
+                    website_script: { all_websites: true, website_ids: ["website_ids"] },
                 },
             ],
             page_info: {
@@ -141,6 +142,7 @@ describe("AppInstallationsClient", () => {
             metadata: { last_synced_at: "2026-01-01T12:00:00.000Z", quickbooks_realm_id: "9341452712" },
             requesting_reauthorization: false,
             updated_at: "2026-01-01T12:00:00.000Z",
+            website_script: { all_websites: true, website_ids: ["website_ids"] },
         };
 
         server
@@ -262,6 +264,7 @@ describe("AppInstallationsClient", () => {
             metadata: { last_synced_at: "2026-01-01T12:00:00.000Z", quickbooks_realm_id: "9341452712" },
             requesting_reauthorization: false,
             updated_at: "2026-01-01T12:00:00.000Z",
+            website_script: { all_websites: true, website_ids: ["website_ids"] },
         };
 
         server

@@ -107,6 +107,8 @@ export interface App {
     status: App.Status;
     /** Whether the app has been verified by Whop and is eligible for the featured apps section. */
     verified: boolean;
+    /** The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. `null` if the app adds no script. */
+    website_script_url: string | null;
 }
 
 export namespace App {
