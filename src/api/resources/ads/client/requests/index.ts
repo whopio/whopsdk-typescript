@@ -1,5 +1,7 @@
 export { AppealAdsRequest } from "./AppealAdsRequest.js";
+export type { ApproveAdsRequest } from "./ApproveAdsRequest.js";
 export { CreateAdsRequest } from "./CreateAdsRequest.js";
+export { DeclineAdsRequest } from "./DeclineAdsRequest.js";
 export type { DeleteAdsRequest } from "./DeleteAdsRequest.js";
 export type { DuplicateAdsRequest } from "./DuplicateAdsRequest.js";
 export type { ListAdsRequest } from "./ListAdsRequest.js";

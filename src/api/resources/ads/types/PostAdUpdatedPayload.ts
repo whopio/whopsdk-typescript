@@ -41,6 +41,10 @@ export namespace PostAdUpdatedPayload {
         /** When the ad was created, as an ISO 8601 timestamp. */
         created_at: string;
         creatives: Whop.AdCreative[];
+        /** The business's note on why it declined the ad. `null` unless `status` is `declined`, or when the business wrote no note. */
+        decline_note: string | null;
+        /** Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`. */
+        decline_reason: Data.DeclineReason | null;
         /** Whether the ad is delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned. */
         delivery_status: Data.DeliveryStatus;
         descriptions: Whop.AdText[];
@@ -49,7 +53,7 @@ export namespace PostAdUpdatedPayload {
         id: string;
         issues: Whop.AdPlatformIssue[];
         primary_texts: Whop.AdText[];
-        /** Whether the ad is enabled. `active` and `paused` are set by you; `in_review` and `rejected` come from ad review. */
+        /** Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it. */
         status: Data.Status;
         /** Display title of the ad. */
         title: string | null;
@@ -100,6 +104,16 @@ export namespace PostAdUpdatedPayload {
             VisitSite: "visit_site",
         } as const;
         export type CallToAction = (typeof CallToAction)[keyof typeof CallToAction];
+        /** Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`. */
+        export const DeclineReason = {
+            OffBrand: "off_brand",
+            WrongOffer: "wrong_offer",
+            Misleading: "misleading",
+            LowQuality: "low_quality",
+            Other: "other",
+            Expired: "expired",
+        } as const;
+        export type DeclineReason = (typeof DeclineReason)[keyof typeof DeclineReason];
         /** Whether the ad is delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned. */
         export const DeliveryStatus = {
             Rejected: "rejected",
@@ -114,14 +128,18 @@ export namespace PostAdUpdatedPayload {
             OffSchedule: "off_schedule",
             Learning: "learning",
             Active: "active",
+            PendingApproval: "pending_approval",
+            Declined: "declined",
         } as const;
         export type DeliveryStatus = (typeof DeliveryStatus)[keyof typeof DeliveryStatus];
-        /** Whether the ad is enabled. `active` and `paused` are set by you; `in_review` and `rejected` come from ad review. */
+        /** Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it. */
         export const Status = {
             Active: "active",
             Paused: "paused",
             InReview: "in_review",
             Rejected: "rejected",
+            PendingApproval: "pending_approval",
+            Declined: "declined",
         } as const;
         export type Status = (typeof Status)[keyof typeof Status];
     }

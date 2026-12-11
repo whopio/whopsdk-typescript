@@ -5,5 +5,7 @@ export const ListAdsRequestStatus = {
     Paused: "paused",
     InReview: "in_review",
     Rejected: "rejected",
+    PendingApproval: "pending_approval",
+    Declined: "declined",
 } as const;
 export type ListAdsRequestStatus = (typeof ListAdsRequestStatus)[keyof typeof ListAdsRequestStatus];

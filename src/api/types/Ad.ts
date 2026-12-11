@@ -62,6 +62,10 @@ export interface Ad {
     custom_event_counts: Record<string, unknown>;
     /** Conversion value attributed to each custom event, keyed by event name like custom_event_counts. Sums the value passed to whop.track, normalized to USD; events fired without a value contribute 0. */
     custom_event_values: Record<string, unknown>;
+    /** The business's note on why it declined the ad. `null` unless `status` is `declined`, or when the business wrote no note. */
+    decline_note: string | null;
+    /** Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`. */
+    decline_reason: Ad.DeclineReason | null;
     /** Whether the ad is delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned. */
     delivery_status: Ad.DeliveryStatus;
     descriptions: Whop.AdText[];
@@ -102,7 +106,7 @@ export interface Ad {
     spend: number;
     /** The ISO 4217 currency code of all monetary metrics. */
     spend_currency: string | null;
-    /** Whether the ad is enabled. `active` and `paused` are set by you; `in_review` and `rejected` come from ad review. */
+    /** Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it. */
     status: Ad.Status;
     /** USD value attributed to submit-application events. Sums the value sent with each event, normalized to USD; events without a value contribute 0. */
     submitted_application_value: number;
@@ -165,6 +169,16 @@ export namespace Ad {
         VisitSite: "visit_site",
     } as const;
     export type CallToAction = (typeof CallToAction)[keyof typeof CallToAction];
+    /** Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`. */
+    export const DeclineReason = {
+        OffBrand: "off_brand",
+        WrongOffer: "wrong_offer",
+        Misleading: "misleading",
+        LowQuality: "low_quality",
+        Other: "other",
+        Expired: "expired",
+    } as const;
+    export type DeclineReason = (typeof DeclineReason)[keyof typeof DeclineReason];
     /** Whether the ad is delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned. */
     export const DeliveryStatus = {
         Rejected: "rejected",
@@ -179,6 +193,8 @@ export namespace Ad {
         OffSchedule: "off_schedule",
         Learning: "learning",
         Active: "active",
+        PendingApproval: "pending_approval",
+        Declined: "declined",
     } as const;
     export type DeliveryStatus = (typeof DeliveryStatus)[keyof typeof DeliveryStatus];
     /** The Whop pixel event whose attributed count represents results. It's the optimization goal, or the highest-volume attributed event for a campaign that budgets per ad group. `impressions` counts reported impressions. `null` when the goal isn't a Whop-attributed event. */
@@ -196,12 +212,14 @@ export namespace Ad {
         Impressions: "impressions",
     } as const;
     export type ResultEvent = (typeof ResultEvent)[keyof typeof ResultEvent];
-    /** Whether the ad is enabled. `active` and `paused` are set by you; `in_review` and `rejected` come from ad review. */
+    /** Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it. */
     export const Status = {
         Active: "active",
         Paused: "paused",
         InReview: "in_review",
         Rejected: "rejected",
+        PendingApproval: "pending_approval",
+        Declined: "declined",
     } as const;
     export type Status = (typeof Status)[keyof typeof Status];
 }

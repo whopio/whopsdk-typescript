@@ -9,7 +9,7 @@
 export interface UpdateAdCampaignsRequest {
     /** The ad campaign ID. */
     id: string;
-    /** Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Set to `false` to run only your own ads. */
+    /** Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval. */
     allows_optimizations?: boolean;
     /** The campaign budget in USD, which is what it is stored and billed in. Spent per day, or over the campaign's full run when its `budget_type` is `lifetime`. */
     budget_amount?: number;

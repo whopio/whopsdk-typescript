@@ -180,7 +180,9 @@ src/api/resources/adPixels/types/index.ts
 src/api/resources/ads/client/Client.ts
 src/api/resources/ads/client/index.ts
 src/api/resources/ads/client/requests/AppealAdsRequest.ts
+src/api/resources/ads/client/requests/ApproveAdsRequest.ts
 src/api/resources/ads/client/requests/CreateAdsRequest.ts
+src/api/resources/ads/client/requests/DeclineAdsRequest.ts
 src/api/resources/ads/client/requests/DeleteAdsRequest.ts
 src/api/resources/ads/client/requests/DuplicateAdsRequest.ts
 src/api/resources/ads/client/requests/ListAdsRequest.ts

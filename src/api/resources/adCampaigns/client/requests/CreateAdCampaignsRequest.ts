@@ -10,7 +10,7 @@
 export interface CreateAdCampaignsRequest {
     /** The account to create the campaign under. Defaults to the account-scoped key's own account. */
     account_id?: string;
-    /** Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Defaults to `true`. Set to `false` to run only your own ads. */
+    /** Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval. */
     allows_optimizations?: boolean;
     /** The campaign's budget in USD, which is what it is stored and billed in. Required when budget_optimization is `ad_campaign` (or send budget_amount_local instead); omit when each ad group sets its own budget. */
     budget_amount?: number;
