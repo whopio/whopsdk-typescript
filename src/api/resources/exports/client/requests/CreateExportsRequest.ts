@@ -11,18 +11,18 @@ export interface CreateExportsRequest {
     account_id?: string;
     /** Column keys to include. Empty means all columns for the resource. */
     columns?: string[];
-    /** Resource-specific filters. For a native REST resource, such as `payouts`, `transfers` or `products`, these are the query params of its list endpoint. For a dashboard table, they are the table's filters. */
+    /** Resource-specific filters. For a native REST resource, such as `payouts`, `transfers`, or `products`, these are the query parameters of its list endpoint. For a dashboard table, they are the table's filters. For `tax_reports`, pass `document_type`, `from`, and `to`. Pass no other filters. `document_type` is `jurisdiction_report`, `transaction_report`, or `remittance_letter`. `jurisdiction_report` is a CSV of sales and tax totals for each tax jurisdiction. `transaction_report` is a CSV with one row for each sale, refund, or lost dispute and tax jurisdiction. `remittance_letter` is a PDF of the tax Whop collected and remits for the account. `from` and `to` are ISO 8601 timestamps or dates that cover at most 366 days. A date starts at midnight in `timezone`. A period with nothing to report completes with `download_url` set to `null`. */
     filters?: Record<string, unknown>;
-    /** The resource to export, e.g. `payouts`, `receipts`, or `members`. */
+    /** The resource to export, such as `payouts`, `receipts`, or `members`. */
     resource: CreateExportsRequest.Resource;
     /** Whether to send an email when the export is ready. Defaults to `true`. */
     send_email?: boolean;
-    /** IANA timezone for date columns, e.g. `America/New_York`. Defaults to `UTC`. */
+    /** IANA timezone for date columns, such as `America/New_York`. Defaults to `UTC`. */
     timezone?: string;
 }
 
 export namespace CreateExportsRequest {
-    /** The resource to export, e.g. `payouts`, `receipts`, or `members`. */
+    /** The resource to export, such as `payouts`, `receipts`, or `members`. */
     export const Resource = {
         AdCampaigns: "ad_campaigns",
         AdGroups: "ad_groups",
@@ -51,6 +51,7 @@ export namespace CreateExportsRequest {
         Webhooks: "webhooks",
         Members: "members",
         Receipts: "receipts",
+        TaxReports: "tax_reports",
         UnclaimedMemberships: "unclaimed_memberships",
         Memberships: "memberships",
         TrackingLinks: "tracking_links",

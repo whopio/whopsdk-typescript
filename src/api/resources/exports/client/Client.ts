@@ -17,9 +17,9 @@ export declare namespace ExportsClient {
 }
 
 /**
- * An Export is a CSV of one of an account's dashboard tables, such as members, payments, or disputes. Exports are generated in the background, so a new export starts `pending` and becomes `completed` with a download link.
+ * An Export is a CSV or PDF file generated from an account's data, such as members, payments, balance statements, or tax reports. Exports run in the background, starting in `pending` and finishing as `completed` or `failed`.
  *
- * Use the Exports API to start an export, poll it until `download_url` is set, and list an account's past exports. Each table requires its own export scope, and finished files are deleted after 30 days.
+ * Use the Exports API to start exports, check their status, and list an account's past exports. Poll `GET /exports/:id` until `status` is `completed` or `failed`, then check `download_url`. Completed exports with no records have `download_url` set to `null`. Each resource requires its own export scope, and Whop deletes finished files after 30 days.
  */
 export class ExportsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<ExportsClient.Options>;
@@ -127,7 +127,7 @@ export class ExportsClient {
     }
 
     /**
-     * Starts an asynchronous export of a resource for an account. Returns the export in `pending`; poll `GET /exports/:id` until `download_url` is set.
+     * Starts an asynchronous export of a resource for an account. Returns the export in `pending`. Poll `GET /exports/:id` until `status` is `completed` or `failed`, then check `download_url`. The `tax_reports` resource is not available to all accounts yet.
      *
      * @param {Whop.CreateExportsRequest} request
      * @param {ExportsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -211,7 +211,7 @@ export class ExportsClient {
     }
 
     /**
-     * Fetches an export's status and, once complete, its download link.
+     * Fetches an export's status and download link. `download_url` is `null` if a completed export has no records.
      *
      * @param {Whop.RetrieveExportsRequest} request
      * @param {ExportsClient.RequestOptions} requestOptions - Request-specific configuration.

@@ -3,7 +3,7 @@
 export interface Export {
     /** When the export was requested, as an ISO 8601 timestamp. */
     created_at: string;
-    /** A short-lived link to download the finished file. `null` until `status` is `completed`, and again once the export has expired. */
+    /** A short-lived link to download the finished file. `null` until `status` is `completed`, when a completed export has no records, or after it expires. */
     download_url: string | null;
     /** When the file is deleted and the export moves to `expired`, as an ISO 8601 timestamp. Exports are retained for 30 days. */
     expires_at: string;
@@ -11,16 +11,16 @@ export interface Export {
     id: string;
     /** Estimated completion percentage from 0 to 100. */
     progress_percent: number | null;
-    /** The resource that was exported, e.g. `receipts`, `members`, or `payouts`. */
+    /** The resource that was exported, such as `receipts`, `members`, or `payouts`. */
     resource: Export.Resource;
-    /** `pending` or `processing` while the file is generated, `completed` when the download is ready, `failed` if it errored, `expired` once the file has been deleted. */
+    /** `pending` or `processing` while generating, `completed` when finished, `failed` on error, or `expired` after Whop deletes the file. */
     status: Export.Status;
     /** When the export last changed, as an ISO 8601 timestamp. */
     updated_at: string;
 }
 
 export namespace Export {
-    /** The resource that was exported, e.g. `receipts`, `members`, or `payouts`. */
+    /** The resource that was exported, such as `receipts`, `members`, or `payouts`. */
     export const Resource = {
         AdCampaigns: "ad_campaigns",
         AdGroups: "ad_groups",
@@ -49,6 +49,7 @@ export namespace Export {
         Webhooks: "webhooks",
         Members: "members",
         Receipts: "receipts",
+        TaxReports: "tax_reports",
         UnclaimedMemberships: "unclaimed_memberships",
         Memberships: "memberships",
         TrackingLinks: "tracking_links",
@@ -63,7 +64,7 @@ export namespace Export {
         Wrapped: "wrapped",
     } as const;
     export type Resource = (typeof Resource)[keyof typeof Resource];
-    /** `pending` or `processing` while the file is generated, `completed` when the download is ready, `failed` if it errored, `expired` once the file has been deleted. */
+    /** `pending` or `processing` while generating, `completed` when finished, `failed` on error, or `expired` after Whop deletes the file. */
     export const Status = {
         Pending: "pending",
         Processing: "processing",

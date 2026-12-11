@@ -28,6 +28,7 @@ export const ListExportsRequestResource = {
     Webhooks: "webhooks",
     Members: "members",
     Receipts: "receipts",
+    TaxReports: "tax_reports",
     UnclaimedMemberships: "unclaimed_memberships",
     Memberships: "memberships",
     TrackingLinks: "tracking_links",

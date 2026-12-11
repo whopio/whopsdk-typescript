@@ -15316,7 +15316,7 @@ await client.exports.list();
 <dl>
 <dd>
 
-Starts an asynchronous export of a resource for an account. Returns the export in `pending`; poll `GET /exports/:id` until `download_url` is set.
+Starts an asynchronous export of a resource for an account. Returns the export in `pending`. Poll `GET /exports/:id` until `status` is `completed` or `failed`, then check `download_url`. The `tax_reports` resource is not available to all accounts yet.
 </dd>
 </dl>
 </dd>
@@ -15381,7 +15381,7 @@ await client.exports.create({
 <dl>
 <dd>
 
-Fetches an export's status and, once complete, its download link.
+Fetches an export's status and download link. `download_url` is `null` if a completed export has no records.
 </dd>
 </dl>
 </dd>
