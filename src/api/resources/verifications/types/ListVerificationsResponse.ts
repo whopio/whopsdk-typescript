@@ -234,6 +234,8 @@ export namespace ListVerificationsResponse {
                 export interface Item {
                     /** URL for a related action, such as completing liveness verification or viewing a payment. Absent when no action is available. */
                     action_url?: string | undefined;
+                    /** Present and `true` when this item accepts an operating address outside the 50 US states and the District of Columbia. */
+                    allows_non_us_address?: boolean | undefined;
                     /** A document that answers this item in place of `value`, such as an IRS EIN letter when the EIN could not be matched. Send its pages in `files`, with or without a corrected `value`. Absent when only `value` is accepted. */
                     alternative_document_label?: string | undefined;
                     /** Follow-up prompt shown with this requirement. */

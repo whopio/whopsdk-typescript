@@ -275,6 +275,7 @@ describe("VerificationsClient", () => {
             requested_information: [
                 {
                     action_url: "action_url",
+                    allows_non_us_address: true,
                     alternative_document_label:
                         "IRS EIN letter (CP 575 or 147C) that shows your business's legal name and your EIN on the same letter",
                     details_label: "details_label",
@@ -573,6 +574,7 @@ describe("VerificationsClient", () => {
             requested_information: [
                 {
                     action_url: "action_url",
+                    allows_non_us_address: true,
                     alternative_document_label:
                         "IRS EIN letter (CP 575 or 147C) that shows your business's legal name and your EIN on the same letter",
                     details_label: "details_label",
@@ -888,6 +890,7 @@ describe("VerificationsClient", () => {
             requested_information: [
                 {
                     action_url: "action_url",
+                    allows_non_us_address: true,
                     alternative_document_label:
                         "IRS EIN letter (CP 575 or 147C) that shows your business's legal name and your EIN on the same letter",
                     details_label: "details_label",
