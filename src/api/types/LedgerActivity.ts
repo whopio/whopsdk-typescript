@@ -213,6 +213,8 @@ export namespace LedgerActivity {
         CardInterchange: "card_interchange",
         PlatformInterchangeShareExpense: "platform_interchange_share_expense",
         PlatformInterchangeSharePayable: "platform_interchange_share_payable",
+        CardIssuingFee: "card_issuing_fee",
+        PspCardIssuingFee: "psp_card_issuing_fee",
         AccountSettlement: "account_settlement",
         CurrencyConversionOutgoing: "currency_conversion_outgoing",
         CurrencyConversionIncoming: "currency_conversion_incoming",
