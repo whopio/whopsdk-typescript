@@ -16,7 +16,7 @@ describe("PartnersClient", () => {
         });
 
         const rawResponseBody = {
-            referral_link: "https://whop.com/network/",
+            referral_link: "https://whop.com/start/",
             whop_partner_enabled_at: "2026-01-01T12:00:00Z",
         };
 
