@@ -119,7 +119,7 @@ export namespace CreateCheckoutConfigurationsRequest {
         stock?: (number | null) | undefined;
         /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
         three_ds_level?: (Variant.ThreeDsLevel | null) | undefined;
-        /** Variant display name shown to customers. */
+        /** Variant display name shown to customers. Maximum 80 characters. */
         title?: (string | null) | undefined;
         /** Free trial days before the first renewal charge. */
         trial_period_days?: (number | null) | undefined;
