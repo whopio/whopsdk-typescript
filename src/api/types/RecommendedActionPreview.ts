@@ -3,10 +3,11 @@
 import type * as Whop from "../index.js";
 
 /**
- * The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A video ad has `video_url`. New shapes can be added, so skip a preview you do not recognize.
+ * The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A video ad has `video_url`. A new version of an automation has `automation_id`. New shapes can be added, so skip a preview you do not recognize.
  */
 export type RecommendedActionPreview =
     | Whop.RecommendedActionWebsitePreview
     | Whop.RecommendedActionCheckoutChangePreview
     | Whop.RecommendedActionEmailPreview
-    | Whop.RecommendedActionAdVideoPreview;
+    | Whop.RecommendedActionAdVideoPreview
+    | Whop.RecommendedActionAutomationPreview;
