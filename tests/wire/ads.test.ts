@@ -1439,7 +1439,7 @@ describe("AdsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { reason: "off_brand" };
+        const rawRequestBody = { note: "This promotes last year's cohort.", reason: "off_brand" };
         const rawResponseBody = {
             ad_campaign: { id: "adcamp_xxxxxxxxxxxxxx" },
             ad_group: { id: "adcamp_xxxxxxxxxxxxxx" },
@@ -1543,6 +1543,7 @@ describe("AdsClient", () => {
 
         const response = await client.ads.decline({
             id: "id",
+            note: "This promotes last year's cohort.",
             reason: "off_brand",
         });
         expect(response).toEqual(rawResponseBody);
@@ -1557,7 +1558,7 @@ describe("AdsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { reason: "off_brand" };
+        const rawRequestBody = { note: "x", reason: "off_brand" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -1572,6 +1573,7 @@ describe("AdsClient", () => {
         await expect(async () => {
             return await client.ads.decline({
                 id: "id",
+                note: "x",
                 reason: "off_brand",
             });
         }).rejects.toThrow(Whop.BadRequestError);
@@ -1586,7 +1588,7 @@ describe("AdsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { reason: "off_brand" };
+        const rawRequestBody = { note: "x", reason: "off_brand" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -1601,6 +1603,7 @@ describe("AdsClient", () => {
         await expect(async () => {
             return await client.ads.decline({
                 id: "id",
+                note: "x",
                 reason: "off_brand",
             });
         }).rejects.toThrow(Whop.ForbiddenError);
@@ -1615,7 +1618,7 @@ describe("AdsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { reason: "off_brand" };
+        const rawRequestBody = { note: "x", reason: "off_brand" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -1630,6 +1633,7 @@ describe("AdsClient", () => {
         await expect(async () => {
             return await client.ads.decline({
                 id: "id",
+                note: "x",
                 reason: "off_brand",
             });
         }).rejects.toThrow(Whop.ConflictError);

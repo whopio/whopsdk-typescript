@@ -4,14 +4,15 @@
  * @example
  *     {
  *         id: "id",
+ *         note: "This promotes last year's cohort.",
  *         reason: "off_brand"
  *     }
  */
 export interface DeclineAdsRequest {
     /** The ad ID. */
     id: string;
-    /** More detail on why you decline the ad. */
-    note?: string;
+    /** What to change in the ad. The user who added the ad sees this note. */
+    note: string;
     /** Why you decline the ad. */
     reason: DeclineAdsRequest.Reason;
 }

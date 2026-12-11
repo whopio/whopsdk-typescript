@@ -2739,6 +2739,7 @@ Declines an ad that another user added to your campaign. The ad becomes `decline
 ```typescript
 await client.ads.decline({
     id: "id",
+    note: "This promotes last year's cohort.",
     reason: "off_brand"
 });
 

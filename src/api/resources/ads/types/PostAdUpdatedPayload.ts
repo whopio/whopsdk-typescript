@@ -41,7 +41,7 @@ export namespace PostAdUpdatedPayload {
         /** When the ad was created, as an ISO 8601 timestamp. */
         created_at: string;
         creatives: Whop.AdCreative[];
-        /** The business's note on why it declined the ad. `null` unless `status` is `declined`, or when the business wrote no note. */
+        /** The business's note on why it declined the ad. `null` unless `status` is `declined`, and when `decline_reason` is `expired`. */
         decline_note: string | null;
         /** Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`. */
         decline_reason: Data.DeclineReason | null;
