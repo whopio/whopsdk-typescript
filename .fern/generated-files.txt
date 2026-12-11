@@ -105,6 +105,7 @@ src/api/resources/accounts/types/ListAccountsRequestDirection.ts
 src/api/resources/accounts/types/ListAccountsRequestOrder.ts
 src/api/resources/accounts/types/ListAccountsRequestStatus.ts
 src/api/resources/accounts/types/ListAccountsResponse.ts
+src/api/resources/accounts/types/PostAccountDeletedPayload.ts
 src/api/resources/accounts/types/PostAccountUpdatedPayload.ts
 src/api/resources/accounts/types/RetryAdsPaymentAccountsResponse.ts
 src/api/resources/accounts/types/SearchAccountsRequestDirection.ts

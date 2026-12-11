@@ -3,6 +3,7 @@
 /** The different event types available */
 export const WebhookEvent = {
     AccountUpdated: "account.updated",
+    AccountDeleted: "account.deleted",
     AccountFinancingApproved: "account.financing_approved",
     AccountFinancingDenied: "account.financing_denied",
     AccountFinancingDisabled: "account.financing_disabled",

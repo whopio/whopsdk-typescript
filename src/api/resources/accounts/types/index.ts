@@ -4,6 +4,7 @@ export * from "./ListAccountsRequestDirection.js";
 export * from "./ListAccountsRequestOrder.js";
 export * from "./ListAccountsRequestStatus.js";
 export * from "./ListAccountsResponse.js";
+export * from "./PostAccountDeletedPayload.js";
 export * from "./PostAccountUpdatedPayload.js";
 export * from "./RetryAdsPaymentAccountsResponse.js";
 export * from "./SearchAccountsRequestDirection.js";

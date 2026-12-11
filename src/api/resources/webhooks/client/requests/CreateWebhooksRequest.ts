@@ -29,6 +29,7 @@ export namespace CreateWebhooksRequest {
     export namespace Events {
         export const Item = {
             AccountUpdated: "account.updated",
+            AccountDeleted: "account.deleted",
             AccountFinancingApproved: "account.financing_approved",
             AccountFinancingDenied: "account.financing_denied",
             AccountFinancingDisabled: "account.financing_disabled",

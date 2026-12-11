@@ -54,6 +54,7 @@ export namespace WebhookListItem {
         /** Event types this webhook is subscribed to, in dot form (for example `payment.succeeded`). */
         export const Item = {
             AccountUpdated: "account.updated",
+            AccountDeleted: "account.deleted",
             AccountFinancingApproved: "account.financing_approved",
             AccountFinancingDenied: "account.financing_denied",
             AccountFinancingDisabled: "account.financing_disabled",

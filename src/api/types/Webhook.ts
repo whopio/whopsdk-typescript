@@ -55,6 +55,7 @@ export namespace Webhook {
         /** Event types this webhook is subscribed to, in dot form (for example `payment.succeeded`). */
         export const Item = {
             AccountUpdated: "account.updated",
+            AccountDeleted: "account.deleted",
             AccountFinancingApproved: "account.financing_approved",
             AccountFinancingDenied: "account.financing_denied",
             AccountFinancingDisabled: "account.financing_disabled",
@@ -189,6 +190,7 @@ export namespace Webhook {
         /** The subset of subscribed event types that support sending test payloads, in dot form. */
         export const Item = {
             AccountUpdated: "account.updated",
+            AccountDeleted: "account.deleted",
             AccountFinancingApproved: "account.financing_approved",
             AccountFinancingDenied: "account.financing_denied",
             AccountFinancingDisabled: "account.financing_disabled",
