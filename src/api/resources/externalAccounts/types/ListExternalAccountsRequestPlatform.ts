@@ -15,6 +15,7 @@ export const ListExternalAccountsRequestPlatform = {
     Aimerce: "aimerce",
     Stripe: "stripe",
     Shopify: "shopify",
+    Square: "square",
 } as const;
 export type ListExternalAccountsRequestPlatform =
     (typeof ListExternalAccountsRequestPlatform)[keyof typeof ListExternalAccountsRequestPlatform];
