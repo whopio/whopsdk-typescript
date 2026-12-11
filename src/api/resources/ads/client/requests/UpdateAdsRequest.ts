@@ -11,7 +11,7 @@ export interface UpdateAdsRequest {
     id: string;
     /** The call-to-action button shown on the ad. */
     call_to_action?: UpdateAdsRequest.CallToAction;
-    /** The ad's creative assets. Each entry is an uploaded file id with an optional format; omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards. */
+    /** The ad's creative assets. Each entry is an uploaded file id with an optional format. Omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards. Send an empty list to remove the creative. */
     creatives?: UpdateAdsRequest.Creatives.Item[];
     /** The description shown on the ad. */
     descriptions?: UpdateAdsRequest.Descriptions.Item[];
@@ -19,6 +19,8 @@ export interface UpdateAdsRequest {
     headlines?: UpdateAdsRequest.Headlines.Item[];
     /** The primary text shown in the ad body. Several entries make text variations. */
     primary_texts?: UpdateAdsRequest.PrimaryTexts.Item[];
+    /** Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them. */
+    reference_files?: UpdateAdsRequest.ReferenceFiles.Item[];
     /** The display name of the ad. */
     title?: string;
     /** The URL the ad links to. Query parameters are merged into url_parameters, so the stored URL is always bare. */
@@ -114,6 +116,15 @@ export namespace UpdateAdsRequest {
         export interface Item {
             /** The text shown to viewers. */
             text: string;
+        }
+    }
+
+    export type ReferenceFiles = ReferenceFiles.Item[];
+
+    export namespace ReferenceFiles {
+        export interface Item {
+            /** Uploaded file ID, prefixed `file_`. */
+            id: string;
         }
     }
 }

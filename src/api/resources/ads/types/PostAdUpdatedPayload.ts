@@ -53,6 +53,7 @@ export namespace PostAdUpdatedPayload {
         id: string;
         issues: Whop.AdPlatformIssue[];
         primary_texts: Whop.AdText[];
+        reference_files: Whop.File_[];
         /** Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it. */
         status: Data.Status;
         /** Display title of the ad. */

@@ -21,6 +21,8 @@ export interface CreateAdsRequest {
     headlines?: CreateAdsRequest.Headlines.Item[];
     /** The primary text shown in the ad body. Several entries make text variations. */
     primary_texts?: CreateAdsRequest.PrimaryTexts.Item[];
+    /** Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad. */
+    reference_files?: CreateAdsRequest.ReferenceFiles.Item[];
     /** The display name of the ad. */
     title?: string;
     /** The URL the ad links to. Query parameters are merged into url_parameters, so the stored URL is always bare. */
@@ -116,6 +118,15 @@ export namespace CreateAdsRequest {
         export interface Item {
             /** The text shown to viewers. */
             text: string;
+        }
+    }
+
+    export type ReferenceFiles = ReferenceFiles.Item[];
+
+    export namespace ReferenceFiles {
+        export interface Item {
+            /** Uploaded file ID, prefixed `file_`. */
+            id: string;
         }
     }
 }

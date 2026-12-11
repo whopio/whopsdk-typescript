@@ -90,6 +90,7 @@ export interface Ad {
     purchases: number;
     /** The number of unique people who saw this. */
     reach: number;
+    reference_files: Whop.File_[];
     /** The Whop pixel event whose attributed count represents results. It's the optimization goal, or the highest-volume attributed event for a campaign that budgets per ad group. `impressions` counts reported impressions. `null` when the goal isn't a Whop-attributed event. */
     result_event: Ad.ResultEvent | null;
     /** The merchant-defined event name when result_event is custom; null for the standard events. */
