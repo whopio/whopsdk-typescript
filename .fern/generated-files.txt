@@ -847,6 +847,16 @@ src/api/resources/externalAccounts/client/requests/RefreshExternalAccountsReques
 src/api/resources/externalAccounts/client/requests/index.ts
 src/api/resources/externalAccounts/exports.ts
 src/api/resources/externalAccounts/index.ts
+src/api/resources/externalAccounts/resources/index.ts
+src/api/resources/externalAccounts/resources/resources/client/Client.ts
+src/api/resources/externalAccounts/resources/resources/client/index.ts
+src/api/resources/externalAccounts/resources/resources/client/requests/ListResourcesRequest.ts
+src/api/resources/externalAccounts/resources/resources/client/requests/index.ts
+src/api/resources/externalAccounts/resources/resources/exports.ts
+src/api/resources/externalAccounts/resources/resources/index.ts
+src/api/resources/externalAccounts/resources/resources/types/ListResourcesRequestType.ts
+src/api/resources/externalAccounts/resources/resources/types/ListResourcesResponse.ts
+src/api/resources/externalAccounts/resources/resources/types/index.ts
 src/api/resources/externalAccounts/types/ConnectExternalAccountsResponse.ts
 src/api/resources/externalAccounts/types/CreateExternalAccountsRequestBody.ts
 src/api/resources/externalAccounts/types/DeleteExternalAccountsResponse.ts
@@ -2321,6 +2331,7 @@ src/api/types/Export.ts
 src/api/types/ExposuresExperimentsRequestSubject.ts
 src/api/types/ExternalAccount.ts
 src/api/types/ExternalAccountParent.ts
+src/api/types/ExternalAccountResource.ts
 src/api/types/ExternalMessage.ts
 src/api/types/ExternalMessageEmail.ts
 src/api/types/FeeMarkup.ts
@@ -2405,6 +2416,7 @@ src/api/types/MediaAssetFile.ts
 src/api/types/MediaAssetGeneration.ts
 src/api/types/MediaAssetsAdVideo.ts
 src/api/types/Member.ts
+src/api/types/MemberExternalResource.ts
 src/api/types/MemberLastActivity.ts
 src/api/types/MemberLastActivityEvent.ts
 src/api/types/MemberLastActivityMessage.ts
@@ -2891,6 +2903,7 @@ tests/wire/experiences.test.ts
 tests/wire/experiments.test.ts
 tests/wire/exports.test.ts
 tests/wire/externalAccounts.test.ts
+tests/wire/externalAccounts/resources.test.ts
 tests/wire/feeMarkups.test.ts
 tests/wire/feedbackSubmissions.test.ts
 tests/wire/files.test.ts

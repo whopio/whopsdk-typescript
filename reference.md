@@ -35469,6 +35469,73 @@ await client.bounties.submissions.retrieve({
 </dl>
 </details>
 
+## ExternalAccounts Resources
+<details><summary><code>client.externalAccounts.resources.<a href="/src/api/resources/externalAccounts/resources/resources/client/Client.ts">list</a>({ ...params }) -> Whop.ListResourcesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists what a connected account can link to a customer with `external_resources` on `PATCH /members/{id}`. For Slack, the `chat` resources are the channels the teammate who connected it is in. Only that teammate can list them.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.externalAccounts.resources.list({
+    id: "id",
+    account_id: "account_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Whop.externalAccounts.ListResourcesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ResourcesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## FinancialReports Breakdown
 <details><summary><code>client.financialReports.breakdown.<a href="/src/api/resources/financialReports/resources/breakdown/client/Client.ts">retrieve</a>({ ...params }) -> Whop.RetrieveBreakdownResponse</code></summary>
 <dl>

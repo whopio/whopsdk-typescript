@@ -1250,6 +1250,17 @@
             },
             "default": "./dist/cjs/api/resources/bounties/resources/submissions/exports.js"
         },
+        "./externalAccounts/resources": {
+            "import": {
+                "types": "./dist/esm/api/resources/externalAccounts/resources/resources/exports.d.mts",
+                "default": "./dist/esm/api/resources/externalAccounts/resources/resources/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/externalAccounts/resources/resources/exports.d.ts",
+                "default": "./dist/cjs/api/resources/externalAccounts/resources/resources/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/externalAccounts/resources/resources/exports.js"
+        },
         "./financialReports/breakdown": {
             "import": {
                 "types": "./dist/esm/api/resources/financialReports/resources/breakdown/exports.d.mts",

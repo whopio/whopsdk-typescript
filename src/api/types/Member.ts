@@ -17,6 +17,7 @@ export interface Member {
     earnings_usd: Whop.UserEarningsAmount | null;
     /** The user's email address. `null` without `member:email:read` on the account, when the buyer is another business, or when the user has no assigned email. */
     email: string | null;
+    external_resources: Whop.MemberExternalResource[] | null;
     /** Member ID, prefixed `mber_`. */
     id: string;
     /** When the member first joined the account, as an ISO 8601 timestamp. */

@@ -30,6 +30,15 @@ describe("MembersClient", () => {
                         lifetime: "0.00",
                     },
                     email: "marcus@shinetime.example",
+                    external_resources: [
+                        {
+                            external_account_id: "external_account_id",
+                            external_id: "external_id",
+                            linked_by_user_id: null,
+                            name: null,
+                            type: "chat",
+                        },
+                    ],
                     id: "mber_xxxxxxxxxxxxxx",
                     joined_at: "2026-01-01T12:00:00.000Z",
                     last_accessed_at: "2026-01-01T12:00:00.000Z",
@@ -165,6 +174,15 @@ describe("MembersClient", () => {
             display_name: "Dana Whitfield",
             earnings_usd: { last_24_hours: "0.00", last_30_days: "0.00", last_7_days: "0.00", lifetime: "0.00" },
             email: "marcus@shinetime.example",
+            external_resources: [
+                {
+                    external_account_id: "external_account_id",
+                    external_id: "external_id",
+                    linked_by_user_id: "linked_by_user_id",
+                    name: "name",
+                    type: "chat",
+                },
+            ],
             id: "mber_xxxxxxxxxxxxxx",
             joined_at: "2026-01-01T12:00:00.000Z",
             last_accessed_at: "2026-01-01T12:00:00.000Z",
@@ -336,6 +354,15 @@ describe("MembersClient", () => {
             display_name: "Dana Whitfield",
             earnings_usd: { last_24_hours: "0.00", last_30_days: "0.00", last_7_days: "0.00", lifetime: "0.00" },
             email: "marcus@shinetime.example",
+            external_resources: [
+                {
+                    external_account_id: "external_account_id",
+                    external_id: "external_id",
+                    linked_by_user_id: "linked_by_user_id",
+                    name: "name",
+                    type: "chat",
+                },
+            ],
             id: "mber_xxxxxxxxxxxxxx",
             joined_at: "2026-01-01T12:00:00.000Z",
             last_accessed_at: "2026-01-01T12:00:00.000Z",
@@ -430,6 +457,15 @@ describe("MembersClient", () => {
             display_name: "Dana Whitfield",
             earnings_usd: { last_24_hours: "0.00", last_30_days: "0.00", last_7_days: "0.00", lifetime: "0.00" },
             email: "marcus@shinetime.example",
+            external_resources: [
+                {
+                    external_account_id: "external_account_id",
+                    external_id: "external_id",
+                    linked_by_user_id: "linked_by_user_id",
+                    name: "name",
+                    type: "chat",
+                },
+            ],
             id: "mber_xxxxxxxxxxxxxx",
             joined_at: "2026-01-01T12:00:00.000Z",
             last_accessed_at: "2026-01-01T12:00:00.000Z",

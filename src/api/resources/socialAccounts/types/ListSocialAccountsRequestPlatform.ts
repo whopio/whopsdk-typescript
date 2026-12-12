@@ -16,6 +16,7 @@ export const ListSocialAccountsRequestPlatform = {
     Stripe: "stripe",
     Shopify: "shopify",
     Square: "square",
+    Slack: "slack",
 } as const;
 export type ListSocialAccountsRequestPlatform =
     (typeof ListSocialAccountsRequestPlatform)[keyof typeof ListSocialAccountsRequestPlatform];

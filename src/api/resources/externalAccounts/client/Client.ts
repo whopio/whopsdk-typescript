@@ -9,6 +9,7 @@ import * as environments from "../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
 import * as Whop from "../../../index.js";
+import { ResourcesClient } from "../resources/resources/client/Client.js";
 
 export declare namespace ExternalAccountsClient {
     export type Options = BaseClientOptions;
@@ -23,9 +24,14 @@ export declare namespace ExternalAccountsClient {
  */
 export class ExternalAccountsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<ExternalAccountsClient.Options>;
+    protected _resources: ResourcesClient | undefined;
 
     constructor(options: ExternalAccountsClient.Options = {}) {
         this._options = normalizeClientOptionsWithAuth(options);
+    }
+
+    public get resources(): ResourcesClient {
+        return (this._resources ??= new ResourcesClient(this._options));
     }
 
     /**

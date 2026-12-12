@@ -9,6 +9,8 @@
 export interface UpdateMembersRequest {
     /** Member ID (`mber_` tag). */
     id: string;
+    /** What's linked to this customer on other platforms. Replaces the list, and `[]` unlinks everything. A customer can have one `chat`, a Slack channel shared with the customer's Slack workspace, linked through your own Slack account so replies post as you. An entry another teammate linked must come back unchanged. List the channels with `GET /external_accounts/{id}/resources`. Requires `member:manage`. */
+    external_resources?: UpdateMembersRequest.ExternalResources.Item[];
     /** Your own key-value data on this member. Up to 50 keys of at most 100 characters. Values are strings of at most 500 characters, numbers, `true`, `false`, or `null`. At most 200 KB. Replaces existing metadata, and `null` clears it. Requires `member:manage`. */
     metadata?: Record<string, UpdateMembersRequest.Metadata.Value | null> | null;
     /** The name invoices show for this member, in place of the user's own. `null` clears it. Requires `member:manage`. */
@@ -18,6 +20,27 @@ export interface UpdateMembersRequest {
 }
 
 export namespace UpdateMembersRequest {
+    export type ExternalResources = ExternalResources.Item[];
+
+    export namespace ExternalResources {
+        export interface Item {
+            /** Your own external account to link the resource through, prefixed `sacc_`. */
+            external_account_id: string;
+            /** The platform's ID for the resource, such as Slack's channel ID `C0123ABCD`. */
+            external_id: string;
+            /** `chat` is a Slack channel. */
+            type: Item.Type;
+        }
+
+        export namespace Item {
+            /** `chat` is a Slack channel. */
+            export const Type = {
+                Chat: "chat",
+            } as const;
+            export type Type = (typeof Type)[keyof typeof Type];
+        }
+    }
+
     export namespace Metadata {
         export type Value = string | number | boolean;
     }

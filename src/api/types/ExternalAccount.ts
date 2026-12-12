@@ -50,6 +50,7 @@ export namespace ExternalAccount {
         Stripe: "stripe",
         Shopify: "shopify",
         Square: "square",
+        Slack: "slack",
     } as const;
     export type Platform = (typeof Platform)[keyof typeof Platform];
 }
