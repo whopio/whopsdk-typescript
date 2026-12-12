@@ -335,6 +335,21 @@ src/api/resources/apps/types/ListAppsResponse.ts
 src/api/resources/apps/types/LogsAppsRequestLevel.ts
 src/api/resources/apps/types/LogsAppsResponse.ts
 src/api/resources/apps/types/index.ts
+src/api/resources/articles/client/Client.ts
+src/api/resources/articles/client/index.ts
+src/api/resources/articles/client/requests/CreateArticlesRequest.ts
+src/api/resources/articles/client/requests/DeleteArticlesRequest.ts
+src/api/resources/articles/client/requests/ListArticlesRequest.ts
+src/api/resources/articles/client/requests/RetrieveArticlesRequest.ts
+src/api/resources/articles/client/requests/UpdateArticlesRequest.ts
+src/api/resources/articles/client/requests/index.ts
+src/api/resources/articles/exports.ts
+src/api/resources/articles/index.ts
+src/api/resources/articles/types/DeleteArticlesResponse.ts
+src/api/resources/articles/types/ListArticlesRequestDirection.ts
+src/api/resources/articles/types/ListArticlesRequestOrder.ts
+src/api/resources/articles/types/ListArticlesResponse.ts
+src/api/resources/articles/types/index.ts
 src/api/resources/audiences/client/Client.ts
 src/api/resources/audiences/client/index.ts
 src/api/resources/audiences/client/requests/AddPeopleAudiencesRequest.ts
@@ -2150,6 +2165,7 @@ src/api/types/AppTypes.ts
 src/api/types/AppUsageStats.ts
 src/api/types/AppValidScopes.ts
 src/api/types/AppViewTypes.ts
+src/api/types/Article.ts
 src/api/types/Audience.ts
 src/api/types/AuthorizedUser.ts
 src/api/types/AuthorizedUserListItem.ts
@@ -2841,6 +2857,7 @@ tests/wire/appBuilds.test.ts
 tests/wire/appInstallations.test.ts
 tests/wire/apps.test.ts
 tests/wire/apps/categories.test.ts
+tests/wire/articles.test.ts
 tests/wire/audiences.test.ts
 tests/wire/authorizedUsers.test.ts
 tests/wire/automationEnrollments.test.ts

@@ -129,6 +129,7 @@ export * from "./AppTypes.js";
 export * from "./AppUsageStats.js";
 export * from "./AppValidScopes.js";
 export * from "./AppViewTypes.js";
+export * from "./Article.js";
 export * from "./Audience.js";
 export * from "./AuthorizedUser.js";
 export * from "./AuthorizedUserListItem.js";

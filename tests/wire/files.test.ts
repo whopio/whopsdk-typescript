@@ -18,12 +18,12 @@ describe("FilesClient", () => {
         const rawResponseBody = {
             data: [
                 {
-                    blurhash: "blurhash",
-                    content_type: "application/pdf",
+                    blurhash: "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
+                    content_type: "image/png",
                     created_at: "2026-01-01T12:00:00.000Z",
                     duration_seconds: 1.1,
-                    filename: "evidence.pdf",
-                    height: 1,
+                    filename: "coating-manual.pdf",
+                    height: 100,
                     id: "file_xxxxxxxxxxxxxx",
                     multipart_chunk_size: 5242880,
                     multipart_upload_id: "upload-id",
@@ -36,15 +36,15 @@ describe("FilesClient", () => {
                     object: "file",
                     optimized_url: "optimized_url",
                     removed_by_moderation: false,
-                    size: 9670,
+                    size: 76,
                     upload_headers: { key: "value" },
                     upload_status: "pending",
                     upload_url:
                         "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
-                    url: "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                    url: "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     visibility: "public",
                     waveform_url: "waveform_url",
-                    width: 1,
+                    width: 100,
                 },
             ],
             page_info: {
@@ -123,12 +123,12 @@ describe("FilesClient", () => {
         });
         const rawRequestBody = { filename: "terms.pdf" };
         const rawResponseBody = {
-            blurhash: "blurhash",
-            content_type: "application/pdf",
+            blurhash: "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
+            content_type: "image/png",
             created_at: "2026-01-01T12:00:00.000Z",
             duration_seconds: 1.1,
-            filename: "evidence.pdf",
-            height: 1,
+            filename: "coating-manual.pdf",
+            height: 100,
             id: "file_xxxxxxxxxxxxxx",
             multipart_chunk_size: 5242880,
             multipart_upload_id: "upload-id",
@@ -141,15 +141,15 @@ describe("FilesClient", () => {
             object: "file",
             optimized_url: "optimized_url",
             removed_by_moderation: false,
-            size: 9670,
+            size: 76,
             upload_headers: { key: "value" },
             upload_status: "pending",
             upload_url:
                 "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
-            url: "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            url: "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
             visibility: "public",
             waveform_url: "waveform_url",
-            width: 1,
+            width: 100,
         };
 
         server
@@ -262,12 +262,12 @@ describe("FilesClient", () => {
         });
 
         const rawResponseBody = {
-            blurhash: "blurhash",
-            content_type: "application/pdf",
+            blurhash: "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
+            content_type: "image/png",
             created_at: "2026-01-01T12:00:00.000Z",
             duration_seconds: 1.1,
-            filename: "evidence.pdf",
-            height: 1,
+            filename: "coating-manual.pdf",
+            height: 100,
             id: "file_xxxxxxxxxxxxxx",
             multipart_chunk_size: 5242880,
             multipart_upload_id: "upload-id",
@@ -280,15 +280,15 @@ describe("FilesClient", () => {
             object: "file",
             optimized_url: "optimized_url",
             removed_by_moderation: false,
-            size: 9670,
+            size: 76,
             upload_headers: { key: "value" },
             upload_status: "pending",
             upload_url:
                 "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
-            url: "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            url: "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
             visibility: "public",
             waveform_url: "waveform_url",
-            width: 1,
+            width: 100,
         };
 
         server.mockEndpoint().get("/files/id").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
@@ -355,12 +355,12 @@ describe("FilesClient", () => {
             multipart_upload_id: "upload-id",
         };
         const rawResponseBody = {
-            blurhash: "blurhash",
-            content_type: "application/pdf",
+            blurhash: "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
+            content_type: "image/png",
             created_at: "2026-01-01T12:00:00.000Z",
             duration_seconds: 1.1,
-            filename: "evidence.pdf",
-            height: 1,
+            filename: "coating-manual.pdf",
+            height: 100,
             id: "file_xxxxxxxxxxxxxx",
             multipart_chunk_size: 5242880,
             multipart_upload_id: "upload-id",
@@ -373,15 +373,15 @@ describe("FilesClient", () => {
             object: "file",
             optimized_url: "optimized_url",
             removed_by_moderation: false,
-            size: 9670,
+            size: 76,
             upload_headers: { key: "value" },
             upload_status: "pending",
             upload_url:
                 "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
-            url: "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            url: "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
             visibility: "public",
             waveform_url: "waveform_url",
-            width: 1,
+            width: 100,
         };
 
         server
