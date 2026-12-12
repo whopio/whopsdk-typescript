@@ -4,5 +4,6 @@
 export const AccountLinkUseCases = {
     AccountOnboarding: "account_onboarding",
     PayoutsPortal: "payouts_portal",
+    CardsPortal: "cards_portal",
 } as const;
 export type AccountLinkUseCases = (typeof AccountLinkUseCases)[keyof typeof AccountLinkUseCases];

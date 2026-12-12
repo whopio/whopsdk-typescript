@@ -18,6 +18,6 @@ export interface CreateAccountLinksRequest {
     refresh_url: string;
     /** The URL to redirect the user to when they want to return to your site, such as 'https://example.com/return'. */
     return_url: string;
-    /** The purpose of the account link, such as hosted payouts portal or hosted KYC onboarding. */
+    /** The purpose of the account link, such as the hosted payouts portal, the hosted cards portal or hosted KYC onboarding. */
     use_case: Whop.AccountLinkUseCases;
 }
