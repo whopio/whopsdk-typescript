@@ -62,6 +62,7 @@ export namespace RecommendedAction {
         AddSeasonalCampaign: "add_seasonal_campaign",
         AddOrderBump: "add_order_bump",
         AddLeadCapture: "add_lead_capture",
+        AddCompetitorComparison: "add_competitor_comparison",
         OptimizeCheckout: "optimize_checkout",
         AddPaymentMethod: "add_payment_method",
         MakeCheckoutOnbrand: "make_checkout_onbrand",
