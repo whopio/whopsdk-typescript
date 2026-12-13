@@ -9,7 +9,7 @@
 export interface CancelMembershipsRequest {
     /** Membership ID (`mem_` tag). */
     id: string;
-    /** Deprecated: send `cancel_at_period_end` to `PATCH /memberships/:id` instead. `true` stops auto-renewal and keeps access until the current billing period ends. Omit or `false` revokes access immediately. */
+    /** Deprecated. Use `PATCH /memberships/{id}` to schedule a cancellation. On this endpoint, `true` cancels at period end unless the membership is past due. Past-due memberships end immediately. Omitting this field or sending `false` ends access immediately. */
     cancel_at_period_end?: boolean;
     /** The ID of the feedback option the customer picked as their reason for canceling, from the account's `feedback_options` preference. The membership records the option's label as the customer saw it and its category as `cancel_option`. */
     feedback_option_id?: string;
