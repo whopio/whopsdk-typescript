@@ -98,6 +98,7 @@ describe("AccountsClient", () => {
                     },
                     card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
                     cards: { decline_reason: null, kind: null, status: "approved" },
+                    checkout_limit_usd: 2500,
                     collect_vat_id: false,
                     company_formation: {
                         documents: [
@@ -759,6 +760,7 @@ describe("AccountsClient", () => {
             },
             card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
             cards: { decline_reason: "compromised_identity", kind: "individual", status: "approved" },
+            checkout_limit_usd: 2500,
             collect_vat_id: false,
             company_formation: {
                 documents: [
@@ -1391,6 +1393,7 @@ describe("AccountsClient", () => {
             },
             card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
             cards: { decline_reason: "compromised_identity", kind: "individual", status: "approved" },
+            checkout_limit_usd: 2500,
             collect_vat_id: false,
             company_formation: {
                 documents: [
@@ -2038,6 +2041,7 @@ describe("AccountsClient", () => {
             },
             card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
             cards: { decline_reason: "compromised_identity", kind: "individual", status: "approved" },
+            checkout_limit_usd: 2500,
             collect_vat_id: false,
             company_formation: {
                 documents: [
@@ -2728,6 +2732,7 @@ describe("AccountsClient", () => {
             },
             card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
             cards: { decline_reason: "compromised_identity", kind: "individual", status: "approved" },
+            checkout_limit_usd: 2500,
             collect_vat_id: false,
             company_formation: {
                 documents: [
@@ -4136,6 +4141,7 @@ describe("AccountsClient", () => {
             },
             card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
             cards: { decline_reason: "compromised_identity", kind: "individual", status: "approved" },
+            checkout_limit_usd: 2500,
             collect_vat_id: false,
             company_formation: {
                 documents: [
