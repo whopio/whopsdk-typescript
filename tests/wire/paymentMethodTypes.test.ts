@@ -77,6 +77,7 @@ describe("PaymentMethodTypesClient", () => {
             object: "payment_method_type_session",
             session: {
                 location_id: "reader_location",
+                merchant_name: "Jack Sharkey the 5th",
                 on_behalf_of_account: "on_behalf_of_account",
                 platform: "ios",
                 secret: "reader_session_secret",
