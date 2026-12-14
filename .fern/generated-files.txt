@@ -1901,6 +1901,7 @@ src/api/resources/users/resources/oauthGrants/client/Client.ts
 src/api/resources/users/resources/oauthGrants/client/index.ts
 src/api/resources/users/resources/oauthGrants/client/requests/CreateOauthGrantsRequest.ts
 src/api/resources/users/resources/oauthGrants/client/requests/ListOauthGrantsRequest.ts
+src/api/resources/users/resources/oauthGrants/client/requests/RevokeOauthGrantsRequest.ts
 src/api/resources/users/resources/oauthGrants/client/requests/index.ts
 src/api/resources/users/resources/oauthGrants/exports.ts
 src/api/resources/users/resources/oauthGrants/index.ts
