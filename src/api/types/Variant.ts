@@ -80,7 +80,7 @@ export interface Variant {
     strike_through_renewal_price: number | null;
     /** How tax is handled for this variant, including whether tax is included in the price, added at checkout, or not configured. */
     tax_type: Variant.TaxType;
-    /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
+    /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
     three_ds_level: Variant.ThreeDsLevel | null;
     /** Variant display name shown to customers. Maximum 80 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set. */
     title: string | null;
@@ -116,7 +116,7 @@ export namespace Variant {
         Unspecified: "unspecified",
     } as const;
     export type TaxType = (typeof TaxType)[keyof typeof TaxType];
-    /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
+    /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
     export const ThreeDsLevel = {
         MandateChallenge: "mandate_challenge",
         MandateIfRequired: "mandate_if_required",

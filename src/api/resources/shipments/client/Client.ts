@@ -17,9 +17,9 @@ export declare namespace ShipmentsClient {
 }
 
 /**
- * A Shipment is one parcel with a carrier tracking number. It carries line items from the payments of one order. It follows the package from label creation to delivery, with the delivery status and a tracking URL for the customer.
+ * A Shipment is one parcel with an external tracking number or a Whop label. It carries line items from the payments of one order. It follows the package from label creation to delivery, with the delivery status and a tracking URL for the customer.
  *
- * Use the Shipments API to list an account's shipments and retrieve one by its ID or by a payment it carries. You can also ship line items with a tracking number, and change a shipment's tracking number or contents.
+ * Use the Shipments API to list an account's shipments and retrieve one by its ID or by a payment it carries. You can also quote rates, buy a label and change a shipment's tracking number or contents.
  */
 export class ShipmentsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<ShipmentsClient.Options>;
@@ -90,7 +90,7 @@ export class ShipmentsClient {
                     this._options?.headers,
                     mergeOnlyDefinedHeaders({
                         "Api-Version-Date":
-                            requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-13",
+                            requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-13-1",
                         "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
                     }),
                     requestOptions?.headers,
@@ -156,7 +156,7 @@ export class ShipmentsClient {
     }
 
     /**
-     * Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose `id` is `null` can't be shipped.
+     * Creates a shipment with an external tracking number or a Whop label. For a Whop label, pass `label.rate_id` and the same lines you quoted. Use `label.variant_id` and `label.seller_account_id` for the payment element. Create the checkout session with `label.checkout_configuration_id` to link the payment to this shipment. An unpaid shipment expires after an hour. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose `id` is `null` can't be shipped.
      *
      * @param {Whop.CreateShipmentsRequest} request
      * @param {ShipmentsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -170,10 +170,10 @@ export class ShipmentsClient {
      *
      * @example
      *     await client.shipments.create({
+     *         label: {},
      *         line_items: [{
      *                 line_item_id: "li_xxxxxxxxxxxxxx"
-     *             }],
-     *         tracking_number: "1Z999AA10123456784"
+     *             }]
      *     })
      */
     public create(
@@ -192,7 +192,7 @@ export class ShipmentsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-13",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-13-1",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,
@@ -274,7 +274,7 @@ export class ShipmentsClient {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-13",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-13-1",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,
@@ -323,6 +323,108 @@ export class ShipmentsClient {
     }
 
     /**
+     * Quotes rates to the shipping address without reserving items or charging for a label. Pass either `line_items` or `shipment_id`. Pass the selected `id` as `label.rate_id` to create or update the shipment within 30 minutes.
+     *
+     * @param {Whop.CreateQuoteShipmentsRequest} request
+     * @param {ShipmentsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Whop.BadRequestError}
+     * @throws {@link Whop.UnauthorizedError}
+     * @throws {@link Whop.ForbiddenError}
+     * @throws {@link Whop.NotFoundError}
+     * @throws {@link Whop.ConflictError}
+     * @throws {@link errors.WhopError}
+     * @throws {@link errors.WhopTimeoutError}
+     *
+     * @example
+     *     await client.shipments.createQuote({
+     *         parcel: {
+     *             dimension_unit: "in",
+     *             height: 4,
+     *             length: 6,
+     *             weight: 16,
+     *             weight_unit: "oz",
+     *             width: 6
+     *         },
+     *         ship_from: {
+     *             city: "San Francisco",
+     *             country: "US",
+     *             line1: "1 Market St",
+     *             name: "Shop",
+     *             postal_code: "94105",
+     *             state: "CA"
+     *         }
+     *     })
+     */
+    public createQuote(
+        request: Whop.CreateQuoteShipmentsRequest,
+        requestOptions?: ShipmentsClient.RequestOptions,
+    ): core.HttpResponsePromise<Whop.CreateQuoteShipmentsResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__createQuote(request, requestOptions));
+    }
+
+    private async __createQuote(
+        request: Whop.CreateQuoteShipmentsRequest,
+        requestOptions?: ShipmentsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Whop.CreateQuoteShipmentsResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-13-1",
+                "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.WhopEnvironment.Production)
+                        .api,
+                "shipments/quotes",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Whop.CreateQuoteShipmentsResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Whop.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new Whop.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new Whop.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Whop.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Whop.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.WhopError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/shipments/quotes");
+    }
+
+    /**
      * Retrieves a shipment by its ID, or by the ID of the payment it fulfills.
      *
      * @param {Whop.RetrieveShipmentsRequest} request
@@ -356,7 +458,7 @@ export class ShipmentsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-13",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-13-1",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,
@@ -402,7 +504,7 @@ export class ShipmentsClient {
     }
 
     /**
-     * Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries.
+     * Updates a shipment's label or contents. Pass `label.rate_id` from a quote for this shipment to request a Whop label. A new rate replaces any unpaid checkout. If the checkout expires, the previous external label returns. Update the contents separately before requesting a quote. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries.
      *
      * @param {Whop.UpdateShipmentsRequest} request
      * @param {ShipmentsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -437,7 +539,7 @@ export class ShipmentsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-13",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-13-1",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,
@@ -487,5 +589,90 @@ export class ShipmentsClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "PATCH", "/shipments/{id}");
+    }
+
+    /**
+     * Voids a purchased label that the carrier has not scanned yet. The label's payment is refunded and the shipment is cancelled and removed. Needs the same permission as buying the label.
+     *
+     * @param {Whop.VoidLabelShipmentsRequest} request
+     * @param {ShipmentsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Whop.BadRequestError}
+     * @throws {@link Whop.UnauthorizedError}
+     * @throws {@link Whop.ForbiddenError}
+     * @throws {@link Whop.NotFoundError}
+     * @throws {@link Whop.ConflictError}
+     * @throws {@link errors.WhopError}
+     * @throws {@link errors.WhopTimeoutError}
+     *
+     * @example
+     *     await client.shipments.voidLabel({
+     *         id: "id"
+     *     })
+     */
+    public voidLabel(
+        request: Whop.VoidLabelShipmentsRequest,
+        requestOptions?: ShipmentsClient.RequestOptions,
+    ): core.HttpResponsePromise<Whop.Shipment> {
+        return core.HttpResponsePromise.fromPromise(this.__voidLabel(request, requestOptions));
+    }
+
+    private async __voidLabel(
+        request: Whop.VoidLabelShipmentsRequest,
+        requestOptions?: ShipmentsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Whop.Shipment>> {
+        const { id } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-13-1",
+                "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.WhopEnvironment.Production)
+                        .api,
+                `shipments/${core.url.encodePathParam(id)}/void_label`,
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Whop.Shipment, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Whop.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new Whop.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new Whop.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Whop.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Whop.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.WhopError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/shipments/{id}/void_label");
     }
 }

@@ -5,25 +5,23 @@ import type * as Whop from "../index.js";
 export interface Shipment {
     /** The account that owns this shipment, prefixed `biz_`. */
     account_id: string;
-    /** The shipping carrier detected for this shipment. Null until a tracking update identifies it. */
-    carrier: string | null;
     checkpoints: Whop.ShipmentCheckpoint[];
     /** The datetime the shipment was created (ISO 8601). */
     created_at: string;
     /** Shipment ID, prefixed `ship_`. */
     id: string;
+    /** The shipment's label with its tracking number, carrier and tracking URL, whether it was bought through Whop or added with a tracking number. `null` for a shipment with no label. */
+    label: Whop.ShipmentLabel | null;
     line_items: Whop.ShipmentLineItem[];
     /** The membership of the order this parcel ships, prefixed `mem_`. `null` when the payment has no membership. */
     membership_id: string | null;
+    /** The parcel the shipment was packed in. `null` for a shipment with no Whop label. */
+    parcel: Whop.ShipmentLabelParcel | null;
     payment_ids: string[];
     /** The product bought with the payment this shipment fulfills. `null` when the payment has no product. */
     product: Whop.ShipmentProduct | null;
     /** The current delivery status of this shipment. */
     status: Shipment.Status;
-    /** The carrier-assigned tracking number used to look up shipment progress. */
-    tracking_number: string;
-    /** A customer-facing URL to track this shipment's progress. */
-    tracking_url: string;
     /** The datetime the shipment was last updated (ISO 8601). */
     updated_at: string;
 }

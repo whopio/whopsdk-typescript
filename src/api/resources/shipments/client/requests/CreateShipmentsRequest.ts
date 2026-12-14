@@ -3,22 +3,32 @@
 /**
  * @example
  *     {
+ *         label: {},
  *         line_items: [{
  *                 line_item_id: "li_xxxxxxxxxxxxxx"
- *             }],
- *         tracking_number: "1Z999AA10123456784"
+ *             }]
  *     }
  */
 export interface CreateShipmentsRequest {
     /** The unique identifier of the account, prefixed `biz_`. */
     account_id?: string;
+    /** Pass exactly one of `tracking_number` or `rate_id`. */
+    label: CreateShipmentsRequest.Label;
     /** The payment lines this box carries. The payments come from these lines. */
     line_items: CreateShipmentsRequest.LineItems.Item[];
-    /** The carrier-assigned tracking number. */
-    tracking_number: string;
 }
 
 export namespace CreateShipmentsRequest {
+    /**
+     * Pass exactly one of `tracking_number` or `rate_id`.
+     */
+    export interface Label {
+        /** Rate ID from Create Shipment Quote, prefixed `rate_`. The rate expires after 30 minutes. */
+        rate_id?: string | undefined;
+        /** Carrier tracking number for an external label. */
+        tracking_number?: string | undefined;
+    }
+
     export type LineItems = LineItems.Item[];
 
     export namespace LineItems {

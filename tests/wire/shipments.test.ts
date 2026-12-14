@@ -19,7 +19,6 @@ describe("ShipmentsClient", () => {
             data: [
                 {
                     account_id: "biz_xxxxxxxxxxxxxx",
-                    carrier: "ups",
                     checkpoints: [
                         {
                             location: "PHILADELPHIA, PA",
@@ -30,6 +29,32 @@ describe("ShipmentsClient", () => {
                     ],
                     created_at: "2026-01-01T12:00:00.000Z",
                     id: "ship_xxxxxxxxxxxxxx",
+                    label: {
+                        amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                        carrier: "ups",
+                        checkout_configuration_id: null,
+                        label_format: null,
+                        label_url: null,
+                        payment_id: "pay_xxxxxxxxxxxxxx",
+                        purchased_at: null,
+                        seller_account_id: null,
+                        service: null,
+                        ship_from: {
+                            city: "San Francisco",
+                            country: "US",
+                            line1: "1 Market St",
+                            line2: null,
+                            name: "Shop",
+                            phone: null,
+                            postal_code: "94105",
+                            state: "CA",
+                        },
+                        source: "whop",
+                        status: "awaiting_payment",
+                        tracking_number: "9400111899223197428490",
+                        tracking_url: "https://track.aftership.com/trk_xxxxxxxxxxxxxx",
+                        variant_id: null,
+                    },
                     line_items: [
                         {
                             id: "id",
@@ -42,11 +67,10 @@ describe("ShipmentsClient", () => {
                         },
                     ],
                     membership_id: "mem_xxxxxxxxxxxxxx",
+                    parcel: { dimension_unit: "in", height: 4, length: 6, weight: 16, weight_unit: "oz", width: 6 },
                     payment_ids: ["pay_xxxxxxxxxxxxxx"],
                     product: { id: "prod_xxxxxxxxxxxxxx", image_url: null, title: "Persevering actuating local..." },
                     status: "unknown",
-                    tracking_number: "1Z999AA10123456784",
-                    tracking_url: "https://track.aftership.com/xxxxxxxxxxxxxxxxxx",
                     updated_at: "2026-01-01T12:00:00.000Z",
                 },
             ],
@@ -164,13 +188,9 @@ describe("ShipmentsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = {
-            line_items: [{ line_item_id: "li_xxxxxxxxxxxxxx" }],
-            tracking_number: "1Z999AA10123456784",
-        };
+        const rawRequestBody = { label: {}, line_items: [{ line_item_id: "li_xxxxxxxxxxxxxx" }] };
         const rawResponseBody = {
             account_id: "biz_xxxxxxxxxxxxxx",
-            carrier: "ups",
             checkpoints: [
                 {
                     location: "PHILADELPHIA, PA",
@@ -181,6 +201,32 @@ describe("ShipmentsClient", () => {
             ],
             created_at: "2026-01-01T12:00:00.000Z",
             id: "ship_xxxxxxxxxxxxxx",
+            label: {
+                amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                carrier: "ups",
+                checkout_configuration_id: "checkout_configuration_id",
+                label_format: "pdf",
+                label_url: "label_url",
+                payment_id: "pay_xxxxxxxxxxxxxx",
+                purchased_at: "purchased_at",
+                seller_account_id: "seller_account_id",
+                service: "service",
+                ship_from: {
+                    city: "San Francisco",
+                    country: "US",
+                    line1: "1 Market St",
+                    line2: "line2",
+                    name: "Shop",
+                    phone: "phone",
+                    postal_code: "94105",
+                    state: "CA",
+                },
+                source: "whop",
+                status: "awaiting_payment",
+                tracking_number: "9400111899223197428490",
+                tracking_url: "https://track.aftership.com/trk_xxxxxxxxxxxxxx",
+                variant_id: "variant_id",
+            },
             line_items: [
                 {
                     id: "id",
@@ -193,11 +239,10 @@ describe("ShipmentsClient", () => {
                 },
             ],
             membership_id: "mem_xxxxxxxxxxxxxx",
+            parcel: { dimension_unit: "in", height: 4, length: 6, weight: 16, weight_unit: "oz", width: 6 },
             payment_ids: ["pay_xxxxxxxxxxxxxx"],
             product: { id: "prod_xxxxxxxxxxxxxx", image_url: "image_url", title: "Persevering actuating local..." },
             status: "unknown",
-            tracking_number: "1Z999AA10123456784",
-            tracking_url: "https://track.aftership.com/xxxxxxxxxxxxxxxxxx",
             updated_at: "2026-01-01T12:00:00.000Z",
         };
 
@@ -211,12 +256,12 @@ describe("ShipmentsClient", () => {
             .build();
 
         const response = await client.shipments.create({
+            label: {},
             line_items: [
                 {
                     line_item_id: "li_xxxxxxxxxxxxxx",
                 },
             ],
-            tracking_number: "1Z999AA10123456784",
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -231,8 +276,8 @@ describe("ShipmentsClient", () => {
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
         const rawRequestBody = {
+            label: {},
             line_items: [{ line_item_id: "line_item_id" }, { line_item_id: "line_item_id" }],
-            tracking_number: "tracking_number",
         };
         const rawResponseBody = { key: "value" };
 
@@ -247,6 +292,7 @@ describe("ShipmentsClient", () => {
 
         await expect(async () => {
             return await client.shipments.create({
+                label: {},
                 line_items: [
                     {
                         line_item_id: "line_item_id",
@@ -255,7 +301,6 @@ describe("ShipmentsClient", () => {
                         line_item_id: "line_item_id",
                     },
                 ],
-                tracking_number: "tracking_number",
             });
         }).rejects.toThrow(Whop.BadRequestError);
     });
@@ -270,8 +315,8 @@ describe("ShipmentsClient", () => {
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
         const rawRequestBody = {
+            label: {},
             line_items: [{ line_item_id: "line_item_id" }, { line_item_id: "line_item_id" }],
-            tracking_number: "tracking_number",
         };
         const rawResponseBody = { key: "value" };
 
@@ -286,6 +331,7 @@ describe("ShipmentsClient", () => {
 
         await expect(async () => {
             return await client.shipments.create({
+                label: {},
                 line_items: [
                     {
                         line_item_id: "line_item_id",
@@ -294,7 +340,6 @@ describe("ShipmentsClient", () => {
                         line_item_id: "line_item_id",
                     },
                 ],
-                tracking_number: "tracking_number",
             });
         }).rejects.toThrow(Whop.UnauthorizedError);
     });
@@ -309,8 +354,8 @@ describe("ShipmentsClient", () => {
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
         const rawRequestBody = {
+            label: {},
             line_items: [{ line_item_id: "line_item_id" }, { line_item_id: "line_item_id" }],
-            tracking_number: "tracking_number",
         };
         const rawResponseBody = { key: "value" };
 
@@ -325,6 +370,7 @@ describe("ShipmentsClient", () => {
 
         await expect(async () => {
             return await client.shipments.create({
+                label: {},
                 line_items: [
                     {
                         line_item_id: "line_item_id",
@@ -333,7 +379,6 @@ describe("ShipmentsClient", () => {
                         line_item_id: "line_item_id",
                     },
                 ],
-                tracking_number: "tracking_number",
             });
         }).rejects.toThrow(Whop.ForbiddenError);
     });
@@ -348,8 +393,8 @@ describe("ShipmentsClient", () => {
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
         const rawRequestBody = {
+            label: {},
             line_items: [{ line_item_id: "line_item_id" }, { line_item_id: "line_item_id" }],
-            tracking_number: "tracking_number",
         };
         const rawResponseBody = { key: "value" };
 
@@ -364,6 +409,7 @@ describe("ShipmentsClient", () => {
 
         await expect(async () => {
             return await client.shipments.create({
+                label: {},
                 line_items: [
                     {
                         line_item_id: "line_item_id",
@@ -372,7 +418,6 @@ describe("ShipmentsClient", () => {
                         line_item_id: "line_item_id",
                     },
                 ],
-                tracking_number: "tracking_number",
             });
         }).rejects.toThrow(Whop.ConflictError);
     });
@@ -391,7 +436,6 @@ describe("ShipmentsClient", () => {
             payment_id: "pay_xxxxxxxxxxxxxx",
             shipment: {
                 account_id: "biz_xxxxxxxxxxxxxx",
-                carrier: "ups",
                 checkpoints: [
                     {
                         location: "PHILADELPHIA, PA",
@@ -402,6 +446,32 @@ describe("ShipmentsClient", () => {
                 ],
                 created_at: "2026-01-01T12:00:00.000Z",
                 id: "ship_xxxxxxxxxxxxxx",
+                label: {
+                    amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    carrier: "ups",
+                    checkout_configuration_id: "checkout_configuration_id",
+                    label_format: "pdf",
+                    label_url: "label_url",
+                    payment_id: "pay_xxxxxxxxxxxxxx",
+                    purchased_at: "purchased_at",
+                    seller_account_id: "seller_account_id",
+                    service: "service",
+                    ship_from: {
+                        city: "San Francisco",
+                        country: "US",
+                        line1: "1 Market St",
+                        line2: null,
+                        name: "Shop",
+                        phone: null,
+                        postal_code: "94105",
+                        state: "CA",
+                    },
+                    source: "whop",
+                    status: "awaiting_payment",
+                    tracking_number: "9400111899223197428490",
+                    tracking_url: "https://track.aftership.com/trk_xxxxxxxxxxxxxx",
+                    variant_id: "variant_id",
+                },
                 line_items: [
                     {
                         id: "id",
@@ -414,11 +484,10 @@ describe("ShipmentsClient", () => {
                     },
                 ],
                 membership_id: "mem_xxxxxxxxxxxxxx",
+                parcel: { dimension_unit: "in", height: 4, length: 6, weight: 16, weight_unit: "oz", width: 6 },
                 payment_ids: ["pay_xxxxxxxxxxxxxx"],
                 product: { id: "prod_xxxxxxxxxxxxxx", image_url: "image_url", title: "Persevering actuating local..." },
                 status: "unknown",
-                tracking_number: "1Z999AA10123456784",
-                tracking_url: "https://track.aftership.com/xxxxxxxxxxxxxxxxxx",
                 updated_at: "2026-01-01T12:00:00.000Z",
             },
         };
@@ -526,6 +595,334 @@ describe("ShipmentsClient", () => {
         }).rejects.toThrow(Whop.ConflictError);
     });
 
+    test("createQuote (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {
+            parcel: { dimension_unit: "in", height: 4, length: 6, weight: 16, weight_unit: "oz", width: 6 },
+            ship_from: {
+                city: "San Francisco",
+                country: "US",
+                line1: "1 Market St",
+                name: "Shop",
+                postal_code: "94105",
+                state: "CA",
+            },
+        };
+        const rawResponseBody = {
+            data: [
+                {
+                    amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    carrier: "USPS",
+                    estimated_days: 5,
+                    id: "rate_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                    name: "USPS Ground Advantage",
+                    service: "GroundAdvantage",
+                },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .post("/shipments/quotes")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.shipments.createQuote({
+            parcel: {
+                dimension_unit: "in",
+                height: 4,
+                length: 6,
+                weight: 16,
+                weight_unit: "oz",
+                width: 6,
+            },
+            ship_from: {
+                city: "San Francisco",
+                country: "US",
+                line1: "1 Market St",
+                name: "Shop",
+                postal_code: "94105",
+                state: "CA",
+            },
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("createQuote (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {
+            parcel: { dimension_unit: "in", height: 1.1, length: 1.1, weight: 1.1, weight_unit: "oz", width: 1.1 },
+            ship_from: {
+                city: "city",
+                country: "US",
+                line1: "line1",
+                name: "name",
+                postal_code: "postal_code",
+                state: "state",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/shipments/quotes")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.shipments.createQuote({
+                parcel: {
+                    dimension_unit: "in",
+                    height: 1.1,
+                    length: 1.1,
+                    weight: 1.1,
+                    weight_unit: "oz",
+                    width: 1.1,
+                },
+                ship_from: {
+                    city: "city",
+                    country: "US",
+                    line1: "line1",
+                    name: "name",
+                    postal_code: "postal_code",
+                    state: "state",
+                },
+            });
+        }).rejects.toThrow(Whop.BadRequestError);
+    });
+
+    test("createQuote (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {
+            parcel: { dimension_unit: "in", height: 1.1, length: 1.1, weight: 1.1, weight_unit: "oz", width: 1.1 },
+            ship_from: {
+                city: "city",
+                country: "US",
+                line1: "line1",
+                name: "name",
+                postal_code: "postal_code",
+                state: "state",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/shipments/quotes")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.shipments.createQuote({
+                parcel: {
+                    dimension_unit: "in",
+                    height: 1.1,
+                    length: 1.1,
+                    weight: 1.1,
+                    weight_unit: "oz",
+                    width: 1.1,
+                },
+                ship_from: {
+                    city: "city",
+                    country: "US",
+                    line1: "line1",
+                    name: "name",
+                    postal_code: "postal_code",
+                    state: "state",
+                },
+            });
+        }).rejects.toThrow(Whop.UnauthorizedError);
+    });
+
+    test("createQuote (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {
+            parcel: { dimension_unit: "in", height: 1.1, length: 1.1, weight: 1.1, weight_unit: "oz", width: 1.1 },
+            ship_from: {
+                city: "city",
+                country: "US",
+                line1: "line1",
+                name: "name",
+                postal_code: "postal_code",
+                state: "state",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/shipments/quotes")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.shipments.createQuote({
+                parcel: {
+                    dimension_unit: "in",
+                    height: 1.1,
+                    length: 1.1,
+                    weight: 1.1,
+                    weight_unit: "oz",
+                    width: 1.1,
+                },
+                ship_from: {
+                    city: "city",
+                    country: "US",
+                    line1: "line1",
+                    name: "name",
+                    postal_code: "postal_code",
+                    state: "state",
+                },
+            });
+        }).rejects.toThrow(Whop.ForbiddenError);
+    });
+
+    test("createQuote (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {
+            parcel: { dimension_unit: "in", height: 1.1, length: 1.1, weight: 1.1, weight_unit: "oz", width: 1.1 },
+            ship_from: {
+                city: "city",
+                country: "US",
+                line1: "line1",
+                name: "name",
+                postal_code: "postal_code",
+                state: "state",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/shipments/quotes")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.shipments.createQuote({
+                parcel: {
+                    dimension_unit: "in",
+                    height: 1.1,
+                    length: 1.1,
+                    weight: 1.1,
+                    weight_unit: "oz",
+                    width: 1.1,
+                },
+                ship_from: {
+                    city: "city",
+                    country: "US",
+                    line1: "line1",
+                    name: "name",
+                    postal_code: "postal_code",
+                    state: "state",
+                },
+            });
+        }).rejects.toThrow(Whop.NotFoundError);
+    });
+
+    test("createQuote (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {
+            parcel: { dimension_unit: "in", height: 1.1, length: 1.1, weight: 1.1, weight_unit: "oz", width: 1.1 },
+            ship_from: {
+                city: "city",
+                country: "US",
+                line1: "line1",
+                name: "name",
+                postal_code: "postal_code",
+                state: "state",
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/shipments/quotes")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.shipments.createQuote({
+                parcel: {
+                    dimension_unit: "in",
+                    height: 1.1,
+                    length: 1.1,
+                    weight: 1.1,
+                    weight_unit: "oz",
+                    width: 1.1,
+                },
+                ship_from: {
+                    city: "city",
+                    country: "US",
+                    line1: "line1",
+                    name: "name",
+                    postal_code: "postal_code",
+                    state: "state",
+                },
+            });
+        }).rejects.toThrow(Whop.ConflictError);
+    });
+
     test("retrieve (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
@@ -538,7 +935,6 @@ describe("ShipmentsClient", () => {
 
         const rawResponseBody = {
             account_id: "biz_xxxxxxxxxxxxxx",
-            carrier: "ups",
             checkpoints: [
                 {
                     location: "PHILADELPHIA, PA",
@@ -549,6 +945,32 @@ describe("ShipmentsClient", () => {
             ],
             created_at: "2026-01-01T12:00:00.000Z",
             id: "ship_xxxxxxxxxxxxxx",
+            label: {
+                amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                carrier: "ups",
+                checkout_configuration_id: "checkout_configuration_id",
+                label_format: "pdf",
+                label_url: "label_url",
+                payment_id: "pay_xxxxxxxxxxxxxx",
+                purchased_at: "purchased_at",
+                seller_account_id: "seller_account_id",
+                service: "service",
+                ship_from: {
+                    city: "San Francisco",
+                    country: "US",
+                    line1: "1 Market St",
+                    line2: "line2",
+                    name: "Shop",
+                    phone: "phone",
+                    postal_code: "94105",
+                    state: "CA",
+                },
+                source: "whop",
+                status: "awaiting_payment",
+                tracking_number: "9400111899223197428490",
+                tracking_url: "https://track.aftership.com/trk_xxxxxxxxxxxxxx",
+                variant_id: "variant_id",
+            },
             line_items: [
                 {
                     id: "id",
@@ -561,11 +983,10 @@ describe("ShipmentsClient", () => {
                 },
             ],
             membership_id: "mem_xxxxxxxxxxxxxx",
+            parcel: { dimension_unit: "in", height: 4, length: 6, weight: 16, weight_unit: "oz", width: 6 },
             payment_ids: ["pay_xxxxxxxxxxxxxx"],
             product: { id: "prod_xxxxxxxxxxxxxx", image_url: "image_url", title: "Persevering actuating local..." },
             status: "unknown",
-            tracking_number: "1Z999AA10123456784",
-            tracking_url: "https://track.aftership.com/xxxxxxxxxxxxxxxxxx",
             updated_at: "2026-01-01T12:00:00.000Z",
         };
 
@@ -652,7 +1073,6 @@ describe("ShipmentsClient", () => {
         const rawRequestBody = {};
         const rawResponseBody = {
             account_id: "biz_xxxxxxxxxxxxxx",
-            carrier: "ups",
             checkpoints: [
                 {
                     location: "PHILADELPHIA, PA",
@@ -663,6 +1083,32 @@ describe("ShipmentsClient", () => {
             ],
             created_at: "2026-01-01T12:00:00.000Z",
             id: "ship_xxxxxxxxxxxxxx",
+            label: {
+                amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                carrier: "ups",
+                checkout_configuration_id: "checkout_configuration_id",
+                label_format: "pdf",
+                label_url: "label_url",
+                payment_id: "pay_xxxxxxxxxxxxxx",
+                purchased_at: "purchased_at",
+                seller_account_id: "seller_account_id",
+                service: "service",
+                ship_from: {
+                    city: "San Francisco",
+                    country: "US",
+                    line1: "1 Market St",
+                    line2: "line2",
+                    name: "Shop",
+                    phone: "phone",
+                    postal_code: "94105",
+                    state: "CA",
+                },
+                source: "whop",
+                status: "awaiting_payment",
+                tracking_number: "9400111899223197428490",
+                tracking_url: "https://track.aftership.com/trk_xxxxxxxxxxxxxx",
+                variant_id: "variant_id",
+            },
             line_items: [
                 {
                     id: "id",
@@ -675,11 +1121,10 @@ describe("ShipmentsClient", () => {
                 },
             ],
             membership_id: "mem_xxxxxxxxxxxxxx",
+            parcel: { dimension_unit: "in", height: 4, length: 6, weight: 16, weight_unit: "oz", width: 6 },
             payment_ids: ["pay_xxxxxxxxxxxxxx"],
             product: { id: "prod_xxxxxxxxxxxxxx", image_url: "image_url", title: "Persevering actuating local..." },
             status: "unknown",
-            tracking_number: "1Z999AA10123456784",
-            tracking_url: "https://track.aftership.com/xxxxxxxxxxxxxxxxxx",
             updated_at: "2026-01-01T12:00:00.000Z",
         };
 
@@ -833,6 +1278,222 @@ describe("ShipmentsClient", () => {
 
         await expect(async () => {
             return await client.shipments.update({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.ConflictError);
+    });
+
+    test("voidLabel (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            account_id: "biz_xxxxxxxxxxxxxx",
+            checkpoints: [
+                {
+                    location: "PHILADELPHIA, PA",
+                    message: "Picked up",
+                    status: "unknown",
+                    timestamp: "2026-01-01T12:00:00.000Z",
+                },
+            ],
+            created_at: "2026-01-01T12:00:00.000Z",
+            id: "ship_xxxxxxxxxxxxxx",
+            label: {
+                amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                carrier: "ups",
+                checkout_configuration_id: "checkout_configuration_id",
+                label_format: "pdf",
+                label_url: "label_url",
+                payment_id: "pay_xxxxxxxxxxxxxx",
+                purchased_at: "purchased_at",
+                seller_account_id: "seller_account_id",
+                service: "service",
+                ship_from: {
+                    city: "San Francisco",
+                    country: "US",
+                    line1: "1 Market St",
+                    line2: "line2",
+                    name: "Shop",
+                    phone: "phone",
+                    postal_code: "94105",
+                    state: "CA",
+                },
+                source: "whop",
+                status: "awaiting_payment",
+                tracking_number: "9400111899223197428490",
+                tracking_url: "https://track.aftership.com/trk_xxxxxxxxxxxxxx",
+                variant_id: "variant_id",
+            },
+            line_items: [
+                {
+                    id: "id",
+                    label: "label",
+                    product_id: "product_id",
+                    product_title: "product_title",
+                    quantity: 1.1,
+                    variant_id: "variant_id",
+                    variant_title: "variant_title",
+                },
+            ],
+            membership_id: "mem_xxxxxxxxxxxxxx",
+            parcel: { dimension_unit: "in", height: 4, length: 6, weight: 16, weight_unit: "oz", width: 6 },
+            payment_ids: ["pay_xxxxxxxxxxxxxx"],
+            product: { id: "prod_xxxxxxxxxxxxxx", image_url: "image_url", title: "Persevering actuating local..." },
+            status: "unknown",
+            updated_at: "2026-01-01T12:00:00.000Z",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/shipments/id/void_label")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.shipments.voidLabel({
+            id: "id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("voidLabel (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/shipments/id/void_label")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.shipments.voidLabel({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.BadRequestError);
+    });
+
+    test("voidLabel (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/shipments/id/void_label")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.shipments.voidLabel({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.UnauthorizedError);
+    });
+
+    test("voidLabel (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/shipments/id/void_label")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.shipments.voidLabel({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.ForbiddenError);
+    });
+
+    test("voidLabel (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/shipments/id/void_label")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.shipments.voidLabel({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.NotFoundError);
+    });
+
+    test("voidLabel (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/shipments/id/void_label")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.shipments.voidLabel({
                 id: "id",
             });
         }).rejects.toThrow(Whop.ConflictError);

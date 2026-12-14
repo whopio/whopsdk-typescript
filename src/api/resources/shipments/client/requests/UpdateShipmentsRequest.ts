@@ -9,13 +9,23 @@
 export interface UpdateShipmentsRequest {
     /** The shipment id (`ship_`), or the payment id (`pay_`) it fulfills. */
     id: string;
+    /** Pass exactly one of `tracking_number` or `rate_id`. */
+    label?: UpdateShipmentsRequest.Label;
     /** The lines this box carries, replaced as a whole. Each line must be on a paid payment of the shipment's order. */
     line_items?: UpdateShipmentsRequest.LineItems.Item[];
-    /** The new carrier-assigned tracking number. */
-    tracking_number?: string;
 }
 
 export namespace UpdateShipmentsRequest {
+    /**
+     * Pass exactly one of `tracking_number` or `rate_id`.
+     */
+    export interface Label {
+        /** Rate ID from Create Shipment Quote, prefixed `rate_`. The rate expires after 30 minutes. */
+        rate_id?: string | undefined;
+        /** Carrier tracking number for an external label. */
+        tracking_number?: string | undefined;
+    }
+
     export type LineItems = LineItems.Item[];
 
     export namespace LineItems {
