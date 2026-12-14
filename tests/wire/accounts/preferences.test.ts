@@ -124,6 +124,7 @@ describe("PreferencesClient", () => {
                     label: "I don't get my car detailed often enough",
                 },
             ],
+            invoice_reminder_emails: true,
             merchant_of_record: "whop",
             off_session_payment_rules: false,
             pos_receipt: {
@@ -328,6 +329,7 @@ describe("PreferencesClient", () => {
             feedback_options: [
                 { category: "too_expensive", id: "fo_xxxxxxxxxxxxxx", label: "The detail missed spots" },
             ],
+            invoice_reminder_emails: true,
             merchant_of_record: "whop",
             off_session_payment_rules: false,
             pos_receipt: {
