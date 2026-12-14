@@ -38,6 +38,7 @@ describe("CheckoutConfigurationsClient", () => {
                     purchase_url: "https://whop.com/checkout/ch_xxxxxxxxxxxxxx/",
                     redirect_url: "https://shinetime.example/thanks",
                     three_ds_level: "mandate_challenge",
+                    trial_eligibility: "once_per_variant",
                     updated_at: "2026-01-01T12:00:00.000Z",
                     variant: {
                         adaptive_pricing_enabled: true,
@@ -163,6 +164,7 @@ describe("CheckoutConfigurationsClient", () => {
             purchase_url: "https://whop.com/checkout/ch_xxxxxxxxxxxxxx/",
             redirect_url: "https://shinetime.example/thanks",
             three_ds_level: "mandate_challenge",
+            trial_eligibility: "once_per_variant",
             updated_at: "2026-01-01T12:00:00.000Z",
             variant: {
                 adaptive_pricing_enabled: true,
@@ -275,6 +277,7 @@ describe("CheckoutConfigurationsClient", () => {
             purchase_url: "https://whop.com/checkout/ch_xxxxxxxxxxxxxx/",
             redirect_url: "https://shinetime.example/thanks",
             three_ds_level: "mandate_challenge",
+            trial_eligibility: "once_per_variant",
             updated_at: "2026-01-01T12:00:00.000Z",
             variant: {
                 adaptive_pricing_enabled: true,

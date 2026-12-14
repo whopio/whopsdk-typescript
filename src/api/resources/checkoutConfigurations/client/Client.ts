@@ -17,9 +17,9 @@ export declare namespace CheckoutConfigurationsClient {
 }
 
 /**
- * A Checkout Configuration is a reusable checkout link owned by an account. In `payment` mode it sells a specific variant; in `setup` mode it collects and saves payment details without charging. Each configuration can also override which payment methods are accepted and how 3D Secure is enforced for that checkout.
+ * A Checkout Configuration is a reusable checkout link owned by an account. In `payment` mode, the link sells a specific variant. In `setup` mode, it saves payment details without charging. Each configuration can override the accepted payment methods and the 3D Secure policy. To manage free trial eligibility yourself, set `trial_eligibility` to `always` in payment mode.
  *
- * Use the Checkout Configurations API to create checkout links for an existing or inline variant, list configurations for an account, retrieve the configuration behind a checkout URL, and delete links that should no longer be used.
+ * Use the Checkout Configurations API to create a checkout link for an existing or inline variant. You can list configurations for an account or retrieve the configuration behind a checkout URL. Delete checkout links you no longer use.
  */
 export class CheckoutConfigurationsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<CheckoutConfigurationsClient.Options>;

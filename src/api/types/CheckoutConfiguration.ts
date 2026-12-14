@@ -26,6 +26,8 @@ export interface CheckoutConfiguration {
     redirect_url: string | null;
     /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy. */
     three_ds_level: CheckoutConfiguration.ThreeDsLevel | null;
+    /** Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history. */
+    trial_eligibility: CheckoutConfiguration.TrialEligibility;
     /** When the checkout configuration was last updated, as an ISO 8601 timestamp. */
     updated_at: string;
     /** Variant used for payment checkout. `null` in setup mode. */
@@ -141,4 +143,10 @@ export namespace CheckoutConfiguration {
         FrictionlessIfRequired: "frictionless_if_required",
     } as const;
     export type ThreeDsLevel = (typeof ThreeDsLevel)[keyof typeof ThreeDsLevel];
+    /** Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history. */
+    export const TrialEligibility = {
+        OncePerVariant: "once_per_variant",
+        Always: "always",
+    } as const;
+    export type TrialEligibility = (typeof TrialEligibility)[keyof typeof TrialEligibility];
 }
