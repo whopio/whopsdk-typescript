@@ -7,6 +7,8 @@ export interface AppInstallation {
     account: Whop.AccountSummary;
     /** App that is installed. */
     app: Whop.AppSummary;
+    /** The account's website apps this app's script is allowed to load on. `null` when the app adds no script. */
+    app_script: Whop.AppInstallationAppScript | null;
     /** When the app was first installed on the account, as an ISO 8601 timestamp. Installing the app again later keeps the original time. */
     created_at: string;
     /** Your app's own identifier for this installation, such as the ID of the linked account in another system, or `null` when none is set. At most 255 characters and unique across your app's installations, so you can find an installation with `GET /app_installations?external_id=`; setting one another installation already has returns a `409`. Only the app and its developer see it; for the account the app is installed on it is always `null`. */
@@ -19,6 +21,4 @@ export interface AppInstallation {
     requesting_reauthorization: boolean;
     /** When the installation last changed, such as a `metadata` update or the account changing the app's permissions, as an ISO 8601 timestamp. */
     updated_at: string;
-    /** The websites of the account this app adds its script to. `null` when the app adds no script. */
-    website_script: Whop.AppInstallationWebsiteScript | null;
 }

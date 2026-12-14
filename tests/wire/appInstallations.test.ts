@@ -25,13 +25,13 @@ describe("AppInstallationsClient", () => {
                         id: "app_xxxxxxxxxxxxxx",
                         name: "Shine Time Alerts",
                     },
+                    app_script: { allowed_app_ids: ["allowed_app_ids"] },
                     created_at: "2026-01-01T12:00:00.000Z",
                     external_id: "shine-time-austin",
                     id: "aag_xxxxxxxxxxxxxx",
                     metadata: { last_synced_at: "2026-01-01T12:00:00.000Z", quickbooks_realm_id: "9341452712" },
                     requesting_reauthorization: false,
                     updated_at: "2026-01-01T12:00:00.000Z",
-                    website_script: { all_websites: true, website_ids: ["website_ids"] },
                 },
             ],
             page_info: {
@@ -136,13 +136,13 @@ describe("AppInstallationsClient", () => {
                 id: "app_xxxxxxxxxxxxxx",
                 name: "Shine Time Alerts",
             },
+            app_script: { allowed_app_ids: ["allowed_app_ids"] },
             created_at: "2026-01-01T12:00:00.000Z",
             external_id: "shine-time-austin",
             id: "aag_xxxxxxxxxxxxxx",
             metadata: { last_synced_at: "2026-01-01T12:00:00.000Z", quickbooks_realm_id: "9341452712" },
             requesting_reauthorization: false,
             updated_at: "2026-01-01T12:00:00.000Z",
-            website_script: { all_websites: true, website_ids: ["website_ids"] },
         };
 
         server
@@ -258,13 +258,13 @@ describe("AppInstallationsClient", () => {
                 id: "app_xxxxxxxxxxxxxx",
                 name: "Shine Time Alerts",
             },
+            app_script: { allowed_app_ids: ["allowed_app_ids"] },
             created_at: "2026-01-01T12:00:00.000Z",
             external_id: "shine-time-austin",
             id: "aag_xxxxxxxxxxxxxx",
             metadata: { last_synced_at: "2026-01-01T12:00:00.000Z", quickbooks_realm_id: "9341452712" },
             requesting_reauthorization: false,
             updated_at: "2026-01-01T12:00:00.000Z",
-            website_script: { all_websites: true, website_ids: ["website_ids"] },
         };
 
         server

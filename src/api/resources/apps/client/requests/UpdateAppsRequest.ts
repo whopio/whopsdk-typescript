@@ -9,6 +9,8 @@
 export interface UpdateAppsRequest {
     /** App ID (prefixed `app_`). Retrieval also accepts the app's claimed route, an active verified custom hostname, or its proxy domain id. A custom hostname returns `404` when its assignment is inactive or the app or its owning account is deleted. */
     id: string;
+    /** The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it. */
+    app_script_url?: string | null;
     /** The detailed description shown on the app store's in-depth app view page. */
     app_store_description?: string;
     /** The type of end-user the app is built for. Cannot be changed on an app whose type is already `website`. */
@@ -57,8 +59,6 @@ export interface UpdateAppsRequest {
     skills_path?: string | null;
     /** Controls whether the app is published on Whop discovery or accessible only through its direct link. Publishing requires a name, icon, and description. */
     status?: UpdateAppsRequest.Status;
-    /** The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it. */
-    website_script_url?: string | null;
 }
 
 export namespace UpdateAppsRequest {

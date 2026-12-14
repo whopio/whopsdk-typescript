@@ -9,22 +9,20 @@
 export interface UpdateAppInstallationsRequest {
     /** App installation ID, prefixed `aag_`. */
     id: string;
+    /** The account's choice of website apps the app's script is allowed to load on. Only a signed-in team member of the account can change it, not the app. */
+    app_script?: UpdateAppInstallationsRequest.AppScript;
     /** Your app's own identifier for this installation, such as the ID of the linked account in another system, or `null` when none is set. At most 255 characters and unique across your app's installations, so you can find an installation with `GET /app_installations?external_id=`; setting one another installation already has returns a `409`. Only the app and its developer see it; for the account the app is installed on it is always `null`. */
     external_id?: string | null;
     /** Metadata keys to set, as string values. A key set to `null` is removed and keys you leave out don't change; an empty object clears every key. At most 50 keys; keys are at most 100 characters and values at most 500. */
     metadata?: Record<string, string | null>;
-    /** The account's choice of websites the app adds its script to. Only a signed-in team member of the account can change it, not the app. */
-    website_script?: UpdateAppInstallationsRequest.WebsiteScript;
 }
 
 export namespace UpdateAppInstallationsRequest {
     /**
-     * The account's choice of websites the app adds its script to. Only a signed-in team member of the account can change it, not the app.
+     * The account's choice of website apps the app's script is allowed to load on. Only a signed-in team member of the account can change it, not the app.
      */
-    export interface WebsiteScript {
-        /** Add the app's script to every website of the account, including ones made later. */
-        all_websites: boolean;
-        /** When `all_websites` is `false`, the websites to add the script to, prefixed `app_`. An empty list removes it from all of them. */
-        website_ids?: string[] | undefined;
+    export interface AppScript {
+        /** The account's website apps the app's script is allowed to load on, prefixed `app_`. These are website apps, not the installed app. Empty when none. */
+        allowed_app_ids: string[];
     }
 }

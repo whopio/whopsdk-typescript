@@ -166,6 +166,7 @@ describe("AppsClient", () => {
                 created_at: "2026-01-01T12:00:00.000Z",
                 token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
             },
+            app_script_url: "https://cdn.shinetime.example/pixel.js",
             app_store_description:
                 "Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off.",
             app_type: "b2b_app",
@@ -269,7 +270,6 @@ describe("AppsClient", () => {
             skills_path: "/skills",
             status: "live",
             verified: false,
-            website_script_url: "https://cdn.shinetime.example/pixel.js",
         };
 
         server
@@ -453,6 +453,7 @@ describe("AppsClient", () => {
                 created_at: "2026-01-01T12:00:00.000Z",
                 token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
             },
+            app_script_url: "https://cdn.shinetime.example/pixel.js",
             app_store_description:
                 "Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off.",
             app_type: "b2b_app",
@@ -556,7 +557,6 @@ describe("AppsClient", () => {
             skills_path: "/skills",
             status: "live",
             verified: false,
-            website_script_url: "https://cdn.shinetime.example/pixel.js",
         };
 
         server.mockEndpoint().get("/apps/id").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
@@ -697,6 +697,7 @@ describe("AppsClient", () => {
                 created_at: "2026-01-01T12:00:00.000Z",
                 token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
             },
+            app_script_url: "https://cdn.shinetime.example/pixel.js",
             app_store_description:
                 "Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off.",
             app_type: "b2b_app",
@@ -800,7 +801,6 @@ describe("AppsClient", () => {
             skills_path: "/skills",
             status: "live",
             verified: false,
-            website_script_url: "https://cdn.shinetime.example/pixel.js",
         };
 
         server
@@ -1180,6 +1180,7 @@ describe("AppsClient", () => {
                 created_at: "2026-01-01T12:00:00.000Z",
                 token: "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
             },
+            app_script_url: "https://cdn.shinetime.example/pixel.js",
             app_store_description:
                 "Shine Time Booking turns a whop into a booking calendar. Members pick a package, choose a slot that fits the day's route, and pay up front. A reminder goes out the night before and the receipt lands as soon as the job is signed off.",
             app_type: "b2b_app",
@@ -1283,7 +1284,6 @@ describe("AppsClient", () => {
             skills_path: "/skills",
             status: "live",
             verified: false,
-            website_script_url: "https://cdn.shinetime.example/pixel.js",
         };
 
         server
