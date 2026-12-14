@@ -154,7 +154,7 @@ export namespace CreateDirectRequest {
         billing_period?: (number | null) | undefined;
         /** Currency code for the variant prices. */
         currency: Plan.Currency;
-        /** Variant description. */
+        /** Variant description. Maximum 1000 characters. */
         description?: (string | null) | undefined;
         /** Days until access expires. */
         expiration_days?: (number | null) | undefined;

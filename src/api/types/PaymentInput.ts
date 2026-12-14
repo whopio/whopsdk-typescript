@@ -31,7 +31,7 @@ export namespace PaymentInput {
         billing_type?: (Variant.BillingType | null) | undefined;
         /** Currency code for the variant prices. */
         currency: Variant.Currency;
-        /** Variant description. */
+        /** Variant description. Maximum 1000 characters. */
         description?: (string | null) | undefined;
         /** Days until access expires. */
         expiration_days?: (number | null) | undefined;

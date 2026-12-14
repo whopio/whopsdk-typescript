@@ -44,6 +44,7 @@ export namespace CreateCheckoutConfigurationsRequest {
         background_color?: (string | null) | undefined;
         border_style?: (CheckoutStyling.BorderStyle | null) | undefined;
         button_color?: (string | null) | undefined;
+        /** One of `system`, `roboto`, `open_sans`. */
         font_family?: (string | null) | undefined;
     }
 
@@ -103,13 +104,13 @@ export namespace CreateCheckoutConfigurationsRequest {
         billing_type?: (Variant.BillingType | null) | undefined;
         /** Three-letter ISO currency code for the variant's prices. */
         currency?: (string | null) | undefined;
-        /** Customer-visible variant description. */
+        /** Customer-visible variant description. Maximum 1000 characters. */
         description?: (string | null) | undefined;
         /** Access duration in days for expiration-based variants. */
         expiration_days?: (number | null) | undefined;
         /** Whether to create a new variant instead of reusing a matching one. */
         force_create_new_plan?: (boolean | null) | undefined;
-        /** Initial purchase price in the variant currency. */
+        /** Initial purchase price in the variant currency. Omit it for 0. */
         initial_price?: (number | null) | undefined;
         /** Custom key-value metadata stored on the variant. */
         metadata?: (Record<string, unknown> | null) | undefined;
@@ -121,9 +122,9 @@ export namespace CreateCheckoutConfigurationsRequest {
         product_id?: (string | null) | undefined;
         /** Sales method for the variant. */
         release_method?: (Variant.ReleaseMethod | null) | undefined;
-        /** Recurring price charged each billing period. */
+        /** Recurring price charged each billing period. Omit it for 0. */
         renewal_price?: (number | null) | undefined;
-        /** Units available for purchase. */
+        /** Units available for purchase. Omit it for unlimited stock. */
         stock?: (number | null) | undefined;
         /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
         three_ds_level?: (Variant.ThreeDsLevel | null) | undefined;
