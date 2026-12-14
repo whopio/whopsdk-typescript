@@ -10,14 +10,20 @@
 export interface CreateFeedbackSubmissionsRequest {
     /** The ID of the account the feedback is about (biz_...), if any. Recorded as context only; it does not require or grant access to that account. */
     account_id?: string;
+    /** The version of the Whop app the feedback was sent from. Whop's iOS and Android apps set this field. Other sources cannot send it. */
+    app_version?: string;
     /** The problem or question in plain text, with enough context to act on. Leave out credentials, personal data, and payment details. */
     content: string;
-    /** What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients: the hosted MCP server, the Whop CLI, and Whop AI chat. */
+    /** The model of the device the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it. */
+    device?: string;
+    /** The version of the operating system the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it. */
+    os_version?: string;
+    /** What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients. These are the hosted MCP server, the Whop CLI, Whop AI chat, and the Whop iOS and Android apps. */
     source: CreateFeedbackSubmissionsRequest.Source;
 }
 
 export namespace CreateFeedbackSubmissionsRequest {
-    /** What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients: the hosted MCP server, the Whop CLI, and Whop AI chat. */
+    /** What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients. These are the hosted MCP server, the Whop CLI, Whop AI chat, and the Whop iOS and Android apps. */
     export const Source = {
         McpReportFeedback: "mcp_report_feedback",
         McpAskQuestion: "mcp_ask_question",
@@ -27,6 +33,8 @@ export namespace CreateFeedbackSubmissionsRequest {
         AiChatAskQuestion: "ai_chat_ask_question",
         ApiReportFeedback: "api_report_feedback",
         ApiAskQuestion: "api_ask_question",
+        IosReportFeedback: "ios_report_feedback",
+        AndroidReportFeedback: "android_report_feedback",
     } as const;
     export type Source = (typeof Source)[keyof typeof Source];
 }
