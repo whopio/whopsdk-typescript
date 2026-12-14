@@ -460,8 +460,7 @@ export class AutomationStepsClient {
      *
      * @example
      *     await client.automationSteps.preview({
-     *         id: "id",
-     *         member_id: "mber_xxxxxxxxxxxxxx"
+     *         id: "id"
      *     })
      */
     public preview(

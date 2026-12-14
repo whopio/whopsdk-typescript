@@ -444,7 +444,7 @@ describe("AutomationStepsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { member_id: "mber_xxxxxxxxxxxxxx" };
+        const rawRequestBody = {};
         const rawResponseBody = {
             action_type: "email",
             branch: "branch",
@@ -467,7 +467,6 @@ describe("AutomationStepsClient", () => {
 
         const response = await client.automationSteps.preview({
             id: "id",
-            member_id: "mber_xxxxxxxxxxxxxx",
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -481,7 +480,7 @@ describe("AutomationStepsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { member_id: "member_id" };
+        const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
         server
@@ -496,7 +495,6 @@ describe("AutomationStepsClient", () => {
         await expect(async () => {
             return await client.automationSteps.preview({
                 id: "id",
-                member_id: "member_id",
             });
         }).rejects.toThrow(Whop.BadRequestError);
     });
@@ -510,7 +508,7 @@ describe("AutomationStepsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { member_id: "member_id" };
+        const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
         server
@@ -525,7 +523,6 @@ describe("AutomationStepsClient", () => {
         await expect(async () => {
             return await client.automationSteps.preview({
                 id: "id",
-                member_id: "member_id",
             });
         }).rejects.toThrow(Whop.ForbiddenError);
     });
@@ -539,7 +536,7 @@ describe("AutomationStepsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { member_id: "member_id" };
+        const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
         server
@@ -554,7 +551,6 @@ describe("AutomationStepsClient", () => {
         await expect(async () => {
             return await client.automationSteps.preview({
                 id: "id",
-                member_id: "member_id",
             });
         }).rejects.toThrow(Whop.NotFoundError);
     });
@@ -568,7 +564,7 @@ describe("AutomationStepsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { member_id: "member_id" };
+        const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
         server
@@ -583,7 +579,6 @@ describe("AutomationStepsClient", () => {
         await expect(async () => {
             return await client.automationSteps.preview({
                 id: "id",
-                member_id: "member_id",
             });
         }).rejects.toThrow(Whop.ConflictError);
     });

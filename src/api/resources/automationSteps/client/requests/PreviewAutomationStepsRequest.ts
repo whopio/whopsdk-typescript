@@ -3,15 +3,16 @@
 /**
  * @example
  *     {
- *         id: "id",
- *         member_id: "mber_xxxxxxxxxxxxxx"
+ *         id: "id"
  *     }
  */
 export interface PreviewAutomationStepsRequest {
     /** Automation step ID, prefixed `atos_`. */
     id: string;
-    /** The member to preview the step for, prefixed `mber_`. */
-    member_id: string;
-    /** ID of the record the automation's trigger event was about for this member, such as a `pay_` payment. */
+    /** The account to preview for, prefixed `biz_`. Required without `member_id`. */
+    account_id?: string;
+    /** The member to preview the step for, prefixed `mber_`. Without one, the step previews with its code's `example`. */
+    member_id?: string;
+    /** ID of the record the automation's trigger event was about for this member, such as a `pay_` payment. Needs `member_id`. */
     trigger_resource_id?: string | null;
 }

@@ -7132,8 +7132,7 @@ Runs an `email`, `message` or `logic_branch` step's code for one member, as if t
 
 ```typescript
 await client.automationSteps.preview({
-    id: "id",
-    member_id: "mber_xxxxxxxxxxxxxx"
+    id: "id"
 });
 
 ```
