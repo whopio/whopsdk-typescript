@@ -33,6 +33,7 @@ export namespace ExternalAccountParent {
         Stripe: "stripe",
         Shopify: "shopify",
         Square: "square",
+        Paypal: "paypal",
         Slack: "slack",
     } as const;
     export type Platform = (typeof Platform)[keyof typeof Platform];

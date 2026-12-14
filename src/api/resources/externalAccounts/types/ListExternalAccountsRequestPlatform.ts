@@ -16,6 +16,7 @@ export const ListExternalAccountsRequestPlatform = {
     Stripe: "stripe",
     Shopify: "shopify",
     Square: "square",
+    Paypal: "paypal",
     Slack: "slack",
 } as const;
 export type ListExternalAccountsRequestPlatform =
