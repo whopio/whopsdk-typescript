@@ -98,7 +98,6 @@ describe("AccountsClient", () => {
                     },
                     card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
                     cards: { decline_reason: null, kind: null, status: "approved" },
-                    checkout_limit_usd: 2500,
                     collect_vat_id: false,
                     company_formation: {
                         documents: [
@@ -218,6 +217,7 @@ describe("AccountsClient", () => {
                         whop_partner_verified_at: null,
                     },
                     payment_controls: {
+                        checkout_limit: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
                         dispute_alert_auto_refund: { locked: false, threshold_usd: 500 },
                         dispute_alert_fee_usd: 29,
                         dispute_insurance: null,
@@ -760,7 +760,6 @@ describe("AccountsClient", () => {
             },
             card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
             cards: { decline_reason: "compromised_identity", kind: "individual", status: "approved" },
-            checkout_limit_usd: 2500,
             collect_vat_id: false,
             company_formation: {
                 documents: [
@@ -880,6 +879,7 @@ describe("AccountsClient", () => {
                 whop_partner_verified_at: "whop_partner_verified_at",
             },
             payment_controls: {
+                checkout_limit: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
                 dispute_alert_auto_refund: { locked: false, threshold_usd: 500 },
                 dispute_alert_fee_usd: 29,
                 dispute_insurance: { enrolled: true, status: "calibrating" },
@@ -1393,7 +1393,6 @@ describe("AccountsClient", () => {
             },
             card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
             cards: { decline_reason: "compromised_identity", kind: "individual", status: "approved" },
-            checkout_limit_usd: 2500,
             collect_vat_id: false,
             company_formation: {
                 documents: [
@@ -1513,6 +1512,7 @@ describe("AccountsClient", () => {
                 whop_partner_verified_at: "whop_partner_verified_at",
             },
             payment_controls: {
+                checkout_limit: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
                 dispute_alert_auto_refund: { locked: false, threshold_usd: 500 },
                 dispute_alert_fee_usd: 29,
                 dispute_insurance: { enrolled: true, status: "calibrating" },
@@ -2041,7 +2041,6 @@ describe("AccountsClient", () => {
             },
             card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
             cards: { decline_reason: "compromised_identity", kind: "individual", status: "approved" },
-            checkout_limit_usd: 2500,
             collect_vat_id: false,
             company_formation: {
                 documents: [
@@ -2161,6 +2160,7 @@ describe("AccountsClient", () => {
                 whop_partner_verified_at: "whop_partner_verified_at",
             },
             payment_controls: {
+                checkout_limit: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
                 dispute_alert_auto_refund: { locked: false, threshold_usd: 500 },
                 dispute_alert_fee_usd: 29,
                 dispute_insurance: { enrolled: true, status: "calibrating" },
@@ -2732,7 +2732,6 @@ describe("AccountsClient", () => {
             },
             card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
             cards: { decline_reason: "compromised_identity", kind: "individual", status: "approved" },
-            checkout_limit_usd: 2500,
             collect_vat_id: false,
             company_formation: {
                 documents: [
@@ -2852,6 +2851,7 @@ describe("AccountsClient", () => {
                 whop_partner_verified_at: "whop_partner_verified_at",
             },
             payment_controls: {
+                checkout_limit: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
                 dispute_alert_auto_refund: { locked: false, threshold_usd: 500 },
                 dispute_alert_fee_usd: 29,
                 dispute_insurance: { enrolled: true, status: "calibrating" },
@@ -4141,7 +4141,6 @@ describe("AccountsClient", () => {
             },
             card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
             cards: { decline_reason: "compromised_identity", kind: "individual", status: "approved" },
-            checkout_limit_usd: 2500,
             collect_vat_id: false,
             company_formation: {
                 documents: [
@@ -4261,6 +4260,7 @@ describe("AccountsClient", () => {
                 whop_partner_verified_at: "whop_partner_verified_at",
             },
             payment_controls: {
+                checkout_limit: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
                 dispute_alert_auto_refund: { locked: false, threshold_usd: 500 },
                 dispute_alert_fee_usd: 29,
                 dispute_insurance: { enrolled: true, status: "calibrating" },

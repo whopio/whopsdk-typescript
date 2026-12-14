@@ -3,6 +3,8 @@
 import type * as Whop from "../index.js";
 
 export interface AccountPaymentControls {
+    /** Highest amount a buyer can pay in one purchase at this account. A purchase in another currency is converted to USD and checked against it. Bank wire and ACH push payments can go above it. The account cannot change it itself. `null` when unavailable. */
+    checkout_limit: Whop.Money | null;
     /** Automatic refund settings for pre-chargeback dispute alerts. */
     dispute_alert_auto_refund: Whop.AccountDisputeAlertAutoRefundControl;
     /** Fee charged for each dispute alert in USD. `null` when unavailable. */
