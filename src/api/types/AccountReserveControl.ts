@@ -5,4 +5,15 @@ export interface AccountReserveControl {
     hold_period_days: number;
     /** Percentage of incoming payment volume held in reserve. `null` when no reserve is applied. */
     percentage: number | null;
+    /** Who sets this reserve. `whop` when Whop sets it. `platform` when the platform that covers this subaccount's negative balances set it with `PATCH /accounts/{id}`. Whop then leaves it alone. It goes back to Whop when the platform sends `whop`, Whop stops the cover, or Whop staff set another reserve. */
+    set_by: AccountReserveControl.SetBy;
+}
+
+export namespace AccountReserveControl {
+    /** Who sets this reserve. `whop` when Whop sets it. `platform` when the platform that covers this subaccount's negative balances set it with `PATCH /accounts/{id}`. Whop then leaves it alone. It goes back to Whop when the platform sends `whop`, Whop stops the cover, or Whop staff set another reserve. */
+    export const SetBy = {
+        Whop: "whop",
+        Platform: "platform",
+    } as const;
+    export type SetBy = (typeof SetBy)[keyof typeof SetBy];
 }

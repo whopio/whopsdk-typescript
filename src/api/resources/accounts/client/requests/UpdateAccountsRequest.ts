@@ -55,7 +55,7 @@ export interface UpdateAccountsRequest {
     other_business_description?: string | null;
     /** The description of the industry type when industry_type is other. */
     other_industry_description?: string | null;
-    /** Payment controls to change. Only `resolution_center_auto_refund` can change. Whop ignores the other fields, so you can send back the object from `GET`. Requires the `payment:resolution_center` and `company:balance:read` scopes. */
+    /** Payment controls to change. Only `resolution_center_auto_refund` and `reserve` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`. */
     payment_controls?: UpdateAccountsRequest.PaymentControls;
     /** The account's privacy policy document. PDF only. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file), or `null` to remove it. */
     privacy_policy?: UpdateAccountsRequest.PrivacyPolicy | null;
@@ -202,14 +202,37 @@ export namespace UpdateAccountsRequest {
     export type OpengraphImageVariant = (typeof OpengraphImageVariant)[keyof typeof OpengraphImageVariant];
 
     /**
-     * Payment controls to change. Only `resolution_center_auto_refund` can change. Whop ignores the other fields, so you can send back the object from `GET`. Requires the `payment:resolution_center` and `company:balance:read` scopes.
+     * Payment controls to change. Only `resolution_center_auto_refund` and `reserve` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`.
      */
     export interface PaymentControls {
+        /** Who sets the subaccount's reserve, and the reserve itself. Send `set_by` `platform` with `percentage` to take the reserve, or `set_by` `whop` to hand it back to Whop. Only the platform that covers this subaccount's negative balances can change it, with its API key. Sending back the object from `GET` unchanged, or without `set_by`, changes nothing. A reserve applies to payments from now on and doesn't release funds already in reserve. */
+        reserve?: PaymentControls.Reserve | undefined;
         /** Settings for automatic refunds of Resolution Center cases. Fields you leave out keep their value. A threshold change while `locked` is `true` returns a `403`. You can send back the object from `GET` unchanged. */
         resolution_center_auto_refund?: PaymentControls.ResolutionCenterAutoRefund | undefined;
     }
 
     export namespace PaymentControls {
+        /**
+         * Who sets the subaccount's reserve, and the reserve itself. Send `set_by` `platform` with `percentage` to take the reserve, or `set_by` `whop` to hand it back to Whop. Only the platform that covers this subaccount's negative balances can change it, with its API key. Sending back the object from `GET` unchanged, or without `set_by`, changes nothing. A reserve applies to payments from now on and doesn't release funds already in reserve.
+         */
+        export interface Reserve {
+            /** How many days each reserved amount is held before it is released, from `1` to `365`. Required when `percentage` is above `0`. Left out, the current hold period stays. */
+            hold_period_days?: (number | null) | undefined;
+            /** The percentage of each payment held in reserve, from `0` to `100`, with at most one decimal place. `0` or `null` holds no reserve. Left out, the current percentage stays. */
+            percentage?: (number | null) | undefined;
+            /** `platform` to set the reserve yourself. `whop` to let Whop set it again. With `whop`, Whop ignores `percentage` and `hold_period_days`. */
+            set_by: Reserve.SetBy;
+        }
+
+        export namespace Reserve {
+            /** `platform` to set the reserve yourself. `whop` to let Whop set it again. With `whop`, Whop ignores `percentage` and `hold_period_days`. */
+            export const SetBy = {
+                Whop: "whop",
+                Platform: "platform",
+            } as const;
+            export type SetBy = (typeof SetBy)[keyof typeof SetBy];
+        }
+
         /**
          * Settings for automatic refunds of Resolution Center cases. Fields you leave out keep their value. A threshold change while `locked` is `true` returns a `403`. You can send back the object from `GET` unchanged.
          */
