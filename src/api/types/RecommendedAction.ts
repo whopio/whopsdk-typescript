@@ -68,10 +68,15 @@ export namespace RecommendedAction {
         AddOrderBump: "add_order_bump",
         AddLeadCapture: "add_lead_capture",
         AddCompetitorComparison: "add_competitor_comparison",
+        AddAnnualPlan: "add_annual_plan",
+        AddPaymentPlan: "add_payment_plan",
+        AddFreeTrial: "add_free_trial",
+        AddSocialProof: "add_social_proof",
         OptimizeCheckout: "optimize_checkout",
         AddPaymentMethod: "add_payment_method",
         MakeCheckoutOnbrand: "make_checkout_onbrand",
         CreateAndLaunchAdCampaign: "create_and_launch_ad_campaign",
+        RefreshAdCreative: "refresh_ad_creative",
     } as const;
     export type Type = (typeof Type)[keyof typeof Type];
 }
