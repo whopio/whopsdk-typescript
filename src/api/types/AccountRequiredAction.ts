@@ -39,6 +39,7 @@ export namespace AccountRequiredAction {
         EnableTwoFactorAuthentication: "enable_two_factor_authentication",
         RespondToAbuseReport: "respond_to_abuse_report",
         UpdateExternalAccount: "update_external_account",
+        NegativeBalanceRepayment: "negative_balance_repayment",
     } as const;
     export type Action = (typeof Action)[keyof typeof Action];
     /** required (act now) or pending (under review) */
