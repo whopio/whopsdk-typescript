@@ -63,7 +63,7 @@ export interface Payment {
     member_id: string | null;
     /** The membership this payment is billed against, prefixed `mem_`. Null for one-off purchases, or without the member:basic:read permission unless you are the buyer. */
     membership_id: string | null;
-    /** Your own key-value data attached when the payment was created. Null when you read the payment as its buyer. */
+    /** Your own key-value data on the payment, as it is now. You set it when you create the payment and change it with Update Payment. Null when you read the payment as its buyer. */
     metadata: Record<string, unknown> | null;
     /** True for a paid payment with a shipping address, no shipment, and no full refund. Null without the shipment:basic:read permission. */
     missing_tracking: boolean | null;
