@@ -1296,6 +1296,10 @@ src/api/resources/paymentMethods/client/requests/RetrievePaymentMethodsRequest.t
 src/api/resources/paymentMethods/client/requests/index.ts
 src/api/resources/paymentMethods/exports.ts
 src/api/resources/paymentMethods/index.ts
+src/api/resources/paymentMethods/types/DeletePaymentMethodResponse.ts
+src/api/resources/paymentMethods/types/ListPaymentMethodsRequestDirection.ts
+src/api/resources/paymentMethods/types/ListPaymentMethodsRequestFutureUsage.ts
+src/api/resources/paymentMethods/types/ListPaymentMethodsRequestOrder.ts
 src/api/resources/paymentMethods/types/ListPaymentMethodsResponse.ts
 src/api/resources/paymentMethods/types/index.ts
 src/api/resources/paymentQuotes/client/Client.ts
@@ -2198,6 +2202,7 @@ src/api/types/AutomationStepSender.ts
 src/api/types/AutomationStepUserSender.ts
 src/api/types/AutomationStepWaitConfig.ts
 src/api/types/BadRequestErrorBody.ts
+src/api/types/BasePaymentMethod.ts
 src/api/types/BillingReasons.ts
 src/api/types/Bounty.ts
 src/api/types/BountyActiveLivestreamFeed.ts
@@ -2218,6 +2223,7 @@ src/api/types/CaptureSpecVideo.ts
 src/api/types/CardBrands.ts
 src/api/types/CardFundingTypes.ts
 src/api/types/CardIssuingTransactionStatus.ts
+src/api/types/CardPaymentMethod.ts
 src/api/types/CardPresentOnboarding.ts
 src/api/types/CardPresentOnboardingAndroid.ts
 src/api/types/CardPresentOnboardingIos.ts
@@ -2225,6 +2231,7 @@ src/api/types/CardSurchargePreferences.ts
 src/api/types/CardTransaction.ts
 src/api/types/CardTransactionLegacy.ts
 src/api/types/CardTransactionListItem.ts
+src/api/types/CashappPaymentMethod.ts
 src/api/types/CashbackPayout.ts
 src/api/types/CashbackRule.ts
 src/api/types/Channel.ts
@@ -2370,6 +2377,7 @@ src/api/types/FutureUsageTypes.ts
 src/api/types/Gif.ts
 src/api/types/GlobalAffiliateStatuses.ts
 src/api/types/GrantableAuthorizedUserRoles.ts
+src/api/types/IdealPaymentMethod.ts
 src/api/types/IdentityProfile.ts
 src/api/types/IdentityProfileKinds.ts
 src/api/types/IdentityProfileListItem.ts
@@ -2505,16 +2513,21 @@ src/api/types/PaymentLevelsRebate.ts
 src/api/types/PaymentLevelsRebateEstimate.ts
 src/api/types/PaymentListItem.ts
 src/api/types/PaymentMethod.ts
+src/api/types/PaymentMethodCard.ts
+src/api/types/PaymentMethodCashapp.ts
 src/api/types/PaymentMethodDisplay.ts
 src/api/types/PaymentMethodDisplayPreview.ts
 src/api/types/PaymentMethodDomain.ts
 src/api/types/PaymentMethodIconFiles.ts
 src/api/types/PaymentMethodIconVariants.ts
 src/api/types/PaymentMethodIcons.ts
+src/api/types/PaymentMethodIdeal.ts
 src/api/types/PaymentMethodListItem.ts
+src/api/types/PaymentMethodSepaDebit.ts
 src/api/types/PaymentMethodTypeSessionCardPresent.ts
 src/api/types/PaymentMethodTypeSessionCardPresentReader.ts
 src/api/types/PaymentMethodTypes.ts
+src/api/types/PaymentMethodUsBankAccount.ts
 src/api/types/PaymentNextAction.ts
 src/api/types/PaymentNextActionAwaitConfirmation.ts
 src/api/types/PaymentNextActionAwaitConfirmationData.ts
@@ -2657,6 +2670,7 @@ src/api/types/SearchRecordPromoCode.ts
 src/api/types/SearchRecordResolutionCenterCase.ts
 src/api/types/SearchRecordReview.ts
 src/api/types/SearchResult.ts
+src/api/types/SepaDebitPaymentMethod.ts
 src/api/types/SetupIntent.ts
 src/api/types/SetupIntentLegacy.ts
 src/api/types/SetupIntentListItem.ts
@@ -2725,6 +2739,7 @@ src/api/types/TradingWebsocketSubscription.ts
 src/api/types/UnauthorizedErrorBody.ts
 src/api/types/UnprocessableEntityErrorBody.ts
 src/api/types/UploadStatuses.ts
+src/api/types/UsBankAccountPaymentMethod.ts
 src/api/types/User.ts
 src/api/types/UserBadge.ts
 src/api/types/UserBalance.ts

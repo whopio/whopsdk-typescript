@@ -77,7 +77,7 @@ export function normalizeClientOptions<T extends BaseClientOptions = BaseClientO
             "User-Agent": "@whop/sdk/2.9.0",
             "X-Fern-Runtime": core.RUNTIME.type,
             "X-Fern-Runtime-Version": core.RUNTIME.version,
-            "Api-Version-Date": options?.apiVersionDate ?? "2026-12-14",
+            "Api-Version-Date": options?.apiVersionDate ?? "2026-12-15",
             "Idempotency-Key": options?.idempotencyKey,
         },
         options?.headers,

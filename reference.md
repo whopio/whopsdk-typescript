@@ -23467,7 +23467,7 @@ await client.paymentMethodTypes.createCardPresentSession({
 </dl>
 </details>
 
-## PaymentMethods
+## Payment Methods
 <details><summary><code>client.paymentMethods.<a href="/src/api/resources/paymentMethods/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Whop.PaymentMethodListItem, Whop.ListPaymentMethodsResponse&gt;</code></summary>
 <dl>
 <dd>
@@ -23480,10 +23480,7 @@ await client.paymentMethodTypes.createCardPresentSession({
 <dl>
 <dd>
 
-Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-
-Required permissions:
- - `member:payment_methods:read`
+Lists saved payment methods, newest first. Pass `member_id` for a member's wallet, or `account_id` for the account's own wallet. Pass neither to list your own saved payment methods.
 </dd>
 </dl>
 </dd>
@@ -23498,27 +23495,13 @@ Required permissions:
 <dd>
 
 ```typescript
-const pageableResponse = await client.paymentMethods.list({
-    first: 42,
-    last: 42,
-    member_id: "mber_xxxxxxxxxxxxx",
-    created_before: "2023-12-01T05:00:00Z",
-    created_after: "2023-12-01T05:00:00Z",
-    account_id: "biz_xxxxxxxxxxxxxx"
-});
+const pageableResponse = await client.paymentMethods.list();
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.paymentMethods.list({
-    first: 42,
-    last: 42,
-    member_id: "mber_xxxxxxxxxxxxx",
-    created_before: "2023-12-01T05:00:00Z",
-    created_after: "2023-12-01T05:00:00Z",
-    account_id: "biz_xxxxxxxxxxxxxx"
-});
+let page = await client.paymentMethods.list();
 while (page.hasNextPage()) {
     page = page.getNextPage();
 }
@@ -23572,10 +23555,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Retrieves a saved payment method from a member's wallet when you pass `member_id` or `account_id`, or from your own otherwise.
-
-Required permissions:
- - `member:payment_methods:read`
+Retrieves a saved payment method. Pass `member_id` or `account_id` to look in that wallet. Pass neither to look in your own saved payment methods.
 </dd>
 </dl>
 </dd>
@@ -23591,9 +23571,7 @@ Required permissions:
 
 ```typescript
 await client.paymentMethods.retrieve({
-    id: "payt_xxxxxxxxxxxxx",
-    member_id: "mber_xxxxxxxxxxxxx",
-    account_id: "biz_xxxxxxxxxxxxxx"
+    id: "id"
 });
 
 ```
@@ -23630,7 +23608,7 @@ await client.paymentMethods.retrieve({
 </dl>
 </details>
 
-<details><summary><code>client.paymentMethods.<a href="/src/api/resources/paymentMethods/client/Client.ts">deletePaymentMethod</a>({ ...params }) -> boolean</code></summary>
+<details><summary><code>client.paymentMethods.<a href="/src/api/resources/paymentMethods/client/Client.ts">deletePaymentMethod</a>({ ...params }) -> Whop.DeletePaymentMethodResponse</code></summary>
 <dl>
 <dd>
 
@@ -23642,10 +23620,7 @@ await client.paymentMethods.retrieve({
 <dl>
 <dd>
 
-Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-
-Required permissions:
- - `member:payment_methods:manage`
+Deletes a saved payment method. Pass `member_id` to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
 </dd>
 </dl>
 </dd>
@@ -23661,9 +23636,7 @@ Required permissions:
 
 ```typescript
 await client.paymentMethods.deletePaymentMethod({
-    id: "payt_xxxxxxxxxxxxx",
-    member_id: "mber_xxxxxxxxxxxxx",
-    account_id: "biz_xxxxxxxxxxxxxx"
+    id: "id"
 });
 
 ```

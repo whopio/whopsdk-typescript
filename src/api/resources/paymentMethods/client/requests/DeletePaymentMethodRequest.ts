@@ -3,16 +3,12 @@
 /**
  * @example
  *     {
- *         id: "payt_xxxxxxxxxxxxx",
- *         member_id: "mber_xxxxxxxxxxxxx",
- *         account_id: "biz_xxxxxxxxxxxxxx"
+ *         id: "id"
  *     }
  */
 export interface DeletePaymentMethodRequest {
-    /** The unique identifier of the payment method to delete. */
+    /** The ID of the payment method, prefixed `payt_`. */
     id: string;
-    /** The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods. */
+    /** The member whose wallet to remove the payment method from, prefixed `mber_`. */
     member_id?: string;
-    /** The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods. */
-    account_id?: string;
 }

@@ -4,44 +4,41 @@ import type * as Whop from "../../../../index.js";
 
 /**
  * @example
- *     {
- *         first: 42,
- *         last: 42,
- *         member_id: "mber_xxxxxxxxxxxxx",
- *         created_before: "2023-12-01T05:00:00Z",
- *         created_after: "2023-12-01T05:00:00Z",
- *         account_id: "biz_xxxxxxxxxxxxxx"
- *     }
+ *     {}
  */
 export interface ListPaymentMethodsRequest {
-    /** Returns the elements in the list that come after the specified cursor. */
-    after?: string;
-    /** Returns the elements in the list that come before the specified cursor. */
-    before?: string;
-    /** Returns the first _n_ elements from the list. */
-    first?: number;
-    /** Returns the last _n_ elements from the list. */
-    last?: number;
-    /** The unique identifier of the member to list payment methods for. Omit this and account_id to list your own saved payment methods. */
+    /** The member whose wallet to list, prefixed `mber_`. Provide this or `account_id`, not both. */
     member_id?: string;
-    direction?: Whop.Direction;
-    /** Only return payment methods created before this timestamp. */
-    created_before?: string;
-    /** Only return payment methods created after this timestamp. */
-    created_after?: string;
-    future_usage?: Whop.FutureUsageTypes;
-    /** Only return payment methods of these types. Pass the eligible `type` values from the payment method types catalogue so the list holds nothing the purchase cannot take. An empty list returns no payment methods. */
-    payment_method_types?: Whop.PaymentMethodTypes | Whop.PaymentMethodTypes[];
-    /** Only return cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are unaffected. */
-    card_brands?: Whop.CardBrands | Whop.CardBrands[];
-    /** Only return cards funded this way. A card whose funding could not be determined is excluded, and payment methods that are not cards are unaffected. */
-    card_funding_types?: Whop.CardFundingTypes | Whop.CardFundingTypes[];
-    /** Filter cards by whether they carry the payer identity document their payment provider requires. Payment methods that are not cards are unaffected. */
-    has_payer_document?: boolean;
-    /** Filter by expiry. Only a card can expire, so `false` keeps every payment method that is not past its expiration month and `true` returns expired cards alone. */
-    expired?: boolean;
-    /** Filter by whether the stored credential has permanently stopped charging, such as a vault entry its provider closed. */
-    broken?: boolean;
-    /** The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods. */
+    /** The account whose own wallet to list, prefixed `biz_`. Provide this or `member_id`, not both. */
     account_id?: string;
+    /** Only payment methods saved before this ISO 8601 timestamp. */
+    created_before?: string;
+    /** Only payment methods saved after this ISO 8601 timestamp. */
+    created_after?: string;
+    /** Only payment methods that can be charged this way. `on_session` leaves out saved Apple Pay and Google Pay cards. They cannot be charged again while the buyer is present. `off_session` keeps every saved payment method. */
+    future_usage?: Whop.ListPaymentMethodsRequestFutureUsage;
+    /** Only payment methods of these types. Pass the eligible `type` values from the payment method types catalogue, so the list holds only methods the purchase can take. */
+    payment_method_types?: Whop.PaymentMethodTypes | Whop.PaymentMethodTypes[];
+    /** Only cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are not filtered. */
+    card_brands?: Whop.CardBrands | Whop.CardBrands[];
+    /** Only cards funded this way. A card with an unknown funding type is left out. Payment methods that are not cards are not filtered. */
+    card_funding_types?: Whop.CardFundingTypes | Whop.CardFundingTypes[];
+    /** Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered. */
+    has_payer_document?: boolean;
+    /** Filter by expiry. Only a card can expire. `false` keeps every payment method that is not past its expiration month, and `true` returns only expired cards. */
+    expired?: boolean;
+    /** Filter by whether the saved payment method can no longer be charged, such as a vault entry that its provider closed. */
+    broken?: boolean;
+    /** The field to sort by. */
+    order?: Whop.ListPaymentMethodsRequestOrder;
+    /** The sort direction. */
+    direction?: Whop.ListPaymentMethodsRequestDirection;
+    /** Number of results to return from the start of the range. */
+    first?: number;
+    /** Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page. */
+    after?: string;
+    /** Number of results to return from the end of the range. */
+    last?: number;
+    /** Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page. */
+    before?: string;
 }

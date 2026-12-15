@@ -15,6 +15,13 @@ export declare namespace PaymentMethodsClient {
     export interface RequestOptions extends BaseRequestOptions {}
 }
 
+/**
+ * A Payment Method is a card, bank account, or wallet that a buyer saved to pay with again.
+ *
+ * Each payment method is in a wallet. A member's wallet holds the methods that the member saved with one account. A user's own wallet holds every method that the user saved.
+ *
+ * Use the Payment Methods API to list a wallet, retrieve one payment method, or delete one. To save a new payment method, [create a setup intent](/api-reference/setup-intents/create-setup-intent).
+ */
 export class PaymentMethodsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<PaymentMethodsClient.Options>;
 
@@ -23,10 +30,7 @@ export class PaymentMethodsClient {
     }
 
     /**
-     * Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-     *
-     * Required permissions:
-     *  - `member:payment_methods:read`
+     * Lists saved payment methods, newest first. Pass `member_id` for a member's wallet, or `account_id` for the account's own wallet. Pass neither to list your own saved payment methods.
      *
      * @param {Whop.ListPaymentMethodsRequest} request
      * @param {PaymentMethodsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -34,22 +38,11 @@ export class PaymentMethodsClient {
      * @throws {@link Whop.BadRequestError}
      * @throws {@link Whop.UnauthorizedError}
      * @throws {@link Whop.ForbiddenError}
-     * @throws {@link Whop.NotFoundError}
-     * @throws {@link Whop.UnprocessableEntityError}
-     * @throws {@link Whop.TooManyRequestsError}
-     * @throws {@link Whop.InternalServerError}
      * @throws {@link errors.WhopError}
      * @throws {@link errors.WhopTimeoutError}
      *
      * @example
-     *     await client.paymentMethods.list({
-     *         first: 42,
-     *         last: 42,
-     *         member_id: "mber_xxxxxxxxxxxxx",
-     *         created_before: "2023-12-01T05:00:00Z",
-     *         created_after: "2023-12-01T05:00:00Z",
-     *         account_id: "biz_xxxxxxxxxxxxxx"
-     *     })
+     *     await client.paymentMethods.list()
      */
     public async list(
         request: Whop.ListPaymentMethodsRequest = {},
@@ -60,12 +53,8 @@ export class PaymentMethodsClient {
                 request: Whop.ListPaymentMethodsRequest,
             ): Promise<core.WithRawResponse<Whop.ListPaymentMethodsResponse>> => {
                 const {
-                    after,
-                    before,
-                    first,
-                    last,
                     member_id: memberId,
-                    direction,
+                    account_id: accountId,
                     created_before: createdBefore,
                     created_after: createdAfter,
                     future_usage: futureUsage,
@@ -75,15 +64,16 @@ export class PaymentMethodsClient {
                     has_payer_document: hasPayerDocument,
                     expired,
                     broken,
-                    account_id: accountId,
+                    order,
+                    direction,
+                    first,
+                    after,
+                    last,
+                    before,
                 } = request;
                 const _queryParams: Record<string, unknown> = {
-                    after,
-                    before,
-                    first,
-                    last,
                     member_id: memberId,
-                    direction: direction != null ? direction : undefined,
+                    account_id: accountId,
                     created_before: createdBefore != null ? createdBefore : undefined,
                     created_after: createdAfter != null ? createdAfter : undefined,
                     future_usage: futureUsage != null ? futureUsage : undefined,
@@ -105,7 +95,12 @@ export class PaymentMethodsClient {
                     has_payer_document: hasPayerDocument,
                     expired,
                     broken,
-                    account_id: accountId,
+                    order: order != null ? order : undefined,
+                    direction: direction != null ? direction : undefined,
+                    first,
+                    after,
+                    last,
+                    before,
                 };
                 const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -113,7 +108,7 @@ export class PaymentMethodsClient {
                     this._options?.headers,
                     mergeOnlyDefinedHeaders({
                         "Api-Version-Date":
-                            requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-14",
+                            requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-15",
                         "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
                     }),
                     requestOptions?.headers,
@@ -154,20 +149,6 @@ export class PaymentMethodsClient {
                             throw new Whop.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                         case 403:
                             throw new Whop.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
-                        case 404:
-                            throw new Whop.NotFoundError(_response.error.body as unknown, _response.rawResponse);
-                        case 422:
-                            throw new Whop.UnprocessableEntityError(
-                                _response.error.body as Whop.UnprocessableEntityErrorBody,
-                                _response.rawResponse,
-                            );
-                        case 429:
-                            throw new Whop.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
-                        case 500:
-                            throw new Whop.InternalServerError(
-                                _response.error.body as Whop.InternalServerErrorBody,
-                                _response.rawResponse,
-                            );
                         default:
                             throw new errors.WhopError({
                                 statusCode: _response.error.statusCode,
@@ -194,29 +175,18 @@ export class PaymentMethodsClient {
     }
 
     /**
-     * Retrieves a saved payment method from a member's wallet when you pass `member_id` or `account_id`, or from your own otherwise.
-     *
-     * Required permissions:
-     *  - `member:payment_methods:read`
+     * Retrieves a saved payment method. Pass `member_id` or `account_id` to look in that wallet. Pass neither to look in your own saved payment methods.
      *
      * @param {Whop.RetrievePaymentMethodsRequest} request
      * @param {PaymentMethodsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link Whop.BadRequestError}
-     * @throws {@link Whop.UnauthorizedError}
-     * @throws {@link Whop.ForbiddenError}
      * @throws {@link Whop.NotFoundError}
-     * @throws {@link Whop.UnprocessableEntityError}
-     * @throws {@link Whop.TooManyRequestsError}
-     * @throws {@link Whop.InternalServerError}
      * @throws {@link errors.WhopError}
      * @throws {@link errors.WhopTimeoutError}
      *
      * @example
      *     await client.paymentMethods.retrieve({
-     *         id: "payt_xxxxxxxxxxxxx",
-     *         member_id: "mber_xxxxxxxxxxxxx",
-     *         account_id: "biz_xxxxxxxxxxxxxx"
+     *         id: "id"
      *     })
      */
     public retrieve(
@@ -240,7 +210,7 @@ export class PaymentMethodsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-14",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-15",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,
@@ -271,26 +241,8 @@ export class PaymentMethodsClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
-                case 400:
-                    throw new Whop.BadRequestError(_response.error.body as unknown, _response.rawResponse);
-                case 401:
-                    throw new Whop.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
-                case 403:
-                    throw new Whop.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Whop.NotFoundError(_response.error.body as unknown, _response.rawResponse);
-                case 422:
-                    throw new Whop.UnprocessableEntityError(
-                        _response.error.body as Whop.UnprocessableEntityErrorBody,
-                        _response.rawResponse,
-                    );
-                case 429:
-                    throw new Whop.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
-                case 500:
-                    throw new Whop.InternalServerError(
-                        _response.error.body as Whop.InternalServerErrorBody,
-                        _response.rawResponse,
-                    );
                 default:
                     throw new errors.WhopError({
                         statusCode: _response.error.statusCode,
@@ -304,53 +256,41 @@ export class PaymentMethodsClient {
     }
 
     /**
-     * Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-     *
-     * Required permissions:
-     *  - `member:payment_methods:manage`
+     * Deletes a saved payment method. Pass `member_id` to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
      *
      * @param {Whop.DeletePaymentMethodRequest} request
      * @param {PaymentMethodsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Whop.BadRequestError}
-     * @throws {@link Whop.UnauthorizedError}
-     * @throws {@link Whop.ForbiddenError}
-     * @throws {@link Whop.NotFoundError}
-     * @throws {@link Whop.UnprocessableEntityError}
-     * @throws {@link Whop.TooManyRequestsError}
-     * @throws {@link Whop.InternalServerError}
      * @throws {@link errors.WhopError}
      * @throws {@link errors.WhopTimeoutError}
      *
      * @example
      *     await client.paymentMethods.deletePaymentMethod({
-     *         id: "payt_xxxxxxxxxxxxx",
-     *         member_id: "mber_xxxxxxxxxxxxx",
-     *         account_id: "biz_xxxxxxxxxxxxxx"
+     *         id: "id"
      *     })
      */
     public deletePaymentMethod(
         request: Whop.DeletePaymentMethodRequest,
         requestOptions?: PaymentMethodsClient.RequestOptions,
-    ): core.HttpResponsePromise<boolean> {
+    ): core.HttpResponsePromise<Whop.DeletePaymentMethodResponse> {
         return core.HttpResponsePromise.fromPromise(this.__deletePaymentMethod(request, requestOptions));
     }
 
     private async __deletePaymentMethod(
         request: Whop.DeletePaymentMethodRequest,
         requestOptions?: PaymentMethodsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<boolean>> {
-        const { id, member_id: memberId, account_id: accountId } = request;
+    ): Promise<core.WithRawResponse<Whop.DeletePaymentMethodResponse>> {
+        const { id, member_id: memberId } = request;
         const _queryParams: Record<string, unknown> = {
             member_id: memberId,
-            account_id: accountId,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-14",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-15",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,
@@ -376,31 +316,13 @@ export class PaymentMethodsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as boolean, rawResponse: _response.rawResponse };
+            return { data: _response.body as Whop.DeletePaymentMethodResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
                     throw new Whop.BadRequestError(_response.error.body as unknown, _response.rawResponse);
-                case 401:
-                    throw new Whop.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
-                case 403:
-                    throw new Whop.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
-                case 404:
-                    throw new Whop.NotFoundError(_response.error.body as unknown, _response.rawResponse);
-                case 422:
-                    throw new Whop.UnprocessableEntityError(
-                        _response.error.body as Whop.UnprocessableEntityErrorBody,
-                        _response.rawResponse,
-                    );
-                case 429:
-                    throw new Whop.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
-                case 500:
-                    throw new Whop.InternalServerError(
-                        _response.error.body as Whop.InternalServerErrorBody,
-                        _response.rawResponse,
-                    );
                 default:
                     throw new errors.WhopError({
                         statusCode: _response.error.statusCode,

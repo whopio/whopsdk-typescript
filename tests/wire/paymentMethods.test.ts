@@ -19,26 +19,46 @@ describe("PaymentMethodsClient", () => {
             data: [
                 {
                     typename: "BasePaymentMethod",
-                    created_at: "2023-12-01T05:00:00Z",
+                    created_at: "2026-01-01T12:00:00.000Z",
                     icons: {
                         card: {
-                            dark: { png_1x: "png_1x", png_2x: "png_2x", png_4x: "png_4x", svg: "svg" },
-                            light: { png_1x: "png_1x", png_2x: "png_2x", png_4x: "png_4x", svg: "svg" },
+                            dark: {
+                                png_1x: "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                                png_2x: "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                                png_4x: "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                                svg: "https://content.whop.com/payment_methods/ach/icons/card_dark.svg",
+                            },
+                            light: {
+                                png_1x: "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                                png_2x: "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                                png_4x: "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                                svg: "https://content.whop.com/payment_methods/ach/icons/card_dark.svg",
+                            },
                         },
                         square: {
-                            dark: { png_1x: "png_1x", png_2x: "png_2x", png_4x: "png_4x", svg: "svg" },
-                            light: { png_1x: "png_1x", png_2x: "png_2x", png_4x: "png_4x", svg: "svg" },
+                            dark: {
+                                png_1x: "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                                png_2x: "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                                png_4x: "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                                svg: "https://content.whop.com/payment_methods/ach/icons/card_dark.svg",
+                            },
+                            light: {
+                                png_1x: "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                                png_2x: "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                                png_4x: "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                                svg: "https://content.whop.com/payment_methods/ach/icons/card_dark.svg",
+                            },
                         },
                     },
-                    id: "payt_xxxxxxxxxxxxx",
+                    id: "payt_xxxxxxxxxxxxxx",
                     payment_method_type: "acss_debit",
                 },
             ],
             page_info: {
                 end_cursor: "end_cursor",
-                has_next_page: true,
-                has_previous_page: true,
-                start_cursor: "start_cursor",
+                has_next_page: false,
+                has_previous_page: false,
+                start_cursor: "WyJjdXJzb3IiLDFd",
             },
         };
 
@@ -51,14 +71,7 @@ describe("PaymentMethodsClient", () => {
             .build();
 
         const expected = rawResponseBody;
-        const page = await client.paymentMethods.list({
-            first: 42,
-            last: 42,
-            member_id: "mber_xxxxxxxxxxxxx",
-            created_before: "2023-12-01T05:00:00Z",
-            created_after: "2023-12-01T05:00:00Z",
-            account_id: "biz_xxxxxxxxxxxxxx",
-        });
+        const page = await client.paymentMethods.list();
 
         expect(expected.data).toEqual(page.data);
         expect(page.hasNextPage()).toBe(true);
@@ -123,82 +136,6 @@ describe("PaymentMethodsClient", () => {
         }).rejects.toThrow(Whop.ForbiddenError);
     });
 
-    test("list (5)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server.mockEndpoint().get("/payment_methods").respondWith().statusCode(404).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.paymentMethods.list();
-        }).rejects.toThrow(Whop.NotFoundError);
-    });
-
-    test("list (6)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { error: { message: "message", type: "type" } };
-
-        server.mockEndpoint().get("/payment_methods").respondWith().statusCode(422).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.paymentMethods.list();
-        }).rejects.toThrow(Whop.UnprocessableEntityError);
-    });
-
-    test("list (7)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server.mockEndpoint().get("/payment_methods").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.paymentMethods.list();
-        }).rejects.toThrow(Whop.TooManyRequestsError);
-    });
-
-    test("list (8)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { error: { message: "message", type: "type" } };
-
-        server.mockEndpoint().get("/payment_methods").respondWith().statusCode(500).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.paymentMethods.list();
-        }).rejects.toThrow(Whop.InternalServerError);
-    });
-
     test("retrieve (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
@@ -211,119 +148,56 @@ describe("PaymentMethodsClient", () => {
 
         const rawResponseBody = {
             typename: "BasePaymentMethod",
-            created_at: "2023-12-01T05:00:00Z",
+            created_at: "2026-01-01T12:00:00.000Z",
             icons: {
                 card: {
-                    dark: { png_1x: "png_1x", png_2x: "png_2x", png_4x: "png_4x", svg: "svg" },
-                    light: { png_1x: "png_1x", png_2x: "png_2x", png_4x: "png_4x", svg: "svg" },
+                    dark: {
+                        png_1x: "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                        png_2x: "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                        png_4x: "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                        svg: "https://content.whop.com/payment_methods/ach/icons/card_dark.svg",
+                    },
+                    light: {
+                        png_1x: "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                        png_2x: "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                        png_4x: "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                        svg: "https://content.whop.com/payment_methods/ach/icons/card_dark.svg",
+                    },
                 },
                 square: {
-                    dark: { png_1x: "png_1x", png_2x: "png_2x", png_4x: "png_4x", svg: "svg" },
-                    light: { png_1x: "png_1x", png_2x: "png_2x", png_4x: "png_4x", svg: "svg" },
+                    dark: {
+                        png_1x: "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                        png_2x: "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                        png_4x: "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                        svg: "https://content.whop.com/payment_methods/ach/icons/card_dark.svg",
+                    },
+                    light: {
+                        png_1x: "https://content.whop.com/payment_methods/ach/icons/card_dark_30.png",
+                        png_2x: "https://content.whop.com/payment_methods/ach/icons/card_dark_60.png",
+                        png_4x: "https://content.whop.com/payment_methods/ach/icons/card_dark_120.png",
+                        svg: "https://content.whop.com/payment_methods/ach/icons/card_dark.svg",
+                    },
                 },
             },
-            id: "payt_xxxxxxxxxxxxx",
+            id: "payt_xxxxxxxxxxxxxx",
             payment_method_type: "acss_debit",
         };
 
         server
             .mockEndpoint()
-            .get("/payment_methods/payt_xxxxxxxxxxxxx")
+            .get("/payment_methods/id")
             .respondWith()
             .statusCode(200)
             .jsonBody(rawResponseBody)
             .build();
 
         const response = await client.paymentMethods.retrieve({
-            id: "payt_xxxxxxxxxxxxx",
-            member_id: "mber_xxxxxxxxxxxxx",
-            account_id: "biz_xxxxxxxxxxxxxx",
+            id: "id",
         });
         expect(response).toEqual(rawResponseBody);
     });
 
     test("retrieve (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .get("/payment_methods/id")
-            .respondWith()
-            .statusCode(400)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.paymentMethods.retrieve({
-                id: "id",
-            });
-        }).rejects.toThrow(Whop.BadRequestError);
-    });
-
-    test("retrieve (3)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .get("/payment_methods/id")
-            .respondWith()
-            .statusCode(401)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.paymentMethods.retrieve({
-                id: "id",
-            });
-        }).rejects.toThrow(Whop.UnauthorizedError);
-    });
-
-    test("retrieve (4)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .get("/payment_methods/id")
-            .respondWith()
-            .statusCode(403)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.paymentMethods.retrieve({
-                id: "id",
-            });
-        }).rejects.toThrow(Whop.ForbiddenError);
-    });
-
-    test("retrieve (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
             maxRetries: 0,
@@ -350,87 +224,6 @@ describe("PaymentMethodsClient", () => {
         }).rejects.toThrow(Whop.NotFoundError);
     });
 
-    test("retrieve (6)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { error: { message: "message", type: "type" } };
-
-        server
-            .mockEndpoint()
-            .get("/payment_methods/id")
-            .respondWith()
-            .statusCode(422)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.paymentMethods.retrieve({
-                id: "id",
-            });
-        }).rejects.toThrow(Whop.UnprocessableEntityError);
-    });
-
-    test("retrieve (7)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .get("/payment_methods/id")
-            .respondWith()
-            .statusCode(429)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.paymentMethods.retrieve({
-                id: "id",
-            });
-        }).rejects.toThrow(Whop.TooManyRequestsError);
-    });
-
-    test("retrieve (8)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { error: { message: "message", type: "type" } };
-
-        server
-            .mockEndpoint()
-            .get("/payment_methods/id")
-            .respondWith()
-            .statusCode(500)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.paymentMethods.retrieve({
-                id: "id",
-            });
-        }).rejects.toThrow(Whop.InternalServerError);
-    });
-
     test("deletePaymentMethod (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
@@ -441,20 +234,18 @@ describe("PaymentMethodsClient", () => {
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
 
-        const rawResponseBody = true;
+        const rawResponseBody = { deleted: true, id: "payt_xxxxxxxxxxxxxx" };
 
         server
             .mockEndpoint()
-            .delete("/payment_methods/payt_xxxxxxxxxxxxx")
+            .delete("/payment_methods/id")
             .respondWith()
             .statusCode(200)
             .jsonBody(rawResponseBody)
             .build();
 
         const response = await client.paymentMethods.deletePaymentMethod({
-            id: "payt_xxxxxxxxxxxxx",
-            member_id: "mber_xxxxxxxxxxxxx",
-            account_id: "biz_xxxxxxxxxxxxxx",
+            id: "id",
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -484,167 +275,5 @@ describe("PaymentMethodsClient", () => {
                 id: "id",
             });
         }).rejects.toThrow(Whop.BadRequestError);
-    });
-
-    test("deletePaymentMethod (3)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .delete("/payment_methods/id")
-            .respondWith()
-            .statusCode(401)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.paymentMethods.deletePaymentMethod({
-                id: "id",
-            });
-        }).rejects.toThrow(Whop.UnauthorizedError);
-    });
-
-    test("deletePaymentMethod (4)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .delete("/payment_methods/id")
-            .respondWith()
-            .statusCode(403)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.paymentMethods.deletePaymentMethod({
-                id: "id",
-            });
-        }).rejects.toThrow(Whop.ForbiddenError);
-    });
-
-    test("deletePaymentMethod (5)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .delete("/payment_methods/id")
-            .respondWith()
-            .statusCode(404)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.paymentMethods.deletePaymentMethod({
-                id: "id",
-            });
-        }).rejects.toThrow(Whop.NotFoundError);
-    });
-
-    test("deletePaymentMethod (6)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { error: { message: "message", type: "type" } };
-
-        server
-            .mockEndpoint()
-            .delete("/payment_methods/id")
-            .respondWith()
-            .statusCode(422)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.paymentMethods.deletePaymentMethod({
-                id: "id",
-            });
-        }).rejects.toThrow(Whop.UnprocessableEntityError);
-    });
-
-    test("deletePaymentMethod (7)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .delete("/payment_methods/id")
-            .respondWith()
-            .statusCode(429)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.paymentMethods.deletePaymentMethod({
-                id: "id",
-            });
-        }).rejects.toThrow(Whop.TooManyRequestsError);
-    });
-
-    test("deletePaymentMethod (8)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { error: { message: "message", type: "type" } };
-
-        server
-            .mockEndpoint()
-            .delete("/payment_methods/id")
-            .respondWith()
-            .statusCode(500)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.paymentMethods.deletePaymentMethod({
-                id: "id",
-            });
-        }).rejects.toThrow(Whop.InternalServerError);
     });
 });
