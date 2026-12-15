@@ -72,6 +72,7 @@ export namespace RecommendedAction {
         FixBrokenWebsite: "fix_broken_website",
         ImproveSeo: "improve_seo",
         ImproveSiteSpeed: "improve_site_speed",
+        GenerateBlogPosts: "generate_blog_posts",
         CreateWebsite: "create_website",
         AddSeasonalCampaign: "add_seasonal_campaign",
         AddOrderBump: "add_order_bump",
