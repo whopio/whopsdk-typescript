@@ -5,11 +5,15 @@ import type * as Whop from "../index.js";
 export interface RecommendedActionWebsitePreview {
     /** App ID of the website, prefixed `app_`. */
     app_id: string;
+    /** Name of the arm the drafted build shows its change under. `null` when the change shows to every visitor. */
+    arm: string | null;
     /** App build ID of the live build the draft was made from, prefixed `apbu_`. `null` when the website has no live build. */
     base_build_id: string | null;
     changed_resources: Whop.RecommendedActionChangedResource[];
     /** App build ID of the drafted build, prefixed `apbu_`. */
     draft_build_id: string;
+    /** Flag key of the experiment the drafted build gates its change on. `null` when the change shows to every visitor. */
+    flag_key: string | null;
     page_paths: string[];
     /** Percentage of visitors who see the drafted build during the test, such as `50`. `null` when running the action publishes the drafted build to every visitor. */
     traffic_percent: number | null;

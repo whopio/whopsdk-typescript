@@ -24,9 +24,11 @@ describe("RecommendedActionsClient", () => {
                     id: "reca_8kQ2mZtV4nLp",
                     preview: {
                         app_id: "app_Wq81LmZr0aXk",
+                        arm: "ei_change",
                         base_build_id: "apbu_Base7Kp2Vn",
                         changed_resources: [{ id: "plan_Xr2mQ8nVt4Ld", resource_type: "variant" }],
                         draft_build_id: "apbu_Draft9Qe4Ls",
+                        flag_key: "ei_reca_8kq2mztv4nlp",
                         page_paths: ["/"],
                         traffic_percent: 50,
                     },
@@ -65,10 +67,16 @@ describe("RecommendedActionsClient", () => {
                                 title: "Offer the Ceramic Coating Package on the website",
                             },
                             {
+                                arguments: { id: "apbu_Draft9Qe4Ls" },
+                                error: null,
+                                operation: "promoteAppBuild",
+                                status: "pending",
+                                title: "Lead your home page with before and after detailing photos",
+                            },
+                            {
                                 arguments: {
                                     account_id: "biz_3xV9cT7rQwLm",
                                     bucket_by: "anonymous",
-                                    control: { related_resource: { id: "apbu_Base7Kp2Vn", object: "app_build" } },
                                     flag_key: "ei_reca_8kq2mztv4nlp",
                                     hypothesis:
                                         "If we make this change to the website for visitors, then more of them will buy, because 62% leave the home page before they scroll to the pricing section. Created by Economic Intelligence.",
@@ -88,13 +96,7 @@ describe("RecommendedActionsClient", () => {
                                             },
                                         },
                                     ],
-                                    variants: [
-                                        {
-                                            name: "ei_change",
-                                            related_resource: { id: "apbu_Draft9Qe4Ls", object: "app_build" },
-                                            weight: 50,
-                                        },
-                                    ],
+                                    variants: [{ name: "ei_change", weight: 50 }],
                                 },
                                 error: null,
                                 operation: "createExperiment",
@@ -102,7 +104,7 @@ describe("RecommendedActionsClient", () => {
                                 title: "Experiment · 50% · 7 days",
                             },
                             {
-                                arguments: { duration_days: 7, id: "{{steps[2].id}}" },
+                                arguments: { duration_days: 7, id: "{{steps[3].id}}" },
                                 error: null,
                                 operation: "activateExperiment",
                                 status: "pending",
@@ -363,9 +365,11 @@ describe("RecommendedActionsClient", () => {
             id: "reca_8kQ2mZtV4nLp",
             preview: {
                 app_id: "app_Wq81LmZr0aXk",
+                arm: "ei_change",
                 base_build_id: "apbu_Base7Kp2Vn",
                 changed_resources: [{ id: "plan_Xr2mQ8nVt4Ld", resource_type: "variant" }],
                 draft_build_id: "apbu_Draft9Qe4Ls",
+                flag_key: "ei_reca_8kq2mztv4nlp",
                 page_paths: ["/"],
                 traffic_percent: 50,
             },
@@ -404,10 +408,16 @@ describe("RecommendedActionsClient", () => {
                         title: "Offer the Ceramic Coating Package on the website",
                     },
                     {
+                        arguments: { id: "apbu_Draft9Qe4Ls" },
+                        error: null,
+                        operation: "promoteAppBuild",
+                        status: "pending",
+                        title: "Lead your home page with before and after detailing photos",
+                    },
+                    {
                         arguments: {
                             account_id: "biz_3xV9cT7rQwLm",
                             bucket_by: "anonymous",
-                            control: { related_resource: { id: "apbu_Base7Kp2Vn", object: "app_build" } },
                             flag_key: "ei_reca_8kq2mztv4nlp",
                             hypothesis:
                                 "If we make this change to the website for visitors, then more of them will buy, because 62% leave the home page before they scroll to the pricing section. Created by Economic Intelligence.",
@@ -423,13 +433,7 @@ describe("RecommendedActionsClient", () => {
                                     params: { from: "2026-11-10", product: "prod_Xr2mQ8nVt4Ld", to: "2026-11-16" },
                                 },
                             ],
-                            variants: [
-                                {
-                                    name: "ei_change",
-                                    related_resource: { id: "apbu_Draft9Qe4Ls", object: "app_build" },
-                                    weight: 50,
-                                },
-                            ],
+                            variants: [{ name: "ei_change", weight: 50 }],
                         },
                         error: null,
                         operation: "createExperiment",
@@ -437,7 +441,7 @@ describe("RecommendedActionsClient", () => {
                         title: "Experiment · 50% · 7 days",
                     },
                     {
-                        arguments: { duration_days: 7, id: "{{steps[2].id}}" },
+                        arguments: { duration_days: 7, id: "{{steps[3].id}}" },
                         error: null,
                         operation: "activateExperiment",
                         status: "pending",
@@ -559,9 +563,11 @@ describe("RecommendedActionsClient", () => {
             id: "reca_xxxxxxxxxxxxxx",
             preview: {
                 app_id: "app_xxxxxxxxxxxxxx",
+                arm: "ei_change",
                 base_build_id: "apbu_xxxxxxxxxxxxxx",
                 changed_resources: [{ id: "plan_xxxxxxxxxxxxxx", resource_type: "variant" }],
                 draft_build_id: "apbu_xxxxxxxxxxxxxx",
+                flag_key: "ei_reca_xxxxxxxxxxxxxx",
                 page_paths: ["/"],
                 traffic_percent: 50,
             },
@@ -791,9 +797,11 @@ describe("RecommendedActionsClient", () => {
             id: "reca_8kQ2mZtV4nLp",
             preview: {
                 app_id: "app_Wq81LmZr0aXk",
+                arm: "ei_change",
                 base_build_id: "apbu_Base7Kp2Vn",
                 changed_resources: [{ id: "plan_Xr2mQ8nVt4Ld", resource_type: "variant" }],
                 draft_build_id: "apbu_Draft9Qe4Ls",
+                flag_key: "ei_reca_8kq2mztv4nlp",
                 page_paths: ["/"],
                 traffic_percent: 50,
             },
@@ -832,10 +840,16 @@ describe("RecommendedActionsClient", () => {
                         title: "Offer the Ceramic Coating Package on the website",
                     },
                     {
+                        arguments: { id: "apbu_Draft9Qe4Ls" },
+                        error: null,
+                        operation: "promoteAppBuild",
+                        status: "pending",
+                        title: "Lead your home page with before and after detailing photos",
+                    },
+                    {
                         arguments: {
                             account_id: "biz_3xV9cT7rQwLm",
                             bucket_by: "anonymous",
-                            control: { related_resource: { id: "apbu_Base7Kp2Vn", object: "app_build" } },
                             flag_key: "ei_reca_8kq2mztv4nlp",
                             hypothesis:
                                 "If we make this change to the website for visitors, then more of them will buy, because 62% leave the home page before they scroll to the pricing section. Created by Economic Intelligence.",
@@ -851,13 +865,7 @@ describe("RecommendedActionsClient", () => {
                                     params: { from: "2026-11-10", product: "prod_Xr2mQ8nVt4Ld", to: "2026-11-16" },
                                 },
                             ],
-                            variants: [
-                                {
-                                    name: "ei_change",
-                                    related_resource: { id: "apbu_Draft9Qe4Ls", object: "app_build" },
-                                    weight: 50,
-                                },
-                            ],
+                            variants: [{ name: "ei_change", weight: 50 }],
                         },
                         error: null,
                         operation: "createExperiment",
@@ -865,7 +873,7 @@ describe("RecommendedActionsClient", () => {
                         title: "Experiment · 50% · 7 days",
                     },
                     {
-                        arguments: { duration_days: 7, id: "{{steps[2].id}}" },
+                        arguments: { duration_days: 7, id: "{{steps[3].id}}" },
                         error: null,
                         operation: "activateExperiment",
                         status: "pending",
@@ -1014,9 +1022,11 @@ describe("RecommendedActionsClient", () => {
             id: "reca_8kQ2mZtV4nLp",
             preview: {
                 app_id: "app_Wq81LmZr0aXk",
+                arm: "ei_change",
                 base_build_id: "apbu_Base7Kp2Vn",
                 changed_resources: [{ id: "plan_Xr2mQ8nVt4Ld", resource_type: "variant" }],
                 draft_build_id: "apbu_Draft9Qe4Ls",
+                flag_key: "ei_reca_8kq2mztv4nlp",
                 page_paths: ["/"],
                 traffic_percent: 50,
             },
@@ -1055,10 +1065,16 @@ describe("RecommendedActionsClient", () => {
                         title: "Offer the Ceramic Coating Package on the website",
                     },
                     {
+                        arguments: { id: "apbu_Draft9Qe4Ls" },
+                        error: null,
+                        operation: "promoteAppBuild",
+                        status: "pending",
+                        title: "Lead your home page with before and after detailing photos",
+                    },
+                    {
                         arguments: {
                             account_id: "biz_3xV9cT7rQwLm",
                             bucket_by: "anonymous",
-                            control: { related_resource: { id: "apbu_Base7Kp2Vn", object: "app_build" } },
                             flag_key: "ei_reca_8kq2mztv4nlp",
                             hypothesis:
                                 "If we make this change to the website for visitors, then more of them will buy, because 62% leave the home page before they scroll to the pricing section. Created by Economic Intelligence.",
@@ -1074,13 +1090,7 @@ describe("RecommendedActionsClient", () => {
                                     params: { from: "2026-11-10", product: "prod_Xr2mQ8nVt4Ld", to: "2026-11-16" },
                                 },
                             ],
-                            variants: [
-                                {
-                                    name: "ei_change",
-                                    related_resource: { id: "apbu_Draft9Qe4Ls", object: "app_build" },
-                                    weight: 50,
-                                },
-                            ],
+                            variants: [{ name: "ei_change", weight: 50 }],
                         },
                         error: null,
                         operation: "createExperiment",
@@ -1088,7 +1098,7 @@ describe("RecommendedActionsClient", () => {
                         title: "Experiment · 50% · 7 days",
                     },
                     {
-                        arguments: { duration_days: 7, id: "{{steps[2].id}}" },
+                        arguments: { duration_days: 7, id: "{{steps[3].id}}" },
                         error: null,
                         operation: "activateExperiment",
                         status: "pending",
