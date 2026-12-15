@@ -34,7 +34,7 @@ describe("StatsClient", () => {
                         "Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named.",
                     intervals: ["week"],
                     is_live: true,
-                    key: "gmv_usd",
+                    key: "gmv",
                     mode_params: [{ mode: "global", params: ["account_id"] }],
                     modes: ["global"],
                     properties: [

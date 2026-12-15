@@ -32,7 +32,7 @@ describe("CohortsClient", () => {
                         size: null,
                     },
                 ],
-                columns: [{ key: "network_volume_usd", type: "property" }],
+                columns: [{ key: "network_volume", type: "property" }],
                 data_as_of: "2026-01-01T12:00:00.000Z",
                 interval: "month",
             },

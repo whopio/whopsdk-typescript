@@ -321,7 +321,7 @@ describe("ReportsClient", () => {
         const rawResponseBody = {
             data: {
                 breakdown_by: "source",
-                columns: [{ key: "network_volume_usd", type: "property" }],
+                columns: [{ key: "network_volume", type: "property" }],
                 data_as_of: "2026-01-01T12:00:00.000Z",
                 periods: [
                     {
@@ -333,12 +333,7 @@ describe("ReportsClient", () => {
                         },
                         rows: [
                             {
-                                network_volume_usd: {
-                                    amount: "300.00",
-                                    currency: "usd",
-                                    decimals: 2,
-                                    display_decimals: 2,
-                                },
+                                network_volume: { amount: "300.00", currency: "usd", decimals: 2, display_decimals: 2 },
                                 source: { id: "payments", name: "Payments" },
                             },
                         ],
