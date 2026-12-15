@@ -19,6 +19,8 @@ export interface CreateAccountsRequest {
     external_id?: string | null;
     /** Arbitrary key/value metadata to store on the account. When `external_id` is not sent, an `external_id` key here sets `external_id` and follows its rules. It must be unique among your subaccounts unless `reassign_external_id` is `true`. It stays in `metadata` as sent. Changing it later does not change `external_id`. */
     metadata?: Record<string, unknown>;
+    /** Who is liable when this subaccount can't pay back a negative balance: `platform` or `whop`. Defaults to your platform's `covers_subaccount_negative_balances`. */
+    negative_balance_liability?: CreateAccountsRequest.NegativeBalanceLiability;
     /** Whether payment orchestration is enabled for this account. Requires payout:account:update. Omit to preserve the existing setting or creation default. */
     orchestration_enabled?: boolean;
     /** Pass `true` to move `external_id` to the new subaccount when another of your subaccounts already has it. Without it, that request returns a 409. The subaccount that had it is not deleted. It stays active with `external_id` set to `null`, and its `metadata` is unchanged. Requires `external_id`. Also requires the `company:update` permission on your platform account, in addition to `company:create_child`. Ignored when the same `email` already has the `external_id`, which returns that account. */
@@ -31,4 +33,13 @@ export interface CreateAccountsRequest {
     verification_ids?: string[];
     /** The account's business website, as an `http` or `https` URL of at most 255 characters. Also added to the account's `social_links` as a `website` entry. */
     website?: string | null;
+}
+
+export namespace CreateAccountsRequest {
+    /** Who is liable when this subaccount can't pay back a negative balance: `platform` or `whop`. Defaults to your platform's `covers_subaccount_negative_balances`. */
+    export const NegativeBalanceLiability = {
+        Whop: "whop",
+        Platform: "platform",
+    } as const;
+    export type NegativeBalanceLiability = (typeof NegativeBalanceLiability)[keyof typeof NegativeBalanceLiability];
 }

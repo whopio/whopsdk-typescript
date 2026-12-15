@@ -70,6 +70,8 @@ export interface Account {
     merchant_of_record: Account.MerchantOfRecord | null;
     /** Arbitrary key/value metadata supplied at account creation. */
     metadata: Record<string, unknown>;
+    /** Who is responsible for payment-related negative balances on this subaccount. `platform`: the platform is liable when this subaccount can't pay back negative balances resulting from payments, and holds them as a reserve. `whop`: Whop is liable when this subaccount can't pay back negative balances resulting from payments. The platform sets it when it creates the subaccount, and after that only Whop can change it. Null for an account that isn't a subaccount. */
+    negative_balance_liability: Account.NegativeBalanceLiability | null;
     /** Type of onboarding the account has completed. */
     onboarding_type: Account.OnboardingType | null;
     /** Account Open Graph image URL. */
@@ -186,6 +188,12 @@ export namespace Account {
         Account: "account",
     } as const;
     export type MerchantOfRecord = (typeof MerchantOfRecord)[keyof typeof MerchantOfRecord];
+    /** Who is responsible for payment-related negative balances on this subaccount. `platform`: the platform is liable when this subaccount can't pay back negative balances resulting from payments, and holds them as a reserve. `whop`: Whop is liable when this subaccount can't pay back negative balances resulting from payments. The platform sets it when it creates the subaccount, and after that only Whop can change it. Null for an account that isn't a subaccount. */
+    export const NegativeBalanceLiability = {
+        Whop: "whop",
+        Platform: "platform",
+    } as const;
+    export type NegativeBalanceLiability = (typeof NegativeBalanceLiability)[keyof typeof NegativeBalanceLiability];
     /** Type of onboarding the account has completed. */
     export const OnboardingType = {
         Platform: "platform",

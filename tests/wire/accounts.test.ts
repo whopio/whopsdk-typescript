@@ -181,6 +181,7 @@ describe("AccountsClient", () => {
                         "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     merchant_of_record: "whop",
                     metadata: { external_id: "connected_account_123" },
+                    negative_balance_liability: "whop",
                     onboarding_type: "platform",
                     opengraph_image_url:
                         "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
@@ -848,6 +849,7 @@ describe("AccountsClient", () => {
                 "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
             merchant_of_record: "whop",
             metadata: { external_id: "connected_account_123" },
+            negative_balance_liability: "whop",
             onboarding_type: "platform",
             opengraph_image_url:
                 "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
@@ -1486,6 +1488,7 @@ describe("AccountsClient", () => {
                 "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
             merchant_of_record: "whop",
             metadata: { external_id: "connected_account_123" },
+            negative_balance_liability: "whop",
             onboarding_type: "platform",
             opengraph_image_url:
                 "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
@@ -2139,6 +2142,7 @@ describe("AccountsClient", () => {
                 "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
             merchant_of_record: "whop",
             metadata: { external_id: "connected_account_123" },
+            negative_balance_liability: "whop",
             onboarding_type: "platform",
             opengraph_image_url:
                 "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
@@ -2835,6 +2839,7 @@ describe("AccountsClient", () => {
                 "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
             merchant_of_record: "whop",
             metadata: { external_id: "connected_account_123" },
+            negative_balance_liability: "whop",
             onboarding_type: "platform",
             opengraph_image_url:
                 "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
@@ -4249,6 +4254,7 @@ describe("AccountsClient", () => {
                 "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
             merchant_of_record: "whop",
             metadata: { external_id: "connected_account_123" },
+            negative_balance_liability: "whop",
             onboarding_type: "platform",
             opengraph_image_url:
                 "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
