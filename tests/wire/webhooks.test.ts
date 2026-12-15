@@ -871,35 +871,6 @@ describe("WebhooksClient", () => {
             .post("/webhooks/id/deliveries/delivery_id/replay")
             .jsonBody(rawRequestBody)
             .respondWith()
-            .statusCode(400)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.webhooks.replayDelivery({
-                id: "id",
-                delivery_id: "delivery_id",
-            });
-        }).rejects.toThrow(Whop.BadRequestError);
-    });
-
-    test("replayDelivery (3)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-        const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .post("/webhooks/id/deliveries/delivery_id/replay")
-            .jsonBody(rawRequestBody)
-            .respondWith()
             .statusCode(401)
             .jsonBody(rawResponseBody)
             .build();
@@ -912,7 +883,7 @@ describe("WebhooksClient", () => {
         }).rejects.toThrow(Whop.UnauthorizedError);
     });
 
-    test("replayDelivery (4)", async () => {
+    test("replayDelivery (3)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
             maxRetries: 0,
@@ -941,7 +912,7 @@ describe("WebhooksClient", () => {
         }).rejects.toThrow(Whop.ForbiddenError);
     });
 
-    test("replayDelivery (5)", async () => {
+    test("replayDelivery (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
             maxRetries: 0,
@@ -970,7 +941,7 @@ describe("WebhooksClient", () => {
         }).rejects.toThrow(Whop.NotFoundError);
     });
 
-    test("replayDelivery (6)", async () => {
+    test("replayDelivery (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
             maxRetries: 0,

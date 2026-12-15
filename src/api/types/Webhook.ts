@@ -3,7 +3,7 @@
 export interface Webhook {
     /** The API version used to format payloads sent to this webhook endpoint. */
     api_version: Webhook.ApiVersion;
-    /** The dated API version (Api-Version-Date) that v1 payloads for this endpoint are pinned to: events serialize exactly like a REST read at this version (the native serializer where the resource has one). Null when unpinned — legacy (v2/v5) webhooks, and v1 webhooks on the legacy payload shape. */
+    /** The API version date for this endpoint, or `null` if unpinned. Event payloads match REST responses for that version. */
     api_version_date: string | null;
     /** Whether events are sent for child resources. For example, if the webhook is on an account, enabling this sends events only from its subaccounts. */
     child_resource_events: boolean;
@@ -39,8 +39,6 @@ export namespace Webhook {
     /** The API version used to format payloads sent to this webhook endpoint. */
     export const ApiVersion = {
         V1: "v1",
-        V2: "v2",
-        V5: "v5",
     } as const;
     export type ApiVersion = (typeof ApiVersion)[keyof typeof ApiVersion];
     /** Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `blocked_destination` means the URL resolved to a private or internal network address, which Whop never delivers to. `null` when `disabled_at` is `null`. */
@@ -163,22 +161,6 @@ export namespace Webhook {
             RefundUpdated: "refund.updated",
             DisputeAlertCreated: "dispute_alert.created",
             MembershipCancelAtPeriodEndChanged: "membership.cancel_at_period_end_changed",
-            MembershipWentValid: "membership.went_valid",
-            MembershipWentInvalid: "membership.went_invalid",
-            MembershipMetadataUpdated: "membership.metadata_updated",
-            ResolutionCreated: "resolution.created",
-            ResolutionUpdated: "resolution.updated",
-            ResolutionDecided: "resolution.decided",
-            PaymentAffiliateRewardCreated: "payment.affiliate_reward_created",
-            MembershipExperienceClaimed: "membership.experience_claimed",
-            AppMembershipWentValid: "app_membership.went_valid",
-            AppMembershipWentInvalid: "app_membership.went_invalid",
-            AppPaymentCreated: "app_payment.created",
-            AppPaymentSucceeded: "app_payment.succeeded",
-            AppPaymentFailed: "app_payment.failed",
-            AppPaymentPending: "app_payment.pending",
-            AppPaymentRequiresAction: "app_payment.requires_action",
-            AppMembershipCancelAtPeriodEndChanged: "app_membership.cancel_at_period_end_changed",
             ShippingAddressChanged: "shipping_address.changed",
         } as const;
         export type Item = (typeof Item)[keyof typeof Item];
@@ -298,22 +280,6 @@ export namespace Webhook {
             RefundUpdated: "refund.updated",
             DisputeAlertCreated: "dispute_alert.created",
             MembershipCancelAtPeriodEndChanged: "membership.cancel_at_period_end_changed",
-            MembershipWentValid: "membership.went_valid",
-            MembershipWentInvalid: "membership.went_invalid",
-            MembershipMetadataUpdated: "membership.metadata_updated",
-            ResolutionCreated: "resolution.created",
-            ResolutionUpdated: "resolution.updated",
-            ResolutionDecided: "resolution.decided",
-            PaymentAffiliateRewardCreated: "payment.affiliate_reward_created",
-            MembershipExperienceClaimed: "membership.experience_claimed",
-            AppMembershipWentValid: "app_membership.went_valid",
-            AppMembershipWentInvalid: "app_membership.went_invalid",
-            AppPaymentCreated: "app_payment.created",
-            AppPaymentSucceeded: "app_payment.succeeded",
-            AppPaymentFailed: "app_payment.failed",
-            AppPaymentPending: "app_payment.pending",
-            AppPaymentRequiresAction: "app_payment.requires_action",
-            AppMembershipCancelAtPeriodEndChanged: "app_membership.cancel_at_period_end_changed",
             ShippingAddressChanged: "shipping_address.changed",
         } as const;
         export type Item = (typeof Item)[keyof typeof Item];

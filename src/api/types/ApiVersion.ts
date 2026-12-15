@@ -3,7 +3,5 @@
 /** The different API versions */
 export const ApiVersion = {
     V1: "v1",
-    V2: "v2",
-    V5: "v5",
 } as const;
 export type ApiVersion = (typeof ApiVersion)[keyof typeof ApiVersion];
