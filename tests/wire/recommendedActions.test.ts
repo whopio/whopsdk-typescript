@@ -596,7 +596,7 @@ describe("RecommendedActionsClient", () => {
                             action_type: "message",
                             automation_id: "{{steps[0].id}}",
                             source_code:
-                                'import { message } from "whop:message";\nexport default () => message.send({"subject":"Your renewal is coming up","text":"Check your payment method."});',
+                                'import { message } from "whop:message";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({"subject":"Your renewal is coming up","text":"Check your payment method."});',
                         },
                         error: null,
                         operation: "createAutomationStep",
