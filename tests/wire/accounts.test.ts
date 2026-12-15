@@ -227,7 +227,12 @@ describe("AccountsClient", () => {
                         payment_method_warnings: [{ key: "value" }],
                         pending_auto_topup_fee_percentage: 2,
                         pending_balance_delay_days: 0,
-                        reserve: { hold_period_days: 14, percentage: 15, set_by: "whop" },
+                        reserve: {
+                            amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                            hold_period_days: 14,
+                            percentage: 15,
+                            set_by: "whop",
+                        },
                         resolution_center_auto_refund: {
                             card_threshold_usd: 49.99,
                             financing_threshold_usd: 25,
@@ -889,7 +894,12 @@ describe("AccountsClient", () => {
                 payment_method_warnings: [{ key: "value" }],
                 pending_auto_topup_fee_percentage: 2,
                 pending_balance_delay_days: 0,
-                reserve: { hold_period_days: 14, percentage: 15, set_by: "whop" },
+                reserve: {
+                    amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    hold_period_days: 14,
+                    percentage: 15,
+                    set_by: "whop",
+                },
                 resolution_center_auto_refund: {
                     card_threshold_usd: 49.99,
                     financing_threshold_usd: 25,
@@ -1522,7 +1532,12 @@ describe("AccountsClient", () => {
                 payment_method_warnings: [{ key: "value" }],
                 pending_auto_topup_fee_percentage: 2,
                 pending_balance_delay_days: 0,
-                reserve: { hold_period_days: 14, percentage: 15, set_by: "whop" },
+                reserve: {
+                    amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    hold_period_days: 14,
+                    percentage: 15,
+                    set_by: "whop",
+                },
                 resolution_center_auto_refund: {
                     card_threshold_usd: 49.99,
                     financing_threshold_usd: 25,
@@ -2170,7 +2185,12 @@ describe("AccountsClient", () => {
                 payment_method_warnings: [{ key: "value" }],
                 pending_auto_topup_fee_percentage: 2,
                 pending_balance_delay_days: 0,
-                reserve: { hold_period_days: 14, percentage: 15, set_by: "whop" },
+                reserve: {
+                    amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    hold_period_days: 14,
+                    percentage: 15,
+                    set_by: "whop",
+                },
                 resolution_center_auto_refund: {
                     card_threshold_usd: 49.99,
                     financing_threshold_usd: 25,
@@ -2861,7 +2881,12 @@ describe("AccountsClient", () => {
                 payment_method_warnings: [{ key: "value" }],
                 pending_auto_topup_fee_percentage: 2,
                 pending_balance_delay_days: 0,
-                reserve: { hold_period_days: 14, percentage: 15, set_by: "whop" },
+                reserve: {
+                    amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    hold_period_days: 14,
+                    percentage: 15,
+                    set_by: "whop",
+                },
                 resolution_center_auto_refund: {
                     card_threshold_usd: 49.99,
                     financing_threshold_usd: 25,
@@ -4270,7 +4295,12 @@ describe("AccountsClient", () => {
                 payment_method_warnings: [{ key: "value" }],
                 pending_auto_topup_fee_percentage: 2,
                 pending_balance_delay_days: 0,
-                reserve: { hold_period_days: 14, percentage: 15, set_by: "whop" },
+                reserve: {
+                    amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    hold_period_days: 14,
+                    percentage: 15,
+                    set_by: "whop",
+                },
                 resolution_center_auto_refund: {
                     card_threshold_usd: 49.99,
                     financing_threshold_usd: 25,

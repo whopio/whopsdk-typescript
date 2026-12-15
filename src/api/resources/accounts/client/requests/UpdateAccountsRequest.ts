@@ -216,6 +216,8 @@ export namespace UpdateAccountsRequest {
          * Who sets the subaccount's reserve, and the reserve itself. Send `set_by` `platform` with `percentage` to take the reserve, or `set_by` `whop` to hand it back to Whop. Only the platform that covers this subaccount's negative balances can change it, with its API key. Sending back the object from `GET` unchanged, or without `set_by`, changes nothing. A reserve applies to payments from now on and doesn't release funds already in reserve.
          */
         export interface Reserve {
+            /** The total to hold in reserve now, in USD. Whop reserves or releases funds to reach it when it differs from the amount you set before. It doesn't change later: new payments still add the `percentage`. Takes the money object `GET` returns, and Whop ignores `decimals` and `display_decimals`. */
+            amount?: (Reserve.Amount | null) | undefined;
             /** How many days each reserved amount is held before it is released, from `1` to `365`. Required when `percentage` is above `0`. Left out, the current hold period stays. */
             hold_period_days?: (number | null) | undefined;
             /** The percentage of each payment held in reserve, from `0` to `100`, with at most one decimal place. `0` or `null` holds no reserve. Left out, the current percentage stays. */
@@ -225,6 +227,24 @@ export namespace UpdateAccountsRequest {
         }
 
         export namespace Reserve {
+            /**
+             * The total to hold in reserve now, in USD. Whop reserves or releases funds to reach it when it differs from the amount you set before. It doesn't change later: new payments still add the `percentage`. Takes the money object `GET` returns, and Whop ignores `decimals` and `display_decimals`.
+             */
+            export interface Amount {
+                /** The amount as a decimal string, such as `300.00`. */
+                amount: string;
+                /** Only `usd`. */
+                currency: Amount.Currency;
+            }
+
+            export namespace Amount {
+                /** Only `usd`. */
+                export const Currency = {
+                    Usd: "usd",
+                } as const;
+                export type Currency = (typeof Currency)[keyof typeof Currency];
+            }
+
             /** `platform` to set the reserve yourself. `whop` to let Whop set it again. With `whop`, Whop ignores `percentage` and `hold_period_days`. */
             export const SetBy = {
                 Whop: "whop",
