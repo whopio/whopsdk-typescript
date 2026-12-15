@@ -42,6 +42,7 @@ describe("DirectClient", () => {
             capture_expires_at: "capture_expires_at",
             checkout_configuration_id: "checkout_configuration_id",
             checkout_origin: "checkout_origin",
+            checkout_session_id: "checkout_session_id",
             checkout_surface: "hosted_checkout",
             client_secret:
                 "pay_xxxxxxxxxxxxxx_secret_vdefault_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
