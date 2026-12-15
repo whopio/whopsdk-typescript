@@ -9,7 +9,7 @@ export interface PostChatMessageCreatedPayload {
     api_version: PostChatMessageCreatedPayload.ApiVersion;
     /** The dated API version (Api-Version-Date) the payload is serialized to */
     api_version_date: string | null;
-    data: PostChatMessageCreatedPayload.Data;
+    data: Whop.ChatMessage;
     /** A unique ID for every single webhook request */
     id: string;
     /** For some `.updated` events, the old values of the payload fields that changed, keyed by field name. Omitted when no capture is available for the event */
@@ -26,45 +26,6 @@ export namespace PostChatMessageCreatedPayload {
         V1: "v1",
     } as const;
     export type ApiVersion = (typeof ApiVersion)[keyof typeof ApiVersion];
-
-    export interface Data {
-        audience: Data.Audience;
-        channel: Data.Channel;
-        message: Whop.Message;
-        reason: string;
-    }
-
-    export namespace Data {
-        export interface Audience {
-            type: Audience.Type;
-            user_ids?: (string[] | null) | undefined;
-        }
-
-        export namespace Audience {
-            export const Type = {
-                Channel: "channel",
-                Users: "users",
-            } as const;
-            export type Type = (typeof Type)[keyof typeof Type];
-        }
-
-        export interface Channel {
-            experience_id?: (string | null) | undefined;
-            external_id?: (string | null) | undefined;
-            id: string;
-            type: Channel.Type;
-        }
-
-        export namespace Channel {
-            export const Type = {
-                Chat: "chat",
-                DirectMessage: "direct_message",
-                Support: "support",
-            } as const;
-            export type Type = (typeof Type)[keyof typeof Type];
-        }
-    }
-
     /** The webhook event type */
     export const Type = {
         ChatMessageCreated: "chat.message.created",
