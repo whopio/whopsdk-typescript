@@ -1,1 +1,1 @@
-export type { CreatePaypalLinkSessionsRequest } from "./CreatePaypalLinkSessionsRequest.js";
+export { CreatePaypalLinkSessionsRequest } from "./CreatePaypalLinkSessionsRequest.js";

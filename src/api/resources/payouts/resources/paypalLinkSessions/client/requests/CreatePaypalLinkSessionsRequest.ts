@@ -12,10 +12,33 @@ export interface CreatePaypalLinkSessionsRequest {
     account_id?: string;
     /** Currency the PayPal payout method will deliver payouts in. */
     destination_currency?: string;
+    /** Name matching for this PayPal login session on a business account. */
+    name_match?: CreatePaypalLinkSessionsRequest.NameMatch;
     /** Where to send the holder once the PayPal login finishes. Must be an `https` URL whose host is a domain added to the account, or to its platform, with `POST /domains` and `verification: {}`; the domain doesn't need to finish verifying. Whop's own pages and `https://localhost` are also accepted; they're the only options for a `user_id` session. It receives `paypal_link_token` on success or `error` on failure. */
     return_url: string;
     /** The PayPal supported payout method to connect (a `podst_` identifier whose `supports_paypal_login` is true). */
     supported_payout_method_id: string;
     /** The user who will own the PayPal payout method, prefixed `user_`. Provide this or `account_id`. */
     user_id?: string;
+}
+
+export namespace CreatePaypalLinkSessionsRequest {
+    /**
+     * Name matching for this PayPal login session on a business account.
+     */
+    export interface NameMatch {
+        /** Minimum name match score on a scale from 0 to 1. Use a higher value for a stricter match. Only applies when `on_mismatch` is `reject`. */
+        minimum_similarity?: number | undefined;
+        /** Use `reject` to require a name match or `accept` to skip matching for this session. */
+        on_mismatch: NameMatch.OnMismatch;
+    }
+
+    export namespace NameMatch {
+        /** Use `reject` to require a name match or `accept` to skip matching for this session. */
+        export const OnMismatch = {
+            Reject: "reject",
+            Accept: "accept",
+        } as const;
+        export type OnMismatch = (typeof OnMismatch)[keyof typeof OnMismatch];
+    }
 }
