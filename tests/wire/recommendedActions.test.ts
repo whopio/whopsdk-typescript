@@ -593,15 +593,15 @@ describe("RecommendedActionsClient", () => {
                 steps: [
                     {
                         arguments: {
-                            action_type: "message",
+                            action_type: "email",
                             automation_id: "{{steps[0].id}}",
                             source_code:
-                                'import { message } from "whop:message";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({"subject":"Your renewal is coming up","text":"Check your payment method."});',
+                                'import { message } from "whop:message";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({"subject":"Your renewal is coming up","text":"Check your payment method.","html":"\\u003cp\\u003eCheck your payment method.\\u003c/p\\u003e","preheader":"Check your payment method."});',
                         },
                         error: null,
                         operation: "createAutomationStep",
                         status: "pending",
-                        title: "Message · Renewal reminder",
+                        title: "Email · Renewal reminder",
                     },
                 ],
             },
