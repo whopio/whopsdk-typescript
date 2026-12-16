@@ -140,6 +140,7 @@ export const PaymentMethodTypes = {
     Vipps: "vipps",
     Webpay: "webpay",
     WechatPay: "wechat_pay",
+    Wero: "wero",
     WhopPay: "whop_pay",
     Yape: "yape",
     Zip: "zip",
