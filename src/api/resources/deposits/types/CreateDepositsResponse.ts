@@ -70,6 +70,7 @@ export namespace CreateDepositsResponse {
                             Fps: "fps",
                             Chaps: "chaps",
                             Swift: "swift",
+                            Spei: "spei",
                         } as const;
                         export type Item = (typeof Item)[keyof typeof Item];
                     }
