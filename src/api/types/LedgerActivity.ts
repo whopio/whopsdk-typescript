@@ -615,6 +615,8 @@ export namespace LedgerActivity {
         from_amount?: (string | null) | undefined;
         /** Lowercase currency code converted from (swap sources only). */
         from_currency?: (string | null) | undefined;
+        /** Whether the settlement moved more payments than `payment_ids` lists. Present only on settlement sources in `financial_activity.funds_available`. */
+        has_more_payment_ids?: boolean | undefined;
         id: string;
         /** Memo attached to the transfer, payout, or bank_deposit source, or null when none was provided (on payout sources requires payout:withdrawal:read). */
         notes?: (string | null) | undefined;
@@ -623,6 +625,8 @@ export namespace LedgerActivity {
         payer_name?: (string | null) | undefined;
         /** Total charged by the payment source. */
         payment_amount?: (Whop.Money | null) | undefined;
+        /** IDs of the payments whose funds this settlement moved to the available balance, prefixed `pay_`, up to 1,000. Present only on settlement sources in `financial_activity.funds_available`. */
+        payment_ids?: string[] | undefined;
         /** Payment method used by the payment source. On bank_deposit sources, the transfer rail: `wire`, `ach`, or `rtp`. */
         payment_method_type?: (string | null) | undefined;
         /** Processor used by the payment source. */
