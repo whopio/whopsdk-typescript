@@ -29,7 +29,8 @@ describe("AutomationStepsClient", () => {
                     previous_step_id: "atos_xxxxxxxxxxxxxx",
                     purpose: "transactional",
                     sender: { type: "email_address", address: "address", id: "id" },
-                    source_code: "export default () => message.skip();",
+                    source_code:
+                        'import { message } from "whop:message";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({ subject: "Hi", text: "Hello" });\n',
                     updated_at: "2026-01-01T12:00:00.000Z",
                     version: 1,
                     waiting_enrollments_count: 0,
@@ -115,7 +116,8 @@ describe("AutomationStepsClient", () => {
             previous_step_id: "atos_xxxxxxxxxxxxxx",
             purpose: "transactional",
             sender: { type: "email_address", address: "address", id: "id" },
-            source_code: "export default () => message.skip();",
+            source_code:
+                'import { message } from "whop:message";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({ subject: "Hi", text: "Hello" });\n',
             updated_at: "2026-01-01T12:00:00.000Z",
             version: 1,
             waiting_enrollments_count: 0,
@@ -275,7 +277,8 @@ describe("AutomationStepsClient", () => {
             previous_step_id: "atos_xxxxxxxxxxxxxx",
             purpose: "transactional",
             sender: { type: "email_address", address: "address", id: "id" },
-            source_code: "export default () => message.skip();",
+            source_code:
+                'import { message } from "whop:message";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({ subject: "Hi", text: "Hello" });\n',
             updated_at: "2026-01-01T12:00:00.000Z",
             version: 1,
             waiting_enrollments_count: 0,
@@ -344,7 +347,8 @@ describe("AutomationStepsClient", () => {
             previous_step_id: "atos_xxxxxxxxxxxxxx",
             purpose: "transactional",
             sender: { type: "email_address", address: "address", id: "id" },
-            source_code: "export default () => message.skip();",
+            source_code:
+                'import { message } from "whop:message";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({ subject: "Hi", text: "Hello" });\n',
             updated_at: "2026-01-01T12:00:00.000Z",
             version: 1,
             waiting_enrollments_count: 0,
@@ -386,7 +390,8 @@ describe("AutomationStepsClient", () => {
             previous_step_id: "atos_xxxxxxxxxxxxxx",
             purpose: "transactional",
             sender: { type: "email_address", address: "address", id: "id" },
-            source_code: "export default () => message.skip();",
+            source_code:
+                'import { message } from "whop:message";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({ subject: "Hi", text: "Hello" });\n',
             updated_at: "2026-01-01T12:00:00.000Z",
             version: 1,
             waiting_enrollments_count: 0,
