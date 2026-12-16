@@ -62,6 +62,7 @@ export class PaymentMethodsClient {
                     card_brands: cardBrands,
                     card_funding_types: cardFundingTypes,
                     has_payer_document: hasPayerDocument,
+                    billing_address_level: billingAddressLevel,
                     expired,
                     broken,
                     order,
@@ -93,6 +94,7 @@ export class PaymentMethodsClient {
                           ? cardFundingTypes
                           : undefined,
                     has_payer_document: hasPayerDocument,
+                    billing_address_level: billingAddressLevel != null ? billingAddressLevel : undefined,
                     expired,
                     broken,
                     order: order != null ? order : undefined,

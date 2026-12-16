@@ -1297,6 +1297,7 @@ src/api/resources/paymentMethods/client/requests/index.ts
 src/api/resources/paymentMethods/exports.ts
 src/api/resources/paymentMethods/index.ts
 src/api/resources/paymentMethods/types/DeletePaymentMethodResponse.ts
+src/api/resources/paymentMethods/types/ListPaymentMethodsRequestBillingAddressLevel.ts
 src/api/resources/paymentMethods/types/ListPaymentMethodsRequestDirection.ts
 src/api/resources/paymentMethods/types/ListPaymentMethodsRequestFutureUsage.ts
 src/api/resources/paymentMethods/types/ListPaymentMethodsRequestOrder.ts
