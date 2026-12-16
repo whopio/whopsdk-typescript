@@ -497,18 +497,12 @@ describe("FeesClient", () => {
                     region: null,
                     regions: {
                         co: {
-                            default: {
-                                fixed: { amount: "0.00", currency: "usd", decimals: 2, display_decimals: 2 },
-                                percentage: 0,
-                            },
-                            fixed: { amount: "0.00", currency: "usd", decimals: 2, display_decimals: 2 },
+                            default: { fixed: null, percentage: null },
+                            fixed: null,
                             maximum: null,
                             minimum: null,
-                            percentage: 0,
-                            reset: {
-                                fixed: { amount: "0.00", currency: "usd", decimals: 2, display_decimals: 2 },
-                                percentage: 0,
-                            },
+                            percentage: null,
+                            reset: { fixed: null, percentage: null },
                             source: "default",
                         },
                     },
@@ -534,18 +528,12 @@ describe("FeesClient", () => {
                     region: null,
                     regions: {
                         co: {
-                            default: {
-                                fixed: { amount: "0.00", currency: "usd", decimals: 2, display_decimals: 2 },
-                                percentage: 0,
-                            },
-                            fixed: { amount: "0.00", currency: "usd", decimals: 2, display_decimals: 2 },
+                            default: { fixed: null, percentage: null },
+                            fixed: null,
                             maximum: null,
                             minimum: null,
-                            percentage: 0,
-                            reset: {
-                                fixed: { amount: "0.00", currency: "usd", decimals: 2, display_decimals: 2 },
-                                percentage: 0,
-                            },
+                            percentage: null,
+                            reset: { fixed: null, percentage: null },
                             source: "default",
                         },
                     },
