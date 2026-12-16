@@ -40,6 +40,10 @@ export interface User {
     social_links: Whop.UserSocialLink[];
     /** The user's state or region, derived from their IP address. `null` when unknown or the user turned off location sharing. */
     state: string | null;
+    /** Whether Whop suspended the user's account. The API refuses most writes from a suspended user. Populated only on the self view (retrieved with the reserved id `me`) for callers with the `user:email:read` scope. `null` otherwise. */
+    suspended: boolean | null;
+    /** Why Whop suspended the user's account. Populated only on the self view (retrieved with the reserved id `me`) for callers with the `user:email:read` scope. `null` otherwise, when the account is not suspended, or when the suspension has no current code. */
+    suspension_code: User.SuspensionCode | null;
     /** Total USD value of the user's personal holdings in `balances`, across those with known exchange rates. Computed only on the self view (retrieved with the reserved id `me`) for callers with balance-read scope; `null` otherwise, when `include_balance=false`, or when the balance source is unavailable. */
     total_usd: string | null;
     /** The trading account address, a snapshot of its margin and open positions, and its WebSocket subscriptions. Opt in with `include_trading=true` when retrieving `me`. `null` otherwise, without trading permission, or without an Ethereum wallet. */
@@ -56,4 +60,26 @@ export interface User {
     whop_partner_onboarded_accounts_count: number | null;
     /** When the user became a Verified Whop Partner, as an ISO 8601 timestamp. `null` for users who are not Verified Whop Partners, including partners who left the program and suspended users. */
     whop_partner_verified_at: string | null;
+}
+
+export namespace User {
+    /** Why Whop suspended the user's account. Populated only on the self view (retrieved with the reserved id `me`) for callers with the `user:email:read` scope. `null` otherwise, when the account is not suspended, or when the suspension has no current code. */
+    export const SuspensionCode = {
+        FraudulentActivity: "fraudulent_activity",
+        UnauthorizedPayments: "unauthorized_payments",
+        PreviousFraudSuspension: "previous_fraud_suspension",
+        ProhibitedBusinessCategory: "prohibited_business_category",
+        UnverifiableBusiness: "unverifiable_business",
+        UnverifiableFulfillment: "unverifiable_fulfillment",
+        Sanctions: "sanctions",
+        UnsupportedJurisdiction: "unsupported_jurisdiction",
+        ProhibitedContent: "prohibited_content",
+        IntellectualPropertyInfringement: "intellectual_property_infringement",
+        ScammingOrDeceptivePractices: "scamming_or_deceptive_practices",
+        ExcessiveDisputeRate: "excessive_dispute_rate",
+        TaxAuthorityOrder: "tax_authority_order",
+        PlatformRequest: "platform_request",
+        FormerEmployee: "former_employee",
+    } as const;
+    export type SuspensionCode = (typeof SuspensionCode)[keyof typeof SuspensionCode];
 }

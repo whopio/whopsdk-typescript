@@ -137,6 +137,8 @@ describe("UsersClient", () => {
                         },
                     ],
                     state: "Texas",
+                    suspended: false,
+                    suspension_code: "fraudulent_activity",
                     total_usd: "6320.75",
                     trading: {
                         account_id: null,
@@ -429,6 +431,8 @@ describe("UsersClient", () => {
                 },
             ],
             state: "Texas",
+            suspended: false,
+            suspension_code: "fraudulent_activity",
             total_usd: "6320.75",
             trading: {
                 account_id: "account_id",
@@ -657,6 +661,8 @@ describe("UsersClient", () => {
                 },
             ],
             state: "Texas",
+            suspended: false,
+            suspension_code: "fraudulent_activity",
             total_usd: "6320.75",
             trading: {
                 account_id: "account_id",
@@ -899,6 +905,8 @@ describe("UsersClient", () => {
                 },
             ],
             state: "Texas",
+            suspended: false,
+            suspension_code: "fraudulent_activity",
             total_usd: "6320.75",
             trading: {
                 account_id: "account_id",
@@ -1131,6 +1139,8 @@ describe("UsersClient", () => {
                 },
             ],
             state: "Texas",
+            suspended: false,
+            suspension_code: "fraudulent_activity",
             total_usd: "6320.75",
             trading: {
                 account_id: "account_id",
