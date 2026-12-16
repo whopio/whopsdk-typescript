@@ -465,7 +465,7 @@ export class AdGroupsClient {
     }
 
     /**
-     * Starts copying an ad group and returns the copies in `duplicating` status. Poll each returned ad group until it leaves `duplicating`. A copy then takes the source's `active` or `paused` status. A copy that could not be completed is deleted and returns 404. An ad group with a lifetime budget can't be duplicated.
+     * Starts copying an ad group and returns the copies in `duplicating` status. Poll each returned ad group until it leaves `duplicating`. A copy then takes the source's `active` or `paused` status. A copy that could not be completed is deleted and returns 404.
      *
      * @param {Whop.DuplicateAdGroupsRequest} request
      * @param {AdGroupsClient.RequestOptions} requestOptions - Request-specific configuration.

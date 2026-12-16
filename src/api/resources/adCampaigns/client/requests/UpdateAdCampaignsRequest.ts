@@ -17,7 +17,7 @@ export interface UpdateAdCampaignsRequest {
     budget_amount_local?: number;
     /** Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Only changeable before the campaign launches; switching to `ad_campaign` requires budget_amount in the same request, and switching to `ad_group` clears the campaign budget. */
     budget_optimization?: UpdateAdCampaignsRequest.BudgetOptimization;
-    /** Deprecated: lifetime budgets have ended. A draft campaign with a lifetime budget can switch to `daily`. Send `budget_amount` in the same request. A switch to `lifetime` returns a `400`. */
+    /** Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). You can change it only while the campaign is a draft. Send `budget_amount` in the same request, or the switch clears the budget. */
     budget_type?: UpdateAdCampaignsRequest.BudgetType;
     /** Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation. */
     campaign_type?: UpdateAdCampaignsRequest.CampaignType;
@@ -44,7 +44,7 @@ export namespace UpdateAdCampaignsRequest {
         AdGroup: "ad_group",
     } as const;
     export type BudgetOptimization = (typeof BudgetOptimization)[keyof typeof BudgetOptimization];
-    /** Deprecated: lifetime budgets have ended. A draft campaign with a lifetime budget can switch to `daily`. Send `budget_amount` in the same request. A switch to `lifetime` returns a `400`. */
+    /** Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). You can change it only while the campaign is a draft. Send `budget_amount` in the same request, or the switch clears the budget. */
     export const BudgetType = {
         Daily: "daily",
         Lifetime: "lifetime",
