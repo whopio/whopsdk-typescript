@@ -75,6 +75,8 @@ export interface UpdatePreferencesResponse {
     preferred_settlement_currency_changeable_at: string | null;
     /** Whether Whop emails members the day before their membership renews or their free trial converts. `true` by default. Set it to `false` to stop that reminder. Members still get the reminders card networks require. They go out 7 days before a trial over 7 days converts, and 30 days before a 6-month or longer plan renews. All stop while `send_customer_emails` is `false`. */
     renewal_reminder_emails: boolean;
+    /** Whether a name match is required when connecting a payout method with PayPal login. The default is `false`. Subaccounts inherit this preference from their platform. */
+    require_paypal_payout_name_match: boolean;
     /** Whether Whop emails customers after a purchase asking them to leave a review. `true` by default. Set it to `false` to stop these emails, including ones already scheduled. They also stop while the account's `send_customer_emails` is `false`. */
     review_request_emails: boolean;
     /** Whether Whop emails and notifies the teams of this account's subaccounts. `true` by default. Set it to `false` to stop Whop's emails, push, and in-app notifications to them. These include payout, verification, dispute, and card alerts about their accounts. `null` when the account has no subaccounts. */

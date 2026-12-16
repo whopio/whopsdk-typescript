@@ -63,6 +63,8 @@ export interface UpdatePreferencesRequest {
     preferred_settlement_currency?: UpdatePreferencesRequest.PreferredSettlementCurrency | null;
     /** Whether Whop emails members the day before their membership renews or their free trial converts. Set it to `false` to stop that reminder. Members still get the reminders card networks require. Requires the `company:update` scope on your API key. */
     renewal_reminder_emails?: boolean;
+    /** Require matching names when connecting payout methods with PayPal login. Set this preference on the platform account. It applies to the platform and its subaccounts. Requires the `payout:account:update` scope. */
+    require_paypal_payout_name_match?: boolean;
     /** Whether Whop emails customers after a purchase asking them to leave a review. Set it to `false` to stop these emails, including ones already scheduled. Requires the `company:update` scope on your API key. */
     review_request_emails?: boolean;
     /** Whether Whop emails and notifies the teams of this account's subaccounts. Set it to `false` to stop Whop's emails, push, and in-app notifications to them. These include payout, verification, dispute, and card alerts about their accounts. Only accounts with subaccounts can set it. Requires the `company:update` scope on your API key. */
