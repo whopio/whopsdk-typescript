@@ -452,6 +452,37 @@ describe("AutomationStepsClient", () => {
         const rawRequestBody = {};
         const rawResponseBody = {
             action_type: "email",
+            attachments: [
+                {
+                    blurhash: "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
+                    content_type: "image/png",
+                    created_at: "2026-01-01T12:00:00.000Z",
+                    duration_seconds: 1.1,
+                    filename: "coating-manual.pdf",
+                    height: 100,
+                    id: "file_xxxxxxxxxxxxxx",
+                    multipart_chunk_size: 5242880,
+                    multipart_upload_id: "upload-id",
+                    multipart_upload_urls: [
+                        {
+                            part_number: 1,
+                            url: "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
+                        },
+                    ],
+                    object: "file",
+                    optimized_url: "optimized_url",
+                    removed_by_moderation: false,
+                    size: 76,
+                    upload_headers: { key: "value" },
+                    upload_status: "pending",
+                    upload_url:
+                        "https://whop-assets-example.s3.amazonaws.com/uploads/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/application.pdf",
+                    url: "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                    visibility: "public",
+                    waveform_url: "waveform_url",
+                    width: 100,
+                },
+            ],
             branch: "branch",
             html: '<html><body><p>Hi there</p><table role="presentation" data-whop-footer width="100%" cellpadding="0" cellspacing="0" style="margin:32px 0 0;border-top:1px solid #e6e6e6;">\n<tr><td style="padding:20px 16px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;color:#6f6f6f;">\n<p style="margin:0;">You&#39;re receiving this because you&#39;re a member of Shine Time Auto Detailing on <a href="https://whop.com" style="color:#6f6f6f;text-decoration:underline;">Whop</a>. <a href="{{whop_unsubscribe_url}}" style="color:#6f6f6f;text-decoration:underline;">Unsubscribe</a></p>\n<!--whop:open-pixel-->\n</td></tr>\n</table>\n\n</body></html>',
             outcome: "sent",
