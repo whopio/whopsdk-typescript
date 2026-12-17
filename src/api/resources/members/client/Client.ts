@@ -21,7 +21,7 @@ export declare namespace MembersClient {
 /**
  * A Member is one buyer's relationship with an account: one record per customer, however many memberships they hold. It tracks whether they have joined or left, their access level, and when they last opened the account's content.
  *
- * Use the Members API to list and search an account's members, retrieve a single member, and read a member's activity log. Member rows are created and maintained by the membership lifecycle; to grant or revoke access, work with memberships instead.
+ * Use the Members API to list, search and retrieve an account's members, read a member's activity log, and ban or unban a member. The membership lifecycle creates and maintains member rows. To grant or revoke access, work with memberships instead.
  */
 export class MembersClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<MembersClient.Options>;
@@ -82,6 +82,7 @@ export class MembersClient {
                     buyer_account_ids: buyerAccountIds,
                     metadata,
                     support_status: supportStatus,
+                    banned,
                     query,
                     created_after: createdAfter,
                     created_before: createdBefore,
@@ -111,6 +112,7 @@ export class MembersClient {
                     buyer_account_ids: buyerAccountIds,
                     metadata,
                     support_status: supportStatus != null ? supportStatus : undefined,
+                    banned,
                     query,
                     created_after: createdAfter,
                     created_before: createdBefore,
@@ -434,6 +436,190 @@ export class MembersClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "PATCH", "/members/{id}");
+    }
+
+    /**
+     * Bans a member from the account or from one product. A ban from the account stops the member from buying again and ends their memberships. Their memberships end in the background, so the response can still show `status: joined`. Retrieve the member to see `status` change to `left` once every membership has ended. A ban from one product stops them from buying that product. Team members cannot be banned. Banning a member who is already banned from the account, or from the product named, changes nothing.
+     *
+     * @param {Whop.BanMembersRequest} request
+     * @param {MembersClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Whop.BadRequestError}
+     * @throws {@link Whop.UnauthorizedError}
+     * @throws {@link Whop.ForbiddenError}
+     * @throws {@link Whop.NotFoundError}
+     * @throws {@link Whop.ConflictError}
+     * @throws {@link errors.WhopError}
+     * @throws {@link errors.WhopTimeoutError}
+     *
+     * @example
+     *     await client.members.ban({
+     *         id: "id",
+     *         custom_reason: "Posted the same link in every channel.",
+     *         reason: "spamming"
+     *     })
+     *
+     * @example
+     *     await client.members.ban({
+     *         id: "id",
+     *         product_id: "prod_xxxxxxxxxxxxx"
+     *     })
+     */
+    public ban(
+        request: Whop.BanMembersRequest,
+        requestOptions?: MembersClient.RequestOptions,
+    ): core.HttpResponsePromise<Whop.Member> {
+        return core.HttpResponsePromise.fromPromise(this.__ban(request, requestOptions));
+    }
+
+    private async __ban(
+        request: Whop.BanMembersRequest,
+        requestOptions?: MembersClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Whop.Member>> {
+        const { id, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-16-2",
+                "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.WhopEnvironment.Production)
+                        .api,
+                `members/${core.url.encodePathParam(id)}/ban`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Whop.Member, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Whop.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new Whop.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new Whop.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Whop.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Whop.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.WhopError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/members/{id}/ban");
+    }
+
+    /**
+     * Removes a member's bans on the account. The member can buy again. Memberships that the ban ended stay ended.
+     *
+     * @param {Whop.UnbanMembersRequest} request
+     * @param {MembersClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Whop.BadRequestError}
+     * @throws {@link Whop.UnauthorizedError}
+     * @throws {@link Whop.ForbiddenError}
+     * @throws {@link Whop.NotFoundError}
+     * @throws {@link Whop.ConflictError}
+     * @throws {@link errors.WhopError}
+     * @throws {@link errors.WhopTimeoutError}
+     *
+     * @example
+     *     await client.members.unban({
+     *         id: "id"
+     *     })
+     */
+    public unban(
+        request: Whop.UnbanMembersRequest,
+        requestOptions?: MembersClient.RequestOptions,
+    ): core.HttpResponsePromise<Whop.Member> {
+        return core.HttpResponsePromise.fromPromise(this.__unban(request, requestOptions));
+    }
+
+    private async __unban(
+        request: Whop.UnbanMembersRequest,
+        requestOptions?: MembersClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Whop.Member>> {
+        const { id, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-16-2",
+                "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.WhopEnvironment.Production)
+                        .api,
+                `members/${core.url.encodePathParam(id)}/unban`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Whop.Member, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Whop.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new Whop.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new Whop.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Whop.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Whop.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.WhopError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/members/{id}/unban");
     }
 
     /**

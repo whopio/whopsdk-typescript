@@ -20,6 +20,9 @@ describe("MembersClient", () => {
                 {
                     access_level: "no_access",
                     account_id: "biz_xxxxxxxxxxxxxx",
+                    ban_reason: "spamming",
+                    banned_at: "2026-01-01T12:00:00.000Z",
+                    banned_product_ids: ["banned_product_ids"],
                     buyer_account_id: "biz_xxxxxxxxxxxxxx",
                     created_at: "2026-01-01T12:00:00.000Z",
                     display_name: "Dana Whitfield",
@@ -169,6 +172,9 @@ describe("MembersClient", () => {
         const rawResponseBody = {
             access_level: "no_access",
             account_id: "biz_xxxxxxxxxxxxxx",
+            ban_reason: "spamming",
+            banned_at: "2026-01-01T12:00:00.000Z",
+            banned_product_ids: ["banned_product_ids"],
             buyer_account_id: "biz_xxxxxxxxxxxxxx",
             created_at: "2026-01-01T12:00:00.000Z",
             display_name: "Dana Whitfield",
@@ -349,6 +355,9 @@ describe("MembersClient", () => {
         const rawResponseBody = {
             access_level: "no_access",
             account_id: "biz_xxxxxxxxxxxxxx",
+            ban_reason: "spamming",
+            banned_at: "2026-01-01T12:00:00.000Z",
+            banned_product_ids: ["banned_product_ids"],
             buyer_account_id: "biz_xxxxxxxxxxxxxx",
             created_at: "2026-01-01T12:00:00.000Z",
             display_name: "Dana Whitfield",
@@ -452,6 +461,9 @@ describe("MembersClient", () => {
         const rawResponseBody = {
             access_level: "no_access",
             account_id: "biz_xxxxxxxxxxxxxx",
+            ban_reason: "spamming",
+            banned_at: "2026-01-01T12:00:00.000Z",
+            banned_product_ids: ["banned_product_ids"],
             buyer_account_id: "biz_xxxxxxxxxxxxxx",
             created_at: "2026-01-01T12:00:00.000Z",
             display_name: "Dana Whitfield",
@@ -617,6 +629,502 @@ describe("MembersClient", () => {
                 id: "id",
             });
         }).rejects.toThrow(Whop.NotFoundError);
+    });
+
+    test("ban (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { custom_reason: "Posted the same link in every channel.", reason: "spamming" };
+        const rawResponseBody = {
+            access_level: "no_access",
+            account_id: "biz_xxxxxxxxxxxxxx",
+            ban_reason: "spamming",
+            banned_at: "2026-01-01T12:00:00.000Z",
+            banned_product_ids: ["banned_product_ids"],
+            buyer_account_id: "biz_xxxxxxxxxxxxxx",
+            created_at: "2026-01-01T12:00:00.000Z",
+            display_name: "Dana Whitfield",
+            earnings_usd: { last_24_hours: "0.00", last_30_days: "0.00", last_7_days: "0.00", lifetime: "0.00" },
+            email: "marcus@shinetime.example",
+            external_resources: [
+                {
+                    external_account_id: "external_account_id",
+                    external_id: "external_id",
+                    linked_by_user_id: "linked_by_user_id",
+                    name: "name",
+                    type: "chat",
+                },
+            ],
+            id: "mber_xxxxxxxxxxxxxx",
+            joined_at: "2026-01-01T12:00:00.000Z",
+            last_accessed_at: "2026-01-01T12:00:00.000Z",
+            last_activity: { type: "event", event_name: "payment.completed", id: "id" },
+            last_activity_at: "2026-01-01T12:00:00.000Z",
+            metadata: { key: "value" },
+            most_recent_action: "canceling",
+            most_recent_action_at: "2026-01-01T12:00:00.000Z",
+            name: "Austin Fleet Care",
+            phone_number: "+xxxxxxxxxxx",
+            status: "joined",
+            token_balance: 70.25,
+            unsubscribe_status: "unsubscribed",
+            usd_total_spent: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            user: {
+                badges: [{ type: "whop_team" }],
+                city: "Austin",
+                country: "US",
+                id: "user_xxxxxxxxxxxxxx",
+                name: "Dana Whitfield",
+                profile_picture: { url: "https://ui-avatars.com/api/" },
+                state: "TX",
+                username: "danawhitfield",
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/members/id/ban")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.members.ban({
+            id: "id",
+            custom_reason: "Posted the same link in every channel.",
+            reason: "spamming",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("ban (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { product_id: "prod_xxxxxxxxxxxxx" };
+        const rawResponseBody = {
+            access_level: "no_access",
+            account_id: "biz_xxxxxxxxxxxxxx",
+            ban_reason: "spamming",
+            banned_at: "2026-01-01T12:00:00.000Z",
+            banned_product_ids: ["banned_product_ids"],
+            buyer_account_id: "biz_xxxxxxxxxxxxxx",
+            created_at: "2026-01-01T12:00:00.000Z",
+            display_name: "Dana Whitfield",
+            earnings_usd: { last_24_hours: "0.00", last_30_days: "0.00", last_7_days: "0.00", lifetime: "0.00" },
+            email: "marcus@shinetime.example",
+            external_resources: [
+                {
+                    external_account_id: "external_account_id",
+                    external_id: "external_id",
+                    linked_by_user_id: "linked_by_user_id",
+                    name: "name",
+                    type: "chat",
+                },
+            ],
+            id: "mber_xxxxxxxxxxxxxx",
+            joined_at: "2026-01-01T12:00:00.000Z",
+            last_accessed_at: "2026-01-01T12:00:00.000Z",
+            last_activity: { type: "event", event_name: "payment.completed", id: "id" },
+            last_activity_at: "2026-01-01T12:00:00.000Z",
+            metadata: { key: "value" },
+            most_recent_action: "canceling",
+            most_recent_action_at: "2026-01-01T12:00:00.000Z",
+            name: "Austin Fleet Care",
+            phone_number: "+xxxxxxxxxxx",
+            status: "joined",
+            token_balance: 70.25,
+            unsubscribe_status: "unsubscribed",
+            usd_total_spent: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            user: {
+                badges: [{ type: "whop_team" }],
+                city: "Austin",
+                country: "US",
+                id: "user_xxxxxxxxxxxxxx",
+                name: "Dana Whitfield",
+                profile_picture: { url: "https://ui-avatars.com/api/" },
+                state: "TX",
+                username: "danawhitfield",
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/members/id/ban")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.members.ban({
+            id: "id",
+            product_id: "prod_xxxxxxxxxxxxx",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("ban (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/members/id/ban")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.members.ban({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.BadRequestError);
+    });
+
+    test("ban (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/members/id/ban")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.members.ban({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.UnauthorizedError);
+    });
+
+    test("ban (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/members/id/ban")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.members.ban({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.ForbiddenError);
+    });
+
+    test("ban (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/members/id/ban")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.members.ban({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.NotFoundError);
+    });
+
+    test("ban (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/members/id/ban")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.members.ban({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.ConflictError);
+    });
+
+    test("unban (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            access_level: "no_access",
+            account_id: "biz_xxxxxxxxxxxxxx",
+            ban_reason: "spamming",
+            banned_at: "2026-01-01T12:00:00.000Z",
+            banned_product_ids: ["banned_product_ids"],
+            buyer_account_id: "biz_xxxxxxxxxxxxxx",
+            created_at: "2026-01-01T12:00:00.000Z",
+            display_name: "Dana Whitfield",
+            earnings_usd: { last_24_hours: "0.00", last_30_days: "0.00", last_7_days: "0.00", lifetime: "0.00" },
+            email: "marcus@shinetime.example",
+            external_resources: [
+                {
+                    external_account_id: "external_account_id",
+                    external_id: "external_id",
+                    linked_by_user_id: "linked_by_user_id",
+                    name: "name",
+                    type: "chat",
+                },
+            ],
+            id: "mber_xxxxxxxxxxxxxx",
+            joined_at: "2026-01-01T12:00:00.000Z",
+            last_accessed_at: "2026-01-01T12:00:00.000Z",
+            last_activity: { type: "event", event_name: "payment.completed", id: "id" },
+            last_activity_at: "2026-01-01T12:00:00.000Z",
+            metadata: { key: "value" },
+            most_recent_action: "canceling",
+            most_recent_action_at: "2026-01-01T12:00:00.000Z",
+            name: "Austin Fleet Care",
+            phone_number: "+xxxxxxxxxxx",
+            status: "joined",
+            token_balance: 70.25,
+            unsubscribe_status: "unsubscribed",
+            usd_total_spent: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            user: {
+                badges: [{ type: "whop_team" }],
+                city: "Austin",
+                country: "US",
+                id: "user_xxxxxxxxxxxxxx",
+                name: "Dana Whitfield",
+                profile_picture: { url: "https://ui-avatars.com/api/" },
+                state: "TX",
+                username: "danawhitfield",
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/members/id/unban")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.members.unban({
+            id: "id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("unban (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/members/id/unban")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.members.unban({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.BadRequestError);
+    });
+
+    test("unban (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/members/id/unban")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.members.unban({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.UnauthorizedError);
+    });
+
+    test("unban (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/members/id/unban")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.members.unban({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.ForbiddenError);
+    });
+
+    test("unban (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/members/id/unban")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.members.unban({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.NotFoundError);
+    });
+
+    test("unban (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/members/id/unban")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.members.unban({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.ConflictError);
     });
 
     test("unsubscribe (1)", async () => {

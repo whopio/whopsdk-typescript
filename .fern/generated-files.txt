@@ -1071,9 +1071,11 @@ src/api/resources/media/exports.ts
 src/api/resources/media/index.ts
 src/api/resources/members/client/Client.ts
 src/api/resources/members/client/index.ts
+src/api/resources/members/client/requests/BanMembersRequest.ts
 src/api/resources/members/client/requests/CreateMembersRequest.ts
 src/api/resources/members/client/requests/ListMembersRequest.ts
 src/api/resources/members/client/requests/RetrieveMembersRequest.ts
+src/api/resources/members/client/requests/UnbanMembersRequest.ts
 src/api/resources/members/client/requests/UnsubscribeMembersRequest.ts
 src/api/resources/members/client/requests/UpdateMembersRequest.ts
 src/api/resources/members/client/requests/index.ts

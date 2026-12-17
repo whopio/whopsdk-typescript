@@ -40,6 +40,8 @@ export interface ListMembersRequest {
     metadata?: string;
     /** Only return customers whose support chat with the account is in this state. `needs_reply` means the customer wrote last and the chat is unresolved. `responded` means the team wrote last and the chat is unresolved. `resolved` means the chat was resolved. Combines with the other filters. Requires `support_chat:read`. */
     support_status?: Whop.ListMembersRequestSupportStatus;
+    /** `true` returns only members banned from the whole account. `false` returns only members without such a ban. A ban from one product does not count. */
+    banned?: boolean;
     /** Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope. */
     query?: string;
     /** Only members who joined after this ISO 8601 timestamp. */

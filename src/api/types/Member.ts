@@ -7,6 +7,11 @@ export interface Member {
     access_level: Member.AccessLevel;
     /** The account this member belongs to, prefixed `biz_`. */
     account_id: string;
+    /** Why the account banned this member. `null` when `banned_at` is `null`. */
+    ban_reason: Member.BanReason | null;
+    /** When the account banned this member, as an ISO 8601 timestamp. `null` when the member is not banned from the whole account. A ban from one product does not set it. */
+    banned_at: string | null;
+    banned_product_ids: string[];
     /** The business that bought, prefixed `biz_`. `null` when the buyer is a person. */
     buyer_account_id: string | null;
     /** When the member record was created, as an ISO 8601 timestamp. */
@@ -58,6 +63,16 @@ export namespace Member {
         Customer: "customer",
     } as const;
     export type AccessLevel = (typeof AccessLevel)[keyof typeof AccessLevel];
+    /** Why the account banned this member. `null` when `banned_at` is `null`. */
+    export const BanReason = {
+        Spamming: "spamming",
+        Harassment: "harassment",
+        BottingContentRewards: "botting_content_rewards",
+        BottingNegativeReviews: "botting_negative_reviews",
+        Other: "other",
+        ControlCenterBlockedCountry: "control_center_blocked_country",
+    } as const;
+    export type BanReason = (typeof BanReason)[keyof typeof BanReason];
     /** The member's latest lifecycle state on the account, derived from their memberships, such as `paid_subscriber`, `canceling`, or `churned`. `null` until it is first computed. */
     export const MostRecentAction = {
         Canceling: "canceling",
