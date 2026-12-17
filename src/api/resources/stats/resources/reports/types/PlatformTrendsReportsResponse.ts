@@ -59,6 +59,9 @@ export namespace PlatformTrendsReportsResponse {
                     Money: "money",
                     Count: "count",
                     Rate: "rate",
+                    Seconds: "seconds",
+                    Days: "days",
+                    Weeks: "weeks",
                     Months: "months",
                     Years: "years",
                 } as const;
