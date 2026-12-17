@@ -5,11 +5,13 @@ export type CreatePartnerReferralRequestsRequestBody =
           account_id: string;
           authorized_user_id?: string | undefined;
           member_id?: string | undefined;
+          message?: string | undefined;
       }
     | {
           account_url: string;
           authorized_user_id?: string | undefined;
           member_id?: string | undefined;
+          message?: string | undefined;
       }
     | {
           authorized_user_id?: string | undefined;

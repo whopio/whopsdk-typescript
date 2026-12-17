@@ -55,6 +55,7 @@ describe("PartnerReferralRequestsClient", () => {
                     },
                     max_redemptions: 1,
                     member_id: "member_id",
+                    message: "message",
                     name: "Prerit's Link 1",
                     partner: {
                         badges: [{ type: "whop_team" }],
@@ -240,6 +241,7 @@ describe("PartnerReferralRequestsClient", () => {
             },
             max_redemptions: 1,
             member_id: "member_id",
+            message: "message",
             name: "Prerit's Link 1",
             partner: {
                 badges: [{ type: "whop_team" }],
@@ -475,6 +477,7 @@ describe("PartnerReferralRequestsClient", () => {
             },
             max_redemptions: 1,
             member_id: "member_id",
+            message: "message",
             name: "Prerit's Link 1",
             partner: {
                 badges: [{ type: "whop_team" }],
@@ -650,6 +653,7 @@ describe("PartnerReferralRequestsClient", () => {
             },
             max_redemptions: 1,
             member_id: "member_id",
+            message: "message",
             name: "Prerit's Link 1",
             partner: {
                 badges: [{ type: "whop_team" }],
@@ -857,6 +861,7 @@ describe("PartnerReferralRequestsClient", () => {
             },
             max_redemptions: 1,
             member_id: "member_id",
+            message: "message",
             name: "Prerit's Link 1",
             partner: {
                 badges: [{ type: "whop_team" }],
@@ -1059,6 +1064,7 @@ describe("PartnerReferralRequestsClient", () => {
             },
             max_redemptions: 1,
             member_id: "member_id",
+            message: "message",
             name: "Prerit's Link 1",
             partner: {
                 badges: [{ type: "whop_team" }],
@@ -1261,6 +1267,7 @@ describe("PartnerReferralRequestsClient", () => {
             },
             max_redemptions: 1,
             member_id: "member_id",
+            message: "message",
             name: "Prerit's Link 1",
             partner: {
                 badges: [{ type: "whop_team" }],

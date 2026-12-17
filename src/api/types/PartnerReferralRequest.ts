@@ -21,6 +21,8 @@ export interface PartnerReferralRequest {
     max_redemptions: number | null;
     /** The partner's member record this referral was created for, prefixed `mber_`, when their role on that business is held on their member record. `null` otherwise. */
     member_id: string | null;
+    /** Message from the partner to the business owner, sent with an attribution request. `null` when the partner sent no message. */
+    message: string | null;
     /** Name of the referral link, up to 255 characters. `null` when the link has no name or the request is not a link. */
     name: string | null;
     /** Public profile of the partner associated with this referral request. */
