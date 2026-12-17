@@ -2541,6 +2541,7 @@ src/api/types/PaymentNextActionCollectCardPresentData.ts
 src/api/types/PaymentNextActionDisplayInstructions.ts
 src/api/types/PaymentNextActionRedirect.ts
 src/api/types/PaymentNextActionRedirectData.ts
+src/api/types/PaymentPaymentMethodDetails.ts
 src/api/types/PaymentPdf.ts
 src/api/types/PaymentProcessingDetails.ts
 src/api/types/PaymentProviders.ts
@@ -2552,6 +2553,7 @@ src/api/types/PaymentRegisterDiscount.ts
 src/api/types/PaymentRegisterDiscountFlatAmount.ts
 src/api/types/PaymentRegisterDiscountPercentage.ts
 src/api/types/PaymentRequiredErrorBody.ts
+src/api/types/PaymentRiskAnalysis.ts
 src/api/types/PaymentRule.ts
 src/api/types/PaymentRuleCondition.ts
 src/api/types/PaymentRuleConditionValue.ts

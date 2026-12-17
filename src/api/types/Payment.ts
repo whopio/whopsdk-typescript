@@ -75,6 +75,8 @@ export interface Payment {
     paid_at: string | null;
     /** The instrument shaped for display: a buyer-facing name, the standard icon set, and when it was a card, the card's brand, last four, issuer identification number, and the network transaction id the account uses for the card. The network transaction id is null when you read the payment as its buyer. */
     payment_instrument: Whop.PaymentInstrument | null;
+    /** Card facts for the payment method and the charge's 3D Secure result. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses. */
+    payment_method_details?: Whop.PaymentPaymentMethodDetails | undefined;
     /** The stored payment method that was charged, prefixed `payt_`. Null when the method was not saved. */
     payment_method_id: string | null;
     /** The kind of instrument used, for example `card`, `apple_pay`, `klarna`, or `us_bank_account`. */
@@ -106,6 +108,8 @@ export interface Payment {
     response_due_at: string | null;
     /** True when the payment can be retried by hand with `POST /payments/{id}/retry`. The payment must be `open` and not paid through an invoice payment link. Its membership must be `active`, `trialing`, or `past_due`, or the payment must be a failed first payment on a `drafted` membership. Its one manual retry must not be used up. A retry can still be refused when the account cannot currently accept payments. */
     retryable: boolean;
+    /** This payment's customer and location risk facts for the account. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses. */
+    risk_analysis?: Whop.PaymentRiskAnalysis | undefined;
     /** Whop's published risk index from 0 (lowest) to 100 (highest), including enforced decision floors. This is not a fraud probability. Null when no score is available or you read the payment as its buyer. */
     risk_score: number | null;
     /**
