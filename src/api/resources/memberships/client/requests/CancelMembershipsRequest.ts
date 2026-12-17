@@ -15,4 +15,6 @@ export interface CancelMembershipsRequest {
     feedback_option_id?: string;
     /** Free-form note recording why the membership was canceled. */
     reason?: string;
+    /** Whether to email the customer about the cancellation. Defaults to `true`. `false` skips the email only for a free membership and a caller with `member:manage`. In other cases the customer gets the email. */
+    send_email?: boolean;
 }

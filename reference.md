@@ -20284,6 +20284,72 @@ const response = page.response;
 </dl>
 </details>
 
+<details><summary><code>client.memberships.<a href="/src/api/resources/memberships/client/Client.ts">create</a>({ ...params }) -> Whop.Membership</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds a member of the account to a free variant without checkout, and returns the new membership. The user must already be a member of the variant's account. Users banned from the account or the product cannot be added.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.memberships.create({
+    user_id: "user_xxxxxxxxxxxxxx",
+    variant_id: "plan_xxxxxxxxxxxxxx"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Whop.CreateMembershipsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `MembershipsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.memberships.<a href="/src/api/resources/memberships/client/Client.ts">invite</a>({ ...params }) -> Whop.InviteMembershipsResponse</code></summary>
 <dl>
 <dd>
