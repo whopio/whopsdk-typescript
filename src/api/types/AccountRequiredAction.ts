@@ -40,6 +40,7 @@ export namespace AccountRequiredAction {
         RespondToAbuseReport: "respond_to_abuse_report",
         UpdateExternalAccount: "update_external_account",
         NegativeBalanceRepayment: "negative_balance_repayment",
+        ReviewSalesTaxThresholds: "review_sales_tax_thresholds",
     } as const;
     export type Action = (typeof Action)[keyof typeof Action];
     /** required (act now) or pending (under review) */
