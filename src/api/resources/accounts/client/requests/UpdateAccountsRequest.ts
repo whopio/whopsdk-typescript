@@ -85,7 +85,7 @@ export interface UpdateAccountsRequest {
     store_page_config?: UpdateAccountsRequest.StorePageConfig | null;
     /** The target audience for this account. */
     target_audience?: string | null;
-    /** US state codes (50 states plus `DC`) where the account collects tax. Replaces the full set on update. Only settable when `tax_remitted_by` is `self`. */
+    /** US state codes (50 states plus `DC`) where the account collects tax. Replaces the full set on update. Only settable when `tax_remitted_by` is `self`. Send it with `tax_remitted_by` `self` to choose the states. */
     tax_collection_enabled_states?: UpdateAccountsRequest.TaxCollectionEnabledStates.Item[];
     /** Tax IDs to add to the account, or to replace when the account already has one of that type. When `tax_remitted_by` is `self`, tax outside the US is calculated and collected only in the countries where the account has a tax ID. US collection follows `tax_collection_enabled_states`. */
     tax_identifiers?: UpdateAccountsRequest.TaxIdentifiers.Item[];
