@@ -5,12 +5,14 @@ import type * as Whop from "../index.js";
 export interface InvoiceLineItem {
     /** Text shown under the item on the invoice, its email, and its PDF, read from the variant's `description`. A custom charge sets it with the item's `description`. A product variant keeps its own. Null when the variant has none or has since been deleted. */
     description: string | null;
-    /** The promo discount applied to this item, in the payment's `currency`. Null when no discount was recorded. */
+    /** Everything taken off this item, in the payment's `currency`: its `item_discount_amount` plus its share of the invoice's own discount. Null when no discount was recorded. */
     discount_amount: Whop.Money | null;
     /** Line item ID, prefixed `li_`. Null when the payment predates item snapshots and the item is read from the payment's variant. */
     id: string | null;
     /** The part of `unit_amount` that is a recurring variant's one-time upfront fee, the variant's `initial_price`, charged on this invoice only. The rest of `unit_amount` is the first billing period. A trial has no first-period charge. Null for one-time items, renewal invoices, items with no upfront fee, and items whose variant prices changed after the invoice was priced. */
     initial_price: Whop.Money | null;
+    /** The amount taken off this item by itself, set with the item's `discount_amount` when the invoice was written, in the payment's `currency`. `0` when the item has none. */
+    item_discount_amount: Whop.Money;
     /** The item's name as shown at checkout (the product title, else the variant title). */
     label: string | null;
     /** The product the variant belongs to, prefixed `prod_`. Null for a variant with no product. */

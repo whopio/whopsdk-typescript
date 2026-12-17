@@ -20,6 +20,8 @@ export interface CreateInvoicesRequest {
     charge_at_subscription_start?: boolean;
     /** The contact name when creating an email-only member. */
     customer_name?: string | null;
+    /** An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own `discount_amount`, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. `null` or `0` removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it. */
+    discount_amount?: number | null;
     /** When payment is due, as an ISO 8601 timestamp. */
     due_at?: string | null;
     /** Resolve or create the member for this email, creating a Whop user when none exists. Mutually exclusive with member_id. */
@@ -70,6 +72,8 @@ export namespace CreateInvoicesRequest {
         export interface Item {
             /** Text shown under a custom charge on the invoice, its email, and its PDF, up to 1,000 characters. Line breaks are kept. Only for an item with `variant`, where it is saved as that variant's `description` and overrides `variant.description`. An item with `variant_id` shows its variant's own description and rejects this field. */
             description?: (string | null) | undefined;
+            /** An amount taken off this item, in its currency. It can't be more than the item comes to. The invoice's own `discount_amount` is then shared over what the items have left. It applies to this invoice only, never to renewals. Omitted, `null` or `0` means none. Sending `items` again replaces every item's discount. Setting or raising one requires plan:create. So does keeping one while items are added or removed, on an item that now comes to less, or while the first charge moves. */
+            discount_amount?: (number | null) | undefined;
             quantity?: number | undefined;
             /** Find or create a variant inline by its attributes, using the payment API properties. Requires plan:create. */
             variant?: Item.Variant | undefined;
