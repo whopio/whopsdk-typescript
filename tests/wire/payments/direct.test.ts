@@ -180,7 +180,7 @@ describe("DirectClient", () => {
                 ip_latitude: 1.1,
                 ip_longitude: 1.1,
                 ip_region: "ip_region",
-                name_email_similarity: 0.31,
+                name_email_similarity: 1,
                 related_customers_count: 0,
                 related_payments_count: 0,
                 shipping_country_matches_ip: true,
