@@ -9,9 +9,13 @@ export interface AdStat {
     ad_group_id: string;
     /** The ad's ID, prefixed `ad_`, as sent. */
     ad_id: string;
+    /** The bid cap the runner last reported for the ad. `null` when it reported none. */
+    bid_cap: Whop.Money | null;
     breakdowns: Whop.AdStatBreakdown[];
     /** Always 0. Whop stores no clicks for a runner's hour: an ad's clicks are its Whop pixel page views, counted when its stats are shown. */
     clicks: number;
+    /** The cost cap the runner last reported for the ad. `null` when it reported none. */
+    cost_cap: Whop.Money | null;
     /** Start of the hour, as an ISO 8601 timestamp. */
     hour_started_at: string;
     /** The ad's impressions in the hour. */

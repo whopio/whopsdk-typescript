@@ -11,6 +11,8 @@ export interface UpdateAdCampaignsRequest {
     id: string;
     /** Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval. */
     allows_optimizations?: boolean;
+    /** How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. Defaults to `minimum_cost`. Ignored when `budget_optimization` is `ad_group`, where each ad group sets its own `bid_type`. An `awareness` campaign takes only `minimum_cost`. */
+    bid_type?: UpdateAdCampaignsRequest.BidType;
     /** The campaign budget in USD, which is what it is stored and billed in. Spent per day, or over the campaign's full run when its `budget_type` is `lifetime`. */
     budget_amount?: number;
     /** The campaign budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount; an amount equal to the current budget_amount_local keeps the stored USD budget as is. Provide this or budget_amount, not both. */
@@ -23,7 +25,7 @@ export interface UpdateAdCampaignsRequest {
     campaign_type?: UpdateAdCampaignsRequest.CampaignType;
     /** Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves. */
     delivery_schedule?: UpdateAdCampaignsRequest.DeliverySchedule | null;
-    /** The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it. */
+    /** The cost per result, in USD, you want this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it. */
     desired_cost_per_result?: number | null;
     /** When the campaign stops delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget. */
     ends_at?: string;
@@ -38,6 +40,13 @@ export interface UpdateAdCampaignsRequest {
 }
 
 export namespace UpdateAdCampaignsRequest {
+    /** How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. Defaults to `minimum_cost`. Ignored when `budget_optimization` is `ad_group`, where each ad group sets its own `bid_type`. An `awareness` campaign takes only `minimum_cost`. */
+    export const BidType = {
+        MinimumCost: "minimum_cost",
+        AverageTarget: "average_target",
+        MaximumTarget: "maximum_target",
+    } as const;
+    export type BidType = (typeof BidType)[keyof typeof BidType];
     /** Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Only changeable before the campaign launches; switching to `ad_campaign` requires budget_amount in the same request, and switching to `ad_group` clears the campaign budget. */
     export const BudgetOptimization = {
         AdCampaign: "ad_campaign",

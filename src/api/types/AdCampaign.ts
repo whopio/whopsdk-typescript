@@ -12,6 +12,8 @@ export interface AdCampaign {
     added_to_carts: number;
     /** Deprecated: has no effect. An ad that another user adds to this campaign waits for the business's approval. */
     allows_optimizations: boolean;
+    /** How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. `null` when `budget_optimization` is `ad_group`, where each ad group bids by its own `bid_type`. */
+    bid_type?: (AdCampaign.BidType | null) | undefined;
     /** The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead. */
     budget_amount: number | null;
     /** The same budget stated in `budget_currency` at today's exchange rate, for display in the account's ads reporting currency. `null` when `budget_amount` is. */
@@ -72,7 +74,7 @@ export interface AdCampaign {
     delivery_schedule: Whop.AdGroupDeliverySchedule | null;
     /** Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned. */
     delivery_status: AdCampaign.DeliveryStatus;
-    /** The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set. */
+    /** The cost per result, in USD, the advertiser wants this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set. */
     desired_cost_per_result?: (number | null) | undefined;
     /** When the campaign stops delivering, as an ISO 8601 timestamp. `null` when it runs until paused, or when its ad groups set their own schedule. */
     ends_at: string | null;
@@ -143,6 +145,13 @@ export interface AdCampaign {
 }
 
 export namespace AdCampaign {
+    /** How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. `null` when `budget_optimization` is `ad_group`, where each ad group bids by its own `bid_type`. */
+    export const BidType = {
+        MinimumCost: "minimum_cost",
+        AverageTarget: "average_target",
+        MaximumTarget: "maximum_target",
+    } as const;
+    export type BidType = (typeof BidType)[keyof typeof BidType];
     /** Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). */
     export const BudgetOptimization = {
         AdCampaign: "ad_campaign",

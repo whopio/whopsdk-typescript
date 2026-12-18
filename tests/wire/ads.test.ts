@@ -238,6 +238,7 @@ describe("AdsClient", () => {
             ad_campaign_id: "adcamp_xxxxxxxxxxxxxx",
             ad_group_id: "adgrp_xxxxxxxxxxxxxx",
             ad_id: "ad_xxxxxxxxxxxxxx",
+            bid_cap: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
             breakdowns: [
                 {
                     dimension: "age",
@@ -247,6 +248,7 @@ describe("AdsClient", () => {
                 },
             ],
             clicks: 0,
+            cost_cap: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
             hour_started_at: "2026-01-01T12:00:00.000Z",
             impressions: 6000,
             spend: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
