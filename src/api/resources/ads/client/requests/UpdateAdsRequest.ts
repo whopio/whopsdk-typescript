@@ -19,7 +19,7 @@ export interface UpdateAdsRequest {
     headlines?: UpdateAdsRequest.Headlines.Item[];
     /** The primary text shown in the ad body. Several entries make text variations. */
     primary_texts?: UpdateAdsRequest.PrimaryTexts.Item[];
-    /** Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them. */
+    /** Files that give context for the ad, such as product photos, brand guidelines, or example ads. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them. */
     reference_files?: UpdateAdsRequest.ReferenceFiles.Item[];
     /** The display name of the ad. */
     title?: string;

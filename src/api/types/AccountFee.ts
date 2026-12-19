@@ -68,6 +68,23 @@ export namespace AccountFee {
         Py: "py",
         Bo: "bo",
         Za: "za",
+        In: "in",
+        Id: "id",
+        Pk: "pk",
+        Ae: "ae",
+        Hk: "hk",
+        Np: "np",
+        Tr: "tr",
+        Bd: "bd",
+        Vn: "vn",
+        Gh: "gh",
+        Ug: "ug",
+        Rw: "rw",
+        Th: "th",
+        Jp: "jp",
+        Sg: "sg",
+        Il: "il",
+        Lk: "lk",
     } as const;
     export type Region = (typeof Region)[keyof typeof Region];
     /** Where the rate in effect comes from. `default` is the platform rate, `custom` a rate negotiated for this account, and `inherited` a rate negotiated by this account's platform. `null` when a subaccount's fees are read without access to its parent account. */
