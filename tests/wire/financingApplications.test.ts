@@ -19,6 +19,7 @@ describe("FinancingApplicationsClient", () => {
             data: [
                 {
                     account_id: "biz_xxxxxxxxxxxxxx",
+                    also_applied_for: ["paypal"],
                     created_at: "2026-01-01T12:00:00.000Z",
                     feedback: "feedback",
                     id: "inrq_xxxxxxxxxxxxxx",
@@ -197,6 +198,7 @@ describe("FinancingApplicationsClient", () => {
         const rawRequestBody = {};
         const rawResponseBody = {
             account_id: "biz_xxxxxxxxxxxxxx",
+            also_applied_for: ["paypal"],
             created_at: "2026-01-01T12:00:00.000Z",
             feedback: "feedback",
             id: "inrq_xxxxxxxxxxxxxx",
@@ -415,6 +417,7 @@ describe("FinancingApplicationsClient", () => {
 
         const rawResponseBody = {
             account_id: "biz_xxxxxxxxxxxxxx",
+            also_applied_for: ["paypal"],
             created_at: "2026-01-01T12:00:00.000Z",
             feedback: "feedback",
             id: "inrq_xxxxxxxxxxxxxx",
@@ -585,6 +588,7 @@ describe("FinancingApplicationsClient", () => {
         const rawRequestBody = { answers: [{ requirement_id: "inrqi_xxxxxxxxxxxxxx" }] };
         const rawResponseBody = {
             account_id: "biz_xxxxxxxxxxxxxx",
+            also_applied_for: ["paypal"],
             created_at: "2026-01-01T12:00:00.000Z",
             feedback: "feedback",
             id: "inrq_xxxxxxxxxxxxxx",
@@ -837,6 +841,7 @@ describe("FinancingApplicationsClient", () => {
         };
         const rawResponseBody = {
             account_id: "biz_xxxxxxxxxxxxxx",
+            also_applied_for: ["paypal"],
             created_at: "2026-01-01T12:00:00.000Z",
             feedback: "feedback",
             id: "inrq_xxxxxxxxxxxxxx",

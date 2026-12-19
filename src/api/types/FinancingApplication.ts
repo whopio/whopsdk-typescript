@@ -5,6 +5,7 @@ import type * as Whop from "../index.js";
 export interface FinancingApplication {
     /** The ID of the merchant account applying for payment financing, starting with biz_. */
     account_id: string;
+    also_applied_for?: FinancingApplication.AlsoAppliedFor.Item[] | undefined;
     /** When the application was created, as an ISO 8601 timestamp. */
     created_at: string;
     /** Public review feedback when more information is requested or the application is denied. Internal notes are never included. */
@@ -21,6 +22,17 @@ export interface FinancingApplication {
 }
 
 export namespace FinancingApplication {
+    export type AlsoAppliedFor = AlsoAppliedFor.Item[];
+
+    export namespace AlsoAppliedFor {
+        /** Other features this application also applies for. They are reviewed with it. `paypal` is PayPal payments through Whop. `checkout_limit` is a higher maximum price per checkout. Present on individual application responses. */
+        export const Item = {
+            Paypal: "paypal",
+            CheckoutLimit: "checkout_limit",
+        } as const;
+        export type Item = (typeof Item)[keyof typeof Item];
+    }
+
     /** The application's review state. Approval does not by itself indicate that financing payment methods are enabled on the account. */
     export const Status = {
         RequiresCollection: "requires_collection",

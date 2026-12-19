@@ -22,7 +22,7 @@ export namespace UpdateFinancingApplicationsRequest {
         export interface Item {
             /** Complete replacement set of file IDs for this requirement, prefixed `file_`. Upload documents through the Files API first: new files must belong to the caller, be ready and private, and satisfy the requirement's formats and 20 MB limit. An empty array removes all files. */
             file_ids?: string[] | undefined;
-            /** Price answer, such as `max_product_price`. `null` clears the price. */
+            /** Price answer, such as `max_product_price`. At least 2,500 USD, or the same in another currency. `null` clears the price. */
             money?: (Item.Money | null) | undefined;
             /** ID of a merchant requirement returned on this application. */
             requirement_id: string;
@@ -32,7 +32,7 @@ export namespace UpdateFinancingApplicationsRequest {
 
         export namespace Item {
             /**
-             * Price answer, such as `max_product_price`. `null` clears the price.
+             * Price answer, such as `max_product_price`. At least 2,500 USD, or the same in another currency. `null` clears the price.
              */
             export interface Money {
                 /** Positive exact decimal amount in major units, such as 1234.56. At most 12 whole digits and the currency's fractional precision. */
