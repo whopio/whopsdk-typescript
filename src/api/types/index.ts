@@ -563,6 +563,8 @@ export * from "./ReceiptStatus.js";
 export * from "./ReceiptTaxBehaviors.js";
 export * from "./ReceiptV2Order.js";
 export * from "./RecommendedAction.js";
+export * from "./RecommendedActionAdConversionEventFunnelStep.js";
+export * from "./RecommendedActionAdConversionEventPreview.js";
 export * from "./RecommendedActionAdVideoPreview.js";
 export * from "./RecommendedActionAutomationPreview.js";
 export * from "./RecommendedActionBlastAudience.js";

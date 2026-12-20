@@ -11,7 +11,7 @@ export interface RecommendedAction {
     experiment_id: string | null;
     /** Recommended action ID, prefixed `reca_`. */
     id: string;
-    /** The change the action makes when it runs, to show before running it. A website change has `app_id`, a checkout change `plan_id`, an email `html` and a video ad `video_url`. New shapes can be added, so skip a preview you do not recognize. `null` while the action is `preparing`, or when the action has nothing to show. */
+    /** The change the action makes when it runs, to show before running it. A website change has `app_id`, a checkout change `plan_id`, an email `html`, a video ad `video_url` and an ad group switching what it optimizes for `previous_conversion_event`. New shapes can be added, so skip a preview you do not recognize. `null` while the action is `preparing`, or when the action has nothing to show. */
     preview: Whop.RecommendedActionPreview | null;
     /** Why Whop recommends the action, written for the account owner. */
     reasoning: string;
@@ -90,6 +90,7 @@ export namespace RecommendedAction {
         MakeCheckoutOnbrand: "make_checkout_onbrand",
         CreateAndLaunchAdCampaign: "create_and_launch_ad_campaign",
         RefreshAdCreative: "refresh_ad_creative",
+        ChangeAdConversionEvent: "change_ad_conversion_event",
     } as const;
     export type Type = (typeof Type)[keyof typeof Type];
 }
