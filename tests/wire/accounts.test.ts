@@ -98,7 +98,6 @@ describe("AccountsClient", () => {
                     },
                     card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
                     cards: { decline_reason: null, kind: null, status: "approved" },
-                    collect_vat_id: false,
                     company_formation: {
                         documents: [
                             {
@@ -280,7 +279,6 @@ describe("AccountsClient", () => {
                         waveform_url: null,
                         width: 100,
                     },
-                    product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
                     published_reviews_count: 0,
                     recommended_actions: [
                         {
@@ -411,17 +409,28 @@ describe("AccountsClient", () => {
                         whop_affiliate_link: true,
                     },
                     target_audience: "Owners of new and enthusiast vehicles in Austin, TX",
-                    tax_collection_enabled_states: ["AL"],
-                    tax_identifiers: [
-                        {
-                            id: "txid_xxxxxxxxxxxxxx",
-                            tax_id_type: "ad_nrt",
-                            tax_id_value: "DE123456789",
-                            validation: { reason: null, status: "unverified" },
+                    tax: {
+                        collect_buyer_tax_id: true,
+                        collection_enabled_states: ["TX"],
+                        default_product_tax_code: {
+                            id: "ptc_xxxxxxxxxxxxxx",
+                            name: "Services",
+                            product_type: "physical",
                         },
-                    ],
-                    tax_remitted_by: "whop",
-                    tax_type: "inclusive",
+                        identifiers: [
+                            {
+                                country: "DE",
+                                id: "txid_xxxxxxxxxxxxxx",
+                                last4: "6789",
+                                type: "ad_nrt",
+                                validation: { reason: null, status: "unverified" },
+                                value: "DE123456789",
+                            },
+                        ],
+                        price_behavior: null,
+                        remitted_by: null,
+                        vat_registration_status: null,
+                    },
                     terms_of_service: {
                         blurhash: "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
                         content_type: "image/png",
@@ -766,7 +775,6 @@ describe("AccountsClient", () => {
             },
             card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
             cards: { decline_reason: "compromised_identity", kind: "individual", status: "approved" },
-            collect_vat_id: false,
             company_formation: {
                 documents: [
                     {
@@ -944,7 +952,6 @@ describe("AccountsClient", () => {
                 waveform_url: "waveform_url",
                 width: 100,
             },
-            product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
             published_reviews_count: 0,
             recommended_actions: [
                 {
@@ -1065,17 +1072,24 @@ describe("AccountsClient", () => {
                 whop_affiliate_link: true,
             },
             target_audience: "Owners of new and enthusiast vehicles in Austin, TX",
-            tax_collection_enabled_states: ["AL"],
-            tax_identifiers: [
-                {
-                    id: "txid_xxxxxxxxxxxxxx",
-                    tax_id_type: "ad_nrt",
-                    tax_id_value: "DE123456789",
-                    validation: { reason: null, status: "unverified" },
-                },
-            ],
-            tax_remitted_by: "whop",
-            tax_type: "inclusive",
+            tax: {
+                collect_buyer_tax_id: true,
+                collection_enabled_states: ["TX"],
+                default_product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "physical" },
+                identifiers: [
+                    {
+                        country: "DE",
+                        id: "txid_xxxxxxxxxxxxxx",
+                        last4: "6789",
+                        type: "ad_nrt",
+                        validation: { reason: null, status: "unverified" },
+                        value: "DE123456789",
+                    },
+                ],
+                price_behavior: "inclusive",
+                remitted_by: "whop",
+                vat_registration_status: "registered",
+            },
             terms_of_service: {
                 blurhash: "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
                 content_type: "image/png",
@@ -1405,7 +1419,6 @@ describe("AccountsClient", () => {
             },
             card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
             cards: { decline_reason: "compromised_identity", kind: "individual", status: "approved" },
-            collect_vat_id: false,
             company_formation: {
                 documents: [
                     {
@@ -1583,7 +1596,6 @@ describe("AccountsClient", () => {
                 waveform_url: "waveform_url",
                 width: 100,
             },
-            product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
             published_reviews_count: 0,
             recommended_actions: [
                 {
@@ -1704,17 +1716,24 @@ describe("AccountsClient", () => {
                 whop_affiliate_link: true,
             },
             target_audience: "Owners of new and enthusiast vehicles in Austin, TX",
-            tax_collection_enabled_states: ["AL"],
-            tax_identifiers: [
-                {
-                    id: "txid_xxxxxxxxxxxxxx",
-                    tax_id_type: "ad_nrt",
-                    tax_id_value: "DE123456789",
-                    validation: { reason: null, status: "unverified" },
-                },
-            ],
-            tax_remitted_by: "whop",
-            tax_type: "inclusive",
+            tax: {
+                collect_buyer_tax_id: true,
+                collection_enabled_states: ["TX"],
+                default_product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "physical" },
+                identifiers: [
+                    {
+                        country: "DE",
+                        id: "txid_xxxxxxxxxxxxxx",
+                        last4: "6789",
+                        type: "ad_nrt",
+                        validation: { reason: null, status: "unverified" },
+                        value: "DE123456789",
+                    },
+                ],
+                price_behavior: "inclusive",
+                remitted_by: "whop",
+                vat_registration_status: "registered",
+            },
             terms_of_service: {
                 blurhash: "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
                 content_type: "image/png",
@@ -2059,7 +2078,6 @@ describe("AccountsClient", () => {
             },
             card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
             cards: { decline_reason: "compromised_identity", kind: "individual", status: "approved" },
-            collect_vat_id: false,
             company_formation: {
                 documents: [
                     {
@@ -2237,7 +2255,6 @@ describe("AccountsClient", () => {
                 waveform_url: "waveform_url",
                 width: 100,
             },
-            product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
             published_reviews_count: 0,
             recommended_actions: [
                 {
@@ -2358,17 +2375,24 @@ describe("AccountsClient", () => {
                 whop_affiliate_link: true,
             },
             target_audience: "Owners of new and enthusiast vehicles in Austin, TX",
-            tax_collection_enabled_states: ["AL"],
-            tax_identifiers: [
-                {
-                    id: "txid_xxxxxxxxxxxxxx",
-                    tax_id_type: "ad_nrt",
-                    tax_id_value: "DE123456789",
-                    validation: { reason: null, status: "unverified" },
-                },
-            ],
-            tax_remitted_by: "whop",
-            tax_type: "inclusive",
+            tax: {
+                collect_buyer_tax_id: true,
+                collection_enabled_states: ["TX"],
+                default_product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "physical" },
+                identifiers: [
+                    {
+                        country: "DE",
+                        id: "txid_xxxxxxxxxxxxxx",
+                        last4: "6789",
+                        type: "ad_nrt",
+                        validation: { reason: null, status: "unverified" },
+                        value: "DE123456789",
+                    },
+                ],
+                price_behavior: "inclusive",
+                remitted_by: "whop",
+                vat_registration_status: "registered",
+            },
             terms_of_service: {
                 blurhash: "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
                 content_type: "image/png",
@@ -2756,7 +2780,6 @@ describe("AccountsClient", () => {
             },
             card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
             cards: { decline_reason: "compromised_identity", kind: "individual", status: "approved" },
-            collect_vat_id: false,
             company_formation: {
                 documents: [
                     {
@@ -2934,7 +2957,6 @@ describe("AccountsClient", () => {
                 waveform_url: "waveform_url",
                 width: 100,
             },
-            product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
             published_reviews_count: 0,
             recommended_actions: [
                 {
@@ -3055,17 +3077,24 @@ describe("AccountsClient", () => {
                 whop_affiliate_link: true,
             },
             target_audience: "Owners of new and enthusiast vehicles in Austin, TX",
-            tax_collection_enabled_states: ["AL"],
-            tax_identifiers: [
-                {
-                    id: "txid_xxxxxxxxxxxxxx",
-                    tax_id_type: "ad_nrt",
-                    tax_id_value: "DE123456789",
-                    validation: { reason: null, status: "unverified" },
-                },
-            ],
-            tax_remitted_by: "whop",
-            tax_type: "inclusive",
+            tax: {
+                collect_buyer_tax_id: true,
+                collection_enabled_states: ["TX"],
+                default_product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "physical" },
+                identifiers: [
+                    {
+                        country: "DE",
+                        id: "txid_xxxxxxxxxxxxxx",
+                        last4: "6789",
+                        type: "ad_nrt",
+                        validation: { reason: null, status: "unverified" },
+                        value: "DE123456789",
+                    },
+                ],
+                price_behavior: "inclusive",
+                remitted_by: "whop",
+                vat_registration_status: "registered",
+            },
             terms_of_service: {
                 blurhash: "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
                 content_type: "image/png",
@@ -4171,7 +4200,6 @@ describe("AccountsClient", () => {
             },
             card_present_readiness: [{ platform: "ios", status: "unsupported", supported_countries: ["AT"] }],
             cards: { decline_reason: "compromised_identity", kind: "individual", status: "approved" },
-            collect_vat_id: false,
             company_formation: {
                 documents: [
                     {
@@ -4349,7 +4377,6 @@ describe("AccountsClient", () => {
                 waveform_url: "waveform_url",
                 width: 100,
             },
-            product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "services" },
             published_reviews_count: 0,
             recommended_actions: [
                 {
@@ -4470,17 +4497,24 @@ describe("AccountsClient", () => {
                 whop_affiliate_link: true,
             },
             target_audience: "Owners of new and enthusiast vehicles in Austin, TX",
-            tax_collection_enabled_states: ["AL"],
-            tax_identifiers: [
-                {
-                    id: "txid_xxxxxxxxxxxxxx",
-                    tax_id_type: "ad_nrt",
-                    tax_id_value: "DE123456789",
-                    validation: { reason: null, status: "unverified" },
-                },
-            ],
-            tax_remitted_by: "whop",
-            tax_type: "inclusive",
+            tax: {
+                collect_buyer_tax_id: true,
+                collection_enabled_states: ["TX"],
+                default_product_tax_code: { id: "ptc_xxxxxxxxxxxxxx", name: "Services", product_type: "physical" },
+                identifiers: [
+                    {
+                        country: "DE",
+                        id: "txid_xxxxxxxxxxxxxx",
+                        last4: "6789",
+                        type: "ad_nrt",
+                        validation: { reason: null, status: "unverified" },
+                        value: "DE123456789",
+                    },
+                ],
+                price_behavior: "inclusive",
+                remitted_by: "whop",
+                vat_registration_status: "registered",
+            },
             terms_of_service: {
                 blurhash: "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
                 content_type: "image/png",

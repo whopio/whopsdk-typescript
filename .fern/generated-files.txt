@@ -2075,6 +2075,7 @@ src/api/types/AccountCompanyFormationSignatureRequest.ts
 src/api/types/AccountCompanyFormationSignatures.ts
 src/api/types/AccountCoveredPayoutFees.ts
 src/api/types/AccountCustomerTracking.ts
+src/api/types/AccountDefaultProductTaxCode.ts
 src/api/types/AccountDisputeAlertAutoRefundControl.ts
 src/api/types/AccountDisputeInsurance.ts
 src/api/types/AccountEconomicIntelligenceOffer.ts
@@ -2107,7 +2108,8 @@ src/api/types/AccountSocialLink.ts
 src/api/types/AccountStorePageConfig.ts
 src/api/types/AccountSubaccountFeeMode.ts
 src/api/types/AccountSummary.ts
-src/api/types/AccountTaxIdentifier.ts
+src/api/types/AccountTax.ts
+src/api/types/AccountTaxRegistration.ts
 src/api/types/AccountTaxValidation.ts
 src/api/types/AccountWallet.ts
 src/api/types/AccountWithdrawalScheduleControl.ts

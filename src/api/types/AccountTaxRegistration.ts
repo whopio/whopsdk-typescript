@@ -2,19 +2,23 @@
 
 import type * as Whop from "../index.js";
 
-export interface AccountTaxIdentifier {
-    /** Tax identifier ID. */
+export interface AccountTaxRegistration {
+    /** Code of the country that issued the registration, in ISO 3166-1 alpha-2 format. `XI` for a Northern Ireland registration. `null` for an EU OSS registration, or an EU VAT number without a recognized country prefix. */
+    country: string | null;
+    /** Tax identifier ID, prefixed `txid_`. */
     id: string;
+    /** Last four letters or digits of the registration number. */
+    last4: string;
     /** Tax ID type. */
-    tax_id_type: AccountTaxIdentifier.TaxIdType;
-    /** Tax ID value, for example `DE123456789`. See the [tax IDs guide](/developer/guides/tax-ids). */
-    tax_id_value: string;
+    type: AccountTaxRegistration.Type;
     validation: Whop.AccountTaxValidation;
+    /** Full registration number for public registration types only, for example `DE123456789`. See the [tax IDs guide](/developer/guides/tax-ids). `null` for other types, which show only `last4`. */
+    value: string | null;
 }
 
-export namespace AccountTaxIdentifier {
+export namespace AccountTaxRegistration {
     /** Tax ID type. */
-    export const TaxIdType = {
+    export const Type = {
         AdNrt: "ad_nrt",
         AoTin: "ao_tin",
         ArCuit: "ar_cuit",
@@ -129,5 +133,5 @@ export namespace AccountTaxIdentifier {
         SrFin: "sr_fin",
         XiVat: "xi_vat",
     } as const;
-    export type TaxIdType = (typeof TaxIdType)[keyof typeof TaxIdType];
+    export type Type = (typeof Type)[keyof typeof Type];
 }

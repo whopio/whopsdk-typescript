@@ -25,8 +25,6 @@ export interface Account {
     card_present_readiness: Whop.AccountCardPresentReadiness[] | null;
     /** Whop Cards application details for the account. Returned on `list`, `retrieve`, and `me` for callers with `company:balance:read` scope; `null` otherwise, or when the account has no card application or blocking application review. */
     cards: Whop.AccountCards | null;
-    /** The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase. */
-    collect_vat_id: boolean;
     /** Company formation state for the account, managed through [Form Company](/api-reference/accounts/form-company). A `draft` `status` until the formation checkout is paid, then filing progress with downloadable documents and signatures awaiting action. Empty when the formation state is temporarily unavailable. */
     company_formation: Whop.AccountCompanyFormation;
     /** Country where the account is located. */
@@ -97,8 +95,6 @@ export interface Account {
     platform_credits: Whop.Money[];
     /** The account's privacy policy document, or `null` if they have not published one. */
     privacy_policy: Whop.File_ | null;
-    /** Default tax code for the account's products. `null` when the account has no default tax code. */
-    product_tax_code: Record<string, unknown> | null;
     /** Published customer reviews across this account's products. */
     published_reviews_count: number;
     /** DEPRECATED: Use the `GET /economic_intelligence?account_id={account_id}` endpoint instead. */
@@ -134,12 +130,8 @@ export interface Account {
     store_page_config: Whop.AccountStorePageConfig;
     /** Target audience for this account. */
     target_audience: string | null;
-    tax_collection_enabled_states: string[];
-    tax_identifiers: Whop.AccountTaxIdentifier[];
-    /** Who calculates and remits tax for the account. `whop` means Whop calculates and remits. `self` means Whop calculates, and the account collects and remits. `none` means neither, and the account is responsible. New businesses start on `whop`, and new connected accounts start on `none`. `null` means the account has no setting yet. */
-    tax_remitted_by: Account.TaxRemittedBy | null;
-    /** How tax is applied to the account's prices: `inclusive` (tax included in the listed price) or `exclusive` (tax added on top). Defaults to `exclusive` when unset; `null` only when the account has no payment connection. */
-    tax_type: Account.TaxType | null;
+    /** Tax settings and registrations for this account. */
+    tax: Whop.AccountTax;
     /** The account's terms of service document, or `null` if they have not published one. */
     terms_of_service: Whop.File_ | null;
     /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` uses the standard checkout flow. */
@@ -207,19 +199,6 @@ export namespace Account {
         Orange: "orange",
     } as const;
     export type OpengraphImageVariant = (typeof OpengraphImageVariant)[keyof typeof OpengraphImageVariant];
-    /** Who calculates and remits tax for the account. `whop` means Whop calculates and remits. `self` means Whop calculates, and the account collects and remits. `none` means neither, and the account is responsible. New businesses start on `whop`, and new connected accounts start on `none`. `null` means the account has no setting yet. */
-    export const TaxRemittedBy = {
-        Whop: "whop",
-        Self: "self",
-        None: "none",
-    } as const;
-    export type TaxRemittedBy = (typeof TaxRemittedBy)[keyof typeof TaxRemittedBy];
-    /** How tax is applied to the account's prices: `inclusive` (tax included in the listed price) or `exclusive` (tax added on top). Defaults to `exclusive` when unset; `null` only when the account has no payment connection. */
-    export const TaxType = {
-        Inclusive: "inclusive",
-        Exclusive: "exclusive",
-    } as const;
-    export type TaxType = (typeof TaxType)[keyof typeof TaxType];
     /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` uses the standard checkout flow. */
     export const ThreeDsLevel = {
         MandateChallenge: "mandate_challenge",
