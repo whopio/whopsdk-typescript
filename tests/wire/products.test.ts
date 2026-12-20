@@ -72,6 +72,7 @@ describe("ProductsClient", () => {
                     published_reviews_count: 0,
                     route: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     title: "Wash Club Tee",
+                    transferable: true,
                     updated_at: "2026-01-01T12:00:00.000Z",
                     variant_attributes: { color: ["Blue", "Red"], size: ["L", "S"] },
                     verified: false,
@@ -268,6 +269,7 @@ describe("ProductsClient", () => {
             tax_category: "community",
             tax_category_set_by: "self",
             title: "Interior Deep Clean",
+            transferable: true,
             updated_at: "2026-01-01T12:00:00.000Z",
             variant_attributes: { color: ["Red", "Blue"], size: ["M", "S"] },
             variants: [
@@ -529,6 +531,7 @@ describe("ProductsClient", () => {
             tax_category: "community",
             tax_category_set_by: "self",
             title: "Interior Deep Clean",
+            transferable: true,
             updated_at: "2026-01-01T12:00:00.000Z",
             variant_attributes: { color: ["Red", "Blue"], size: ["M", "S"] },
             variants: [
@@ -772,6 +775,7 @@ describe("ProductsClient", () => {
             tax_category: "community",
             tax_category_set_by: "self",
             title: "Interior Deep Clean",
+            transferable: true,
             updated_at: "2026-01-01T12:00:00.000Z",
             variant_attributes: { color: ["Red", "Blue"], size: ["M", "S"] },
             variants: [
@@ -1055,6 +1059,7 @@ describe("ProductsClient", () => {
             tax_category: "community",
             tax_category_set_by: "self",
             title: "Interior Deep Clean",
+            transferable: true,
             updated_at: "2026-01-01T12:00:00.000Z",
             variant_attributes: { color: ["Red", "Blue"], size: ["M", "S"] },
             variants: [
@@ -1302,6 +1307,7 @@ describe("ProductsClient", () => {
             tax_category: "community",
             tax_category_set_by: "self",
             title: "Interior Deep Clean",
+            transferable: true,
             updated_at: "2026-01-01T12:00:00.000Z",
             variant_attributes: { color: ["Red", "Blue"], size: ["M", "S"] },
             variants: [

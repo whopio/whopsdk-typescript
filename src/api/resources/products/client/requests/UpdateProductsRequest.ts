@@ -35,6 +35,8 @@ export interface UpdateProductsRequest {
     tax_category?: UpdateProductsRequest.TaxCategory;
     /** The display name of the product. Maximum 80 characters. */
     title?: string;
+    /** Whether customers can transfer their memberships to another user from their billing portal. Defaults to `true`. When `false`, buyers cannot create transfer links. You can still transfer memberships on their behalf. */
+    transferable?: boolean;
     /** Whether the product is visible to customers. */
     visibility?: string;
     /** Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it. */

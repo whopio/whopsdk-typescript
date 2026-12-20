@@ -38,6 +38,8 @@ export interface ProductListItem {
     route: string;
     /** Product display name shown to customers. */
     title: string;
+    /** Whether customers can transfer their memberships to another user. When `false`, buyers cannot create transfer links. Sellers can still transfer on their behalf. */
+    transferable: boolean;
     /** When the product was last updated, as an ISO 8601 timestamp. */
     updated_at: string;
     /** The option set the product's variants span, as a map of attribute name to the values in use, e.g. `{"color": ["Blue", "Red"], "size": ["S", "M", "L"]}`. Derived from the visible, non-invoice variants that carry `attributes`: keys alphabetical, values in the order the variants were created. Read-only. `null` when the product has no variants. */
