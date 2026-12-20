@@ -6,6 +6,14 @@ import type * as Whop from "../../../../index.js";
  * @example
  *     {
  *         user_ids: ["user_xxxxxxxxxxxxxx"],
+ *         countries: ["CR"],
+ *         states: ["TX"],
+ *         cities: ["San Jos\u00E9"],
+ *         time_zone: "America/Costa_Rica",
+ *         locale: "es",
+ *         usd_total_spent: 0,
+ *         usd_total_spent_min: 10.5,
+ *         usd_total_spent_max: 100,
  *         product_ids: ["prod_xxxxxxxxxxxxx"],
  *         variant_ids: ["plan_xxxxxxxxxxxxx"],
  *         promo_code_ids: ["promo_xxxxxxxxxxxx"],
@@ -22,6 +30,22 @@ export interface ListMembersRequest {
     status?: Whop.ListMembersRequestStatus;
     /** Only return members whose users match these `user_` identifiers. */
     user_ids?: string | string[];
+    /** Match any of these ISO 3166-1 alpha-2 country codes. For example, `countries=CR&countries=MX` matches Costa Rica or Mexico. */
+    countries?: string | string[];
+    /** Match any of these state or region codes. Use `countries` to narrow the match. */
+    states?: string | string[];
+    /** Match any of these full city names. Repeat `cities` for multiple names. Commas are part of the name. Use `countries` and `states` to distinguish cities with the same name. */
+    cities?: string | string[];
+    /** Match the user's stored IANA time zone, such as `America/Costa_Rica`. */
+    time_zone?: string;
+    /** Match the user's saved Whop language code, such as `es` for Spanish. */
+    locale?: string;
+    /** Exact USD total spent on this account, with up to two decimal places. Use `0` for zero spend. Omit both spending bounds. */
+    usd_total_spent?: number;
+    /** Minimum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`. */
+    usd_total_spent_min?: number;
+    /** Maximum USD total spent on this account, inclusive, with up to two decimal places. Omit `usd_total_spent`. */
+    usd_total_spent_max?: number;
     /** Only return members whose `most_recent_action` is one of these values. */
     most_recent_actions?: Whop.ListMembersRequestMostRecentActionsItem | Whop.ListMembersRequestMostRecentActionsItem[];
     /** `active` returns members holding at least one membership that currently grants access; `inactive` returns members holding at least one membership that does not. Combined with `product_ids`, `variant_ids`, or `promo_code_ids`, one membership must match all of them. */

@@ -41,7 +41,7 @@ export class MembersClient {
     }
 
     /**
-     * Lists the members of an account. A member is one buyer's relationship with the account, regardless of how many memberships they hold.
+     * Lists the members of an account, including those who have never made a purchase. Members must match every supplied filter. Within each location filter, any listed value matches. Users with missing profile values do not match filters on those values. Location and time zone filters exclude users who hide their location. Profile and spending filters search only the account's newest 90,000 member records, including drafts, before filtering and sorting. With metadata, the smaller metadata limit applies. These searches return a 400 error if they take over 5 seconds.
      *
      * @param {Whop.ListMembersRequest} request
      * @param {MembersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -55,6 +55,14 @@ export class MembersClient {
      * @example
      *     await client.members.list({
      *         user_ids: ["user_xxxxxxxxxxxxxx"],
+     *         countries: ["CR"],
+     *         states: ["TX"],
+     *         cities: ["San Jos\u00E9"],
+     *         time_zone: "America/Costa_Rica",
+     *         locale: "es",
+     *         usd_total_spent: 0,
+     *         usd_total_spent_min: 10.5,
+     *         usd_total_spent_max: 100,
      *         product_ids: ["prod_xxxxxxxxxxxxx"],
      *         variant_ids: ["plan_xxxxxxxxxxxxx"],
      *         promo_code_ids: ["promo_xxxxxxxxxxxx"],
@@ -73,6 +81,14 @@ export class MembersClient {
                     access_level: accessLevel,
                     status,
                     user_ids: userIds,
+                    countries,
+                    states,
+                    cities,
+                    time_zone: timeZone,
+                    locale,
+                    usd_total_spent: usdTotalSpent,
+                    usd_total_spent_min: usdTotalSpentMin,
+                    usd_total_spent_max: usdTotalSpentMax,
                     most_recent_actions: mostRecentActions,
                     membership_status: membershipStatus,
                     product_ids: productIds,
@@ -99,6 +115,14 @@ export class MembersClient {
                     access_level: accessLevel != null ? accessLevel : undefined,
                     status: status != null ? status : undefined,
                     user_ids: userIds,
+                    countries,
+                    states,
+                    cities,
+                    time_zone: timeZone,
+                    locale,
+                    usd_total_spent: usdTotalSpent,
+                    usd_total_spent_min: usdTotalSpentMin,
+                    usd_total_spent_max: usdTotalSpentMax,
                     most_recent_actions: Array.isArray(mostRecentActions)
                         ? mostRecentActions.map((item) => item)
                         : mostRecentActions != null

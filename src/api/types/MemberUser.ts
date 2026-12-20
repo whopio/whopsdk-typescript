@@ -10,12 +10,16 @@ export interface MemberUser {
     country: string | null;
     /** User ID, prefixed `user_`. */
     id: string;
+    /** The user's saved Whop language code, such as `es`. `null` when unset. Omitted in webhooks and without `member:basic:read` on the account. */
+    locale?: (string | null) | undefined;
     /** Display name. */
     name: string | null;
     /** Avatar wrapper. Its `url` is always present, and is a generated placeholder when the user set no picture. */
     profile_picture: Whop.UserProfilePicture;
     /** The user's state or region code, like `CA`, derived from their IP address. `null` when unknown or the user turned off location sharing. */
     state: string | null;
+    /** The user's IP-based IANA time zone, such as `America/Costa_Rica`. `null` when unknown or the user hides their location. Omitted in webhooks and without `member:basic:read` on the account. */
+    time_zone?: (string | null) | undefined;
     /** Public username. */
     username: string;
 }
