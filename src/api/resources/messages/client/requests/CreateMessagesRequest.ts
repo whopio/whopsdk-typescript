@@ -12,7 +12,7 @@ export interface CreateMessagesRequest {
     attachments?: CreateMessagesRequest.Attachments.Item[];
     /** Generate previews for URLs in content. Mutually exclusive with link_previews. */
     auto_detect_links?: boolean;
-    /** Public channel ID, or an experience ID for experience chat. */
+    /** Public channel ID, or an experience ID for experience chat. A livestream ID, prefixed `lfeed_`, sends the message to the chat of that livestream. */
     channel_id: string;
     /** Markdown content. May be empty when the message contains media or a poll. */
     content: string;

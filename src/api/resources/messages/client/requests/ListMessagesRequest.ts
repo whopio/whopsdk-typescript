@@ -9,7 +9,7 @@ import type * as Whop from "../../../../index.js";
  *     }
  */
 export interface ListMessagesRequest {
-    /** Filter by public channel ID. An experience ID is also accepted for experience chat. */
+    /** Filter by public channel ID. An experience ID is also accepted for experience chat. A livestream ID, prefixed `lfeed_`, returns the chat messages of that livestream. */
     channel_id: string;
     /** Return replies to this message. */
     replying_to_message_id?: string;

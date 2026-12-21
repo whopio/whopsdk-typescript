@@ -5,7 +5,7 @@ import type * as Whop from "../index.js";
 export interface ChatMessage {
     attachments: Whop.File_[];
     author: Whop.UserSummary | null;
-    /** `true` if the author is a team member of the account that owns this community channel. `false` for partners, private and support channels, and deleted messages. */
+    /** `true` if the author is a team member of the account that owns this community channel. `false` for partners and deleted messages, and in private, support, and livestream channels. */
     author_is_team_member: boolean;
     author_user_id: string | null;
     /** The automation that sent this message. `null` for a message no automation sent, a deleted message, or a caller without `automation:read` on the automation's account. */
@@ -42,7 +42,7 @@ export interface ChatMessage {
     replying_to_user_id: string | null;
     /** Last message change as an ISO 8601 timestamp. */
     updated_at: string;
-    /** Experience view count. `null` for DM-backed channels. */
+    /** Experience view count. `null` for private, support, and livestream channels. */
     view_count: number | null;
 }
 
