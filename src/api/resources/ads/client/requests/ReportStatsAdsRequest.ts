@@ -21,7 +21,7 @@ export interface ReportStatsAdsRequest {
     hour_started_at: string;
     /** The ad's impressions in the hour so far. Zero when left out. */
     impressions?: ReportStatsAdsRequest.Impressions;
-    /** The USD to be paid for the ad's hour so far, to the cent: what the ad spent plus any markup, such as 105.00 for 100.00 spent with a 5% markup. */
+    /** Total in USD for this ad so far this hour, to the cent, including your margin. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day. */
     spend: ReportStatsAdsRequest.Spend;
 }
 
@@ -75,7 +75,7 @@ export namespace ReportStatsAdsRequest {
      */
     export type Impressions = number | string;
     /**
-     * The USD to be paid for the ad's hour so far, to the cent: what the ad spent plus any markup, such as 105.00 for 100.00 spent with a 5% markup.
+     * Total in USD for this ad so far this hour, to the cent, including your margin. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day.
      */
     export type Spend = number | string;
 }
