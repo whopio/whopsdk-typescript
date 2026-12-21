@@ -875,6 +875,33 @@ describe("AdCampaignsClient", () => {
             .mockEndpoint()
             .post("/ad_campaigns/id/claim")
             .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.adCampaigns.claim({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.ForbiddenError);
+    });
+
+    test("claim (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/ad_campaigns/id/claim")
+            .respondWith()
             .statusCode(409)
             .jsonBody(rawResponseBody)
             .build();
@@ -886,7 +913,7 @@ describe("AdCampaignsClient", () => {
         }).rejects.toThrow(Whop.ConflictError);
     });
 
-    test("claim (3)", async () => {
+    test("claim (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
             maxRetries: 0,

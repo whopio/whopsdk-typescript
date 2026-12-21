@@ -470,11 +470,12 @@ export class AdCampaignsClient {
     }
 
     /**
-     * Claims an ad campaign or the next available budget share of a split campaign for the calling user. Multiple users can hold shares of a split campaign at the same time. Returns the campaign with the caller's held daily budget as `budget_amount`. Requires a user API key with `ad_campaign:update` and active access to the open advertising supply protocol. Returns 404 when the caller lacks access or the campaign is not open to claim. Returns 403 until the caller verifies their identity and adds a phone number and a social account. Returns 409 when no share is available to claim. Calling again while holding a campaign claims another open share when one is available, or returns the current claim unchanged. Returns 429 when the caller claimed the campaign in the last hour, except during a holder priority window.
+     * Claims an ad campaign or the next available budget share of a split campaign for the calling user. Multiple users can hold shares of a split campaign at the same time. Returns the campaign with the caller's held daily budget as `budget_amount`. Requires a user API key with `ad_campaign:update` and active access to the open advertising supply protocol. Returns 404 when the caller lacks access or the campaign is not open to claim. Returns 403 until the caller verifies their identity, signs the Runner Agreement on Whop, and adds a phone number and a social account. Returns 409 when no share is available to claim. Calling again while holding a campaign claims another open share when one is available, or returns the current claim unchanged. Returns 429 when the caller claimed the campaign in the last hour, except during a holder priority window.
      *
      * @param {Whop.ClaimAdCampaignsRequest} request
      * @param {AdCampaignsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Whop.ForbiddenError}
      * @throws {@link Whop.ConflictError}
      * @throws {@link Whop.TooManyRequestsError}
      * @throws {@link errors.WhopError}
@@ -529,6 +530,8 @@ export class AdCampaignsClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 403:
+                    throw new Whop.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
                     throw new Whop.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
