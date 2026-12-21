@@ -253,6 +253,7 @@ export * from "./DomainOwner.js";
 export * from "./DomainPixel.js";
 export * from "./DomainPixelAudit.js";
 export * from "./DomainPixelAuditFix.js";
+export * from "./DomainPixelAuditFixAction.js";
 export * from "./DomainPixelAuditRecording.js";
 export * from "./DomainPlatform.js";
 export * from "./DomainPublicRecord.js";

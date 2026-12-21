@@ -3,7 +3,11 @@
 import type * as Whop from "../index.js";
 
 export interface DomainPixelAuditFix {
+    /** The change in the ads dashboard that makes the whole fix in one click, while it still applies to the account's campaigns. `null` when the fix is on the site, needs more than one change, or you can't read the account's ad campaigns. */
+    action: Whop.DomainPixelAuditFixAction | null;
     campaign_ids: string[];
+    /** Whether the account's campaigns already have the change `action` makes: the daily budget is the recommended amount, or the ad group is paused. A done fix has no `action`. `false` when you can't read the account's ad campaigns. */
+    done: boolean;
     /** The last day those campaigns spent, as an ISO 8601 date. `null` when they spent nothing in the last 30 days. */
     last_spend_date: string | null;
     /** The recording that shows the problem, from `recordings`. `null` when no recording shows it. */

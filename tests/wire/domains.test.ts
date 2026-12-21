@@ -273,7 +273,15 @@ describe("DomainsClient", () => {
                     fix_prompt: "fix_prompt",
                     fixes: [
                         {
+                            action: {
+                                budget: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                                ids: ["ids"],
+                                new_conversion_event: null,
+                                old_conversion_event: null,
+                                type: "pause_ad_group",
+                            },
                             campaign_ids: ["campaign_ids"],
+                            done: true,
                             last_spend_date: null,
                             recording_id: null,
                             recording_seconds: null,
@@ -581,7 +589,15 @@ describe("DomainsClient", () => {
                     fix_prompt: "fix_prompt",
                     fixes: [
                         {
+                            action: {
+                                budget: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                                ids: ["ids"],
+                                new_conversion_event: null,
+                                old_conversion_event: null,
+                                type: "pause_ad_group",
+                            },
                             campaign_ids: ["campaign_ids"],
+                            done: true,
                             last_spend_date: null,
                             recording_id: null,
                             recording_seconds: null,
@@ -725,7 +741,15 @@ describe("DomainsClient", () => {
                     fix_prompt: "fix_prompt",
                     fixes: [
                         {
+                            action: {
+                                budget: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                                ids: ["ids"],
+                                new_conversion_event: null,
+                                old_conversion_event: null,
+                                type: "pause_ad_group",
+                            },
                             campaign_ids: ["campaign_ids"],
+                            done: true,
                             last_spend_date: null,
                             recording_id: null,
                             recording_seconds: null,
@@ -883,7 +907,15 @@ describe("DomainsClient", () => {
                     fix_prompt: "fix_prompt",
                     fixes: [
                         {
+                            action: {
+                                budget: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                                ids: ["ids"],
+                                new_conversion_event: null,
+                                old_conversion_event: null,
+                                type: "pause_ad_group",
+                            },
                             campaign_ids: ["campaign_ids"],
+                            done: true,
                             last_spend_date: null,
                             recording_id: null,
                             recording_seconds: null,

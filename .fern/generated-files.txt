@@ -2311,6 +2311,7 @@ src/api/types/DomainOwner.ts
 src/api/types/DomainPixel.ts
 src/api/types/DomainPixelAudit.ts
 src/api/types/DomainPixelAuditFix.ts
+src/api/types/DomainPixelAuditFixAction.ts
 src/api/types/DomainPixelAuditRecording.ts
 src/api/types/DomainPlatform.ts
 src/api/types/DomainPublicRecord.ts
