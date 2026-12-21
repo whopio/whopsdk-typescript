@@ -29,11 +29,11 @@ export namespace CreateSuspensionAppealsRequest {
         business_fulfillment?: string | undefined;
         /** Optional explanation of why the suspension should be reconsidered and what changed. Must contain at least 30 words if provided. */
         business_remediation?: string | undefined;
-        /** Private file IDs uploaded by the caller, at most 10 MB each. */
+        /** Private file IDs uploaded by the caller, at most 10 MB each. A signed-in caller must include at least one when the context returns receipts. */
         evidence_file_ids?: string[] | undefined;
         /** Supporting website links, with or without http or https. Bare domains use https. Stored for reviewers. Never fetched automatically. */
         evidence_links?: string[] | undefined;
-        /** Optional fulfillment proofs for receipts returned by the context. May be empty. */
+        /** Fulfillment proofs for receipts returned by the context. A signed-in caller must include one for every receipt. An API key caller may omit them. */
         proofs?: SuspensionAppealSubmission.Proofs.Item[] | undefined;
         /** Optional private video file ID, prefixed file_. Upload a recording of at most 50 MB to replace the written answers. */
         video_file_id?: string | undefined;
