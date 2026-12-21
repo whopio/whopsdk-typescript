@@ -45,7 +45,7 @@ describe("ExperimentsClient", () => {
                             params: {
                                 breakdown_by: "variant",
                                 compare_to: "control",
-                                confidence_level: "0.95",
+                                confidence_level: "0.9",
                                 conversion_window: "24h",
                                 mature_only: "true",
                                 "steps[1][event]": "experiment.exposure",
@@ -141,7 +141,7 @@ describe("ExperimentsClient", () => {
                     params: {
                         breakdown_by: "variant",
                         compare_to: "control",
-                        confidence_level: "0.95",
+                        confidence_level: "0.9",
                         conversion_window: "24h",
                         mature_only: "true",
                         "steps[1][event]": "experiment.exposure",
@@ -271,7 +271,7 @@ describe("ExperimentsClient", () => {
                     params: {
                         breakdown_by: "variant",
                         compare_to: "control",
-                        confidence_level: "0.95",
+                        confidence_level: "0.9",
                         conversion_window: "24h",
                         mature_only: "true",
                         "steps[1][event]": "experiment.exposure",
@@ -354,7 +354,7 @@ describe("ExperimentsClient", () => {
                     params: {
                         breakdown_by: "variant",
                         compare_to: "control",
-                        confidence_level: "0.95",
+                        confidence_level: "0.9",
                         conversion_window: "24h",
                         mature_only: "true",
                         "steps[1][event]": "experiment.exposure",
@@ -451,7 +451,7 @@ describe("ExperimentsClient", () => {
                     params: {
                         breakdown_by: "variant",
                         compare_to: "control",
-                        confidence_level: "0.95",
+                        confidence_level: "0.9",
                         conversion_window: "24h",
                         mature_only: "true",
                         "steps[1][event]": "experiment.exposure",
@@ -576,7 +576,7 @@ describe("ExperimentsClient", () => {
                     params: {
                         breakdown_by: "variant",
                         compare_to: "control",
-                        confidence_level: "0.95",
+                        confidence_level: "0.9",
                         conversion_window: "24h",
                         mature_only: "true",
                         "steps[1][event]": "experiment.exposure",
@@ -704,7 +704,7 @@ describe("ExperimentsClient", () => {
                     params: {
                         breakdown_by: "variant",
                         compare_to: "control",
-                        confidence_level: "0.95",
+                        confidence_level: "0.9",
                         conversion_window: "24h",
                         mature_only: "true",
                         "steps[1][event]": "experiment.exposure",
