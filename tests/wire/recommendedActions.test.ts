@@ -47,7 +47,7 @@ describe("RecommendedActionsClient", () => {
                         },
                     ],
                     title: "Lead your home page with before and after detailing photos",
-                    type: "improve_landing_page",
+                    type: "revise_landing_page",
                     updated_at: "2026-11-17T05:14:02.907Z",
                     workflow: {
                         api_version: "2026-11-14",
@@ -388,7 +388,7 @@ describe("RecommendedActionsClient", () => {
                 },
             ],
             title: "Lead your home page with before and after detailing photos",
-            type: "improve_landing_page",
+            type: "revise_landing_page",
             updated_at: "2026-11-17T05:14:02.907Z",
             workflow: {
                 api_version: "2026-11-14",
@@ -820,7 +820,7 @@ describe("RecommendedActionsClient", () => {
                 },
             ],
             title: "Lead your home page with before and after detailing photos",
-            type: "improve_landing_page",
+            type: "revise_landing_page",
             updated_at: "2026-11-17T15:40:27.006Z",
             workflow: {
                 api_version: "2026-11-14",
@@ -1045,7 +1045,7 @@ describe("RecommendedActionsClient", () => {
                 },
             ],
             title: "Lead your home page with before and after detailing photos",
-            type: "improve_landing_page",
+            type: "revise_landing_page",
             updated_at: "2026-11-17T15:02:11.540Z",
             workflow: {
                 api_version: "2026-11-14",

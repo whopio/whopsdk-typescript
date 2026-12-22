@@ -19,7 +19,7 @@ describe("EconomicIntelligenceClient", () => {
             data: [
                 {
                     account_id: "biz_xxxxxxxxxxxxxx",
-                    action_type: "improve_landing_page",
+                    action_type: "revise_landing_page",
                     created_at: "2026-01-01T12:00:00.000Z",
                     executed_at: "executed_at",
                     id: "reca_xxxxxxxxxxxxxx",
@@ -145,7 +145,7 @@ describe("EconomicIntelligenceClient", () => {
         const rawRequestBody = { status: "superseded" };
         const rawResponseBody = {
             account_id: "biz_xxxxxxxxxxxxxx",
-            action_type: "improve_landing_page",
+            action_type: "revise_landing_page",
             created_at: "2026-01-01T12:00:00.000Z",
             executed_at: "executed_at",
             id: "reca_xxxxxxxxxxxxxx",
