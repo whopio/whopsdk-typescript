@@ -5,7 +5,7 @@
  *     {}
  */
 export interface ListWebhooksRequest {
-    /** The unique identifier of the account to list webhooks for. */
+    /** The unique identifier of the account to list webhooks for. Omit it with a user API key to list the webhooks of the user who owns the key. */
     account_id?: string;
     /** Only return webhooks attached to this app. Omit to list the account's own webhooks. */
     app_id?: string;

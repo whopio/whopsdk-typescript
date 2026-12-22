@@ -15,7 +15,7 @@ export interface CreateWebhooksRequest {
     enabled?: boolean;
     /** The events to send the webhook for, in dot form (for example `payment.succeeded`). */
     events?: CreateWebhooksRequest.Events.Item[];
-    /** The account or app to create the webhook for. Defaults to the current account. */
+    /** The account or app to create the webhook for. Defaults to the current account. With a user API key, this can only be the user who owns the key, which is also the default. */
     resource_id?: string | null;
     /** A label for the webhook, shown in the dashboard. Up to 255 characters. */
     title?: string | null;

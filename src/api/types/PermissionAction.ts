@@ -275,6 +275,7 @@ export const PermissionAction = {
     UserPaymentCharge: "user:payment:charge",
     UserProfileUpdate: "user:profile:update",
     UserStaffRead: "user:staff:read",
+    UserWebhookCreate: "user:webhook:create",
     WaitlistEntryCancel: "waitlist_entry:cancel",
     WaitlistEntryCreate: "waitlist_entry:create",
     WaitlistEntryRead: "waitlist_entry:read",

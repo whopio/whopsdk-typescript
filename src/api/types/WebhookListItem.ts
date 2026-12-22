@@ -24,8 +24,10 @@ export interface WebhookListItem {
     id: string;
     /** When a delivery to this endpoint most recently failed after exhausting retries, as an ISO 8601 timestamp. `null` if no delivery has ever failed. */
     last_failure_at: string | null;
-    /** ID of the resource (account or app) this webhook is attached to. */
+    /** ID of the resource (account, app or user) this webhook is attached to. */
     resource_id: string;
+    /** When the endpoint last answered a test event with a 2xx response, as an ISO 8601 timestamp. A new `url` resets it. `null` when no passed test is recorded for the current `url`. */
+    test_passed_at: string | null;
     /** A label for this webhook endpoint, such as `Production`, shown in the dashboard. `null` if no title was set. */
     title: string | null;
     /** Destination URL where webhook payloads are delivered via HTTP POST. */
