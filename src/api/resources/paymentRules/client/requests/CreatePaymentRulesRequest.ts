@@ -51,7 +51,7 @@ export namespace CreatePaymentRulesRequest {
 
         export namespace All {
             export interface Item {
-                /** The payment attribute this condition reads. */
+                /** The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field. */
                 field: Item.Field;
                 /** How the payment attribute is compared to the value. */
                 operator: Item.Operator;
@@ -59,7 +59,7 @@ export namespace CreatePaymentRulesRequest {
             }
 
             export namespace Item {
-                /** The payment attribute this condition reads. */
+                /** The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field. */
                 export const Field = {
                     RiskScore: "risk_score",
                     AmountInUsd: "amount_in_usd",
@@ -70,8 +70,10 @@ export namespace CreatePaymentRulesRequest {
                     BillingCountry: "billing_country",
                     BillingPostalCode: "billing_postal_code",
                     BillingCity: "billing_city",
+                    BillingStreet: "billing_street",
                     CustomerEmail: "customer_email",
                     EmailDomain: "email_domain",
+                    UserAgeHours: "user_age_hours",
                     IpAddress: "ip_address",
                     IpCountry: "ip_country",
                     AvsCheck: "avs_check",
