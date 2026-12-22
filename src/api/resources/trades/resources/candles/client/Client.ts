@@ -67,7 +67,7 @@ export class CandlesClient {
                     this._options?.headers,
                     mergeOnlyDefinedHeaders({
                         "Api-Version-Date":
-                            requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-19",
+                            requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-22",
                         "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
                     }),
                     requestOptions?.headers,

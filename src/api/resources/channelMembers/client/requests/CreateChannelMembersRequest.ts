@@ -10,6 +10,6 @@
 export interface CreateChannelMembersRequest {
     /** The channel to add the user to. */
     channel_id: string;
-    /** The user to add. */
+    /** The user to add. A community channel accepts only members of the account that owns the channel. */
     user_id: string;
 }

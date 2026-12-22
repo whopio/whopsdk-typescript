@@ -17,9 +17,9 @@ export declare namespace ChannelMembersClient {
 }
 
 /**
- * A Channel Member is a person in a channel. A person added to a private or support channel has a stored membership, with a read position and a notification preference. A person who reads a channel through their access to its experience or support inbox has no stored membership. Their `id` is `null`, and their read position is not shown.
+ * A Channel Member is a person in a channel. A person added to a standalone community, private or support channel has a stored membership. It holds their read position and notification preference. A person who reads a channel through their access to its experience or support inbox has no stored membership. Their `id` is `null`, and their read position is not shown.
  *
- * Use the Channel Members API to [list or search](/api-reference/channel-members/list-channel-members) the people in a channel and [add](/api-reference/channel-members/add-channel-member) someone to a private or support channel. You can also [change your notification preference](/api-reference/channel-members/update-channel-member). [Remove](/api-reference/channel-members/remove-channel-member) a member, or remove yourself to leave a channel.
+ * Use the Channel Members API to [list or search](/api-reference/channel-members/list-channel-members) the people in a channel. You can [add](/api-reference/channel-members/add-channel-member) someone to a standalone community, private or support channel, or [change your notification preference](/api-reference/channel-members/update-channel-member). [Remove](/api-reference/channel-members/remove-channel-member) a member, or remove yourself to leave a channel.
  */
 export class ChannelMembersClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<ChannelMembersClient.Options>;
@@ -76,7 +76,7 @@ export class ChannelMembersClient {
                     this._options?.headers,
                     mergeOnlyDefinedHeaders({
                         "Api-Version-Date":
-                            requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-19",
+                            requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-22",
                         "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
                     }),
                     requestOptions?.headers,
@@ -141,7 +141,7 @@ export class ChannelMembersClient {
     }
 
     /**
-     * Add a member to a direct or support channel.
+     * Add a member to a private, support, or standalone community channel.
      *
      * @param {Whop.CreateChannelMembersRequest} request
      * @param {ChannelMembersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -173,7 +173,7 @@ export class ChannelMembersClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-19",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-22",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,
@@ -251,7 +251,7 @@ export class ChannelMembersClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-19",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-22",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,
@@ -293,7 +293,7 @@ export class ChannelMembersClient {
     }
 
     /**
-     * Remove a channel member, or leave the channel yourself. Requires dms:channel:manage and access to the channel. Removing someone else also requires permission to manage its members.
+     * Remove a channel member. Members can leave standalone community channels with chat:read. Removing another member requires chat:moderate on the owning account. Private and support channels require dms:channel:manage and channel access.
      *
      * @param {Whop.DeleteChannelMembersRequest} request
      * @param {ChannelMembersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -324,7 +324,7 @@ export class ChannelMembersClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-19",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-22",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,
@@ -366,7 +366,7 @@ export class ChannelMembersClient {
     }
 
     /**
-     * Update your notification preference using your stored membership ID in a private or support channel.
+     * Update your notification preference using your stored membership ID.
      *
      * @param {Whop.UpdateChannelMembersRequest} request
      * @param {ChannelMembersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -398,7 +398,7 @@ export class ChannelMembersClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
-                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-19",
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-22",
                 "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
             }),
             requestOptions?.headers,

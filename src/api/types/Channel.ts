@@ -10,11 +10,11 @@ export interface Channel {
     created_at: string;
     /** When the channel was deleted or removed from your channel list, as an ISO 8601 timestamp. Null for a live channel. */
     deleted_at: string | null;
-    /** Experience ID, prefixed `exp_`. Community and livestream channels have one. `null` for private and support channels, and for a livestream without an experience. */
+    /** Experience ID, prefixed `exp_`. Experience-backed community channels have one. `null` for standalone community, private, and support channels, and for a livestream without an experience. */
     experience_id: string | null;
     /** Your own identifier for the channel, set when it was created or updated. Null when no identifier is set. */
     external_id: string | null;
-    /** The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image. */
+    /** The channel icon. Experience-backed community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Standalone community and group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image. */
     icon: Whop.File_ | null;
     /** Existing public channel ID, preserved across REST and chat clients. */
     id: string;
@@ -25,7 +25,7 @@ export interface Channel {
     membership: Whop.ChannelMember | null;
     /** Moderation settings of a community or livestream channel. `null` for private and support channels. */
     moderation: Whop.ChannelModeration | null;
-    /** Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name. */
+    /** Channel display name. Experience-backed community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name. */
     name: string | null;
     /** Whether app notifications are on. In private, support, and community channels, webhooks fire either way. Always `false` for livestream channels, which send no message notifications or webhooks. */
     notifications_enabled: boolean;

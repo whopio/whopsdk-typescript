@@ -9140,7 +9140,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Add a member to a direct or support channel.
+Add a member to a private, support, or standalone community channel.
 </dd>
 </dl>
 </dd>
@@ -9271,7 +9271,7 @@ await client.channelMembers.retrieve({
 <dl>
 <dd>
 
-Remove a channel member, or leave the channel yourself. Requires dms:channel:manage and access to the channel. Removing someone else also requires permission to manage its members.
+Remove a channel member. Members can leave standalone community channels with chat:read. Removing another member requires chat:moderate on the owning account. Private and support channels require dms:channel:manage and channel access.
 </dd>
 </dl>
 </dd>
@@ -9336,7 +9336,7 @@ await client.channelMembers.delete({
 <dl>
 <dd>
 
-Update your notification preference using your stored membership ID in a private or support channel.
+Update your notification preference using your stored membership ID.
 </dd>
 </dl>
 </dd>
@@ -9612,7 +9612,7 @@ await client.channels.retrieve({
 <dl>
 <dd>
 
-Delete a channel. Deleting a support channel requires `support_chat:create` on the account. Community channels delete their backing experience and accept account API keys with the `experience:delete` permission. Private and support channels require a user identity with channel management permission; account API keys cannot act as a channel participant.
+Delete a channel. Standalone community channels require `chat:moderate` on the owning account. Experience-backed channels delete their backing experience and require `experience:delete`. Deleting a support channel requires `support_chat:create` on the account. Account API keys can delete community channels only. Private and support channels require a user identity with channel management permission.
 </dd>
 </dl>
 </dd>
@@ -9677,7 +9677,7 @@ await client.channels.delete({
 <dl>
 <dd>
 
-Update a channel. Community icon changes update the experience logo and require `experience:update`. Group private channel icon changes set the channel's own icon and require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require `support_chat:create`. Private and support writes require a user identity with channel management permission. Account API keys can update community channels only.
+Update a channel. Standalone community changes require `chat:moderate`. Experience-backed icon changes update the experience logo and require `experience:update`. Group private icon changes require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require `support_chat:create`. Private and support writes require a user identity. Account API keys can update community channels only.
 </dd>
 </dl>
 </dd>

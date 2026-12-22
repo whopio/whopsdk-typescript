@@ -9,21 +9,23 @@
 export interface CreateChannelsRequest {
     /** Owning account ID, prefixed `biz_`. Accepted for all channel kinds. Required for community and support channels unless supplied by the credential's account context. */
     account_id?: string;
+    /** Create a Chat experience for the community channel. Defaults to false, or true when product_id is supplied. */
+    create_experience?: boolean;
     /** Customer ID, prefixed `user_`. Support channels only; requires support management permission. Omit to open your own support conversation. */
     customer_user_id?: string;
     /** Your own identifier for the channel, for any channel kind. It must be unique among the account's live channels, and it requires an owning account. If a live channel on the account already has it, that channel is returned with status `200`. Another kind of channel with it returns `409`. */
     external_id?: string;
-    /** Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created. */
+    /** Image file for a new community channel or a private channel with at least two participant IDs. Group icons: up to 5 MB. Also sets its experience logo, if any. */
     icon?: CreateChannelsRequest.Icon;
-    /** Channel kind. `private` is a one-to-one or group conversation, `community` creates a Chat experience on the account, and `support` opens a conversation between the account and a customer. */
+    /** Channel kind. `private`: one-to-one or group chat. `community`: account-owned chat. `support`: account/customer conversation. */
     kind: CreateChannelsRequest.Kind;
-    /** Channel display name, accepted for all channel kinds. Used only when a channel is created. For community channels, names the new Chat experience; defaults to the Chat app's name. */
+    /** Display name for a new channel and its Chat experience, if any. */
     name?: string;
     /** Whether app notifications are on for any channel kind. Webhooks fire either way. Defaults to `true`. Used only when a channel is created; change an existing channel with `PATCH /channels/:id`. */
     notifications_enabled?: boolean;
     /** Other participant IDs, prefixed `user_`, excluding the sender. Required for private channels and accepted only for them. One ID creates a one-to-one conversation; more create a group. */
     participant_user_ids?: string[];
-    /** Product ID, prefixed `prod_`, to attach the new community channel to. Accepted only for community channels. Must belong to the owning account and requires the `experience:attach` permission on it. Omit to leave the channel unattached. */
+    /** Product ID, prefixed `prod_`, for a community channel. Must belong to the owning account. Requires `experience:attach`. Omit for no product attachment. */
     product_id?: string;
     /** Sender ID, prefixed `user_`. Private channels only. Required for account API keys; omit when authenticating as a user. Requires channel management permission on the account. */
     sender_user_id?: string;
@@ -31,14 +33,14 @@ export interface CreateChannelsRequest {
 
 export namespace CreateChannelsRequest {
     /**
-     * Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created.
+     * Image file for a new community channel or a private channel with at least two participant IDs. Group icons: up to 5 MB. Also sets its experience logo, if any.
      */
     export interface Icon {
         /** File ID, prefixed `file_`. */
         id: string;
     }
 
-    /** Channel kind. `private` is a one-to-one or group conversation, `community` creates a Chat experience on the account, and `support` opens a conversation between the account and a customer. */
+    /** Channel kind. `private`: one-to-one or group chat. `community`: account-owned chat. `support`: account/customer conversation. */
     export const Kind = {
         Private: "private",
         Community: "community",
