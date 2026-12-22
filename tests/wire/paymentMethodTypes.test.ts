@@ -17,9 +17,11 @@ describe("PaymentMethodTypesClient", () => {
 
         const rawResponseBody = {
             platform: "android",
+            business_country: "US",
             object: "card_present_onboarding",
             status: "unsupported",
             supported_countries: ["GB"],
+            unsupported_reason: "country_unsupported",
         };
 
         server
