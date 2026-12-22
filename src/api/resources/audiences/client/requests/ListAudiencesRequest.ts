@@ -4,19 +4,19 @@ import type * as Whop from "../../../../index.js";
 
 /**
  * @example
- *     {
- *         account_id: "account_id"
- *     }
+ *     {}
  */
 export interface ListAudiencesRequest {
-    /** Account ID, prefixed `biz_`. */
-    account_id: string;
+    /** Account ID, prefixed `biz_`. Required unless you pass `ad_campaign_ids`. */
+    account_id?: string;
     /** Audience ID, prefixed `adaud_`, used to filter the response to one audience. */
     audience_id?: string;
     /** Filter by custom or lookalike audiences. */
     audience_type?: Whop.ListAudiencesRequestAudienceType;
     /** Filter by uploaded customer lists, Whop People filters, or social engagement. */
     source_type?: Whop.ListAudiencesRequestSourceType;
+    /** Campaign IDs, prefixed `adcamp_`, used in place of `account_id` through the open advertising supply protocol. Lists non-PII People filters on unclaimed campaigns and hashed customer lists on campaigns you currently hold. */
+    ad_campaign_ids?: string | string[];
     /** Number of results to return from the start of the range. */
     first?: number;
     /** Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page. */

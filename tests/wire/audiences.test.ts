@@ -23,6 +23,14 @@ describe("AudiencesClient", () => {
                     created_at: "2026-01-01T12:00:00.000Z",
                     error_message: "412 of 1,000 rows had no email or phone number, so the list could not be matched.",
                     filters: { country: "US", last_seen_within_days: 30 },
+                    hashed_file: {
+                        built_at: null,
+                        counts_by_country: { key: "value" },
+                        format: "sha256_customer_list",
+                        purpose: "targeting",
+                        ready: true,
+                        row_count: 1.1,
+                    },
                     id: "adaud_xxxxxxxxxxxxxx",
                     last_refreshed_at: "2026-01-01T12:00:00.000Z",
                     lookalike_ratio: 0.04,
@@ -55,9 +63,7 @@ describe("AudiencesClient", () => {
             .build();
 
         const expected = rawResponseBody;
-        const page = await client.audiences.list({
-            account_id: "account_id",
-        });
+        const page = await client.audiences.list();
 
         expect(expected.data).toEqual(page.data);
         expect(page.hasNextPage()).toBe(true);
@@ -80,9 +86,7 @@ describe("AudiencesClient", () => {
         server.mockEndpoint().get("/audiences").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
         await expect(async () => {
-            return await client.audiences.list({
-                account_id: "account_id",
-            });
+            return await client.audiences.list();
         }).rejects.toThrow(Whop.UnauthorizedError);
     });
 
@@ -102,6 +106,14 @@ describe("AudiencesClient", () => {
             created_at: "2026-01-01T12:00:00.000Z",
             error_message: "412 of 1,000 rows had no email or phone number, so the list could not be matched.",
             filters: { country: "US", last_seen_within_days: 30 },
+            hashed_file: {
+                built_at: "built_at",
+                counts_by_country: { key: "value" },
+                format: "sha256_customer_list",
+                purpose: "targeting",
+                ready: true,
+                row_count: 1.1,
+            },
             id: "adaud_xxxxxxxxxxxxxx",
             last_refreshed_at: "2026-01-01T12:00:00.000Z",
             lookalike_ratio: 0.04,
@@ -252,6 +264,14 @@ describe("AudiencesClient", () => {
             created_at: "2026-01-01T12:00:00.000Z",
             error_message: "412 of 1,000 rows had no email or phone number, so the list could not be matched.",
             filters: { country: "US", last_seen_within_days: 30 },
+            hashed_file: {
+                built_at: "built_at",
+                counts_by_country: { key: "value" },
+                format: "sha256_customer_list",
+                purpose: "targeting",
+                ready: true,
+                row_count: 1.1,
+            },
             id: "adaud_xxxxxxxxxxxxxx",
             last_refreshed_at: "2026-01-01T12:00:00.000Z",
             lookalike_ratio: 0.04,
@@ -326,6 +346,14 @@ describe("AudiencesClient", () => {
             created_at: "2026-01-01T12:00:00.000Z",
             error_message: "412 of 1,000 rows had no email or phone number, so the list could not be matched.",
             filters: { country: "US", last_seen_within_days: 30 },
+            hashed_file: {
+                built_at: "built_at",
+                counts_by_country: { key: "value" },
+                format: "sha256_customer_list",
+                purpose: "targeting",
+                ready: true,
+                row_count: 1.1,
+            },
             id: "adaud_xxxxxxxxxxxxxx",
             last_refreshed_at: "2026-01-01T12:00:00.000Z",
             lookalike_ratio: 0.04,
@@ -411,6 +439,129 @@ describe("AudiencesClient", () => {
             return await client.audiences.addPeople({
                 id: "id",
                 file_id: "file_id",
+            });
+        }).rejects.toThrow(Whop.ConflictError);
+    });
+
+    test("download (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { ad_campaign_id: "adcamp_xxxxxxxxxxxxxx" };
+        const rawResponseBody = {
+            counts_by_country: { GB: 70, US: 350 },
+            expires_at: "2026-01-01T12:00:00.000Z",
+            filename: "adaud_xxxxxxxxxxxxxx.csv",
+            format: "sha256_customer_list",
+            purpose: "targeting",
+            row_count: 420,
+            url: "https://files.whop.com/signed/adaud_xxxxxxxxxxxxxx.csv",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/audiences/id/download")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.audiences.download({
+            id: "id",
+            ad_campaign_id: "adcamp_xxxxxxxxxxxxxx",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("download (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { ad_campaign_id: "ad_campaign_id" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/audiences/id/download")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.audiences.download({
+                id: "id",
+                ad_campaign_id: "ad_campaign_id",
+            });
+        }).rejects.toThrow(Whop.UnauthorizedError);
+    });
+
+    test("download (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { ad_campaign_id: "ad_campaign_id" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/audiences/id/download")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.audiences.download({
+                id: "id",
+                ad_campaign_id: "ad_campaign_id",
+            });
+        }).rejects.toThrow(Whop.NotFoundError);
+    });
+
+    test("download (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { ad_campaign_id: "ad_campaign_id" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/audiences/id/download")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.audiences.download({
+                id: "id",
+                ad_campaign_id: "ad_campaign_id",
             });
         }).rejects.toThrow(Whop.ConflictError);
     });

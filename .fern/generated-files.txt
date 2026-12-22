@@ -355,6 +355,7 @@ src/api/resources/audiences/client/index.ts
 src/api/resources/audiences/client/requests/AddPeopleAudiencesRequest.ts
 src/api/resources/audiences/client/requests/CreateAudiencesRequest.ts
 src/api/resources/audiences/client/requests/DeleteAudiencesRequest.ts
+src/api/resources/audiences/client/requests/DownloadAudiencesRequest.ts
 src/api/resources/audiences/client/requests/ListAudiencesRequest.ts
 src/api/resources/audiences/client/requests/UpdateAudiencesRequest.ts
 src/api/resources/audiences/client/requests/index.ts
@@ -2191,6 +2192,8 @@ src/api/types/AppValidScopes.ts
 src/api/types/AppViewTypes.ts
 src/api/types/Article.ts
 src/api/types/Audience.ts
+src/api/types/AudienceHashedFile.ts
+src/api/types/AudienceHashedFileDownload.ts
 src/api/types/AuthorizedUser.ts
 src/api/types/AuthorizedUserListItem.ts
 src/api/types/AuthorizedUserRoles.ts

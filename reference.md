@@ -5945,17 +5945,13 @@ Lists an account's custom and lookalike audiences.
 <dd>
 
 ```typescript
-const pageableResponse = await client.audiences.list({
-    account_id: "account_id"
-});
+const pageableResponse = await client.audiences.list();
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.audiences.list({
-    account_id: "account_id"
-});
+let page = await client.audiences.list();
 while (page.hasNextPage()) {
     page = page.getNextPage();
 }
@@ -6239,6 +6235,72 @@ await client.audiences.addPeople({
 <dd>
 
 **request:** `Whop.AddPeopleAudiencesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AudiencesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.audiences.<a href="/src/api/resources/audiences/client/Client.ts">download</a>({ ...params }) -> Whop.AudienceHashedFileDownload</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Mints a 15-minute presigned download URL for an audience's SHA-256 hashed customer list CSV (`sha256_customer_list` layout). Takes a Whop session or a user API key with `ad_campaign:basic:read`. You must hold a live claim on `ad_campaign_id`, have signed the Runner Agreement, and have access to the audience. Every minted download is logged.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.audiences.download({
+    id: "id",
+    ad_campaign_id: "adcamp_xxxxxxxxxxxxxx"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Whop.DownloadAudiencesRequest` 
     
 </dd>
 </dl>
