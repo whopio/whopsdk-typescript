@@ -249,6 +249,7 @@ describe("AccountsClient", () => {
                         enabled: ["card"],
                         include_platform_defaults: true,
                     },
+                    payouts_enabled: false,
                     platform_credits: [{ amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 }],
                     privacy_policy: {
                         blurhash: "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
@@ -922,6 +923,7 @@ describe("AccountsClient", () => {
                 withdrawal_schedule: { day: 1, frequency: "manual", next_payout_date: "next_payout_date" },
             },
             payment_method_configuration: { disabled: ["card"], enabled: ["card"], include_platform_defaults: true },
+            payouts_enabled: false,
             platform_credits: [{ amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 }],
             privacy_policy: {
                 blurhash: "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
@@ -1566,6 +1568,7 @@ describe("AccountsClient", () => {
                 withdrawal_schedule: { day: 1, frequency: "manual", next_payout_date: "next_payout_date" },
             },
             payment_method_configuration: { disabled: ["card"], enabled: ["card"], include_platform_defaults: true },
+            payouts_enabled: false,
             platform_credits: [{ amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 }],
             privacy_policy: {
                 blurhash: "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
@@ -2225,6 +2228,7 @@ describe("AccountsClient", () => {
                 withdrawal_schedule: { day: 1, frequency: "manual", next_payout_date: "next_payout_date" },
             },
             payment_method_configuration: { disabled: ["card"], enabled: ["card"], include_platform_defaults: true },
+            payouts_enabled: false,
             platform_credits: [{ amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 }],
             privacy_policy: {
                 blurhash: "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
@@ -2927,6 +2931,7 @@ describe("AccountsClient", () => {
                 withdrawal_schedule: { day: 1, frequency: "manual", next_payout_date: "next_payout_date" },
             },
             payment_method_configuration: { disabled: ["card"], enabled: ["card"], include_platform_defaults: true },
+            payouts_enabled: false,
             platform_credits: [{ amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 }],
             privacy_policy: {
                 blurhash: "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
@@ -4347,6 +4352,7 @@ describe("AccountsClient", () => {
                 withdrawal_schedule: { day: 1, frequency: "manual", next_payout_date: "next_payout_date" },
             },
             payment_method_configuration: { disabled: ["card"], enabled: ["card"], include_platform_defaults: true },
+            payouts_enabled: false,
             platform_credits: [{ amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 }],
             privacy_policy: {
                 blurhash: "LA6bDXT$E3b:R6i+RibEIWbp%ej1",

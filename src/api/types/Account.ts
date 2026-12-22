@@ -92,6 +92,8 @@ export interface Account {
     payment_controls: Whop.AccountPaymentControls | null;
     /** The account's default payment methods at checkout. A variant's or checkout configuration's own `payment_method_configuration` takes precedence. `null` when the account uses Whop's platform defaults. */
     payment_method_configuration: Whop.CheckoutSessionPaymentMethodConfiguration | null;
+    /** Whether money can leave the account now. It is `true` when a payout account is set up and no hold, block, or open request stops withdrawals. It does not depend on which verification owns the default payout account. Computed on `retrieve` and `me` for callers with `payout:account:read`. `null` otherwise. */
+    payouts_enabled: boolean | null;
     platform_credits: Whop.Money[];
     /** The account's privacy policy document, or `null` if they have not published one. */
     privacy_policy: Whop.File_ | null;
