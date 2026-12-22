@@ -19,6 +19,7 @@ export interface PartnerReferralRequestLead {
     owner_phone: string | null;
     /** The revenue range the owner picked at signup, such as `0-50k` or `50-250k`. `null` when they skipped it. */
     revenue_band: string | null;
+    setup_steps: Whop.PartnerReferralRequestLeadSetupStep[];
     /** When the business was created, as an ISO 8601 timestamp. */
     signed_up_at: string;
     /** The business's website. When the owner typed none but signed up with a company email address, that address's domain, such as `acme.com`. `null` when it has neither. */

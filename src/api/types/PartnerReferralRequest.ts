@@ -15,7 +15,7 @@ export interface PartnerReferralRequest {
     expires_at: string | null;
     /** Partner referral request ID, prefixed `prfr_`. */
     id: string;
-    /** The business's signup answers on a lead offer. Only the partner it was offered to sees them. `null` for anyone else and for other request types. */
+    /** The business's signup answers and setup steps on a lead offer. Only the partner it was offered to sees them. `null` for anyone else and for other request types. */
     lead: Whop.PartnerReferralRequestLead | null;
     /** Maximum permitted redemptions, when limited. */
     max_redemptions: number | null;
@@ -32,7 +32,7 @@ export interface PartnerReferralRequest {
     /** How the referral request was initiated. */
     request_type: PartnerReferralRequest.RequestType;
     rewards: Whop.PartnerReferralReward[];
-    /** The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`. */
+    /** The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`. A lead a partner holds is `not_started` until its business submits a setup step, then `pending`. It becomes `accepted` once a setup step is approved and the business has made sales. */
     status: PartnerReferralRequest.Status | null;
     /** Why the request reached its status. `expired` means a lead offer got no answer before `expires_at`. `passed` means the partner turned down a lead offer. `withdrawn` means the partner cancelled their own request. `null` for any other status. */
     status_reason: PartnerReferralRequest.StatusReason | null;
@@ -54,8 +54,9 @@ export namespace PartnerReferralRequest {
         Lead: "lead",
     } as const;
     export type RequestType = (typeof RequestType)[keyof typeof RequestType];
-    /** The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`. */
+    /** The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`. A lead a partner holds is `not_started` until its business submits a setup step, then `pending`. It becomes `accepted` once a setup step is approved and the business has made sales. */
     export const Status = {
+        NotStarted: "not_started",
         Pending: "pending",
         Accepted: "accepted",
         Denied: "denied",
