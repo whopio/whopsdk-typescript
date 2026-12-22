@@ -219,6 +219,78 @@ export class PaymentRulesClient {
     }
 
     /**
+     * Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+     *
+     * @param {Whop.RetrieveCheckSharesPaymentRulesRequest} request
+     * @param {PaymentRulesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.WhopError}
+     * @throws {@link errors.WhopTimeoutError}
+     *
+     * @example
+     *     await client.paymentRules.retrieveCheckShares()
+     */
+    public retrieveCheckShares(
+        request: Whop.RetrieveCheckSharesPaymentRulesRequest = {},
+        requestOptions?: PaymentRulesClient.RequestOptions,
+    ): core.HttpResponsePromise<Whop.PaymentRuleCheckShares> {
+        return core.HttpResponsePromise.fromPromise(this.__retrieveCheckShares(request, requestOptions));
+    }
+
+    private async __retrieveCheckShares(
+        request: Whop.RetrieveCheckSharesPaymentRulesRequest = {},
+        requestOptions?: PaymentRulesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Whop.PaymentRuleCheckShares>> {
+        const { account_id: accountId } = request;
+        const _queryParams: Record<string, unknown> = {
+            account_id: accountId,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "Api-Version-Date": requestOptions?.apiVersionDate ?? this._options?.apiVersionDate ?? "2026-12-19",
+                "Idempotency-Key": requestOptions?.idempotencyKey ?? this._options?.idempotencyKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.WhopEnvironment.Production)
+                        .api,
+                "payment_rules/check_shares",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Whop.PaymentRuleCheckShares, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.WhopError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/payment_rules/check_shares");
+    }
+
+    /**
      * Lists the payment attributes a rule condition can read, with the operators and values each one accepts. Small and returned in full on one page.
      *
      * @param {Whop.ListFieldsPaymentRulesRequest} request

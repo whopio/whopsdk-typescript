@@ -282,6 +282,33 @@ describe("PaymentRulesClient", () => {
         }).rejects.toThrow(Whop.ConflictError);
     });
 
+    test("retrieveCheckShares", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            avs: { count: 50, unavailable_count: 0, unavailable_share: 0 },
+            cvv: { count: 50, unavailable_count: 0, unavailable_share: 0 },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/payment_rules/check_shares")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.paymentRules.retrieveCheckShares();
+        expect(response).toEqual(rawResponseBody);
+    });
+
     test("listFields", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({

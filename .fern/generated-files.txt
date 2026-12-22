@@ -1323,6 +1323,7 @@ src/api/resources/paymentRules/client/requests/DeletePaymentRulesRequest.ts
 src/api/resources/paymentRules/client/requests/ListFieldsPaymentRulesRequest.ts
 src/api/resources/paymentRules/client/requests/ListPaymentRulesRequest.ts
 src/api/resources/paymentRules/client/requests/ReplacePaymentRulesRequest.ts
+src/api/resources/paymentRules/client/requests/RetrieveCheckSharesPaymentRulesRequest.ts
 src/api/resources/paymentRules/client/requests/RetrievePaymentRulesRequest.ts
 src/api/resources/paymentRules/client/requests/UpdatePaymentRulesRequest.ts
 src/api/resources/paymentRules/client/requests/index.ts
@@ -2562,6 +2563,8 @@ src/api/types/PaymentRegisterDiscountPercentage.ts
 src/api/types/PaymentRequiredErrorBody.ts
 src/api/types/PaymentRiskAnalysis.ts
 src/api/types/PaymentRule.ts
+src/api/types/PaymentRuleCheckShare.ts
+src/api/types/PaymentRuleCheckShares.ts
 src/api/types/PaymentRuleCondition.ts
 src/api/types/PaymentRuleConditionValue.ts
 src/api/types/PaymentRuleConditions.ts

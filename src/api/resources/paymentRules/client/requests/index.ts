@@ -5,5 +5,6 @@ export type { DeletePaymentRulesRequest } from "./DeletePaymentRulesRequest.js";
 export type { ListFieldsPaymentRulesRequest } from "./ListFieldsPaymentRulesRequest.js";
 export type { ListPaymentRulesRequest } from "./ListPaymentRulesRequest.js";
 export { ReplacePaymentRulesRequest } from "./ReplacePaymentRulesRequest.js";
+export type { RetrieveCheckSharesPaymentRulesRequest } from "./RetrieveCheckSharesPaymentRulesRequest.js";
 export type { RetrievePaymentRulesRequest } from "./RetrievePaymentRulesRequest.js";
 export type { UpdatePaymentRulesRequest } from "./UpdatePaymentRulesRequest.js";

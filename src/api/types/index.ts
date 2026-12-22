@@ -503,6 +503,8 @@ export * from "./PaymentRegisterDiscountPercentage.js";
 export * from "./PaymentRequiredErrorBody.js";
 export * from "./PaymentRiskAnalysis.js";
 export * from "./PaymentRule.js";
+export * from "./PaymentRuleCheckShare.js";
+export * from "./PaymentRuleCheckShares.js";
 export * from "./PaymentRuleCondition.js";
 export * from "./PaymentRuleConditions.js";
 export * from "./PaymentRuleConditionValue.js";

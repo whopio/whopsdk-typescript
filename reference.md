@@ -24229,6 +24229,69 @@ await client.paymentRules.create({
 </dl>
 </details>
 
+<details><summary><code>client.paymentRules.<a href="/src/api/resources/paymentRules/client/Client.ts">retrieveCheckShares</a>({ ...params }) -> Whop.PaymentRuleCheckShares</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.paymentRules.retrieveCheckShares();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Whop.RetrieveCheckSharesPaymentRulesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PaymentRulesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.paymentRules.<a href="/src/api/resources/paymentRules/client/Client.ts">listFields</a>({ ...params }) -> Whop.ListFieldsPaymentRulesResponse</code></summary>
 <dl>
 <dd>
