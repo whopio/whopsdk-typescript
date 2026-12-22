@@ -596,7 +596,7 @@ describe("RecommendedActionsClient", () => {
                             action_type: "email",
                             automation_id: "{{steps[0].id}}",
                             source_code:
-                                'import { message } from "whop:message";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({"subject":"Your renewal is coming up","text":"Check your payment method.","html":"\\u003cp\\u003eCheck your payment method.\\u003c/p\\u003e","preheader":"Check your payment method."});',
+                                'import { message } from "whop:message";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({"subject":"Your renewal is coming up","text":"Check your payment method.","html":"\\u003cdiv style=\\"max-width:520px;margin:24px 0 0;padding:0 16px;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Helvetica,Arial,sans-serif;font-size:16px;line-height:25px;word-wrap:break-word;overflow-wrap:anywhere;\\"\\u003e\\u003cp\\u003eCheck your payment method.\\u003c/p\\u003e\\u003c/div\\u003e","preheader":"Check your payment method."});',
                         },
                         error: null,
                         operation: "createAutomationStep",
