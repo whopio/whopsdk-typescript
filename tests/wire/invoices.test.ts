@@ -21,6 +21,7 @@ describe("InvoicesClient", () => {
                     account: { id: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
                     account_id: "biz_xxxxxxxxxxxxxx",
                     amount_due: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    bill_to_name: "bill_to_name",
                     billing_address: {
                         city: "Austin",
                         country: "US",
@@ -229,6 +230,7 @@ describe("InvoicesClient", () => {
             account: { id: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
             account_id: "biz_xxxxxxxxxxxxxx",
             amount_due: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            bill_to_name: "bill_to_name",
             billing_address: {
                 city: "Austin",
                 country: "US",
@@ -456,6 +458,7 @@ describe("InvoicesClient", () => {
             account: { id: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
             account_id: "biz_xxxxxxxxxxxxxx",
             amount_due: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            bill_to_name: "bill_to_name",
             billing_address: {
                 city: "Austin",
                 country: "US",
@@ -726,6 +729,7 @@ describe("InvoicesClient", () => {
             account: { id: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
             account_id: "biz_xxxxxxxxxxxxxx",
             amount_due: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            bill_to_name: "bill_to_name",
             billing_address: {
                 city: "Austin",
                 country: "US",
@@ -920,6 +924,7 @@ describe("InvoicesClient", () => {
             account: { id: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
             account_id: "biz_xxxxxxxxxxxxxx",
             amount_due: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            bill_to_name: "bill_to_name",
             billing_address: {
                 city: "Austin",
                 country: "US",
@@ -1312,6 +1317,7 @@ describe("InvoicesClient", () => {
             account: { id: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
             account_id: "biz_xxxxxxxxxxxxxx",
             amount_due: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            bill_to_name: "bill_to_name",
             billing_address: {
                 city: "Austin",
                 country: "US",
@@ -1562,6 +1568,7 @@ describe("InvoicesClient", () => {
             account: { id: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
             account_id: "biz_xxxxxxxxxxxxxx",
             amount_due: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            bill_to_name: "bill_to_name",
             billing_address: {
                 city: "Austin",
                 country: "US",
@@ -1779,6 +1786,7 @@ describe("InvoicesClient", () => {
             account: { id: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
             account_id: "biz_xxxxxxxxxxxxxx",
             amount_due: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            bill_to_name: "bill_to_name",
             billing_address: {
                 city: "Austin",
                 country: "US",
@@ -1973,6 +1981,7 @@ describe("InvoicesClient", () => {
             account: { id: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
             account_id: "biz_xxxxxxxxxxxxxx",
             amount_due: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            bill_to_name: "bill_to_name",
             billing_address: {
                 city: "Austin",
                 country: "US",
@@ -2136,6 +2145,7 @@ describe("InvoicesClient", () => {
             account: { id: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
             account_id: "biz_xxxxxxxxxxxxxx",
             amount_due: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            bill_to_name: "bill_to_name",
             billing_address: {
                 city: "Austin",
                 country: "US",

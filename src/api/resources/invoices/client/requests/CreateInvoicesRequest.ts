@@ -12,6 +12,8 @@ import type * as Whop from "../../../../index.js";
 export interface CreateInvoicesRequest {
     /** The issuing account. */
     account_id: string;
+    /** Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. `null` or a blank string removes the override. You can change it on `draft`, `open`, and `uncollectible` invoices. */
+    bill_to_name?: string | null;
     /** Create a billing address linked to this member. */
     billing_address?: CreateInvoicesRequest.BillingAddress | null;
     /** The buyer's adjustable fee in percentage points, with at most two decimal places: `0` for none, or between 5 and 100. The account keeps it, and Whop waives its take rate on the invoice. */

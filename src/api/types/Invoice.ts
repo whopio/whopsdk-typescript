@@ -7,6 +7,8 @@ export interface Invoice {
     account: Whop.AccountSummary;
     account_id: string;
     amount_due: Whop.Money;
+    /** Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. `null` when no override is set, and without the `member:basic:read` permission. */
+    bill_to_name: string | null;
     billing_address: Whop.PaymentAddress | null;
     buyer_fee_amount: Whop.Money;
     buyer_fee_percentage: number;
