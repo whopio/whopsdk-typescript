@@ -36,6 +36,7 @@ describe("TeamMembersClient", () => {
                     is_agent: false,
                     is_partner: false,
                     legal_name: "legal_name",
+                    partner_org_payout_percentage: 10,
                     reports: { direct_count: 0, total_count: 0 },
                     reports_to_chain: [
                         {
@@ -199,6 +200,7 @@ describe("TeamMembersClient", () => {
             is_agent: false,
             is_partner: false,
             legal_name: "legal_name",
+            partner_org_payout_percentage: 10,
             reports: { direct_count: 0, total_count: 0 },
             reports_to_chain: [
                 {
@@ -361,6 +363,7 @@ describe("TeamMembersClient", () => {
             is_agent: false,
             is_partner: false,
             legal_name: "legal_name",
+            partner_org_payout_percentage: 10,
             reports: { direct_count: 0, total_count: 0 },
             reports_to_chain: [
                 {
@@ -555,6 +558,7 @@ describe("TeamMembersClient", () => {
             is_agent: false,
             is_partner: false,
             legal_name: "legal_name",
+            partner_org_payout_percentage: 10,
             reports: { direct_count: 0, total_count: 0 },
             reports_to_chain: [
                 {

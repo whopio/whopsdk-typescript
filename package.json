@@ -194,6 +194,17 @@
             },
             "default": "./dist/cjs/api/resources/audiences/exports.js"
         },
+        "./authorizedRoles": {
+            "import": {
+                "types": "./dist/esm/api/resources/authorizedRoles/exports.d.mts",
+                "default": "./dist/esm/api/resources/authorizedRoles/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/authorizedRoles/exports.d.ts",
+                "default": "./dist/cjs/api/resources/authorizedRoles/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/authorizedRoles/exports.js"
+        },
         "./authorizedUsers": {
             "import": {
                 "types": "./dist/esm/api/resources/authorizedUsers/exports.d.mts",

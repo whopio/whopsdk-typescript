@@ -16,6 +16,7 @@ import { AppInstallationsClient } from "./api/resources/appInstallations/client/
 import { AppsClient } from "./api/resources/apps/client/Client.js";
 import { ArticlesClient } from "./api/resources/articles/client/Client.js";
 import { AudiencesClient } from "./api/resources/audiences/client/Client.js";
+import { AuthorizedRolesClient } from "./api/resources/authorizedRoles/client/Client.js";
 import { AuthorizedUsersClient } from "./api/resources/authorizedUsers/client/Client.js";
 import { AutomationEnrollmentsClient } from "./api/resources/automationEnrollments/client/Client.js";
 import { AutomationStepsClient } from "./api/resources/automationSteps/client/Client.js";
@@ -132,6 +133,7 @@ export class BaseWhopClient {
     protected _apps: AppsClient | undefined;
     protected _articles: ArticlesClient | undefined;
     protected _audiences: AudiencesClient | undefined;
+    protected _authorizedRoles: AuthorizedRolesClient | undefined;
     protected _authorizedUsers: AuthorizedUsersClient | undefined;
     protected _automationEnrollments: AutomationEnrollmentsClient | undefined;
     protected _automationSteps: AutomationStepsClient | undefined;
@@ -286,6 +288,10 @@ export class BaseWhopClient {
 
     public get audiences(): AudiencesClient {
         return (this._audiences ??= new AudiencesClient(this._options));
+    }
+
+    public get authorizedRoles(): AuthorizedRolesClient {
+        return (this._authorizedRoles ??= new AuthorizedRolesClient(this._options));
     }
 
     public get authorizedUsers(): AuthorizedUsersClient {

@@ -367,6 +367,19 @@ src/api/resources/audiences/types/ListAudiencesRequestAudienceType.ts
 src/api/resources/audiences/types/ListAudiencesRequestSourceType.ts
 src/api/resources/audiences/types/ListAudiencesResponse.ts
 src/api/resources/audiences/types/index.ts
+src/api/resources/authorizedRoles/client/Client.ts
+src/api/resources/authorizedRoles/client/index.ts
+src/api/resources/authorizedRoles/client/requests/CreateAuthorizedRolesRequest.ts
+src/api/resources/authorizedRoles/client/requests/DeleteAuthorizedRolesRequest.ts
+src/api/resources/authorizedRoles/client/requests/ListAuthorizedRolesRequest.ts
+src/api/resources/authorizedRoles/client/requests/RetrieveAuthorizedRolesRequest.ts
+src/api/resources/authorizedRoles/client/requests/UpdateAuthorizedRolesRequest.ts
+src/api/resources/authorizedRoles/client/requests/index.ts
+src/api/resources/authorizedRoles/exports.ts
+src/api/resources/authorizedRoles/index.ts
+src/api/resources/authorizedRoles/types/DeleteAuthorizedRolesResponse.ts
+src/api/resources/authorizedRoles/types/ListAuthorizedRolesResponse.ts
+src/api/resources/authorizedRoles/types/index.ts
 src/api/resources/authorizedUsers/client/Client.ts
 src/api/resources/authorizedUsers/client/index.ts
 src/api/resources/authorizedUsers/client/requests/CreateAuthorizedUsersRequest.ts
@@ -2196,6 +2209,8 @@ src/api/types/Article.ts
 src/api/types/Audience.ts
 src/api/types/AudienceHashedFile.ts
 src/api/types/AudienceHashedFileDownload.ts
+src/api/types/AuthorizedRole.ts
+src/api/types/AuthorizedRolePermissions.ts
 src/api/types/AuthorizedUser.ts
 src/api/types/AuthorizedUserListItem.ts
 src/api/types/AuthorizedUserRoles.ts
@@ -2592,6 +2607,7 @@ src/api/types/PayoutMethodListItem.ts
 src/api/types/Permission.ts
 src/api/types/PermissionAction.ts
 src/api/types/PermissionGrant.ts
+src/api/types/PermissionStatement.ts
 src/api/types/PixelValidation.ts
 src/api/types/Plan.ts
 src/api/types/PlanCustomField.ts
@@ -2915,6 +2931,7 @@ tests/wire/apps.test.ts
 tests/wire/apps/categories.test.ts
 tests/wire/articles.test.ts
 tests/wire/audiences.test.ts
+tests/wire/authorizedRoles.test.ts
 tests/wire/authorizedUsers.test.ts
 tests/wire/automationEnrollments.test.ts
 tests/wire/automationSteps.test.ts
