@@ -8,6 +8,7 @@ export interface DomainPixelAuditFix {
     campaign_ids: string[];
     /** Whether the account's campaigns already have the change `action` makes: the daily budget is the recommended amount, or the ad group is paused. A done fix has no `action`. `false` when you can't read the account's ad campaigns. */
     done: boolean;
+    kinds: DomainPixelAuditFix.Kinds.Item[];
     /** The last day those campaigns spent, as an ISO 8601 date. `null` when they spent nothing in the last 30 days. */
     last_spend_date: string | null;
     /** The recording that shows the problem, from `recordings`. `null` when no recording shows it. */
@@ -22,4 +23,23 @@ export interface DomainPixelAuditFix {
     spend: Whop.Money | null;
     /** The problem in a few plain words. */
     title: string;
+}
+
+export namespace DomainPixelAuditFix {
+    export type Kinds = Kinds.Item[];
+
+    export namespace Kinds {
+        /** The parts of the site or campaign the fix changes. Empty for older fixes. */
+        export const Item = {
+            Tracking: "tracking",
+            Goal: "goal",
+            LandingPage: "landing_page",
+            Budget: "budget",
+            Settings: "settings",
+            Delivery: "delivery",
+            Creative: "creative",
+            Other: "other",
+        } as const;
+        export type Item = (typeof Item)[keyof typeof Item];
+    }
 }
