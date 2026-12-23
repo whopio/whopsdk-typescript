@@ -5,7 +5,6 @@
  *     {
  *         parcel: {
  *             dimension_unit: "in",
- *             height: 4,
  *             length: 6,
  *             weight: 16,
  *             weight_unit: "oz",
@@ -46,8 +45,10 @@ export namespace CreateQuoteShipmentsRequest {
 
     export interface Parcel {
         dimension_unit: Parcel.DimensionUnit;
-        height: number;
+        height?: number | undefined;
         length: number;
+        /** Defaults to `box`. A `poly_mailer` needs no `height`. */
+        package_type?: Parcel.PackageType | undefined;
         weight: number;
         weight_unit: Parcel.WeightUnit;
         width: number;
@@ -59,6 +60,12 @@ export namespace CreateQuoteShipmentsRequest {
             Cm: "cm",
         } as const;
         export type DimensionUnit = (typeof DimensionUnit)[keyof typeof DimensionUnit];
+        /** Defaults to `box`. A `poly_mailer` needs no `height`. */
+        export const PackageType = {
+            Box: "box",
+            PolyMailer: "poly_mailer",
+        } as const;
+        export type PackageType = (typeof PackageType)[keyof typeof PackageType];
         export const WeightUnit = {
             Oz: "oz",
             Lb: "lb",

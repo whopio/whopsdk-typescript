@@ -67,7 +67,15 @@ describe("ShipmentsClient", () => {
                         },
                     ],
                     membership_id: "mem_xxxxxxxxxxxxxx",
-                    parcel: { dimension_unit: "in", height: 4, length: 6, weight: 16, weight_unit: "oz", width: 6 },
+                    parcel: {
+                        dimension_unit: "in",
+                        height: 4,
+                        length: 6,
+                        package_type: "box",
+                        weight: 16,
+                        weight_unit: "oz",
+                        width: 6,
+                    },
                     payment_ids: ["pay_xxxxxxxxxxxxxx"],
                     product: { id: "prod_xxxxxxxxxxxxxx", image_url: null, title: "Persevering actuating local..." },
                     status: "unknown",
@@ -239,7 +247,15 @@ describe("ShipmentsClient", () => {
                 },
             ],
             membership_id: "mem_xxxxxxxxxxxxxx",
-            parcel: { dimension_unit: "in", height: 4, length: 6, weight: 16, weight_unit: "oz", width: 6 },
+            parcel: {
+                dimension_unit: "in",
+                height: 4,
+                length: 6,
+                package_type: "box",
+                weight: 16,
+                weight_unit: "oz",
+                width: 6,
+            },
             payment_ids: ["pay_xxxxxxxxxxxxxx"],
             product: { id: "prod_xxxxxxxxxxxxxx", image_url: "image_url", title: "Persevering actuating local..." },
             status: "unknown",
@@ -484,7 +500,15 @@ describe("ShipmentsClient", () => {
                     },
                 ],
                 membership_id: "mem_xxxxxxxxxxxxxx",
-                parcel: { dimension_unit: "in", height: 4, length: 6, weight: 16, weight_unit: "oz", width: 6 },
+                parcel: {
+                    dimension_unit: "in",
+                    height: 4,
+                    length: 6,
+                    package_type: "box",
+                    weight: 16,
+                    weight_unit: "oz",
+                    width: 6,
+                },
                 payment_ids: ["pay_xxxxxxxxxxxxxx"],
                 product: { id: "prod_xxxxxxxxxxxxxx", image_url: "image_url", title: "Persevering actuating local..." },
                 status: "unknown",
@@ -605,7 +629,7 @@ describe("ShipmentsClient", () => {
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
         const rawRequestBody = {
-            parcel: { dimension_unit: "in", height: 4, length: 6, weight: 16, weight_unit: "oz", width: 6 },
+            parcel: { dimension_unit: "in", length: 6, weight: 16, weight_unit: "oz", width: 6 },
             ship_from: {
                 city: "San Francisco",
                 country: "US",
@@ -640,7 +664,6 @@ describe("ShipmentsClient", () => {
         const response = await client.shipments.createQuote({
             parcel: {
                 dimension_unit: "in",
-                height: 4,
                 length: 6,
                 weight: 16,
                 weight_unit: "oz",
@@ -668,7 +691,7 @@ describe("ShipmentsClient", () => {
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
         const rawRequestBody = {
-            parcel: { dimension_unit: "in", height: 1.1, length: 1.1, weight: 1.1, weight_unit: "oz", width: 1.1 },
+            parcel: { dimension_unit: "in", length: 1.1, weight: 1.1, weight_unit: "oz", width: 1.1 },
             ship_from: {
                 city: "city",
                 country: "US",
@@ -693,7 +716,6 @@ describe("ShipmentsClient", () => {
             return await client.shipments.createQuote({
                 parcel: {
                     dimension_unit: "in",
-                    height: 1.1,
                     length: 1.1,
                     weight: 1.1,
                     weight_unit: "oz",
@@ -721,7 +743,7 @@ describe("ShipmentsClient", () => {
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
         const rawRequestBody = {
-            parcel: { dimension_unit: "in", height: 1.1, length: 1.1, weight: 1.1, weight_unit: "oz", width: 1.1 },
+            parcel: { dimension_unit: "in", length: 1.1, weight: 1.1, weight_unit: "oz", width: 1.1 },
             ship_from: {
                 city: "city",
                 country: "US",
@@ -746,7 +768,6 @@ describe("ShipmentsClient", () => {
             return await client.shipments.createQuote({
                 parcel: {
                     dimension_unit: "in",
-                    height: 1.1,
                     length: 1.1,
                     weight: 1.1,
                     weight_unit: "oz",
@@ -774,7 +795,7 @@ describe("ShipmentsClient", () => {
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
         const rawRequestBody = {
-            parcel: { dimension_unit: "in", height: 1.1, length: 1.1, weight: 1.1, weight_unit: "oz", width: 1.1 },
+            parcel: { dimension_unit: "in", length: 1.1, weight: 1.1, weight_unit: "oz", width: 1.1 },
             ship_from: {
                 city: "city",
                 country: "US",
@@ -799,7 +820,6 @@ describe("ShipmentsClient", () => {
             return await client.shipments.createQuote({
                 parcel: {
                     dimension_unit: "in",
-                    height: 1.1,
                     length: 1.1,
                     weight: 1.1,
                     weight_unit: "oz",
@@ -827,7 +847,7 @@ describe("ShipmentsClient", () => {
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
         const rawRequestBody = {
-            parcel: { dimension_unit: "in", height: 1.1, length: 1.1, weight: 1.1, weight_unit: "oz", width: 1.1 },
+            parcel: { dimension_unit: "in", length: 1.1, weight: 1.1, weight_unit: "oz", width: 1.1 },
             ship_from: {
                 city: "city",
                 country: "US",
@@ -852,7 +872,6 @@ describe("ShipmentsClient", () => {
             return await client.shipments.createQuote({
                 parcel: {
                     dimension_unit: "in",
-                    height: 1.1,
                     length: 1.1,
                     weight: 1.1,
                     weight_unit: "oz",
@@ -880,7 +899,7 @@ describe("ShipmentsClient", () => {
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
         const rawRequestBody = {
-            parcel: { dimension_unit: "in", height: 1.1, length: 1.1, weight: 1.1, weight_unit: "oz", width: 1.1 },
+            parcel: { dimension_unit: "in", length: 1.1, weight: 1.1, weight_unit: "oz", width: 1.1 },
             ship_from: {
                 city: "city",
                 country: "US",
@@ -905,7 +924,6 @@ describe("ShipmentsClient", () => {
             return await client.shipments.createQuote({
                 parcel: {
                     dimension_unit: "in",
-                    height: 1.1,
                     length: 1.1,
                     weight: 1.1,
                     weight_unit: "oz",
@@ -983,7 +1001,15 @@ describe("ShipmentsClient", () => {
                 },
             ],
             membership_id: "mem_xxxxxxxxxxxxxx",
-            parcel: { dimension_unit: "in", height: 4, length: 6, weight: 16, weight_unit: "oz", width: 6 },
+            parcel: {
+                dimension_unit: "in",
+                height: 4,
+                length: 6,
+                package_type: "box",
+                weight: 16,
+                weight_unit: "oz",
+                width: 6,
+            },
             payment_ids: ["pay_xxxxxxxxxxxxxx"],
             product: { id: "prod_xxxxxxxxxxxxxx", image_url: "image_url", title: "Persevering actuating local..." },
             status: "unknown",
@@ -1121,7 +1147,15 @@ describe("ShipmentsClient", () => {
                 },
             ],
             membership_id: "mem_xxxxxxxxxxxxxx",
-            parcel: { dimension_unit: "in", height: 4, length: 6, weight: 16, weight_unit: "oz", width: 6 },
+            parcel: {
+                dimension_unit: "in",
+                height: 4,
+                length: 6,
+                package_type: "box",
+                weight: 16,
+                weight_unit: "oz",
+                width: 6,
+            },
             payment_ids: ["pay_xxxxxxxxxxxxxx"],
             product: { id: "prod_xxxxxxxxxxxxxx", image_url: "image_url", title: "Persevering actuating local..." },
             status: "unknown",
@@ -1343,7 +1377,15 @@ describe("ShipmentsClient", () => {
                 },
             ],
             membership_id: "mem_xxxxxxxxxxxxxx",
-            parcel: { dimension_unit: "in", height: 4, length: 6, weight: 16, weight_unit: "oz", width: 6 },
+            parcel: {
+                dimension_unit: "in",
+                height: 4,
+                length: 6,
+                package_type: "box",
+                weight: 16,
+                weight_unit: "oz",
+                width: 6,
+            },
             payment_ids: ["pay_xxxxxxxxxxxxxx"],
             product: { id: "prod_xxxxxxxxxxxxxx", image_url: "image_url", title: "Persevering actuating local..." },
             status: "unknown",

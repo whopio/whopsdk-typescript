@@ -340,7 +340,6 @@ export class ShipmentsClient {
      *     await client.shipments.createQuote({
      *         parcel: {
      *             dimension_unit: "in",
-     *             height: 4,
      *             length: 6,
      *             weight: 16,
      *             weight_unit: "oz",

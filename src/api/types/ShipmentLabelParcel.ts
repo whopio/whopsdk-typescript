@@ -7,6 +7,8 @@ export interface ShipmentLabelParcel {
     height: number;
     /** The parcel's length. */
     length: number;
+    /** How the parcel is packed. A `poly_mailer` sent without a `height` is rated at the carriers' minimum height. */
+    package_type: ShipmentLabelParcel.PackageType;
     /** The parcel's weight. */
     weight: number;
     /** The unit of `weight`. */
@@ -22,6 +24,12 @@ export namespace ShipmentLabelParcel {
         Cm: "cm",
     } as const;
     export type DimensionUnit = (typeof DimensionUnit)[keyof typeof DimensionUnit];
+    /** How the parcel is packed. A `poly_mailer` sent without a `height` is rated at the carriers' minimum height. */
+    export const PackageType = {
+        Box: "box",
+        PolyMailer: "poly_mailer",
+    } as const;
+    export type PackageType = (typeof PackageType)[keyof typeof PackageType];
     /** The unit of `weight`. */
     export const WeightUnit = {
         Oz: "oz",
