@@ -25,6 +25,8 @@ export interface ListPartnerReferralRequestsRequest {
     member_id?: string;
     /** When true, only personal requests, created for neither a team membership nor a member record. When false, only requests created for one. */
     personal?: boolean;
+    /** Whether to include `last_message` in the `lead` of each lead offer. */
+    include_last_message?: boolean;
     /** Field used to sort requests. */
     order?: Whop.ListPartnerReferralRequestsRequestOrder;
     /** Sort direction. */

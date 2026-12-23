@@ -9,6 +9,8 @@ export interface PartnerReferralRequestLead {
     country: string | null;
     /** The industry type Whop classified the business into, the same one the account's `industry_type` names. `null` until the business is classified, or when no industry type fits. */
     industry_type: Whop.IndustryTypeReference | null;
+    /** Newest message between the partner and the business owner since the partner received the lead. Present when `include_last_message` is `true`. `null` when neither has written since then, or when the caller cannot read the chat. */
+    last_message?: (Whop.ChatMessage | null) | undefined;
     /** The platform the owner said they are moving from, such as `stripe`, or `none`. `null` when the form did not ask. */
     migrating_from: string | null;
     /** The business owner. A partner messages them with this user's ID. */
