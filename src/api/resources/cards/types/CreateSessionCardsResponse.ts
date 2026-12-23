@@ -3,6 +3,8 @@
 export interface CreateSessionCardsResponse {
     /** The ID of the card, prefixed `icrd_`. */
     card_id: string;
+    /** The cardholder name on the card. It is `null` when the card issuer could not return the name. */
+    name_on_card: string | null;
     /** The type of this object. Always `card_session`. */
     object: CreateSessionCardsResponse.Object_;
     /** The Basis Theory token that holds the card details. */

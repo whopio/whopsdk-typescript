@@ -546,6 +546,7 @@ describe("CardsClient", () => {
         const rawRequestBody = { nonce: "bt-session-nonce" };
         const rawResponseBody = {
             card_id: "icrd_xxxxxxxxxxxxxx",
+            name_on_card: "Tanya Cole",
             object: "card_session",
             session: {
                 expires_at: "2026-01-01T12:00:00Z",
