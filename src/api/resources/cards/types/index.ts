@@ -1,4 +1,5 @@
 export * from "./CreateCardsResponse.js";
+export * from "./CreateSessionCardsResponse.js";
 export * from "./ListCardsResponse.js";
 export * from "./PostCardApplicationApprovedPayload.js";
 export * from "./PostCardApplicationCreatedPayload.js";

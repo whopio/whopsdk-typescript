@@ -484,6 +484,7 @@ src/api/resources/cardTransactions/types/index.ts
 src/api/resources/cards/client/Client.ts
 src/api/resources/cards/client/index.ts
 src/api/resources/cards/client/requests/CreateCardsRequest.ts
+src/api/resources/cards/client/requests/CreateSessionCardsRequest.ts
 src/api/resources/cards/client/requests/ListCardsRequest.ts
 src/api/resources/cards/client/requests/RetrieveCardsRequest.ts
 src/api/resources/cards/client/requests/UpdateCardsRequest.ts
@@ -491,6 +492,7 @@ src/api/resources/cards/client/requests/index.ts
 src/api/resources/cards/exports.ts
 src/api/resources/cards/index.ts
 src/api/resources/cards/types/CreateCardsResponse.ts
+src/api/resources/cards/types/CreateSessionCardsResponse.ts
 src/api/resources/cards/types/ListCardsResponse.ts
 src/api/resources/cards/types/PostCardApplicationApprovedPayload.ts
 src/api/resources/cards/types/PostCardApplicationCreatedPayload.ts

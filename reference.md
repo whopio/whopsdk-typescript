@@ -8660,7 +8660,7 @@ await client.cards.create();
 <dl>
 <dd>
 
-Retrieves a single card, including its `secrets` (card number, CVC, and PIN), which List Cards does not return.
+Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC, or the PIN.
 </dd>
 </dl>
 </dd>
@@ -8759,6 +8759,72 @@ await client.cards.update({
 <dd>
 
 **request:** `Whop.UpdateCardsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CardsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.cards.<a href="/src/api/resources/cards/client/Client.ts">createSession</a>({ ...params }) -> Whop.CreateSessionCardsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a short session that shows the details of an active card in Basis Theory Elements. A Basis Theory token holds the card number and CVC, and the PIN when the caller is the cardholder. The values go from the card issuer to Basis Theory, so they never pass through your servers. The session and the token expire after 3 minutes.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.cards.createSession({
+    id: "id",
+    nonce: "bt-session-nonce"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Whop.CreateSessionCardsRequest` 
     
 </dd>
 </dl>

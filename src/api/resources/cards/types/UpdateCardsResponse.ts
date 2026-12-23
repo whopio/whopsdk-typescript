@@ -24,8 +24,6 @@ export interface UpdateCardsResponse {
     /** Card display name. */
     name: string | null;
     object: UpdateCardsResponse.Object_;
-    /** Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved. */
-    secrets?: (UpdateCardsResponse.Secrets | null) | undefined;
     /** Total spend in the last 30 days, in cents. */
     spent_last_month: number | null;
     /** The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued. */
@@ -91,21 +89,6 @@ export namespace UpdateCardsResponse {
         Card: "card",
     } as const;
     export type Object_ = (typeof Object_)[keyof typeof Object_];
-
-    /**
-     * Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-     */
-    export interface Secrets {
-        /** Full card number. */
-        card_number: string;
-        /** Card verification code. */
-        cvc: string;
-        /** Cardholder name printed on the card. */
-        name_on_card: string | null;
-        /** The card PIN. Only returned when the request is authenticated as the user the card is assigned to; `null` for all other callers, including account API keys. */
-        pin: string | null;
-    }
-
     /** The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued. */
     export const Status = {
         Active: "active",

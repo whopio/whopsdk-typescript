@@ -37,7 +37,6 @@ describe("CardsClient", () => {
                     limit: { amount: 50, frequency: "daily" },
                     name: "Detailing supplies",
                     object: "card",
-                    secrets: { card_number: "card_number", cvc: "cvc", name_on_card: null, pin: null },
                     spent_last_month: 0,
                     status: "active",
                     type: "virtual",
@@ -158,7 +157,6 @@ describe("CardsClient", () => {
             limit: { amount: 2500, frequency: "daily" },
             name: "Detailing supplies",
             object: "card",
-            secrets: { card_number: "card_number", cvc: "cvc", name_on_card: "name_on_card", pin: "pin" },
             spent_last_month: 0,
             status: "active",
             type: "virtual",
@@ -338,7 +336,6 @@ describe("CardsClient", () => {
             limit: { amount: 50, frequency: "daily" },
             name: "Bay rent card",
             object: "card",
-            secrets: { card_number: "4242424242424242", cvc: "123", name_on_card: "Tanya Cole", pin: "1234" },
             spent_last_month: 1234,
             status: "active",
             type: "virtual",
@@ -404,7 +401,6 @@ describe("CardsClient", () => {
             limit: { amount: 50, frequency: "daily" },
             name: "Detailing supplies",
             object: "card",
-            secrets: { card_number: "card_number", cvc: "cvc", name_on_card: "name_on_card", pin: "pin" },
             spent_last_month: 1234,
             status: "active",
             type: "virtual",
@@ -536,5 +532,187 @@ describe("CardsClient", () => {
                 id: "id",
             });
         }).rejects.toThrow(Whop.ConflictError);
+    });
+
+    test("createSession (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { nonce: "bt-session-nonce" };
+        const rawResponseBody = {
+            card_id: "icrd_xxxxxxxxxxxxxx",
+            object: "card_session",
+            session: {
+                expires_at: "2026-01-01T12:00:00Z",
+                has_pin: true,
+                pin_included: false,
+                token_id: "5f2c9b1e-6a34-4d87-b0c5-7e1d3f9a2b68",
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/cards/id/session")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.cards.createSession({
+            id: "id",
+            nonce: "bt-session-nonce",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("createSession (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { nonce: "nonce" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/cards/id/session")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.cards.createSession({
+                id: "id",
+                nonce: "nonce",
+            });
+        }).rejects.toThrow(Whop.BadRequestError);
+    });
+
+    test("createSession (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { nonce: "nonce" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/cards/id/session")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.cards.createSession({
+                id: "id",
+                nonce: "nonce",
+            });
+        }).rejects.toThrow(Whop.ForbiddenError);
+    });
+
+    test("createSession (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { nonce: "nonce" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/cards/id/session")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.cards.createSession({
+                id: "id",
+                nonce: "nonce",
+            });
+        }).rejects.toThrow(Whop.NotFoundError);
+    });
+
+    test("createSession (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { nonce: "nonce" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/cards/id/session")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.cards.createSession({
+                id: "id",
+                nonce: "nonce",
+            });
+        }).rejects.toThrow(Whop.ConflictError);
+    });
+
+    test("createSession (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { nonce: "nonce" };
+        const rawResponseBody = { error: { message: "message", type: "type" } };
+
+        server
+            .mockEndpoint()
+            .post("/cards/id/session")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.cards.createSession({
+                id: "id",
+                nonce: "nonce",
+            });
+        }).rejects.toThrow(Whop.ServiceUnavailableError);
     });
 });
