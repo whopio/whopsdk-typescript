@@ -35,6 +35,8 @@ describe("InvoicesClient", () => {
                     buyer_fee_percentage: 0,
                     charge_at_subscription_start: false,
                     checkout_link: "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
+                    closable: false,
+                    closed_at: "2026-01-01T12:00:00.000Z",
                     created_at: "2026-01-01T12:00:00.000Z",
                     customer_name: "Dana",
                     deletable: false,
@@ -244,6 +246,8 @@ describe("InvoicesClient", () => {
             buyer_fee_percentage: 0,
             charge_at_subscription_start: false,
             checkout_link: "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
+            closable: false,
+            closed_at: "2026-01-01T12:00:00.000Z",
             created_at: "2026-01-01T12:00:00.000Z",
             customer_name: "Dana",
             deletable: false,
@@ -472,6 +476,8 @@ describe("InvoicesClient", () => {
             buyer_fee_percentage: 0,
             charge_at_subscription_start: false,
             checkout_link: "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
+            closable: false,
+            closed_at: "2026-01-01T12:00:00.000Z",
             created_at: "2026-01-01T12:00:00.000Z",
             customer_name: "Dana",
             deletable: false,
@@ -743,6 +749,8 @@ describe("InvoicesClient", () => {
             buyer_fee_percentage: 0,
             charge_at_subscription_start: false,
             checkout_link: "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
+            closable: false,
+            closed_at: "2026-01-01T12:00:00.000Z",
             created_at: "2026-01-01T12:00:00.000Z",
             customer_name: "Dana",
             deletable: false,
@@ -910,6 +918,236 @@ describe("InvoicesClient", () => {
         }).rejects.toThrow(Whop.ForbiddenError);
     });
 
+    test("cancel (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { cancellation_mode: "void" };
+        const rawResponseBody = {
+            account: { id: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
+            account_id: "biz_xxxxxxxxxxxxxx",
+            amount_due: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            bill_to_name: "bill_to_name",
+            billing_address: {
+                city: "Austin",
+                country: "US",
+                line1: "1114 Bouldin Ave",
+                line2: "Unit B",
+                name: "Dana Whitfield",
+                postal_code: "78704",
+                state: "TX",
+            },
+            buyer_fee_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            buyer_fee_percentage: 0,
+            charge_at_subscription_start: false,
+            checkout_link: "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
+            closable: false,
+            closed_at: "2026-01-01T12:00:00.000Z",
+            created_at: "2026-01-01T12:00:00.000Z",
+            customer_name: "Dana",
+            deletable: false,
+            discount_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            due_at: "due_at",
+            email_address: "marcus@shinetime.example",
+            id: "pay_xxxxxxxxxxxxxx",
+            invoice_prefix: "invoice_prefix",
+            issued_at: "2026-01-01T12:00:00.000Z",
+            line_items: [
+                {
+                    description: "Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this",
+                    discount_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    id: "li_xxxxxxxxxxxxxx",
+                    initial_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    item_discount_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    label: "Deposit (30%)",
+                    product_id: "prod_xxxxxxxxxxxxxx",
+                    quantity: 1,
+                    subtotal: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    tax_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    trial_period_days: 1,
+                    unit_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                    variant_id: "plan_xxxxxxxxxxxxxx",
+                },
+            ],
+            mailing_address_id: "mailing_address_id",
+            member_id: "mber_xxxxxxxxxxxxxx",
+            membership_id: "mem_xxxxxxxxxxxxxx",
+            memo: "memo",
+            metadata: { key: "value" },
+            number: "#xxxxxxxx",
+            object: "invoice",
+            overdue: false,
+            paid_at: "paid_at",
+            payment_method_configuration: { disabled: ["card"], enabled: ["card"], include_platform_defaults: true },
+            payment_method_id: "payt_xxxxxxxxxxxxxx",
+            pdf_download_url: "https://whop.com/api/invoice_pdf/",
+            quote: {
+                accepted_at: "2026-01-01T12:00:00.000Z",
+                amount_paid: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                amount_remaining: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                deposit_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+                deposit_percentage: 1.1,
+                invoice_ids: ["invoice_ids"],
+                payment_url: "payment_url",
+                sent_at: "2026-01-01T12:00:00.000Z",
+                signature_url: "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                signer_email: "signer_email",
+                signer_name: "Dana Whitfield",
+            },
+            recipient_emails: ["marcus@shinetime.example"],
+            reminders_enabled: true,
+            scheduled_charge_at: "scheduled_charge_at",
+            scheduled_collection_method: "charge_automatically",
+            scheduled_send_at: "scheduled_send_at",
+            scheduled_send_error: { code: "code", message: "message" },
+            sends_on_due_date: false,
+            status: "draft",
+            subscription_starts_at: "subscription_starts_at",
+            subtotal: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            tax_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            time_zone: "UTC",
+            total: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
+            totals_status: "estimated",
+            updated_at: "2026-01-01T12:00:00.000Z",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/invoices/id/cancel")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.invoices.cancel({
+            id: "id",
+            cancellation_mode: "void",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("cancel (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { cancellation_mode: "void" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/invoices/id/cancel")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.invoices.cancel({
+                id: "id",
+                cancellation_mode: "void",
+            });
+        }).rejects.toThrow(Whop.BadRequestError);
+    });
+
+    test("cancel (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { cancellation_mode: "void" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/invoices/id/cancel")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.invoices.cancel({
+                id: "id",
+                cancellation_mode: "void",
+            });
+        }).rejects.toThrow(Whop.UnauthorizedError);
+    });
+
+    test("cancel (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { cancellation_mode: "void" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/invoices/id/cancel")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.invoices.cancel({
+                id: "id",
+                cancellation_mode: "void",
+            });
+        }).rejects.toThrow(Whop.ForbiddenError);
+    });
+
+    test("cancel (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { cancellation_mode: "void" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/invoices/id/cancel")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.invoices.cancel({
+                id: "id",
+                cancellation_mode: "void",
+            });
+        }).rejects.toThrow(Whop.ConflictError);
+    });
+
     test("charge (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
@@ -938,6 +1176,8 @@ describe("InvoicesClient", () => {
             buyer_fee_percentage: 0,
             charge_at_subscription_start: false,
             checkout_link: "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
+            closable: false,
+            closed_at: "2026-01-01T12:00:00.000Z",
             created_at: "2026-01-01T12:00:00.000Z",
             customer_name: "Dana",
             deletable: false,
@@ -1331,6 +1571,8 @@ describe("InvoicesClient", () => {
             buyer_fee_percentage: 0,
             charge_at_subscription_start: false,
             checkout_link: "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
+            closable: false,
+            closed_at: "2026-01-01T12:00:00.000Z",
             created_at: "2026-01-01T12:00:00.000Z",
             customer_name: "Dana",
             deletable: false,
@@ -1554,224 +1796,6 @@ describe("InvoicesClient", () => {
         }).rejects.toThrow(Whop.ConflictError);
     });
 
-    test("markUncollectible (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = {
-            account: { id: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
-            account_id: "biz_xxxxxxxxxxxxxx",
-            amount_due: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-            bill_to_name: "bill_to_name",
-            billing_address: {
-                city: "Austin",
-                country: "US",
-                line1: "1114 Bouldin Ave",
-                line2: "Unit B",
-                name: "Dana Whitfield",
-                postal_code: "78704",
-                state: "TX",
-            },
-            buyer_fee_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-            buyer_fee_percentage: 0,
-            charge_at_subscription_start: false,
-            checkout_link: "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
-            created_at: "2026-01-01T12:00:00.000Z",
-            customer_name: "Dana",
-            deletable: false,
-            discount_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-            due_at: "due_at",
-            email_address: "marcus@shinetime.example",
-            id: "pay_xxxxxxxxxxxxxx",
-            invoice_prefix: "invoice_prefix",
-            issued_at: "2026-01-01T12:00:00.000Z",
-            line_items: [
-                {
-                    description: "Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this",
-                    discount_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-                    id: "li_xxxxxxxxxxxxxx",
-                    initial_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-                    item_discount_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-                    label: "Deposit (30%)",
-                    product_id: "prod_xxxxxxxxxxxxxx",
-                    quantity: 1,
-                    subtotal: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-                    tax_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-                    trial_period_days: 1,
-                    unit_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-                    variant_id: "plan_xxxxxxxxxxxxxx",
-                },
-            ],
-            mailing_address_id: "mailing_address_id",
-            member_id: "mber_xxxxxxxxxxxxxx",
-            membership_id: "mem_xxxxxxxxxxxxxx",
-            memo: "memo",
-            metadata: { key: "value" },
-            number: "#xxxxxxxx",
-            object: "invoice",
-            overdue: false,
-            paid_at: "paid_at",
-            payment_method_configuration: { disabled: ["card"], enabled: ["card"], include_platform_defaults: true },
-            payment_method_id: "payt_xxxxxxxxxxxxxx",
-            pdf_download_url: "https://whop.com/api/invoice_pdf/",
-            quote: {
-                accepted_at: "2026-01-01T12:00:00.000Z",
-                amount_paid: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-                amount_remaining: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-                deposit_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-                deposit_percentage: 1.1,
-                invoice_ids: ["invoice_ids"],
-                payment_url: "payment_url",
-                sent_at: "2026-01-01T12:00:00.000Z",
-                signature_url: "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                signer_email: "signer_email",
-                signer_name: "Dana Whitfield",
-            },
-            recipient_emails: ["marcus@shinetime.example"],
-            reminders_enabled: true,
-            scheduled_charge_at: "scheduled_charge_at",
-            scheduled_collection_method: "charge_automatically",
-            scheduled_send_at: "scheduled_send_at",
-            scheduled_send_error: { code: "code", message: "message" },
-            sends_on_due_date: false,
-            status: "draft",
-            subscription_starts_at: "subscription_starts_at",
-            subtotal: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-            tax_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-            time_zone: "UTC",
-            total: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-            totals_status: "estimated",
-            updated_at: "2026-01-01T12:00:00.000Z",
-        };
-
-        server
-            .mockEndpoint()
-            .post("/invoices/id/mark_uncollectible")
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        const response = await client.invoices.markUncollectible({
-            id: "id",
-        });
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("markUncollectible (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .post("/invoices/id/mark_uncollectible")
-            .respondWith()
-            .statusCode(400)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.invoices.markUncollectible({
-                id: "id",
-            });
-        }).rejects.toThrow(Whop.BadRequestError);
-    });
-
-    test("markUncollectible (3)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .post("/invoices/id/mark_uncollectible")
-            .respondWith()
-            .statusCode(401)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.invoices.markUncollectible({
-                id: "id",
-            });
-        }).rejects.toThrow(Whop.UnauthorizedError);
-    });
-
-    test("markUncollectible (4)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .post("/invoices/id/mark_uncollectible")
-            .respondWith()
-            .statusCode(403)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.invoices.markUncollectible({
-                id: "id",
-            });
-        }).rejects.toThrow(Whop.ForbiddenError);
-    });
-
-    test("markUncollectible (5)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .post("/invoices/id/mark_uncollectible")
-            .respondWith()
-            .statusCode(409)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.invoices.markUncollectible({
-                id: "id",
-            });
-        }).rejects.toThrow(Whop.ConflictError);
-    });
-
     test("send (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
@@ -1800,6 +1824,8 @@ describe("InvoicesClient", () => {
             buyer_fee_percentage: 0,
             charge_at_subscription_start: false,
             checkout_link: "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
+            closable: false,
+            closed_at: "2026-01-01T12:00:00.000Z",
             created_at: "2026-01-01T12:00:00.000Z",
             customer_name: "Dana",
             deletable: false,
@@ -1995,6 +2021,8 @@ describe("InvoicesClient", () => {
             buyer_fee_percentage: 0,
             charge_at_subscription_start: false,
             checkout_link: "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
+            closable: false,
+            closed_at: "2026-01-01T12:00:00.000Z",
             created_at: "2026-01-01T12:00:00.000Z",
             customer_name: "Dana",
             deletable: false,
@@ -2126,194 +2154,6 @@ describe("InvoicesClient", () => {
 
         await expect(async () => {
             return await client.invoices.unschedule({
-                id: "id",
-            });
-        }).rejects.toThrow(Whop.ConflictError);
-    });
-
-    test("void (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = {
-            account: { id: "biz_xxxxxxxxxxxxxx", title: "Shine Time Auto Detailing" },
-            account_id: "biz_xxxxxxxxxxxxxx",
-            amount_due: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-            bill_to_name: "bill_to_name",
-            billing_address: {
-                city: "Austin",
-                country: "US",
-                line1: "1114 Bouldin Ave",
-                line2: "Unit B",
-                name: "Dana Whitfield",
-                postal_code: "78704",
-                state: "TX",
-            },
-            buyer_fee_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-            buyer_fee_percentage: 0,
-            charge_at_subscription_start: false,
-            checkout_link: "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
-            created_at: "2026-01-01T12:00:00.000Z",
-            customer_name: "Dana",
-            deletable: false,
-            discount_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-            due_at: "due_at",
-            email_address: "marcus@shinetime.example",
-            id: "pay_xxxxxxxxxxxxxx",
-            invoice_prefix: "invoice_prefix",
-            issued_at: "2026-01-01T12:00:00.000Z",
-            line_items: [
-                {
-                    description: "Deposit toward invoice #xxxxxxxx: $225.00 of $750.00, $525.00 left after this",
-                    discount_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-                    id: "li_xxxxxxxxxxxxxx",
-                    initial_price: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-                    item_discount_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-                    label: "Deposit (30%)",
-                    product_id: "prod_xxxxxxxxxxxxxx",
-                    quantity: 1,
-                    subtotal: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-                    tax_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-                    trial_period_days: 1,
-                    unit_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-                    variant_id: "plan_xxxxxxxxxxxxxx",
-                },
-            ],
-            mailing_address_id: "mailing_address_id",
-            member_id: "mber_xxxxxxxxxxxxxx",
-            membership_id: "mem_xxxxxxxxxxxxxx",
-            memo: "memo",
-            metadata: { key: "value" },
-            number: "#xxxxxxxx",
-            object: "invoice",
-            overdue: false,
-            paid_at: "paid_at",
-            payment_method_configuration: { disabled: ["card"], enabled: ["card"], include_platform_defaults: true },
-            payment_method_id: "payt_xxxxxxxxxxxxxx",
-            pdf_download_url: "https://whop.com/api/invoice_pdf/",
-            quote: {
-                accepted_at: "2026-01-01T12:00:00.000Z",
-                amount_paid: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-                amount_remaining: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-                deposit_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-                deposit_percentage: 1.1,
-                invoice_ids: ["invoice_ids"],
-                payment_url: "payment_url",
-                sent_at: "2026-01-01T12:00:00.000Z",
-                signature_url: "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                signer_email: "signer_email",
-                signer_name: "Dana Whitfield",
-            },
-            recipient_emails: ["marcus@shinetime.example"],
-            reminders_enabled: true,
-            scheduled_charge_at: "scheduled_charge_at",
-            scheduled_collection_method: "charge_automatically",
-            scheduled_send_at: "scheduled_send_at",
-            scheduled_send_error: { code: "code", message: "message" },
-            sends_on_due_date: false,
-            status: "draft",
-            subscription_starts_at: "subscription_starts_at",
-            subtotal: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-            tax_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-            time_zone: "UTC",
-            total: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
-            totals_status: "estimated",
-            updated_at: "2026-01-01T12:00:00.000Z",
-        };
-
-        server.mockEndpoint().post("/invoices/id/void").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
-
-        const response = await client.invoices.void({
-            id: "id",
-        });
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("void (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server.mockEndpoint().post("/invoices/id/void").respondWith().statusCode(400).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.invoices.void({
-                id: "id",
-            });
-        }).rejects.toThrow(Whop.BadRequestError);
-    });
-
-    test("void (3)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server.mockEndpoint().post("/invoices/id/void").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.invoices.void({
-                id: "id",
-            });
-        }).rejects.toThrow(Whop.UnauthorizedError);
-    });
-
-    test("void (4)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server.mockEndpoint().post("/invoices/id/void").respondWith().statusCode(403).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.invoices.void({
-                id: "id",
-            });
-        }).rejects.toThrow(Whop.ForbiddenError);
-    });
-
-    test("void (5)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new BaseWhopClient({
-            maxRetries: 0,
-            token: "test",
-            apiVersionDate: "test",
-            idempotencyKey: "test",
-            environment: { api: server.baseUrl, vault: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server.mockEndpoint().post("/invoices/id/void").respondWith().statusCode(409).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.invoices.void({
                 id: "id",
             });
         }).rejects.toThrow(Whop.ConflictError);
