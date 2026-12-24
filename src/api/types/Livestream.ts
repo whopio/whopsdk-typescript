@@ -11,7 +11,7 @@ export interface Livestream {
     id: string;
     /** When the recording was pinned or last moved, as an ISO 8601 timestamp. Pinned livestreams are ordered by it, newest first. `null` when not pinned. */
     pinned_at: string | null;
-    /** Top moments AI picked from chat, and chat activity. Only `retrieve` returns it, and only to callers with the `livestream:moderate` permission. */
+    /** Top moments AI picked from chat, and chat activity. Only `retrieve` returns it. */
     recap?: Whop.LivestreamRecap | undefined;
     /** When the recording's first frame was captured, as an ISO 8601 timestamp. Offsets into the recording count from here, not from `started_at`. `null` until recording starts. */
     recording_started_at: string | null;

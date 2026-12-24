@@ -11,6 +11,8 @@ export interface LivestreamRecapMoment {
     message: Whop.LivestreamRecapMessage;
     /** Where the moment starts, shortly before chat reacted, in seconds from `recording_started_at`, or from `started_at` when the livestream was not recorded. */
     offset_seconds: number;
+    /** A temporary link to an image from the livestream, captured near the moment. Retrieve the livestream again for a fresh link. `null` when no image was saved, or when the recording was deleted. */
+    thumbnail_url: string | null;
     /** What happened on stream, in at most 60 characters. */
     title: string;
 }
