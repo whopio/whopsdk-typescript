@@ -3,5 +3,15 @@
 import type * as Whop from "../index.js";
 
 export interface ExperimentExposureBatch {
+    /** Why a listed key was left out of `exposures`, by key: the error evaluating that key alone with `flag_key` returns. Present only when a key was left out. */
+    errors?: Record<string, ExperimentExposureBatch.Errors.Value> | undefined;
     exposures: Record<string, Whop.ExperimentExposure>;
+}
+
+export namespace ExperimentExposureBatch {
+    export namespace Errors {
+        export interface Value {
+            message: string;
+        }
+    }
 }
