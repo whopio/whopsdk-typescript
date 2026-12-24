@@ -31,7 +31,7 @@ export interface UpdateInvoicesRequest {
     member_id?: string | null;
     /** A note to the customer, shown on the invoice email, PDF, and checkout page with its line breaks kept. Trimmed; `null` or blank clears it. Can be updated on draft, open, or uncollectible invoices. */
     memo?: string | null;
-    /** Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored; set `memo` instead. */
+    /** Up to 50 caller-owned string key/value pairs. An update replaces all of the pairs, and an empty object clears them. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed. */
     metadata?: Record<string, string>;
     /** The payment methods the customer can choose from when paying through the invoice's checkout link, in the shape a variant or checkout configuration takes. It takes precedence over the invoice's variants and the account, and changes neither. Send both lists. `null` uses its variants' payment methods. Can be updated on drafts. */
     payment_method_configuration?: UpdateInvoicesRequest.PaymentMethodConfiguration | null;
