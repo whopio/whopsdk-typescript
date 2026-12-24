@@ -54,6 +54,7 @@ export namespace RecommendedAction {
         SendEmailBlast: "send_email_blast",
         TestRevisedChatAutomation: "test_revised_chat_automation",
         TestRevisedEmailAutomation: "test_revised_email_automation",
+        TestRevisedAutomation: "test_revised_automation",
         RequestCardUpdateAfterFailedRenewal: "request_card_update_after_failed_renewal",
         SendTrialEndingReminder: "send_trial_ending_reminder",
         AskWhySubscribersAreCancelling: "ask_why_subscribers_are_cancelling",
