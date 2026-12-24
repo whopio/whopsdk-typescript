@@ -8,6 +8,7 @@ import { AdGroupsClient } from "./api/resources/adGroups/client/Client.js";
 import { AdPixelsClient } from "./api/resources/adPixels/client/Client.js";
 import { AdsClient } from "./api/resources/ads/client/Client.js";
 import { AffiliatesClient } from "./api/resources/affiliates/client/Client.js";
+import { AiChatMessagesClient } from "./api/resources/aiChatMessages/client/Client.js";
 import { AiChatsClient } from "./api/resources/aiChats/client/Client.js";
 import { ApiKeysClient } from "./api/resources/apiKeys/client/Client.js";
 import { ApiLogsClient } from "./api/resources/apiLogs/client/Client.js";
@@ -125,6 +126,7 @@ export class BaseWhopClient {
     protected _ads: AdsClient | undefined;
     protected _adPixels: AdPixelsClient | undefined;
     protected _affiliates: AffiliatesClient | undefined;
+    protected _aiChatMessages: AiChatMessagesClient | undefined;
     protected _aiChats: AiChatsClient | undefined;
     protected _apiKeys: ApiKeysClient | undefined;
     protected _apiLogs: ApiLogsClient | undefined;
@@ -256,6 +258,10 @@ export class BaseWhopClient {
 
     public get affiliates(): AffiliatesClient {
         return (this._affiliates ??= new AffiliatesClient(this._options));
+    }
+
+    public get aiChatMessages(): AiChatMessagesClient {
+        return (this._aiChatMessages ??= new AiChatMessagesClient(this._options));
     }
 
     public get aiChats(): AiChatsClient {

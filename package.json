@@ -106,6 +106,17 @@
             },
             "default": "./dist/cjs/api/resources/affiliates/exports.js"
         },
+        "./aiChatMessages": {
+            "import": {
+                "types": "./dist/esm/api/resources/aiChatMessages/exports.d.mts",
+                "default": "./dist/esm/api/resources/aiChatMessages/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/aiChatMessages/exports.d.ts",
+                "default": "./dist/cjs/api/resources/aiChatMessages/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/aiChatMessages/exports.js"
+        },
         "./aiChats": {
             "import": {
                 "types": "./dist/esm/api/resources/aiChats/exports.d.mts",

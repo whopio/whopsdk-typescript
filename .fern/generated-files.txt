@@ -235,6 +235,15 @@ src/api/resources/affiliates/resources/overrides/types/UpdateOverridesResponse.t
 src/api/resources/affiliates/resources/overrides/types/index.ts
 src/api/resources/affiliates/types/ListAffiliatesResponse.ts
 src/api/resources/affiliates/types/index.ts
+src/api/resources/aiChatMessages/client/Client.ts
+src/api/resources/aiChatMessages/client/index.ts
+src/api/resources/aiChatMessages/client/requests/CreateAiChatMessagesRequest.ts
+src/api/resources/aiChatMessages/client/requests/ListAiChatMessagesRequest.ts
+src/api/resources/aiChatMessages/client/requests/index.ts
+src/api/resources/aiChatMessages/exports.ts
+src/api/resources/aiChatMessages/index.ts
+src/api/resources/aiChatMessages/types/ListAiChatMessagesResponse.ts
+src/api/resources/aiChatMessages/types/index.ts
 src/api/resources/aiChats/client/Client.ts
 src/api/resources/aiChats/client/index.ts
 src/api/resources/aiChats/client/requests/CreateAiChatsRequest.ts
@@ -2173,6 +2182,7 @@ src/api/types/AiChat.ts
 src/api/types/AiChatAgentIdentifiers.ts
 src/api/types/AiChatListItem.ts
 src/api/types/AiChatListItemUser.ts
+src/api/types/AiChatMessage.ts
 src/api/types/AiChatMessageSourceTypes.ts
 src/api/types/AiChatNotificationPreferences.ts
 src/api/types/ApiKey.ts
@@ -2924,6 +2934,7 @@ tests/wire/adPixels.test.ts
 tests/wire/ads.test.ts
 tests/wire/affiliates.test.ts
 tests/wire/affiliates/overrides.test.ts
+tests/wire/aiChatMessages.test.ts
 tests/wire/aiChats.test.ts
 tests/wire/apiKeys.test.ts
 tests/wire/apiLogs.test.ts
