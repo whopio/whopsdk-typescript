@@ -15,6 +15,7 @@ export interface RecommendedActionWebsitePreview {
     /** Flag key of the experiment the drafted build gates its change on. `null` when the change shows to every visitor. */
     flag_key: string | null;
     page_paths: string[];
+    seo_changes: Whop.RecommendedActionSeoChange[];
     /** Percentage of visitors who see the drafted build during the test, such as `50`. `null` when running the action publishes the drafted build to every visitor. */
     traffic_percent: number | null;
 }

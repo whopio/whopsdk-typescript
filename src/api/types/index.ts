@@ -586,6 +586,8 @@ export * from "./RecommendedActionCheckoutChangePreview.js";
 export * from "./RecommendedActionCheckoutPreviewSide.js";
 export * from "./RecommendedActionEmailPreview.js";
 export * from "./RecommendedActionPreview.js";
+export * from "./RecommendedActionSeoChange.js";
+export * from "./RecommendedActionSeoPage.js";
 export * from "./RecommendedActionStat.js";
 export * from "./RecommendedActionWebsitePreview.js";
 export * from "./RecommendedActionWorkflow.js";

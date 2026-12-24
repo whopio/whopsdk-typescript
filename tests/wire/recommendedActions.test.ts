@@ -30,6 +30,13 @@ describe("RecommendedActionsClient", () => {
                         draft_build_id: "apbu_Draft9Qe4Ls",
                         flag_key: "ei_reca_8kq2mztv4nlp",
                         page_paths: ["/"],
+                        seo_changes: [
+                            {
+                                after: { description: null, heading: null, images_missing_alt: 1, title: null },
+                                before: { description: null, heading: null, images_missing_alt: 1, title: null },
+                                path: "path",
+                            },
+                        ],
                         traffic_percent: 50,
                     },
                     reasoning:
@@ -371,6 +378,13 @@ describe("RecommendedActionsClient", () => {
                 draft_build_id: "apbu_Draft9Qe4Ls",
                 flag_key: "ei_reca_8kq2mztv4nlp",
                 page_paths: ["/"],
+                seo_changes: [
+                    {
+                        after: { description: null, heading: null, images_missing_alt: 1, title: null },
+                        before: { description: null, heading: null, images_missing_alt: 1, title: null },
+                        path: "path",
+                    },
+                ],
                 traffic_percent: 50,
             },
             reasoning:
@@ -569,6 +583,13 @@ describe("RecommendedActionsClient", () => {
                 draft_build_id: "apbu_xxxxxxxxxxxxxx",
                 flag_key: "ei_reca_xxxxxxxxxxxxxx",
                 page_paths: ["/"],
+                seo_changes: [
+                    {
+                        after: { description: null, heading: null, images_missing_alt: 1, title: null },
+                        before: { description: null, heading: null, images_missing_alt: 1, title: null },
+                        path: "path",
+                    },
+                ],
                 traffic_percent: 50,
             },
             reasoning:
@@ -803,6 +824,13 @@ describe("RecommendedActionsClient", () => {
                 draft_build_id: "apbu_Draft9Qe4Ls",
                 flag_key: "ei_reca_8kq2mztv4nlp",
                 page_paths: ["/"],
+                seo_changes: [
+                    {
+                        after: { description: null, heading: null, images_missing_alt: 1, title: null },
+                        before: { description: null, heading: null, images_missing_alt: 1, title: null },
+                        path: "path",
+                    },
+                ],
                 traffic_percent: 50,
             },
             reasoning:
@@ -1028,6 +1056,13 @@ describe("RecommendedActionsClient", () => {
                 draft_build_id: "apbu_Draft9Qe4Ls",
                 flag_key: "ei_reca_8kq2mztv4nlp",
                 page_paths: ["/"],
+                seo_changes: [
+                    {
+                        after: { description: null, heading: null, images_missing_alt: 1, title: null },
+                        before: { description: null, heading: null, images_missing_alt: 1, title: null },
+                        path: "path",
+                    },
+                ],
                 traffic_percent: 50,
             },
             reasoning:
