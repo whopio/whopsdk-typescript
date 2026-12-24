@@ -28702,7 +28702,7 @@ await client.reactions.delete({
 <dl>
 <dd>
 
-Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+Lists recommended actions, newest first.
 </dd>
 </dl>
 </dd>

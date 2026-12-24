@@ -29,14 +29,13 @@ export class RecommendedActionsClient {
     }
 
     /**
-     * Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+     * Lists recommended actions, newest first.
      *
      * @param {Whop.ListRecommendedActionsRequest} request
      * @param {RecommendedActionsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Whop.BadRequestError}
      * @throws {@link Whop.UnauthorizedError}
-     * @throws {@link Whop.ForbiddenError}
      * @throws {@link Whop.NotFoundError}
      * @throws {@link errors.WhopError}
      * @throws {@link errors.WhopTimeoutError}
@@ -112,8 +111,6 @@ export class RecommendedActionsClient {
                             throw new Whop.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                         case 401:
                             throw new Whop.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
-                        case 403:
-                            throw new Whop.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                         case 404:
                             throw new Whop.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                         default:
@@ -234,7 +231,6 @@ export class RecommendedActionsClient {
      * @param {RecommendedActionsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Whop.UnauthorizedError}
-     * @throws {@link Whop.ForbiddenError}
      * @throws {@link Whop.NotFoundError}
      * @throws {@link errors.WhopError}
      * @throws {@link errors.WhopTimeoutError}
@@ -290,8 +286,6 @@ export class RecommendedActionsClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new Whop.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
-                case 403:
-                    throw new Whop.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Whop.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:

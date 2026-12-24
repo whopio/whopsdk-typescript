@@ -7,7 +7,7 @@ import type * as Whop from "../../../../index.js";
  *     {}
  */
 export interface ListRecommendedActionsRequest {
-    /** Only this account's actions, prefixed `biz_`. Without it, a user gets the actions of every account they can read that has Economic Intelligence. An account credential gets its own account. */
+    /** Only this account's actions, prefixed `biz_`. Without it, a user gets the actions of every account they can read. An account credential gets its own account. */
     account_id?: string;
     /** Only actions in any of these statuses. Repeat the parameter to pass several. */
     statuses?: Whop.ListRecommendedActionsRequestStatusesItem | Whop.ListRecommendedActionsRequestStatusesItem[];
