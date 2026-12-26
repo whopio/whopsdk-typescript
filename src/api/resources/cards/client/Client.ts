@@ -127,6 +127,7 @@ export class CardsClient {
      * @throws {@link Whop.ForbiddenError}
      * @throws {@link Whop.NotFoundError}
      * @throws {@link Whop.ConflictError}
+     * @throws {@link Whop.TooManyRequestsError}
      * @throws {@link errors.WhopError}
      * @throws {@link errors.WhopTimeoutError}
      *
@@ -189,6 +190,8 @@ export class CardsClient {
                     throw new Whop.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
                     throw new Whop.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 429:
+                    throw new Whop.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WhopError({
                         statusCode: _response.error.statusCode,
