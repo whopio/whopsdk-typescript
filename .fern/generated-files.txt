@@ -1086,6 +1086,14 @@ src/api/resources/livestreams/exports.ts
 src/api/resources/livestreams/index.ts
 src/api/resources/livestreams/types/ListLivestreamsResponse.ts
 src/api/resources/livestreams/types/index.ts
+src/api/resources/mailingAddresses/client/Client.ts
+src/api/resources/mailingAddresses/client/index.ts
+src/api/resources/mailingAddresses/client/requests/ListMailingAddressesRequest.ts
+src/api/resources/mailingAddresses/client/requests/index.ts
+src/api/resources/mailingAddresses/exports.ts
+src/api/resources/mailingAddresses/index.ts
+src/api/resources/mailingAddresses/types/ListMailingAddressesResponse.ts
+src/api/resources/mailingAddresses/types/index.ts
 src/api/resources/media/client/Client.ts
 src/api/resources/media/client/index.ts
 src/api/resources/media/client/requests/GenerateMediaRequest.ts
@@ -2459,6 +2467,7 @@ src/api/types/LivestreamRecapMessage.ts
 src/api/types/LivestreamRecapMoment.ts
 src/api/types/LivestreamViewersPoint.ts
 src/api/types/LivestreamViewership.ts
+src/api/types/MailingAddress.ts
 src/api/types/Market.ts
 src/api/types/MarketplaceStatuses.ts
 src/api/types/MediaAsset.ts
@@ -2993,6 +3002,7 @@ tests/wire/invoices.test.ts
 tests/wire/invoices/sends.test.ts
 tests/wire/ledgerAccounts.test.ts
 tests/wire/livestreams.test.ts
+tests/wire/mailingAddresses.test.ts
 tests/wire/media.test.ts
 tests/wire/members.test.ts
 tests/wire/members/logs.test.ts

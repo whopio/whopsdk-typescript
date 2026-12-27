@@ -62,6 +62,7 @@ import { ImportsClient } from "./api/resources/imports/client/Client.js";
 import { InvoicesClient } from "./api/resources/invoices/client/Client.js";
 import { LedgerAccountsClient } from "./api/resources/ledgerAccounts/client/Client.js";
 import { LivestreamsClient } from "./api/resources/livestreams/client/Client.js";
+import { MailingAddressesClient } from "./api/resources/mailingAddresses/client/Client.js";
 import { MediaClient } from "./api/resources/media/client/Client.js";
 import { MembersClient } from "./api/resources/members/client/Client.js";
 import { MembershipsClient } from "./api/resources/memberships/client/Client.js";
@@ -180,6 +181,7 @@ export class BaseWhopClient {
     protected _invoices: InvoicesClient | undefined;
     protected _ledgerAccounts: LedgerAccountsClient | undefined;
     protected _livestreams: LivestreamsClient | undefined;
+    protected _mailingAddresses: MailingAddressesClient | undefined;
     protected _media: MediaClient | undefined;
     protected _members: MembersClient | undefined;
     protected _memberships: MembershipsClient | undefined;
@@ -474,6 +476,10 @@ export class BaseWhopClient {
 
     public get livestreams(): LivestreamsClient {
         return (this._livestreams ??= new LivestreamsClient(this._options));
+    }
+
+    public get mailingAddresses(): MailingAddressesClient {
+        return (this._mailingAddresses ??= new MailingAddressesClient(this._options));
     }
 
     public get media(): MediaClient {

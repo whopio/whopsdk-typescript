@@ -20250,6 +20250,82 @@ await client.livestreams.retrieveViewership({
 </dl>
 </details>
 
+## MailingAddresses
+<details><summary><code>client.mailingAddresses.<a href="/src/api/resources/mailingAddresses/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Whop.MailingAddress, Whop.ListMailingAddressesResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the mailing addresses an account has for a member. These are the addresses added for the member and the addresses on the member's paid payments to the account. Only the latest 500 payments are checked. Added and shipping addresses come first, then billing addresses. Each group lists the most recently used first. Addresses that failed validation or have no street are left out.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.mailingAddresses.list();
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.mailingAddresses.list();
+while (page.hasNextPage()) {
+    page = page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Whop.ListMailingAddressesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `MailingAddressesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Media
 <details><summary><code>client.media.<a href="/src/api/resources/media/client/Client.ts">generate</a>({ ...params }) -> Whop.MediaAsset</code></summary>
 <dl>

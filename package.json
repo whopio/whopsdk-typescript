@@ -700,6 +700,17 @@
             },
             "default": "./dist/cjs/api/resources/livestreams/exports.js"
         },
+        "./mailingAddresses": {
+            "import": {
+                "types": "./dist/esm/api/resources/mailingAddresses/exports.d.mts",
+                "default": "./dist/esm/api/resources/mailingAddresses/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/mailingAddresses/exports.d.ts",
+                "default": "./dist/cjs/api/resources/mailingAddresses/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/mailingAddresses/exports.js"
+        },
         "./media": {
             "import": {
                 "types": "./dist/esm/api/resources/media/exports.d.mts",

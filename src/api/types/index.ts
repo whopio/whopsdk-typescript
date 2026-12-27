@@ -376,6 +376,7 @@ export * from "./LivestreamRecapMessage.js";
 export * from "./LivestreamRecapMoment.js";
 export * from "./LivestreamViewership.js";
 export * from "./LivestreamViewersPoint.js";
+export * from "./MailingAddress.js";
 export * from "./Market.js";
 export * from "./MarketplaceStatuses.js";
 export * from "./MediaAsset.js";
