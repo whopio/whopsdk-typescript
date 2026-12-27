@@ -6,7 +6,7 @@ import {
     OidcTokenError,
     oidcToken,
 } from "../../../src/helpers/index.js";
-import { WhopClient } from "../../../src/index.js";
+import { type BaseWhopClient, WhopClient, WhopEnvironment } from "../../../src/index.js";
 
 const ROLE_ID = "aurl_xxxxxxxxxxxxx";
 
@@ -44,6 +44,20 @@ function exchangeFetch(...tokens: string[]) {
         jsonResponse(200, { access_token: queue.shift(), token_type: "Bearer", expires_in: 3600 }),
     );
 }
+
+function exchangingApi() {
+    return vi.fn(async (url: RequestInfo | URL, _init?: RequestInit) =>
+        String(url).endsWith("/access_tokens/exchange")
+            ? jsonResponse(200, { access_token: `${new URL(String(url)).host}-token`, expires_in: 3600 })
+            : jsonResponse(200, { id: "user_xxxxxxxxxxxxx" }),
+    );
+}
+
+function retrieveUser(options: BaseWhopClient.Options) {
+    return new WhopClient({ ...options, maxRetries: 0 }).users.retrieve({ id: "user_xxxxxxxxxxxxx" });
+}
+
+const authorization = (init?: RequestInit) => new Headers(init?.headers).get("Authorization");
 
 function renewalFetch(...renewals: Array<() => Response>) {
     const queue = [() => jsonResponse(200, { access_token: "whop-token-1", expires_in: 3600 }), ...renewals];
@@ -112,17 +126,49 @@ describe("oidcToken", () => {
         });
     });
 
-    it("sends the exchange to the base URL it is given", async () => {
-        const fetch = exchangeFetch("whop-token-1");
+    it("exchanges with the API each client uses, and shares the token between clients of one API", async () => {
+        const fetch = exchangingApi();
+        const token = oidcToken({ roleId: ROLE_ID, identityToken: () => "id-token", fetch });
 
-        await oidcToken({
-            roleId: ROLE_ID,
-            identityToken: () => "id-token",
-            baseUrl: "https://sandbox-api.whop.com/api/v1/",
-            fetch,
-        })();
+        await retrieveUser({ token, environment: WhopEnvironment.Sandbox, fetch });
+        await retrieveUser({ token, environment: async () => WhopEnvironment.Sandbox, fetch });
+        await retrieveUser({ auth: { token }, baseUrl: "https://proxy.example.com/api/v1/", fetch });
+        await retrieveUser({ token, fetch });
+
+        expect(fetch.mock.calls.map(([url, init]) => [String(url), authorization(init)])).toEqual([
+            ["https://sandbox-api.whop.com/api/v1/access_tokens/exchange", null],
+            ["https://sandbox-api.whop.com/api/v1/users/user_xxxxxxxxxxxxx", "Bearer sandbox-api.whop.com-token"],
+            ["https://sandbox-api.whop.com/api/v1/users/user_xxxxxxxxxxxxx", "Bearer sandbox-api.whop.com-token"],
+            ["https://proxy.example.com/api/v1/access_tokens/exchange", null],
+            ["https://proxy.example.com/api/v1/users/user_xxxxxxxxxxxxx", "Bearer proxy.example.com-token"],
+            ["https://api.whop.com/api/v1/access_tokens/exchange", null],
+            ["https://api.whop.com/api/v1/users/user_xxxxxxxxxxxxx", "Bearer api.whop.com-token"],
+        ]);
+    });
+
+    it("exchanges with the client's API when the client and the helper come from different builds of the package", async () => {
+        vi.resetModules();
+        const otherBuild = await import("../../../src/helpers/index.js");
+        const fetch = exchangingApi();
+        const token = otherBuild.oidcToken({ roleId: ROLE_ID, identityToken: () => "id-token", fetch });
+
+        await retrieveUser({ token, environment: WhopEnvironment.Sandbox, fetch });
 
         expect(fetch.mock.calls[0][0]).toBe("https://sandbox-api.whop.com/api/v1/access_tokens/exchange");
+    });
+
+    it("lets the deprecated baseUrl override the client's", async () => {
+        const fetch = exchangingApi();
+        const token = oidcToken({
+            roleId: ROLE_ID,
+            identityToken: () => "id-token",
+            baseUrl: "https://proxy.example.com/api/v1/",
+            fetch,
+        });
+
+        await retrieveUser({ token, environment: WhopEnvironment.Sandbox, fetch });
+
+        expect(fetch.mock.calls[0][0]).toBe("https://proxy.example.com/api/v1/access_tokens/exchange");
     });
 
     it("reuses the access token until shortly before it expires, then exchanges a fresh identity token in the background", async () => {
@@ -558,24 +604,6 @@ describe("oidcToken", () => {
 
     it("requires a role", () => {
         expect(() => oidcToken({ roleId: "", identityToken: () => "id-token" })).toThrow(OidcTokenError);
-    });
-
-    it("authenticates the client's requests with the exchanged token", async () => {
-        const fetch = vi.fn(async (url: RequestInfo | URL, _init?: RequestInit) =>
-            String(url).endsWith("/access_tokens/exchange")
-                ? jsonResponse(200, { access_token: "whop-token-1", expires_in: 3600 })
-                : jsonResponse(200, { id: "user_xxxxxxxxxxxxx" }),
-        );
-        const whop = new WhopClient({
-            token: oidcToken({ roleId: ROLE_ID, identityToken: () => "id-token", fetch }),
-            fetch,
-            maxRetries: 0,
-        });
-
-        await whop.users.retrieve({ id: "user_xxxxxxxxxxxxx" });
-
-        const apiCall = fetch.mock.calls.find(([url]) => String(url).includes("/users/"));
-        expect(new Headers(apiCall?.[1]?.headers).get("Authorization")).toBe("Bearer whop-token-1");
     });
 });
 

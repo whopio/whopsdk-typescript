@@ -4,6 +4,7 @@ import { BearerAuthProvider } from "./auth/BearerAuthProvider.js";
 import { mergeHeaders } from "./core/headers.js";
 import * as core from "./core/index.js";
 import type * as environments from "./environments.js";
+import { withClientToken } from "./helpers/clientToken.js";
 
 export type AuthOption =
     | false
@@ -111,7 +112,7 @@ export function normalizeClientOptionsWithAuth<T extends BaseClientOptions = Bas
         Object.assign(normalized, options.auth);
     }
 
-    const normalizedWithNoOpAuthProvider = withNoOpAuthProvider(normalized);
+    const normalizedWithNoOpAuthProvider = withNoOpAuthProvider(withClientToken(normalized));
     normalized.authProvider ??= new BearerAuthProvider(normalizedWithNoOpAuthProvider);
     return normalized;
 }

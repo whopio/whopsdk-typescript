@@ -8,7 +8,6 @@
  * the current token while it has more than 30 seconds left, so only a request without one waits for
  * the exchange. If the renewal fails, or the identity token and the exchange together take longer
  * than 30 seconds, it tries again after a backoff.
- * Nothing about it depends on generated client code, so it survives the client being regenerated.
  *
  * ```ts
  * import { WhopClient } from "@whop/sdk";
@@ -18,7 +17,12 @@
  *     token: oidcToken({ roleId: "aurl_xxxxxxxxxxxxx", identityToken: githubActionsIdentityToken() }),
  * });
  * ```
+ *
+ * The exchange goes to the API the client itself uses, so a client with `environment` or `baseUrl` set
+ * needs nothing more here.
  */
+
+import { type ClientToken, FOR_BASE_URL } from "./clientToken.js";
 
 /** The audience the built-in identity token sources request, and the one to set on your trust. */
 export const DEFAULT_OIDC_AUDIENCE = "https://api.whop.com";
@@ -45,7 +49,12 @@ export interface OidcTokenOptions {
      * return a fresh token rather than a stored one. Its time counts toward the exchange's 30 seconds.
      */
     identityToken: () => string | Promise<string>;
-    /** The API's base URL, for example `https://sandbox-api.whop.com/api/v1`. Defaults to production. */
+    /**
+     * The base URL of the API to exchange with, instead of the client's own.
+     *
+     * @deprecated Pass the function `oidcToken` returns to the client as it is and set `environment` or
+     * `baseUrl` there: the exchange follows it. It can't for a function of your own that calls this one.
+     */
     baseUrl?: string;
     /**
      * A custom fetch implementation. Defaults to the global `fetch`. Each request carries a `signal` that
@@ -103,12 +112,27 @@ export class OidcTokenError extends Error {
  * with each failure in a row up to a minute. Until then requests get the current access token while
  * it has more than 30 seconds left, and the error once it doesn't. An exchange that takes longer than
  * 30 seconds, counting the identity token, fails the same way.
+ *
+ * Clients of the same API that share one of these share its access token. Called by anything but a
+ * client, it exchanges with `baseUrl`, or else production.
  */
 export function oidcToken(options: OidcTokenOptions): () => Promise<string> {
     if (!options.roleId) {
         throw new OidcTokenError("Pass the role to assume as `roleId`.");
     }
 
+    const tokens = new Map<string, () => Promise<string>>();
+    const forBaseUrl = (clientBaseUrl: string): (() => Promise<string>) => {
+        const baseUrl = (options.baseUrl ?? clientBaseUrl).replace(/\/+$/, "");
+        const token = tokens.get(baseUrl) ?? renewingToken(options, baseUrl);
+        tokens.set(baseUrl, token);
+        return token;
+    };
+    const token: ClientToken = Object.assign(() => forBaseUrl(DEFAULT_BASE_URL)(), { [FOR_BASE_URL]: forBaseUrl });
+    return token;
+}
+
+function renewingToken(options: OidcTokenOptions, baseUrl: string): () => Promise<string> {
     let current: AccessToken | undefined;
     let pending: Promise<string> | undefined;
     let failure: Failure | undefined;
@@ -118,7 +142,7 @@ export function oidcToken(options: OidcTokenOptions): () => Promise<string> {
 
     const renew = (): Promise<string> => {
         if (pending === undefined) {
-            pending = withDeadline(exchange(options))
+            pending = withDeadline(exchange(options, baseUrl))
                 .then(
                     (exchanged) => {
                         current = exchanged;
@@ -225,9 +249,8 @@ interface Failure {
     count: number;
 }
 
-async function exchange(options: OidcTokenOptions): Promise<AccessToken> {
+async function exchange(options: OidcTokenOptions, baseUrl: string): Promise<AccessToken> {
     const subjectToken = await options.identityToken();
-    const baseUrl = (options.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, "");
     return withTimeout("The token exchange", async (signal) => {
         const response = await (options.fetch ?? fetch)(`${baseUrl}/access_tokens/exchange`, {
             method: "POST",
