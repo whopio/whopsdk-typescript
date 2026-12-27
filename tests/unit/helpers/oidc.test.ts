@@ -602,6 +602,53 @@ describe("oidcToken", () => {
         expect(fetch).toHaveBeenCalledTimes(2);
     });
 
+    it.each([
+        { ending: "failed", response: unavailable },
+        {
+            ending: "returned a token that has expired since",
+            response: () => jsonResponse(200, { access_token: "whop-token-2", expires_in: 3600 }),
+        },
+    ])("exchanges again when the renewal the process was frozen in $ending", async ({ response }) => {
+        const renewal = deferred<Response>();
+        const fetch = vi
+            .fn()
+            .mockResolvedValueOnce(jsonResponse(200, { access_token: "whop-token-1", expires_in: 3600 }))
+            .mockReturnValueOnce(renewal.promise)
+            .mockResolvedValueOnce(jsonResponse(200, { access_token: "whop-token-3", expires_in: 3600 }));
+        const token = oidcToken({ roleId: ROLE_ID, identityToken: () => "id-token", fetch });
+
+        await token();
+        vi.setSystemTime(secondsFromNow(59 * 60));
+        await expect(token()).resolves.toBe("whop-token-1");
+        await flush();
+        vi.setSystemTime(secondsFromNow(3 * 60 * 60));
+        const waiting = Promise.all([token(), token()]);
+        await expect(withoutWaiting(waiting)).resolves.toBe("still waiting");
+
+        renewal.resolve(response());
+        await expect(waiting).resolves.toEqual(["whop-token-3", "whop-token-3"]);
+        expect(fetch).toHaveBeenCalledTimes(3);
+    });
+
+    it("fails with the error of a renewal that began over 30 seconds before expiry and failed within them", async () => {
+        const renewal = deferred<Response>();
+        const fetch = vi
+            .fn()
+            .mockResolvedValueOnce(jsonResponse(200, { access_token: "whop-token-1", expires_in: 3600 }))
+            .mockReturnValueOnce(renewal.promise);
+        const token = oidcToken({ roleId: ROLE_ID, identityToken: () => "id-token", fetch });
+
+        await token();
+        vi.setSystemTime(secondsFromNow(3600 - 31));
+        await expect(token()).resolves.toBe("whop-token-1");
+        vi.setSystemTime(secondsFromNow(3600 - 29));
+        const waiting = token().catch((caught: unknown) => caught);
+
+        renewal.resolve(networkRateLimited({ "Retry-After": "60" })());
+        expect(await waiting).toMatchObject({ status: 429, retryAt: secondsFromNow(3600 + 31) });
+        expect(fetch).toHaveBeenCalledTimes(2);
+    });
+
     it("requires a role", () => {
         expect(() => oidcToken({ roleId: "", identityToken: () => "id-token" })).toThrow(OidcTokenError);
     });

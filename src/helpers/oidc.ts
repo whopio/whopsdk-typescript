@@ -134,22 +134,30 @@ export function oidcToken(options: OidcTokenOptions): () => Promise<string> {
 
 function renewingToken(options: OidcTokenOptions, baseUrl: string): () => Promise<string> {
     let current: AccessToken | undefined;
-    let pending: Promise<string> | undefined;
+    let pending: Promise<string | undefined> | undefined;
     let failure: Failure | undefined;
 
     const validToken = (): string | undefined =>
         current !== undefined && Date.now() < current.expiresAt - EXPIRY_MARGIN_MS ? current.token : undefined;
 
-    const renew = (): Promise<string> => {
+    // Resolves to undefined for a renewal that began with a valid token and ended with an expired one.
+    // The deadline is too short for that unless the process was frozen meanwhile, so the renewal's error
+    // or token is out of date, and callers exchange again.
+    const renew = (): Promise<string | undefined> => {
         if (pending === undefined) {
+            const beganValid = validToken() !== undefined;
+            const outdated = () => beganValid && current !== undefined && Date.now() >= current.expiresAt;
             pending = withDeadline(exchange(options, baseUrl))
                 .then(
                     (exchanged) => {
                         current = exchanged;
                         failure = undefined;
-                        return exchanged.token;
+                        return outdated() ? undefined : exchanged.token;
                     },
                     (error: unknown) => {
+                        if (outdated()) {
+                            return undefined;
+                        }
                         failure = failureOf(error, (failure?.count ?? 0) + 1);
                         throw failure.error;
                     },
@@ -162,7 +170,7 @@ function renewingToken(options: OidcTokenOptions, baseUrl: string): () => Promis
         return pending;
     };
 
-    return () => {
+    const get = (): Promise<string> => {
         const now = Date.now();
         if (current !== undefined && now < current.renewAt) {
             return Promise.resolve(current.token);
@@ -171,13 +179,14 @@ function renewingToken(options: OidcTokenOptions, baseUrl: string): () => Promis
         if (failure === undefined || now >= failure.retryAt) {
             const renewal = renew();
             if (token === undefined) {
-                return renewal;
+                return renewal.then((renewed) => renewed ?? get());
             }
         } else if (token === undefined) {
             return Promise.reject(failure.error);
         }
         return Promise.resolve(token);
     };
+    return get;
 }
 
 /**
@@ -252,6 +261,7 @@ interface Failure {
 async function exchange(options: OidcTokenOptions, baseUrl: string): Promise<AccessToken> {
     const subjectToken = await options.identityToken();
     return withTimeout("The token exchange", async (signal) => {
+        const sentAt = Date.now();
         const response = await (options.fetch ?? fetch)(`${baseUrl}/access_tokens/exchange`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -277,13 +287,13 @@ async function exchange(options: OidcTokenOptions, baseUrl: string): Promise<Acc
         if (typeof body?.access_token !== "string" || typeof body.expires_in !== "number") {
             throw new OidcTokenError("The token exchange returned no access token.", { status: response.status });
         }
-        return accessToken(body.access_token, body.expires_in * 1000);
+        return accessToken(body.access_token, sentAt, body.expires_in * 1000);
     });
 }
 
-function accessToken(token: string, lifetimeMs: number): AccessToken {
+function accessToken(token: string, sentAt: number, lifetimeMs: number): AccessToken {
     const lead = RENEW_LEAD_MIN_MS + Math.random() * (RENEW_LEAD_MAX_MS - RENEW_LEAD_MIN_MS);
-    const expiresAt = Date.now() + lifetimeMs;
+    const expiresAt = sentAt + lifetimeMs;
     return { token, renewAt: expiresAt - Math.min(lead, lifetimeMs / 2), expiresAt };
 }
 
