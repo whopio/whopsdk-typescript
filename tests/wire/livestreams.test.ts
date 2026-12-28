@@ -18,9 +18,20 @@ describe("LivestreamsClient", () => {
         const rawResponseBody = {
             data: [
                 {
+                    bounty_submission_id: "bounty_submission_id",
                     created_at: "2026-01-01T12:00:00.000Z",
                     ended_at: "2026-01-01T12:00:00.000Z",
+                    experience_id: "exp_xxxxxxxxxxxxxx",
+                    host: {
+                        badges: [{ type: "whop_team" }],
+                        id: "user_xxxxxxxxxxxxxx",
+                        name: "Dana Whitfield",
+                        profile_picture: { url: "https://ui-avatars.com/api/" },
+                        username: "danawhitfield",
+                    },
                     id: "lfeed_xxxxxxxxxxxxxxxxxxxxxx",
+                    live_reactions_enabled: true,
+                    opens_at: "2026-01-01T12:00:00.000Z",
                     pinned_at: "2026-01-01T12:00:00.000Z",
                     recap: {
                         chat: { chatter_count: 87, message_count: 412, per_minute: [4] },
@@ -45,7 +56,9 @@ describe("LivestreamsClient", () => {
                     recording_status: "recording",
                     recording_url:
                         "https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4",
+                    scheduled_at: "2026-01-01T12:00:00.000Z",
                     started_at: "2026-01-01T12:00:00.000Z",
+                    status: "scheduled",
                     thumbnail_url: "https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg",
                     title: "Live detail: ceramic coating",
                 },
@@ -55,6 +68,8 @@ describe("LivestreamsClient", () => {
                 has_next_page: false,
                 has_previous_page: false,
                 start_cursor: "WyJjdXJzb3IiLDFd",
+                total_count: 1,
+                total_count_capped: true,
             },
         };
 
@@ -67,9 +82,7 @@ describe("LivestreamsClient", () => {
             .build();
 
         const expected = rawResponseBody;
-        const page = await client.livestreams.list({
-            experience_id: "experience_id",
-        });
+        const page = await client.livestreams.list();
 
         expect(expected.data).toEqual(page.data);
         expect(page.hasNextPage()).toBe(true);
@@ -92,9 +105,7 @@ describe("LivestreamsClient", () => {
         server.mockEndpoint().get("/livestreams").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
 
         await expect(async () => {
-            return await client.livestreams.list({
-                experience_id: "experience_id",
-            });
+            return await client.livestreams.list();
         }).rejects.toThrow(Whop.UnauthorizedError);
     });
 
@@ -113,9 +124,7 @@ describe("LivestreamsClient", () => {
         server.mockEndpoint().get("/livestreams").respondWith().statusCode(403).jsonBody(rawResponseBody).build();
 
         await expect(async () => {
-            return await client.livestreams.list({
-                experience_id: "experience_id",
-            });
+            return await client.livestreams.list();
         }).rejects.toThrow(Whop.ForbiddenError);
     });
 
@@ -134,13 +143,11 @@ describe("LivestreamsClient", () => {
         server.mockEndpoint().get("/livestreams").respondWith().statusCode(404).jsonBody(rawResponseBody).build();
 
         await expect(async () => {
-            return await client.livestreams.list({
-                experience_id: "experience_id",
-            });
+            return await client.livestreams.list();
         }).rejects.toThrow(Whop.NotFoundError);
     });
 
-    test("retrieve (1)", async () => {
+    test("create (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
             maxRetries: 0,
@@ -149,11 +156,22 @@ describe("LivestreamsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-
+        const rawRequestBody = { experience_id: "exp_xxxxxxxxxxxxxx", title: "Ceramic coating walkthrough" };
         const rawResponseBody = {
+            bounty_submission_id: "bounty_submission_id",
             created_at: "2026-01-01T12:00:00.000Z",
             ended_at: "2026-01-01T12:00:00.000Z",
+            experience_id: "exp_xxxxxxxxxxxxxx",
+            host: {
+                badges: [{ type: "whop_team" }],
+                id: "user_xxxxxxxxxxxxxx",
+                name: "Dana Whitfield",
+                profile_picture: { url: "https://ui-avatars.com/api/" },
+                username: "danawhitfield",
+            },
             id: "lfeed_xxxxxxxxxxxxxxxxxxxxxx",
+            live_reactions_enabled: true,
+            opens_at: "2026-01-01T12:00:00.000Z",
             pinned_at: "2026-01-01T12:00:00.000Z",
             recap: {
                 chat: { chatter_count: 87, message_count: 412, per_minute: [4] },
@@ -177,7 +195,225 @@ describe("LivestreamsClient", () => {
             recording_started_at: "2026-01-01T12:00:00.000Z",
             recording_status: "recording",
             recording_url: "https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4",
+            scheduled_at: "2026-01-01T12:00:00.000Z",
             started_at: "2026-01-01T12:00:00.000Z",
+            status: "scheduled",
+            thumbnail_url: "https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg",
+            title: "Live detail: ceramic coating",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/livestreams")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.livestreams.create({
+            experience_id: "exp_xxxxxxxxxxxxxx",
+            title: "Ceramic coating walkthrough",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("create (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { experience_id: "experience_id", title: "title" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/livestreams")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.livestreams.create({
+                experience_id: "experience_id",
+                title: "title",
+            });
+        }).rejects.toThrow(Whop.BadRequestError);
+    });
+
+    test("create (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { experience_id: "experience_id", title: "title" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/livestreams")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.livestreams.create({
+                experience_id: "experience_id",
+                title: "title",
+            });
+        }).rejects.toThrow(Whop.UnauthorizedError);
+    });
+
+    test("create (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { experience_id: "experience_id", title: "title" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/livestreams")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.livestreams.create({
+                experience_id: "experience_id",
+                title: "title",
+            });
+        }).rejects.toThrow(Whop.ForbiddenError);
+    });
+
+    test("create (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { experience_id: "experience_id", title: "title" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/livestreams")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.livestreams.create({
+                experience_id: "experience_id",
+                title: "title",
+            });
+        }).rejects.toThrow(Whop.NotFoundError);
+    });
+
+    test("create (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { experience_id: "experience_id", title: "title" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/livestreams")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.livestreams.create({
+                experience_id: "experience_id",
+                title: "title",
+            });
+        }).rejects.toThrow(Whop.ConflictError);
+    });
+
+    test("retrieve (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            bounty_submission_id: "bounty_submission_id",
+            created_at: "2026-01-01T12:00:00.000Z",
+            ended_at: "2026-01-01T12:00:00.000Z",
+            experience_id: "exp_xxxxxxxxxxxxxx",
+            host: {
+                badges: [{ type: "whop_team" }],
+                id: "user_xxxxxxxxxxxxxx",
+                name: "Dana Whitfield",
+                profile_picture: { url: "https://ui-avatars.com/api/" },
+                username: "danawhitfield",
+            },
+            id: "lfeed_xxxxxxxxxxxxxxxxxxxxxx",
+            live_reactions_enabled: true,
+            opens_at: "2026-01-01T12:00:00.000Z",
+            pinned_at: "2026-01-01T12:00:00.000Z",
+            recap: {
+                chat: { chatter_count: 87, message_count: 412, per_minute: [4] },
+                moments: [
+                    {
+                        description:
+                            "Marcus demonstrated a ceramic coating and answered questions about booking a detail.",
+                        end_offset_seconds: 1461,
+                        message: {
+                            content: "How do I book a ceramic coating?",
+                            id: "post_xxxxxxxxxxxxxxxxxxxxxx",
+                            user_name: "Dana Whitfield",
+                        },
+                        offset_seconds: 1412,
+                        thumbnail_url: "https://img.whop.com/livestream-moment.jpeg",
+                        title: "Marcus demonstrates the ceramic coating process",
+                    },
+                ],
+                status: "pending",
+            },
+            recording_started_at: "2026-01-01T12:00:00.000Z",
+            recording_status: "recording",
+            recording_url: "https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4",
+            scheduled_at: "2026-01-01T12:00:00.000Z",
+            started_at: "2026-01-01T12:00:00.000Z",
+            status: "scheduled",
             thumbnail_url: "https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg",
             title: "Live detail: ceramic coating",
         };
@@ -253,7 +489,7 @@ describe("LivestreamsClient", () => {
         }).rejects.toThrow(Whop.NotFoundError);
     });
 
-    test("addCoHost (1)", async () => {
+    test("delete (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
             maxRetries: 0,
@@ -262,11 +498,126 @@ describe("LivestreamsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { user_id: "user_xxxxxxxxxxxxxx" };
+
+        const rawResponseBody = { deleted: true, id: "lfeed_xxxxxxxxxxxxxxxxxxxxxx" };
+
+        server.mockEndpoint().delete("/livestreams/id").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
+
+        const response = await client.livestreams.delete({
+            id: "id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("delete (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().delete("/livestreams/id").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.livestreams.delete({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.UnauthorizedError);
+    });
+
+    test("delete (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().delete("/livestreams/id").respondWith().statusCode(403).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.livestreams.delete({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.ForbiddenError);
+    });
+
+    test("delete (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().delete("/livestreams/id").respondWith().statusCode(404).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.livestreams.delete({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.NotFoundError);
+    });
+
+    test("delete (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().delete("/livestreams/id").respondWith().statusCode(409).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.livestreams.delete({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.ConflictError);
+    });
+
+    test("update (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
         const rawResponseBody = {
+            bounty_submission_id: "bounty_submission_id",
             created_at: "2026-01-01T12:00:00.000Z",
             ended_at: "2026-01-01T12:00:00.000Z",
+            experience_id: "exp_xxxxxxxxxxxxxx",
+            host: {
+                badges: [{ type: "whop_team" }],
+                id: "user_xxxxxxxxxxxxxx",
+                name: "Dana Whitfield",
+                profile_picture: { url: "https://ui-avatars.com/api/" },
+                username: "danawhitfield",
+            },
             id: "lfeed_xxxxxxxxxxxxxxxxxxxxxx",
+            live_reactions_enabled: true,
+            opens_at: "2026-01-01T12:00:00.000Z",
             pinned_at: "2026-01-01T12:00:00.000Z",
             recap: {
                 chat: { chatter_count: 87, message_count: 412, per_minute: [4] },
@@ -290,7 +641,191 @@ describe("LivestreamsClient", () => {
             recording_started_at: "2026-01-01T12:00:00.000Z",
             recording_status: "recording",
             recording_url: "https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4",
+            scheduled_at: "2026-01-01T12:00:00.000Z",
             started_at: "2026-01-01T12:00:00.000Z",
+            status: "scheduled",
+            thumbnail_url: "https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg",
+            title: "Live detail: ceramic coating",
+        };
+
+        server
+            .mockEndpoint()
+            .patch("/livestreams/id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.livestreams.update({
+            id: "id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("update (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/livestreams/id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.livestreams.update({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.UnauthorizedError);
+    });
+
+    test("update (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/livestreams/id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.livestreams.update({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.ForbiddenError);
+    });
+
+    test("update (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/livestreams/id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.livestreams.update({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.NotFoundError);
+    });
+
+    test("update (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/livestreams/id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.livestreams.update({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.ConflictError);
+    });
+
+    test("addCoHost (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { user_id: "user_xxxxxxxxxxxxxx" };
+        const rawResponseBody = {
+            bounty_submission_id: "bounty_submission_id",
+            created_at: "2026-01-01T12:00:00.000Z",
+            ended_at: "2026-01-01T12:00:00.000Z",
+            experience_id: "exp_xxxxxxxxxxxxxx",
+            host: {
+                badges: [{ type: "whop_team" }],
+                id: "user_xxxxxxxxxxxxxx",
+                name: "Dana Whitfield",
+                profile_picture: { url: "https://ui-avatars.com/api/" },
+                username: "danawhitfield",
+            },
+            id: "lfeed_xxxxxxxxxxxxxxxxxxxxxx",
+            live_reactions_enabled: true,
+            opens_at: "2026-01-01T12:00:00.000Z",
+            pinned_at: "2026-01-01T12:00:00.000Z",
+            recap: {
+                chat: { chatter_count: 87, message_count: 412, per_minute: [4] },
+                moments: [
+                    {
+                        description:
+                            "Marcus demonstrated a ceramic coating and answered questions about booking a detail.",
+                        end_offset_seconds: 1461,
+                        message: {
+                            content: "How do I book a ceramic coating?",
+                            id: "post_xxxxxxxxxxxxxxxxxxxxxx",
+                            user_name: "Dana Whitfield",
+                        },
+                        offset_seconds: 1412,
+                        thumbnail_url: "https://img.whop.com/livestream-moment.jpeg",
+                        title: "Marcus demonstrates the ceramic coating process",
+                    },
+                ],
+                status: "pending",
+            },
+            recording_started_at: "2026-01-01T12:00:00.000Z",
+            recording_status: "recording",
+            recording_url: "https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4",
+            scheduled_at: "2026-01-01T12:00:00.000Z",
+            started_at: "2026-01-01T12:00:00.000Z",
+            status: "scheduled",
             thumbnail_url: "https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg",
             title: "Live detail: ceramic coating",
         };
@@ -456,7 +991,7 @@ describe("LivestreamsClient", () => {
         }).rejects.toThrow(Whop.ConflictError);
     });
 
-    test("pin (1)", async () => {
+    test("end (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
             maxRetries: 0,
@@ -465,11 +1000,22 @@ describe("LivestreamsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = {};
+
         const rawResponseBody = {
+            bounty_submission_id: "bounty_submission_id",
             created_at: "2026-01-01T12:00:00.000Z",
             ended_at: "2026-01-01T12:00:00.000Z",
+            experience_id: "exp_xxxxxxxxxxxxxx",
+            host: {
+                badges: [{ type: "whop_team" }],
+                id: "user_xxxxxxxxxxxxxx",
+                name: "Dana Whitfield",
+                profile_picture: { url: "https://ui-avatars.com/api/" },
+                username: "danawhitfield",
+            },
             id: "lfeed_xxxxxxxxxxxxxxxxxxxxxx",
+            live_reactions_enabled: true,
+            opens_at: "2026-01-01T12:00:00.000Z",
             pinned_at: "2026-01-01T12:00:00.000Z",
             recap: {
                 chat: { chatter_count: 87, message_count: 412, per_minute: [4] },
@@ -493,7 +1039,309 @@ describe("LivestreamsClient", () => {
             recording_started_at: "2026-01-01T12:00:00.000Z",
             recording_status: "recording",
             recording_url: "https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4",
+            scheduled_at: "2026-01-01T12:00:00.000Z",
             started_at: "2026-01-01T12:00:00.000Z",
+            status: "scheduled",
+            thumbnail_url: "https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg",
+            title: "Live detail: ceramic coating",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/livestreams/id/end")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.livestreams.end({
+            id: "id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("end (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/livestreams/id/end")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.livestreams.end({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.ForbiddenError);
+    });
+
+    test("end (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/livestreams/id/end")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.livestreams.end({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.NotFoundError);
+    });
+
+    test("end (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/livestreams/id/end")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.livestreams.end({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.ConflictError);
+    });
+
+    test("notify (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            bounty_submission_id: "bounty_submission_id",
+            created_at: "2026-01-01T12:00:00.000Z",
+            ended_at: "2026-01-01T12:00:00.000Z",
+            experience_id: "exp_xxxxxxxxxxxxxx",
+            host: {
+                badges: [{ type: "whop_team" }],
+                id: "user_xxxxxxxxxxxxxx",
+                name: "Dana Whitfield",
+                profile_picture: { url: "https://ui-avatars.com/api/" },
+                username: "danawhitfield",
+            },
+            id: "lfeed_xxxxxxxxxxxxxxxxxxxxxx",
+            live_reactions_enabled: true,
+            opens_at: "2026-01-01T12:00:00.000Z",
+            pinned_at: "2026-01-01T12:00:00.000Z",
+            recap: {
+                chat: { chatter_count: 87, message_count: 412, per_minute: [4] },
+                moments: [
+                    {
+                        description:
+                            "Marcus demonstrated a ceramic coating and answered questions about booking a detail.",
+                        end_offset_seconds: 1461,
+                        message: {
+                            content: "How do I book a ceramic coating?",
+                            id: "post_xxxxxxxxxxxxxxxxxxxxxx",
+                            user_name: "Dana Whitfield",
+                        },
+                        offset_seconds: 1412,
+                        thumbnail_url: "https://img.whop.com/livestream-moment.jpeg",
+                        title: "Marcus demonstrates the ceramic coating process",
+                    },
+                ],
+                status: "pending",
+            },
+            recording_started_at: "2026-01-01T12:00:00.000Z",
+            recording_status: "recording",
+            recording_url: "https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4",
+            scheduled_at: "2026-01-01T12:00:00.000Z",
+            started_at: "2026-01-01T12:00:00.000Z",
+            status: "scheduled",
+            thumbnail_url: "https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg",
+            title: "Live detail: ceramic coating",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/livestreams/id/notify")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.livestreams.notify({
+            id: "id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("notify (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/livestreams/id/notify")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.livestreams.notify({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.ForbiddenError);
+    });
+
+    test("notify (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/livestreams/id/notify")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.livestreams.notify({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.NotFoundError);
+    });
+
+    test("notify (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/livestreams/id/notify")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.livestreams.notify({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.ConflictError);
+    });
+
+    test("pin (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            bounty_submission_id: "bounty_submission_id",
+            created_at: "2026-01-01T12:00:00.000Z",
+            ended_at: "2026-01-01T12:00:00.000Z",
+            experience_id: "exp_xxxxxxxxxxxxxx",
+            host: {
+                badges: [{ type: "whop_team" }],
+                id: "user_xxxxxxxxxxxxxx",
+                name: "Dana Whitfield",
+                profile_picture: { url: "https://ui-avatars.com/api/" },
+                username: "danawhitfield",
+            },
+            id: "lfeed_xxxxxxxxxxxxxxxxxxxxxx",
+            live_reactions_enabled: true,
+            opens_at: "2026-01-01T12:00:00.000Z",
+            pinned_at: "2026-01-01T12:00:00.000Z",
+            recap: {
+                chat: { chatter_count: 87, message_count: 412, per_minute: [4] },
+                moments: [
+                    {
+                        description:
+                            "Marcus demonstrated a ceramic coating and answered questions about booking a detail.",
+                        end_offset_seconds: 1461,
+                        message: {
+                            content: "How do I book a ceramic coating?",
+                            id: "post_xxxxxxxxxxxxxxxxxxxxxx",
+                            user_name: "Dana Whitfield",
+                        },
+                        offset_seconds: 1412,
+                        thumbnail_url: "https://img.whop.com/livestream-moment.jpeg",
+                        title: "Marcus demonstrates the ceramic coating process",
+                    },
+                ],
+                status: "pending",
+            },
+            recording_started_at: "2026-01-01T12:00:00.000Z",
+            recording_status: "recording",
+            recording_url: "https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4",
+            scheduled_at: "2026-01-01T12:00:00.000Z",
+            started_at: "2026-01-01T12:00:00.000Z",
+            status: "scheduled",
             thumbnail_url: "https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg",
             title: "Live detail: ceramic coating",
         };
@@ -664,9 +1512,20 @@ describe("LivestreamsClient", () => {
         });
         const rawRequestBody = { user_id: "user_xxxxxxxxxxxxxx" };
         const rawResponseBody = {
+            bounty_submission_id: "bounty_submission_id",
             created_at: "2026-01-01T12:00:00.000Z",
             ended_at: "2026-01-01T12:00:00.000Z",
+            experience_id: "exp_xxxxxxxxxxxxxx",
+            host: {
+                badges: [{ type: "whop_team" }],
+                id: "user_xxxxxxxxxxxxxx",
+                name: "Dana Whitfield",
+                profile_picture: { url: "https://ui-avatars.com/api/" },
+                username: "danawhitfield",
+            },
             id: "lfeed_xxxxxxxxxxxxxxxxxxxxxx",
+            live_reactions_enabled: true,
+            opens_at: "2026-01-01T12:00:00.000Z",
             pinned_at: "2026-01-01T12:00:00.000Z",
             recap: {
                 chat: { chatter_count: 87, message_count: 412, per_minute: [4] },
@@ -690,7 +1549,9 @@ describe("LivestreamsClient", () => {
             recording_started_at: "2026-01-01T12:00:00.000Z",
             recording_status: "recording",
             recording_url: "https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4",
+            scheduled_at: "2026-01-01T12:00:00.000Z",
             started_at: "2026-01-01T12:00:00.000Z",
+            status: "scheduled",
             thumbnail_url: "https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg",
             title: "Live detail: ceramic coating",
         };
@@ -856,7 +1717,7 @@ describe("LivestreamsClient", () => {
         }).rejects.toThrow(Whop.ConflictError);
     });
 
-    test("unpin (1)", async () => {
+    test("start (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({
             maxRetries: 0,
@@ -865,11 +1726,22 @@ describe("LivestreamsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-
+        const rawRequestBody = {};
         const rawResponseBody = {
+            bounty_submission_id: "bounty_submission_id",
             created_at: "2026-01-01T12:00:00.000Z",
             ended_at: "2026-01-01T12:00:00.000Z",
+            experience_id: "exp_xxxxxxxxxxxxxx",
+            host: {
+                badges: [{ type: "whop_team" }],
+                id: "user_xxxxxxxxxxxxxx",
+                name: "Dana Whitfield",
+                profile_picture: { url: "https://ui-avatars.com/api/" },
+                username: "danawhitfield",
+            },
             id: "lfeed_xxxxxxxxxxxxxxxxxxxxxx",
+            live_reactions_enabled: true,
+            opens_at: "2026-01-01T12:00:00.000Z",
             pinned_at: "2026-01-01T12:00:00.000Z",
             recap: {
                 chat: { chatter_count: 87, message_count: 412, per_minute: [4] },
@@ -893,7 +1765,191 @@ describe("LivestreamsClient", () => {
             recording_started_at: "2026-01-01T12:00:00.000Z",
             recording_status: "recording",
             recording_url: "https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4",
+            scheduled_at: "2026-01-01T12:00:00.000Z",
             started_at: "2026-01-01T12:00:00.000Z",
+            status: "scheduled",
+            thumbnail_url: "https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg",
+            title: "Live detail: ceramic coating",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/livestreams/id/start")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.livestreams.start({
+            id: "id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("start (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/livestreams/id/start")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.livestreams.start({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.UnauthorizedError);
+    });
+
+    test("start (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/livestreams/id/start")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.livestreams.start({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.ForbiddenError);
+    });
+
+    test("start (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/livestreams/id/start")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.livestreams.start({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.NotFoundError);
+    });
+
+    test("start (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/livestreams/id/start")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.livestreams.start({
+                id: "id",
+            });
+        }).rejects.toThrow(Whop.ConflictError);
+    });
+
+    test("unpin (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            bounty_submission_id: "bounty_submission_id",
+            created_at: "2026-01-01T12:00:00.000Z",
+            ended_at: "2026-01-01T12:00:00.000Z",
+            experience_id: "exp_xxxxxxxxxxxxxx",
+            host: {
+                badges: [{ type: "whop_team" }],
+                id: "user_xxxxxxxxxxxxxx",
+                name: "Dana Whitfield",
+                profile_picture: { url: "https://ui-avatars.com/api/" },
+                username: "danawhitfield",
+            },
+            id: "lfeed_xxxxxxxxxxxxxxxxxxxxxx",
+            live_reactions_enabled: true,
+            opens_at: "2026-01-01T12:00:00.000Z",
+            pinned_at: "2026-01-01T12:00:00.000Z",
+            recap: {
+                chat: { chatter_count: 87, message_count: 412, per_minute: [4] },
+                moments: [
+                    {
+                        description:
+                            "Marcus demonstrated a ceramic coating and answered questions about booking a detail.",
+                        end_offset_seconds: 1461,
+                        message: {
+                            content: "How do I book a ceramic coating?",
+                            id: "post_xxxxxxxxxxxxxxxxxxxxxx",
+                            user_name: "Dana Whitfield",
+                        },
+                        offset_seconds: 1412,
+                        thumbnail_url: "https://img.whop.com/livestream-moment.jpeg",
+                        title: "Marcus demonstrates the ceramic coating process",
+                    },
+                ],
+                status: "pending",
+            },
+            recording_started_at: "2026-01-01T12:00:00.000Z",
+            recording_status: "recording",
+            recording_url: "https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4",
+            scheduled_at: "2026-01-01T12:00:00.000Z",
+            started_at: "2026-01-01T12:00:00.000Z",
+            status: "scheduled",
             thumbnail_url: "https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg",
             title: "Live detail: ceramic coating",
         };

@@ -1,7 +1,13 @@
 export type { AddCoHostLivestreamsRequest } from "./AddCoHostLivestreamsRequest.js";
+export type { CreateLivestreamsRequest } from "./CreateLivestreamsRequest.js";
+export type { DeleteLivestreamsRequest } from "./DeleteLivestreamsRequest.js";
+export type { EndLivestreamsRequest } from "./EndLivestreamsRequest.js";
 export type { ListLivestreamsRequest } from "./ListLivestreamsRequest.js";
+export type { NotifyLivestreamsRequest } from "./NotifyLivestreamsRequest.js";
 export type { PinLivestreamsRequest } from "./PinLivestreamsRequest.js";
 export type { RemoveCoHostLivestreamsRequest } from "./RemoveCoHostLivestreamsRequest.js";
 export type { RetrieveLivestreamsRequest } from "./RetrieveLivestreamsRequest.js";
 export type { RetrieveViewershipLivestreamsRequest } from "./RetrieveViewershipLivestreamsRequest.js";
+export type { StartLivestreamsRequest } from "./StartLivestreamsRequest.js";
 export type { UnpinLivestreamsRequest } from "./UnpinLivestreamsRequest.js";
+export type { UpdateLivestreamsRequest } from "./UpdateLivestreamsRequest.js";

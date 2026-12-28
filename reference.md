@@ -19791,7 +19791,7 @@ await client.ledgerAccounts.retrieve({
 <dl>
 <dd>
 
-Lists the livestreams in an experience, live and ended, newest first.
+Lists livestreams, the one that went live most recently first. Set `order` to `scheduled_at` and `direction` to `asc` to list scheduled livestreams soonest first. Without authentication, send `experience_id` for a public experience.
 </dd>
 </dl>
 </dd>
@@ -19806,17 +19806,13 @@ Lists the livestreams in an experience, live and ended, newest first.
 <dd>
 
 ```typescript
-const pageableResponse = await client.livestreams.list({
-    experience_id: "experience_id"
-});
+const pageableResponse = await client.livestreams.list();
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.livestreams.list({
-    experience_id: "experience_id"
-});
+let page = await client.livestreams.list();
 while (page.hasNextPage()) {
     page = page.getNextPage();
 }
@@ -19858,6 +19854,72 @@ const response = page.response;
 </dl>
 </details>
 
+<details><summary><code>client.livestreams.<a href="/src/api/resources/livestreams/client/Client.ts">create</a>({ ...params }) -> Whop.Livestream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Goes live now, or schedules a livestream when you send `scheduled_at`. Going live starts a livestream hosted by you. Join it to get a token for your camera and microphone. When a scheduled livestream in the experience is due, going live starts that livestream. Members see a scheduled livestream as upcoming and get a reminder 15 minutes before `scheduled_at`. An experience can have up to 10 scheduled livestreams.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.livestreams.create({
+    experience_id: "exp_xxxxxxxxxxxxxx",
+    title: "Ceramic coating walkthrough"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Whop.CreateLivestreamsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `LivestreamsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.livestreams.<a href="/src/api/resources/livestreams/client/Client.ts">retrieve</a>({ ...params }) -> Whop.Livestream</code></summary>
 <dl>
 <dd>
@@ -19870,7 +19932,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Retrieves a livestream by ID, with a `recap` of the top moments AI picked from chat. Callers with the `livestream:moderate` permission also get the chat activity in its `recap`.
+Retrieves a livestream by ID, with a `recap` of the top moments AI picked from chat. Callers with the `livestream:moderate` permission also get the chat activity in its `recap`. Without authentication, retrieves a livestream in a public experience, without its `recap`.
 </dd>
 </dl>
 </dd>
@@ -19904,6 +19966,136 @@ await client.livestreams.retrieve({
 <dd>
 
 **request:** `Whop.RetrieveLivestreamsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `LivestreamsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.livestreams.<a href="/src/api/resources/livestreams/client/Client.ts">delete</a>({ ...params }) -> Whop.DeleteLivestreamsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a livestream. Deleting a livestream that has not started cancels the members' reminder. Deleting an ended livestream deletes its recording. End a live livestream before you delete it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.livestreams.delete({
+    id: "id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Whop.DeleteLivestreamsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `LivestreamsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.livestreams.<a href="/src/api/resources/livestreams/client/Client.ts">update</a>({ ...params }) -> Whop.Livestream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates a livestream's title and live reactions, or reschedules a livestream that has not started. Rescheduling moves the members' reminder to the new time. Co-hosts of a live livestream can turn live reactions on or off.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.livestreams.update({
+    id: "id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Whop.UpdateLivestreamsRequest` 
     
 </dd>
 </dl>
@@ -19970,6 +20162,136 @@ await client.livestreams.addCoHost({
 <dd>
 
 **request:** `Whop.AddCoHostLivestreamsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `LivestreamsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.livestreams.<a href="/src/api/resources/livestreams/client/Client.ts">end</a>({ ...params }) -> Whop.Livestream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Ends a live livestream. Everyone in it is disconnected, and the recording starts processing. The host or a team admin can end it. Ending a livestream that already ended changes nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.livestreams.end({
+    id: "id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Whop.EndLivestreamsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `LivestreamsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.livestreams.<a href="/src/api/resources/livestreams/client/Client.ts">notify</a>({ ...params }) -> Whop.Livestream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends members a notification that the livestream is live. Only the host can send it, once every 20 minutes.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.livestreams.notify({
+    id: "id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Whop.NotifyLivestreamsRequest` 
     
 </dd>
 </dl>
@@ -20101,6 +20423,71 @@ await client.livestreams.removeCoHost({
 <dd>
 
 **request:** `Whop.RemoveCoHostLivestreamsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `LivestreamsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.livestreams.<a href="/src/api/resources/livestreams/client/Client.ts">start</a>({ ...params }) -> Whop.Livestream</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Starts a scheduled livestream, from an hour before its `scheduled_at`. The caller becomes its host, and members waiting for it join the live stream.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.livestreams.start({
+    id: "id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Whop.StartLivestreamsRequest` 
     
 </dd>
 </dl>

@@ -3,12 +3,22 @@
 import type * as Whop from "../index.js";
 
 export interface Livestream {
+    /** ID of the bounty submission this livestream records proof for. `null` for a regular livestream. */
+    bounty_submission_id: string | null;
     /** When the livestream was created, as an ISO 8601 timestamp. */
     created_at: string;
     /** When the livestream ended, as an ISO 8601 timestamp. `null` while it is live or before it starts. */
     ended_at: string | null;
+    /** ID of the livestreams experience the livestream is in, prefixed `exp_`. `null` when the experience no longer exists. */
+    experience_id: string | null;
+    /** User who hosts the livestream. `null` when the host account no longer exists. */
+    host: Whop.UserSummary | null;
     /** Livestream ID, prefixed `lfeed_`. */
     id: string;
+    /** Whether viewers can send live reactions, the emoji that float over the video. */
+    live_reactions_enabled: boolean;
+    /** When members can start waiting for a scheduled livestream and the host can start it, as an ISO 8601 timestamp. `null` when the livestream was not scheduled. */
+    opens_at: string | null;
     /** When the recording was pinned or last moved, as an ISO 8601 timestamp. Pinned livestreams are ordered by it, newest first. `null` when not pinned. */
     pinned_at: string | null;
     /** Top moments AI picked from chat, and chat activity. Only `retrieve` returns it. */
@@ -17,10 +27,14 @@ export interface Livestream {
     recording_started_at: string | null;
     /** State of the recording. `null` when the livestream was not recorded. */
     recording_status: Livestream.RecordingStatus | null;
-    /** A temporary link to the recording's video file. Retrieve the livestream again for a fresh link. `null` until the recording is ready, or when it was deleted. */
+    /** A temporary link to the recording's video file. Retrieve the livestream again for a fresh link. `null` until the recording is ready, when it was deleted, or when it is still processing three hours after the livestream ended. */
     recording_url: string | null;
+    /** When the host plans to go live, as an ISO 8601 timestamp. `null` when the livestream was not scheduled. */
+    scheduled_at: string | null;
     /** When the livestream went live, as an ISO 8601 timestamp. `null` before it starts. */
     started_at: string | null;
+    /** Where the livestream is in its lifecycle. `scheduled` until the host goes live, `live` while it streams, and `ended` after. A scheduled livestream that does not start within an hour of `scheduled_at` is deleted. */
+    status: Livestream.Status;
     /** A temporary link to a still frame from the livestream. `null` when none was captured. */
     thumbnail_url: string | null;
     /** Display title of the livestream. `Untitled Livestream` when the host did not set one. */
@@ -36,4 +50,11 @@ export namespace Livestream {
         Failed: "failed",
     } as const;
     export type RecordingStatus = (typeof RecordingStatus)[keyof typeof RecordingStatus];
+    /** Where the livestream is in its lifecycle. `scheduled` until the host goes live, `live` while it streams, and `ended` after. A scheduled livestream that does not start within an hour of `scheduled_at` is deleted. */
+    export const Status = {
+        Scheduled: "scheduled",
+        Live: "live",
+        Ended: "ended",
+    } as const;
+    export type Status = (typeof Status)[keyof typeof Status];
 }
