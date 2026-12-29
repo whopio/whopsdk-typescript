@@ -18,6 +18,7 @@ describe("PreferencesClient", () => {
         const rawResponseBody = {
             bounty_worker_onboarding_dismissed: false,
             cards_auto_top_up: false,
+            partner_lead_message: "partner_lead_message",
             show_joined_whops: true,
             show_level: true,
             show_location: true,
@@ -77,6 +78,7 @@ describe("PreferencesClient", () => {
         const rawResponseBody = {
             bounty_worker_onboarding_dismissed: false,
             cards_auto_top_up: false,
+            partner_lead_message: "partner_lead_message",
             show_joined_whops: true,
             show_level: true,
             show_location: true,

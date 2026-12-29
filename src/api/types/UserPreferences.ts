@@ -5,6 +5,8 @@ export interface UserPreferences {
     bounty_worker_onboarding_dismissed: boolean;
     /** Whether incoming funds, including pending balance, are automatically moved to the user's personal cards balance. `false` when the user has no cards balance. */
     cards_auto_top_up: boolean;
+    /** First message that each new lead receives from the user as a Whop partner. `null` when Whop sends its standard message. */
+    partner_lead_message: string | null;
     /** Whether to show the whops the user joined on their profile. */
     show_joined_whops: boolean;
     /** Whether other people can see the user's Whop Level. Set to `false` to hide it. */
