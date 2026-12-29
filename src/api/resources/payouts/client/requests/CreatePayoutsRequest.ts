@@ -29,7 +29,7 @@ export interface CreatePayoutsRequest {
     platform_covers_fees?: boolean;
     /** Required server-signed token from POST /payouts/quotes, matching this payout's owner, method, amount, currency and speed. Submit before expiry. For an uncertain payout, retry with the original token and Idempotency-Key to recover the existing payout. */
     quote_token: string;
-    /** How fast the funds should arrive. `instant` is only accepted when the account and payout method are eligible; otherwise the payout is rejected. */
+    /** How fast the funds should arrive. `instant` is only accepted when the account and payout method are eligible. Otherwise, the payout is rejected. A US bank account saved once can be paid at either speed: `standard` goes over ACH and `instant` over RTP, which the bank must support. */
     speed?: CreatePayoutsRequest.Speed;
     /** Payment description sent with the payout, such as an invoice number or what it pays for. Must be 5-80 printable ASCII characters (letters, digits, spaces and punctuation); Whop sends it in upper case. Not all countries and banks show it on the recipient's statement, and it is not the sender name. Set this value when creating the quote; the payout request may omit it but cannot add or change it. */
     statement_descriptor?: string | null;
@@ -38,7 +38,7 @@ export interface CreatePayoutsRequest {
 }
 
 export namespace CreatePayoutsRequest {
-    /** How fast the funds should arrive. `instant` is only accepted when the account and payout method are eligible; otherwise the payout is rejected. */
+    /** How fast the funds should arrive. `instant` is only accepted when the account and payout method are eligible. Otherwise, the payout is rejected. A US bank account saved once can be paid at either speed: `standard` goes over ACH and `instant` over RTP, which the bank must support. */
     export const Speed = {
         Standard: "standard",
         Instant: "instant",

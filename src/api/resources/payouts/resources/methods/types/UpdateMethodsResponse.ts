@@ -13,7 +13,7 @@ export interface UpdateMethodsResponse {
     fee_structure: Record<string, unknown> | null;
     /** Payout method ID, prefixed `potk_`. */
     id: string;
-    /** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
+    /** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
     instant_unavailable_reason: UpdateMethodsResponse.InstantUnavailableReason | null;
     institution_name: string | null;
     /** Whether this method is a copy of one saved on another of the payer's accounts. */
@@ -54,7 +54,7 @@ export namespace UpdateMethodsResponse {
         Broken: "broken",
     } as const;
     export type BankVerificationState = (typeof BankVerificationState)[keyof typeof BankVerificationState];
-    /** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
+    /** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
     export const InstantUnavailableReason = {
         MinimumCryptoSalesNotMet: "minimum_crypto_sales_not_met",
         NewPayoutMethodHold: "new_payout_method_hold",

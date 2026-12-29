@@ -40,7 +40,7 @@ export namespace PostPayoutMethodCreatedPayload {
         fee_structure: Data.FeeStructure | null;
         /** Payout method ID. */
         id: string;
-        /** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
+        /** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
         instant_unavailable_reason: Data.InstantUnavailableReason | null;
         /** Name of the bank or institution receiving payouts. */
         institution_name: string | null;
@@ -108,7 +108,7 @@ export namespace PostPayoutMethodCreatedPayload {
             percentage: number;
         }
 
-        /** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
+        /** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
         export const InstantUnavailableReason = {
             MinimumCryptoSalesNotMet: "minimum_crypto_sales_not_met",
             NewPayoutMethodHold: "new_payout_method_hold",
@@ -131,7 +131,7 @@ export namespace PostPayoutMethodCreatedPayload {
             exchange_rate: number;
             /** Instant-delivery estimate. Null if the method does not support instant delivery, instant delivery is unavailable for the account, or the amount does not cover the fee. */
             instant: Quote.Instant | null;
-            /** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
+            /** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
             instant_unavailable_reason: Quote.InstantUnavailableReason | null;
             /** Maximum payout amount for this method, in the payout currency. */
             max_limit: number | null;
@@ -152,7 +152,7 @@ export namespace PostPayoutMethodCreatedPayload {
                 total_received: number;
             }
 
-            /** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
+            /** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
             export const InstantUnavailableReason = {
                 MinimumCryptoSalesNotMet: "minimum_crypto_sales_not_met",
                 NewPayoutMethodHold: "new_payout_method_hold",

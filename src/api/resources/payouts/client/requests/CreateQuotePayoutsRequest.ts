@@ -21,7 +21,7 @@ export interface CreateQuotePayoutsRequest {
     platform_covers_fees?: boolean;
     /** The amount the recipient should receive, with fees added on top. When the payout method pays out in `currency`, the quote's `destination_amount` covers it; otherwise its `net_amount` does. With `payment_method_id`, the card charge is set so the quote's `net_amount` is exactly this amount, or the quote is refused. Provide exactly one of `amount` or `recipient_amount`. */
     recipient_amount?: number;
-    /** How fast the funds should arrive. */
+    /** How fast the funds should arrive. A US bank account saved once can be paid at either speed: `standard` goes over ACH and `instant` over RTP, which the bank must support. */
     speed?: CreateQuotePayoutsRequest.Speed;
     /** Payment description sent with the payout, such as an invoice number or what it pays for. Must be 5-80 printable ASCII characters (letters, digits, spaces and punctuation); Whop sends it in upper case. Not all countries and banks show it on the recipient's statement, and it is not the sender name. Omit or pass `null` to use the default descriptor. */
     statement_descriptor?: string | null;
@@ -30,7 +30,7 @@ export interface CreateQuotePayoutsRequest {
 }
 
 export namespace CreateQuotePayoutsRequest {
-    /** How fast the funds should arrive. */
+    /** How fast the funds should arrive. A US bank account saved once can be paid at either speed: `standard` goes over ACH and `instant` over RTP, which the bank must support. */
     export const Speed = {
         Standard: "standard",
         Instant: "instant",

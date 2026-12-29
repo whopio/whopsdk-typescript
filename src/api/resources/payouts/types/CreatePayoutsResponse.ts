@@ -38,7 +38,7 @@ export interface CreatePayoutsResponse {
     /** Free-form notes attached by the payout creator, or `null` when none were provided. Maximum 255 characters. */
     notes: string | null;
     object: CreatePayoutsResponse.Object_;
-    /** Name of the entity processing the payout. Null until the payout settles. */
+    /** Display name of the payout rail this payout used, such as `ACH Bank Deposit`. Null until the payout settles. */
     payer_name: string | null;
     /** The saved payout method used. Requires payout:destination:read; null without it. */
     payout_method: CreatePayoutsResponse.PayoutMethod | null;
