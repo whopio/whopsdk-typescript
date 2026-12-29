@@ -186,7 +186,7 @@ export namespace UpdateApiKeysRequest {
     export interface Permissions {
         /** Explicit permission statements. Required unless `system_role` is set. */
         statements?: Permissions.Statements.Item[] | undefined;
-        /** A system role to inherit permissions from. Only Account API keys can use a system role. */
+        /** A system role to inherit permissions from. Only Account API keys can use a system role. A key never inherits `authorized_role:manage`: to grant it, list the key's permissions in `statements`. */
         system_role?: (Permissions.SystemRole | null) | undefined;
     }
 
@@ -204,7 +204,7 @@ export namespace UpdateApiKeysRequest {
             }
         }
 
-        /** A system role to inherit permissions from. Only Account API keys can use a system role. */
+        /** A system role to inherit permissions from. Only Account API keys can use a system role. A key never inherits `authorized_role:manage`: to grant it, list the key's permissions in `statements`. */
         export const SystemRole = {
             Owner: "owner",
             Admin: "admin",

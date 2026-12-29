@@ -5,7 +5,7 @@
  *     {}
  */
 export interface ListAuthorizedRolesRequest {
-    /** Only roles on this account, prefixed `biz_`. Without it, lists the roles of every account whose team the caller can see. */
+    /** Only roles on this account, prefixed `biz_`. Without it, lists the roles of every account whose team the caller can see. An account API key lists its own account's. */
     account_id?: string;
     /** Number of results to return from the start of the range. */
     first?: number;
