@@ -21,6 +21,8 @@ export interface UpdatePreferencesRequest {
     ads_triple_whale_integration?: UpdatePreferencesRequest.AdsTripleWhaleIntegration;
     /** The account's affiliate program. Only the fields you send change, and fields left out keep their current values. To clear a field, set it to `null`. To turn affiliates on or off, set `global_affiliate_status` and `member_affiliate_status` on each product with `PATCH /products/{id}`. Requires the `affiliate:update` scope on your API key. */
     affiliate_program?: UpdatePreferencesRequest.AffiliateProgram;
+    /** Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. `false` by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused. Requires the `company:manage_checkout` scope on your API key. */
+    allow_disabled_card_brands_on_rebills?: boolean;
     /** Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. Set it to `company` to sell at the product's own price and pay the fee from the sale. Set it to `buyer` to add about 43% to the iOS price, so the buyer pays the fee. Requires the `company:update` scope on your API key. */
     apple_iap_fee_payer?: UpdatePreferencesRequest.AppleIapFeePayer;
     /** Whether Whop emails members when their membership is canceled or terminated. Set it to `false` to stop these emails while keeping the account's other customer emails. Requires the `company:update` scope on your API key. */

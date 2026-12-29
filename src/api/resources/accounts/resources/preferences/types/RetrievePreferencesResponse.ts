@@ -17,6 +17,8 @@ export interface RetrievePreferencesResponse {
     ads_triple_whale_integration: RetrievePreferencesResponse.AdsTripleWhaleIntegration;
     /** The account's affiliate program: its instructions, its application and the product it features for affiliates. `GET /accounts/{account_id}/affiliate_program` returns the same object without authentication. */
     affiliate_program: Whop.AccountAffiliateProgram;
+    /** Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. `false` by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused. */
+    allow_disabled_card_brands_on_rebills: boolean;
     /** Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. `buyer` (the default) adds about 43% to the iOS price, so the buyer pays the fee. `company` keeps the product's own price, and the fee comes out of the sale. */
     apple_iap_fee_payer: RetrievePreferencesResponse.AppleIapFeePayer;
     /** Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`. */
