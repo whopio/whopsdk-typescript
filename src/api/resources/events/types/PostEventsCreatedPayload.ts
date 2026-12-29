@@ -55,6 +55,8 @@ export namespace PostEventsCreatedPayload {
                 referrer_url?: (string | null) | undefined;
                 /** Records the event relates to. Left out when the event has none. */
                 related?: Item.Related | undefined;
+                /** On `checkout_started`, the copy's order. Copies of one event share its `id`. Keep the copy with the highest `revision`. Left out on other events, and without the `member:phone:read` permission. */
+                revision?: number | undefined;
                 /** The page title. */
                 title?: (string | null) | undefined;
                 /** The page the event happened on. On `checkout_started`, a link that reopens the cart on any device. */
