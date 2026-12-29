@@ -55,6 +55,8 @@ export namespace PostAdCampaignPaymentFailedPayload {
         delivery_status: Data.DeliveryStatus;
         /** The cost per result, in USD, the advertiser wants this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set. */
         desired_cost_per_result?: (number | null) | undefined;
+        /** The campaign's daily budget in USD. It is the sum of its active ad groups' daily budgets, or the campaign's own daily budget when no ad group sets one. `null` when no daily budget is set. */
+        effective_budget_amount: number | null;
         /** When the campaign stops delivering, as an ISO 8601 timestamp. `null` when it runs until paused, or when its ad groups set their own schedule. */
         ends_at: string | null;
         /** Unique identifier for the ad campaign, prefixed `adcamp_`. */
