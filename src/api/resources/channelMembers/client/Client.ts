@@ -146,6 +146,7 @@ export class ChannelMembersClient {
      * @param {Whop.CreateChannelMembersRequest} request
      * @param {ChannelMembersClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Whop.BadRequestError}
      * @throws {@link Whop.UnauthorizedError}
      * @throws {@link Whop.ConflictError}
      * @throws {@link errors.WhopError}
@@ -203,6 +204,8 @@ export class ChannelMembersClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 400:
+                    throw new Whop.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
                     throw new Whop.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
