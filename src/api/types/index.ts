@@ -579,6 +579,7 @@ export * from "./RecommendedAction.js";
 export * from "./RecommendedActionAdConversionEventFunnelStep.js";
 export * from "./RecommendedActionAdConversionEventPreview.js";
 export * from "./RecommendedActionAdImagePreview.js";
+export * from "./RecommendedActionAdImagePreviewAd.js";
 export * from "./RecommendedActionAdVideoPreview.js";
 export * from "./RecommendedActionAutomationPreview.js";
 export * from "./RecommendedActionBlastAudience.js";
