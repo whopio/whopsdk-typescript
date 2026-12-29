@@ -52,6 +52,7 @@ export namespace RecommendedAction {
         CreateEmailAutomation: "create_email_automation",
         SendMessageBlast: "send_message_blast",
         SendEmailBlast: "send_email_blast",
+        BlastCustomersForFeedback: "blast_customers_for_feedback",
         TestRevisedChatAutomation: "test_revised_chat_automation",
         TestRevisedEmailAutomation: "test_revised_email_automation",
         TestRevisedAutomation: "test_revised_automation",
