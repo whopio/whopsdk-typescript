@@ -18,7 +18,11 @@ describe("CardTransactionsClient", () => {
         const rawResponseBody = {
             data: [
                 {
+                    authorization_method: "ecommerce",
+                    authorized_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
                     card_id: "icrd_xxxxxxxxxxxxxx",
+                    card_last4: "4242",
+                    card_name: "card_name",
                     cardholder_id: "user_xxxxxxxxxxxxxx",
                     cashback_usd_amount: 0.25,
                     created_at: "2026-01-01T12:00:00.000Z",
@@ -30,12 +34,17 @@ describe("CardTransactionsClient", () => {
                     local_amount: 22.5,
                     merchant_category: "Car Care Supplies",
                     merchant_category_code: "5533",
+                    merchant_city: "Austin",
+                    merchant_country: "US",
+                    merchant_external_id: "mer_lonestar_atx",
                     merchant_icon_url: "https://shinetime.example/icons/lone-star-detail-supply.png",
                     merchant_name: "Lone Star Detail Supply",
                     posted_at: "2026-01-01T12:00:00.000Z",
+                    statement_descriptor: "LONE STAR DETAIL SUPPLY",
                     status: "pending",
                     transaction_type: "spend",
                     usd_amount: 24.99,
+                    wallet_name: "wallet_name",
                 },
             ],
             page_info: {
@@ -135,7 +144,11 @@ describe("CardTransactionsClient", () => {
         });
 
         const rawResponseBody = {
+            authorization_method: "ecommerce",
+            authorized_amount: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
             card_id: "icrd_xxxxxxxxxxxxxx",
+            card_last4: "4242",
+            card_name: "card_name",
             cardholder_id: "user_xxxxxxxxxxxxxx",
             cashback_usd_amount: 0.25,
             created_at: "2026-01-01T12:00:00.000Z",
@@ -147,12 +160,17 @@ describe("CardTransactionsClient", () => {
             local_amount: 22.5,
             merchant_category: "Car Care Supplies",
             merchant_category_code: "5533",
+            merchant_city: "Austin",
+            merchant_country: "US",
+            merchant_external_id: "mer_lonestar_atx",
             merchant_icon_url: "https://shinetime.example/icons/lone-star-detail-supply.png",
             merchant_name: "Lone Star Detail Supply",
             posted_at: "2026-01-01T12:00:00.000Z",
+            statement_descriptor: "LONE STAR DETAIL SUPPLY",
             status: "pending",
             transaction_type: "spend",
             usd_amount: 24.99,
+            wallet_name: "wallet_name",
         };
 
         server

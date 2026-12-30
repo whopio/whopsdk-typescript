@@ -27,6 +27,8 @@ export interface ListCardTransactionsRequest {
     created_after?: string;
     /** Return only transactions authorized at or before this ISO 8601 timestamp. */
     created_before?: string;
+    /** Return only transactions at this merchant, matched on the transaction's `merchant_external_id`. Requires `created_after` and `created_before`, no more than 92 days apart. */
+    merchant_external_id?: string;
     /** The field to sort by. Defaults to `created_at`. */
     order?: Whop.ListCardTransactionsRequestOrder;
     /** The sort direction. Defaults to `desc`. */

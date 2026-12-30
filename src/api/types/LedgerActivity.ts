@@ -566,21 +566,34 @@ export namespace LedgerActivity {
               provider: string | null;
           }
         | {
+              authorization_method:
+                  | ("ecommerce" | "presentment" | "moto" | "unattended_terminal" | "verification")
+                  | null;
+              authorized_amount: Whop.Money | null;
               authorized_at: string | null;
               card_id: string | null;
+              card_last4: string | null;
+              card_name: string | null;
               cashback_usd: string | null;
               declined_reason: string | null;
               id: string;
+              international: boolean | null;
               levels_points: string | null;
               local_amount: string | null;
               local_currency: string | null;
               merchant_category: string | null;
+              merchant_category_code: string | null;
+              merchant_city: string | null;
+              merchant_country: string | null;
+              merchant_external_id: string | null;
               merchant_icon_url: string | null;
               merchant_name: string | null;
               object: "card_transaction";
               posted_at: string | null;
+              statement_descriptor: string | null;
               status: string | null;
               usd_amount: string | null;
+              wallet_name: string | null;
           };
 
     /**
