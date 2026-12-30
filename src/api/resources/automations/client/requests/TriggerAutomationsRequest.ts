@@ -23,6 +23,6 @@ export namespace TriggerAutomationsRequest {
          * Member IDs, prefixed `mber_`. */
         | string[]
         /**
-         * Filters with the names and meaning of `GET /members` query parameters: `access_level`, `status`, `most_recent_actions`, `membership_status`, `product_ids`, `variant_ids`, `promo_code_ids`, `user_ids`, `query`, `metadata`, `created_before`, and `created_after`. */
+         * Filters with the names and meaning of `GET /members` query parameters: `access_level`, `status`, `most_recent_actions`, `membership_status`, `product_ids`, `variant_ids`, `promo_code_ids`, `user_ids`, `query`, `countries`, `states`, `cities`, `time_zone`, `locale`, `usd_total_spent`, `usd_total_spent_min`, `usd_total_spent_max`, `metadata`, `created_before`, and `created_after`. */
         | Record<string, unknown>;
 }
