@@ -3,7 +3,7 @@
 import type * as Whop from "../index.js";
 
 export interface AutomationStepPreview {
-    /** The step's action type: `email`, `message` or `logic_branch`. */
+    /** The step's action type: `email`, `message`, `handwritten_card` or `logic_branch`. */
     action_type: AutomationStepPreview.ActionType;
     attachments: Whop.File_[];
     /** The branch the member takes. `null` unless a `logic_branch` step branched. */
@@ -18,15 +18,16 @@ export interface AutomationStepPreview {
     reason: string | null;
     /** The email's subject. `null` unless an `email` step sends. */
     subject: string | null;
-    /** The message as plain text: the message on a `message` step, or the email's plain-text version with Whop's footer. `null` unless the step sends. */
+    /** The message as plain text: the message on a `message` or `handwritten_card` step, or the email's plain-text version with Whop's footer. `null` unless the step sends. */
     text: string | null;
 }
 
 export namespace AutomationStepPreview {
-    /** The step's action type: `email`, `message` or `logic_branch`. */
+    /** The step's action type: `email`, `message`, `handwritten_card` or `logic_branch`. */
     export const ActionType = {
         Email: "email",
         Message: "message",
+        HandwrittenCard: "handwritten_card",
         LogicBranch: "logic_branch",
     } as const;
     export type ActionType = (typeof ActionType)[keyof typeof ActionType];

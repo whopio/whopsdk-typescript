@@ -64,6 +64,8 @@ export interface AccountPreferences {
     /** Whether Whop emails members when a renewal payment fails or needs them to verify it. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice, since that is how the member pays, and its past due reminders unless `invoice_reminder_emails` is `false`. These emails also stop while the account's `send_customer_emails` is `false`. */
     failed_payment_emails: boolean;
     feedback_options: Whop.FeedbackOption[];
+    /** How the account pays for handwritten cards. The account's balance unless a saved card is set. `null` when neither can pay, or when the caller lacks `payment:manage`. */
+    handwritten_cards_payment_method: Record<string, unknown> | null;
     /** Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. `true` by default. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent. */
     invoice_reminder_emails: boolean;
     /** The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record. */

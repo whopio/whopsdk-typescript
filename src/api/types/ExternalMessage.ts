@@ -5,4 +5,14 @@ import type * as Whop from "../index.js";
 /**
  * The message outside chat that this message was sent or received as. `object` says which kind it is.
  */
-export type ExternalMessage = Whop.ExternalMessageEmail;
+export type ExternalMessage = Whop.ExternalMessage.EmailMessage | Whop.ExternalMessage.HandwrittenCard;
+
+export namespace ExternalMessage {
+    export interface EmailMessage extends Whop.ExternalMessageEmail {
+        object: "email_message";
+    }
+
+    export interface HandwrittenCard extends Whop.ExternalMessageHandwrittenCard {
+        object: "handwritten_card";
+    }
+}

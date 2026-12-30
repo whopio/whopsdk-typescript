@@ -67,6 +67,8 @@ export interface RetrievePreferencesResponse {
     failed_payment_emails: boolean;
     /** The account's own cancel reasons, in the order members see them when they cancel. Each is filed under a standard category, saved as the membership's `cancel_option`, so reports keep grouping cancellations. Empty when the account uses Whop's default reasons. */
     feedback_options: RetrievePreferencesResponse.FeedbackOptions.Item[];
+    /** How the account pays for handwritten cards. The account's balance unless a saved card is set. `null` when neither can pay, or when the caller lacks `payment:manage`. */
+    handwritten_cards_payment_method: RetrievePreferencesResponse.HandwrittenCardsPaymentMethod | null;
     /** Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. `true` by default. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent. */
     invoice_reminder_emails: boolean;
     /** The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record. */
@@ -328,6 +330,37 @@ export namespace RetrievePreferencesResponse {
             } as const;
             export type Category = (typeof Category)[keyof typeof Category];
         }
+    }
+
+    /**
+     * How the account pays for handwritten cards. The account's balance unless a saved card is set. `null` when neither can pay, or when the caller lacks `payment:manage`.
+     */
+    export interface HandwrittenCardsPaymentMethod {
+        /** Card brand, present for `card` entries. */
+        card_brand?: (string | null) | undefined;
+        /** Expiration month, present for `card` entries. */
+        exp_month?: (number | null) | undefined;
+        /** Expiration year, present for `card` entries. */
+        exp_year?: (number | null) | undefined;
+        /** Balance owner icon URL, present for `platform_balance` entries. */
+        icon_url?: (string | null) | undefined;
+        /** The funding source ID: a Whop balance (`ldgr_`) for `platform_balance`, or a payment method (`payt_`) for `card`. */
+        id: string;
+        /** Last four digits, present for `card` entries. */
+        last4?: (string | null) | undefined;
+        /** Balance name, present for account `platform_balance` entries (null for a personal balance). */
+        title?: (string | null) | undefined;
+        /** The funding source kind: a Whop balance or a saved card. */
+        type: HandwrittenCardsPaymentMethod.Type;
+    }
+
+    export namespace HandwrittenCardsPaymentMethod {
+        /** The funding source kind: a Whop balance or a saved card. */
+        export const Type = {
+            PlatformBalance: "platform_balance",
+            Card: "card",
+        } as const;
+        export type Type = (typeof Type)[keyof typeof Type];
     }
 
     /** The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record. */

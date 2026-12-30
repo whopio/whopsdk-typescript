@@ -2251,6 +2251,7 @@ src/api/types/AutomationStepBranchConfig.ts
 src/api/types/AutomationStepConfig.ts
 src/api/types/AutomationStepEmailAddressSender.ts
 src/api/types/AutomationStepEmailConfig.ts
+src/api/types/AutomationStepHandwrittenCardConfig.ts
 src/api/types/AutomationStepMessageConfig.ts
 src/api/types/AutomationStepPreview.ts
 src/api/types/AutomationStepSender.ts
@@ -2401,6 +2402,7 @@ src/api/types/ExternalAccountParent.ts
 src/api/types/ExternalAccountResource.ts
 src/api/types/ExternalMessage.ts
 src/api/types/ExternalMessageEmail.ts
+src/api/types/ExternalMessageHandwrittenCard.ts
 src/api/types/FeeMarkup.ts
 src/api/types/FeeMarkupListItem.ts
 src/api/types/FeeMarkupTypes.ts

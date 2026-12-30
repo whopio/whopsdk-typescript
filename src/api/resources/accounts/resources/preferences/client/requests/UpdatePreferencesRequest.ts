@@ -55,6 +55,8 @@ export interface UpdatePreferencesRequest {
     failed_payment_emails?: boolean;
     /** Replaces the account's own cancel reasons, shown to members in this order when they cancel. Pass an option's `id` to keep it, for example when renaming it. Options without an `id` are added, and options left out are removed. Pass an empty array to go back to Whop's default reasons. Members who already picked an option keep the label they saw. Requires the `company:manage_checkout` scope on your API key. */
     feedback_options?: UpdatePreferencesRequest.FeedbackOptions.Item[];
+    /** How the account pays for handwritten cards, replaced as a whole. */
+    handwritten_cards_payment_method?: UpdatePreferencesRequest.HandwrittenCardsPaymentMethod;
     /** Whether Whop emails customers past due reminders for unpaid invoices. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent. Requires the `company:update` scope on your API key. */
     invoice_reminder_emails?: boolean;
     /** Set it to `account` to make the account the merchant of record. Only some business categories can switch. A subaccount can also switch when Whop has approved its platform. Its business category must not be prohibited. The business must be verified and registered in the United States. The switch cannot be undone. The response shows `pending` until approval. Checkout takes no payments until then. After the switch, the account accepts only card, Apple Pay, Google Pay, crypto and bank wire payments. The account is the merchant of record for card, Apple Pay and Google Pay payments. Whop stays the merchant of record for crypto and bank wire payments. PayPal, buy now pay later and local payment methods stop. Requires the `payout:account:update` scope on your API key. */
@@ -276,6 +278,25 @@ export namespace UpdatePreferencesRequest {
             } as const;
             export type Category = (typeof Category)[keyof typeof Category];
         }
+    }
+
+    /**
+     * How the account pays for handwritten cards, replaced as a whole.
+     */
+    export interface HandwrittenCardsPaymentMethod {
+        /** The signed-in user's saved card, from `GET /payment_methods`, prefixed `payt_`. Required for `card`. Leave it out for the account's balance. */
+        id?: string | undefined;
+        /** The funding source kind. */
+        type: HandwrittenCardsPaymentMethod.Type;
+    }
+
+    export namespace HandwrittenCardsPaymentMethod {
+        /** The funding source kind. */
+        export const Type = {
+            PlatformBalance: "platform_balance",
+            Card: "card",
+        } as const;
+        export type Type = (typeof Type)[keyof typeof Type];
     }
 
     /** Set it to `account` to make the account the merchant of record. Only some business categories can switch. A subaccount can also switch when Whop has approved its platform. Its business category must not be prohibited. The business must be verified and registered in the United States. The switch cannot be undone. The response shows `pending` until approval. Checkout takes no payments until then. After the switch, the account accepts only card, Apple Pay, Google Pay, crypto and bank wire payments. The account is the merchant of record for card, Apple Pay and Google Pay payments. Whop stays the merchant of record for crypto and bank wire payments. PayPal, buy now pay later and local payment methods stop. Requires the `payout:account:update` scope on your API key. */

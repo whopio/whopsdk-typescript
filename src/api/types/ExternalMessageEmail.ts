@@ -7,8 +7,6 @@ export interface ExternalMessageEmail {
     from_address: string | null;
     /** The email's ID, prefixed `emsg_`. */
     id: string;
-    /** Always `email_message`. */
-    object: ExternalMessageEmail.Object_;
     /** When the recipient first opened the email, as an ISO 8601 timestamp. `null` when no open was reported. */
     opened_at: string | null;
     /** The delivery status for this email. */
@@ -20,11 +18,6 @@ export interface ExternalMessageEmail {
 }
 
 export namespace ExternalMessageEmail {
-    /** Always `email_message`. */
-    export const Object_ = {
-        EmailMessage: "email_message",
-    } as const;
-    export type Object_ = (typeof Object_)[keyof typeof Object_];
     /** The delivery status for this email. */
     export const Status = {
         Received: "received",

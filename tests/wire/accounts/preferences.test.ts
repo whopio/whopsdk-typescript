@@ -127,6 +127,17 @@ describe("PreferencesClient", () => {
                     label: "I don't get my car detailed often enough",
                 },
             ],
+            handwritten_cards_payment_method: {
+                card_brand: "visa",
+                exp_month: 10,
+                exp_year: 2031,
+                icon_url:
+                    "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                id: "ldgr_xxxxxxxxxxxxxx",
+                last4: "4242",
+                title: "Shine Time Auto Detailing",
+                type: "platform_balance",
+            },
             invoice_reminder_emails: true,
             merchant_of_record: "whop",
             off_session_payment_rules: false,
@@ -335,6 +346,17 @@ describe("PreferencesClient", () => {
             feedback_options: [
                 { category: "too_expensive", id: "fo_xxxxxxxxxxxxxx", label: "The detail missed spots" },
             ],
+            handwritten_cards_payment_method: {
+                card_brand: "visa",
+                exp_month: 10,
+                exp_year: 2031,
+                icon_url:
+                    "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                id: "ldgr_xxxxxxxxxxxxxx",
+                last4: "4242",
+                title: "Shine Time Auto Detailing",
+                type: "platform_balance",
+            },
             invoice_reminder_emails: true,
             merchant_of_record: "whop",
             off_session_payment_rules: false,

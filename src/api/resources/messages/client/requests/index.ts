@@ -1,4 +1,4 @@
-export type { CreateMessagesRequest } from "./CreateMessagesRequest.js";
+export { CreateMessagesRequest } from "./CreateMessagesRequest.js";
 export type { DeleteMessagesRequest } from "./DeleteMessagesRequest.js";
 export type { ListMessagesRequest } from "./ListMessagesRequest.js";
 export type { ListReactionsMessagesRequest } from "./ListReactionsMessagesRequest.js";

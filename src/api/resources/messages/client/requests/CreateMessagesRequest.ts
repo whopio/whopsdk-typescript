@@ -18,6 +18,8 @@ export interface CreateMessagesRequest {
     content: string;
     /** Send this message as an email from this email address. The customer does not see it in the chat. Pass the address, like `support@example.com`, or its ID, prefixed `emaddr_`. */
     email_address?: string;
+    /** Mail `content` to the customer as a handwritten card. The customer does not see it in the chat. Works only in a support chat, with up to 500 characters and no emoji. The text can't be edited later. The account pays $3 with its `handwritten_cards_payment_method` preference, and gets a refund if the card can't be mailed. Requires `payment:manage`. */
+    external_message?: CreateMessagesRequest.ExternalMessage;
     /** Up to 10 GIFs to attach. URLs must use HTTPS on static.klipy.com, static1.klipy.com, or static2.klipy.com. Omit to preserve on edit; an empty list clears them. */
     gifs?: CreateMessagesRequest.Gifs.Item[];
     /** Optional, for clients that show a message before the server confirms it. Use `post_` followed by 22 Base58 characters. Omit to generate an ID. Reuse the same ID and `Idempotency-Key` when retrying a send. */
@@ -37,6 +39,26 @@ export namespace CreateMessagesRequest {
             /** Uploaded file ID. */
             id: string;
         }
+    }
+
+    /**
+     * Mail `content` to the customer as a handwritten card. The customer does not see it in the chat. Works only in a support chat, with up to 500 characters and no emoji. The text can't be edited later. The account pays $3 with its `handwritten_cards_payment_method` preference, and gets a refund if the card can't be mailed. Requires `payment:manage`.
+     */
+    export interface ExternalMessage {
+        /** The design for the front of the card: a product ID from `GET /products?account_id=biz_bCrnmdXBrGX4vB`, prefixed `prod_`. */
+        design_id: string;
+        /** The address to mail the card to, from `GET /mailing_addresses?member_id=`, prefixed `ma_`. */
+        mailing_address_id: string;
+        /** Always `handwritten_card`. */
+        object: ExternalMessage.Object_;
+    }
+
+    export namespace ExternalMessage {
+        /** Always `handwritten_card`. */
+        export const Object_ = {
+            HandwrittenCard: "handwritten_card",
+        } as const;
+        export type Object_ = (typeof Object_)[keyof typeof Object_];
     }
 
     export type Gifs = Gifs.Item[];
