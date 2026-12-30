@@ -45,6 +45,7 @@ describe("AppsClient", () => {
                         name: "Business & Productivity",
                         route: "business-productivity",
                     },
+                    created_at: "2026-01-01T12:00:00.000Z",
                     creator: { id: "user_xxxxxxxxxxxxxx", name: "Marcus Webb", username: "marcuswebb" },
                     dashboard_path: "/dashboard/[companyId]",
                     description: "Let members book a mobile detailing appointment without leaving your whop.",
@@ -181,6 +182,7 @@ describe("AppsClient", () => {
             ],
             businesses_with_recent_sales_count: 0,
             category: { id: "mcat_xxxxxxxxxxxxxx", name: "Business & Productivity", route: "business-productivity" },
+            created_at: "2026-01-01T12:00:00.000Z",
             creator: { id: "user_xxxxxxxxxxxxxx", name: "Marcus Webb", username: "marcuswebb" },
             dashboard_path: "/dashboard/[companyId]",
             default_api_key: {
@@ -468,6 +470,7 @@ describe("AppsClient", () => {
             ],
             businesses_with_recent_sales_count: 0,
             category: { id: "mcat_xxxxxxxxxxxxxx", name: "Business & Productivity", route: "business-productivity" },
+            created_at: "2026-01-01T12:00:00.000Z",
             creator: { id: "user_xxxxxxxxxxxxxx", name: "Marcus Webb", username: "marcuswebb" },
             dashboard_path: "/dashboard/[companyId]",
             default_api_key: {
@@ -712,6 +715,7 @@ describe("AppsClient", () => {
             ],
             businesses_with_recent_sales_count: 0,
             category: { id: "mcat_xxxxxxxxxxxxxx", name: "Business & Productivity", route: "business-productivity" },
+            created_at: "2026-01-01T12:00:00.000Z",
             creator: { id: "user_xxxxxxxxxxxxxx", name: "Marcus Webb", username: "marcuswebb" },
             dashboard_path: "/dashboard/[companyId]",
             default_api_key: {
@@ -1195,6 +1199,7 @@ describe("AppsClient", () => {
             ],
             businesses_with_recent_sales_count: 0,
             category: { id: "mcat_xxxxxxxxxxxxxx", name: "Business & Productivity", route: "business-productivity" },
+            created_at: "2026-01-01T12:00:00.000Z",
             creator: { id: "user_xxxxxxxxxxxxxx", name: "Marcus Webb", username: "marcuswebb" },
             dashboard_path: "/dashboard/[companyId]",
             default_api_key: {

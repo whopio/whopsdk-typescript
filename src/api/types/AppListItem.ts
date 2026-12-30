@@ -20,6 +20,8 @@ export interface AppListItem {
     businesses_with_recent_sales_count: number;
     /** The app's App Store category, or `null` when none has been set. An app can show a category that `GET /apps/categories` does not list, if it was categorized before the current store categories. */
     category: Whop.AppCategory | null;
+    /** When the app was created, as an ISO 8601 timestamp. */
+    created_at: string;
     /** The user who owns the publishing account. */
     creator: Whop.AppCreator;
     /** URL path for the account dashboard view, or `null` when not configured. */
