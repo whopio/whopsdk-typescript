@@ -1099,6 +1099,7 @@ src/api/resources/livestreams/types/ListLivestreamsResponse.ts
 src/api/resources/livestreams/types/index.ts
 src/api/resources/mailingAddresses/client/Client.ts
 src/api/resources/mailingAddresses/client/index.ts
+src/api/resources/mailingAddresses/client/requests/CreateMailingAddressesRequest.ts
 src/api/resources/mailingAddresses/client/requests/ListMailingAddressesRequest.ts
 src/api/resources/mailingAddresses/client/requests/index.ts
 src/api/resources/mailingAddresses/exports.ts

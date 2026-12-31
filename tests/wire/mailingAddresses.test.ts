@@ -131,4 +131,206 @@ describe("MailingAddressesClient", () => {
             return await client.mailingAddresses.list();
         }).rejects.toThrow(Whop.NotFoundError);
     });
+
+    test("create (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = {
+            city: "San Francisco",
+            country: "US",
+            line1: "500 Howard St",
+            member_id: "mber_xxxxxxxxxxxxx",
+        };
+        const rawResponseBody = {
+            city: "New York",
+            country: "US",
+            created_at: "2026-01-01T12:00:00.000Z",
+            id: "ma_xxxxxxxxxxxxxx",
+            line1: "123 Main St",
+            line2: "Apt 3",
+            name: "Marcus Webb",
+            phone: "+xxxxxxxxxxx",
+            postal_code: "10001",
+            state: "NY",
+            updated_at: "2026-01-01T12:00:00.000Z",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/mailing_addresses")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.mailingAddresses.create({
+            city: "San Francisco",
+            country: "US",
+            line1: "500 Howard St",
+            member_id: "mber_xxxxxxxxxxxxx",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("create (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { city: "city", country: "country", line1: "line1", member_id: "member_id" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/mailing_addresses")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.mailingAddresses.create({
+                city: "city",
+                country: "country",
+                line1: "line1",
+                member_id: "member_id",
+            });
+        }).rejects.toThrow(Whop.BadRequestError);
+    });
+
+    test("create (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { city: "city", country: "country", line1: "line1", member_id: "member_id" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/mailing_addresses")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.mailingAddresses.create({
+                city: "city",
+                country: "country",
+                line1: "line1",
+                member_id: "member_id",
+            });
+        }).rejects.toThrow(Whop.UnauthorizedError);
+    });
+
+    test("create (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { city: "city", country: "country", line1: "line1", member_id: "member_id" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/mailing_addresses")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.mailingAddresses.create({
+                city: "city",
+                country: "country",
+                line1: "line1",
+                member_id: "member_id",
+            });
+        }).rejects.toThrow(Whop.ForbiddenError);
+    });
+
+    test("create (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { city: "city", country: "country", line1: "line1", member_id: "member_id" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/mailing_addresses")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.mailingAddresses.create({
+                city: "city",
+                country: "country",
+                line1: "line1",
+                member_id: "member_id",
+            });
+        }).rejects.toThrow(Whop.NotFoundError);
+    });
+
+    test("create (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+        const rawRequestBody = { city: "city", country: "country", line1: "line1", member_id: "member_id" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/mailing_addresses")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.mailingAddresses.create({
+                city: "city",
+                country: "country",
+                line1: "line1",
+                member_id: "member_id",
+            });
+        }).rejects.toThrow(Whop.ConflictError);
+    });
 });
