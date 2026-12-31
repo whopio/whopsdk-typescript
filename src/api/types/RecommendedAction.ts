@@ -92,7 +92,6 @@ export namespace RecommendedAction {
         TestBrandedCheckout: "test_branded_checkout",
         CreateAndLaunchAdCampaign: "create_and_launch_ad_campaign",
         LaunchStaticAdCampaign: "launch_static_ad_campaign",
-        RefreshAdCreative: "refresh_ad_creative",
         CreateAdVariation: "create_ad_variation",
         ChangeAdConversionEvent: "change_ad_conversion_event",
     } as const;
