@@ -67,6 +67,7 @@ export namespace CreatePaymentRulesRequest {
                     CardBrand: "card_brand",
                     CardFunding: "card_funding",
                     CardBin: "card_bin",
+                    CardCurrencyMatch: "card_currency_match",
                     BillingCountry: "billing_country",
                     BillingPostalCode: "billing_postal_code",
                     BillingCity: "billing_city",
