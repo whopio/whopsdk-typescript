@@ -14,12 +14,18 @@ export interface AdStat {
     breakdowns: Whop.AdStatBreakdown[];
     /** Always 0. Whop stores no clicks for a runner's hour: an ad's clicks are its Whop pixel page views, counted when its stats are shown. */
     clicks: number;
+    /** Comments on the ad in the hour. Zero when left out, which replaces comments already recorded for the hour. */
+    comments: number;
     /** The cost cap the runner last reported for the ad. `null` when it reported none. */
     cost_cap: Whop.Money | null;
     /** Start of the hour, as an ISO 8601 timestamp. */
     hour_started_at: string;
     /** The ad's impressions in the hour. */
     impressions: number;
+    /** Likes on the ad in the hour. Zero when left out, which replaces likes already recorded for the hour. */
+    likes: number;
+    /** Shares of the ad in the hour. Zero when left out, which replaces shares already recorded for the hour. */
+    shares: number;
     /** The spend recorded for the ad in the hour, exactly as reported. */
     spend: Whop.Money;
 }

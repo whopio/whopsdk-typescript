@@ -189,7 +189,7 @@ export class AccountsClient {
     }
 
     /**
-     * Creates an account. User tokens create business accounts; Account API keys create subaccounts. Tax fields (`tax_remitted_by`, `tax_type`, `product_tax_code_id`, `business_address`, `tax_identifiers`) are configured with Update Account, not at creation.
+     * Creates an account. User tokens create business accounts. Account API keys create subaccounts. Tax fields (`tax_remitted_by`, `tax_type`, `product_tax_code_id`, `business_address`, `tax_identifiers`) are configured with Update Account, not at creation. Partner codes for subaccounts are not available to all accounts yet.
      *
      * @param {Whop.CreateAccountsRequest} request
      * @param {AccountsClient.RequestOptions} requestOptions - Request-specific configuration.

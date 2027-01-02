@@ -52,6 +52,8 @@ export namespace PostAdUpdatedPayload {
         /** Unique identifier for the ad, prefixed `ad_`. */
         id: string;
         issues: Whop.AdPlatformIssue[];
+        /** An optional link to the live social post. Whop stores it and does not fetch the post. The ad still needs its uploaded creative. */
+        post_url: string | null;
         primary_texts: Whop.AdText[];
         reference_files: Whop.File_[];
         /** Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it. */

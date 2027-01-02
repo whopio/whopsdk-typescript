@@ -39,7 +39,6 @@ export namespace FinancingProvider {
         Alma: "alma",
         Splitit: "splitit",
         Claritypay: "claritypay",
-        FlexPay: "flex_pay",
     } as const;
     export type Provider = (typeof Provider)[keyof typeof Provider];
     /** Why the provider has this status, when known. On `active` it is `dispute_rate_near_limit` when the provider is close to being turned off. On `inactive` it names what keeps it off, including `not_included` when the account's approval doesn't cover it, `turned_off` when it was switched off after setup, `setup_failed`, and `declined` when the provider turned the account down without a reason Whop recognizes. More reasons may be added. */

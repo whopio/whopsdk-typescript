@@ -29,7 +29,7 @@ export interface AccountPaymentControls {
     restricted_payment_methods: AccountPaymentControls.RestrictedPaymentMethods.Item[];
     /** Why pending funds without a settlement date aren't moving yet. `kyc_incomplete`, `pending_information_request`, and `update_payout_profile` are things the merchant can act on. `compliance_review` means a verification the merchant already submitted is being reviewed, so these funds stay pending until it clears. `withdrawals_disabled` means Whop has blocked withdrawals, so these funds cannot become available. `null` when there's no reason to show — still clearing, or held for a reason that isn't named here. */
     undated_pending_reason: AccountPaymentControls.UndatedPendingReason | null;
-    /** How the account's balance automatically withdraws. */
+    /** How the account's balance automatically withdraws. You can change it with `PATCH /accounts/{id}`. */
     withdrawal_schedule: Whop.AccountWithdrawalScheduleControl;
 }
 

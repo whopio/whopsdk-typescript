@@ -169,6 +169,25 @@ describe("MembersClient", () => {
         }).rejects.toThrow(Whop.ForbiddenError);
     });
 
+    test("list (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new BaseWhopClient({
+            maxRetries: 0,
+            token: "test",
+            apiVersionDate: "test",
+            idempotencyKey: "test",
+            environment: { api: server.baseUrl, vault: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().get("/members").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.members.list();
+        }).rejects.toThrow(Whop.TooManyRequestsError);
+    });
+
     test("create (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new BaseWhopClient({

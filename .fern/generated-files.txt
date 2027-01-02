@@ -1147,6 +1147,7 @@ src/api/resources/members/resources/notes/types/ListNotesResponse.ts
 src/api/resources/members/resources/notes/types/index.ts
 src/api/resources/members/types/ListMembersRequestAccessLevel.ts
 src/api/resources/members/types/ListMembersRequestDirection.ts
+src/api/resources/members/types/ListMembersRequestInvoiceStatusesItem.ts
 src/api/resources/members/types/ListMembersRequestMembershipStatus.ts
 src/api/resources/members/types/ListMembersRequestMostRecentActionsItem.ts
 src/api/resources/members/types/ListMembersRequestOrder.ts

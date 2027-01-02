@@ -48,6 +48,8 @@ export interface ListMembersRequest {
     usd_total_spent_max?: number;
     /** Only return members whose `most_recent_action` is one of these values. */
     most_recent_actions?: Whop.ListMembersRequestMostRecentActionsItem | Whop.ListMembersRequestMostRecentActionsItem[];
+    /** Only return members with at least one invoice in one of these statuses. A quote is a `draft` invoice. An overdue invoice is `open`. Legacy invoices do not count. A search that takes over 5 seconds returns a 400. Requires `payment:basic:read`. */
+    invoice_statuses?: Whop.ListMembersRequestInvoiceStatusesItem | Whop.ListMembersRequestInvoiceStatusesItem[];
     /** `active` returns members holding at least one membership that currently grants access; `inactive` returns members holding at least one membership that does not. Combined with `product_ids`, `variant_ids`, or `promo_code_ids`, one membership must match all of them. */
     membership_status?: Whop.ListMembersRequestMembershipStatus;
     /** Only return members holding a membership to one of these products, prefixed `prod_`. Unknown IDs match nothing. */
@@ -66,7 +68,7 @@ export interface ListMembersRequest {
     support_status?: Whop.ListMembersRequestSupportStatus;
     /** `true` returns only members banned from the whole account. `false` returns only members without such a ban. A ban from one product does not count. */
     banned?: boolean;
-    /** Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope. */
+    /** Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope. A phone number that matches returns only those members when the credential holds the member:phone:read scope. Numbers collected at checkout or imported into member metadata are searched on the account's newest 50,000 members. A phone search that takes over 5 seconds returns a 400, and more than 120 phone searches a minute return a 429. */
     query?: string;
     /** Only members who joined after this ISO 8601 timestamp. */
     created_after?: string;

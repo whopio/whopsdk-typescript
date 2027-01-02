@@ -4,8 +4,7 @@
  * @example
  *     {
  *         ad_id: "ad_xxxxxxxxxxxxxx",
- *         hour_started_at: "2026-01-01T12:00:00Z",
- *         spend: 1.1
+ *         hour_started_at: "2026-01-01T12:00:00Z"
  *     }
  */
 export interface ReportStatsAdsRequest {
@@ -15,14 +14,20 @@ export interface ReportStatsAdsRequest {
     bid_cap?: ReportStatsAdsRequest.BidCap | null;
     /** The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more. */
     breakdowns?: ReportStatsAdsRequest.Breakdowns.Item[];
+    /** Comments on the ad in the hour so far. Zero when left out, which replaces comments already recorded for the hour. */
+    comments?: ReportStatsAdsRequest.Comments;
     /** The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send `null` when it runs without one. */
     cost_cap?: ReportStatsAdsRequest.CostCap | null;
     /** Start of the hour, on the hour, for an hour that has already started. */
     hour_started_at: string;
     /** The ad's impressions in the hour so far. Zero when left out. */
     impressions?: ReportStatsAdsRequest.Impressions;
-    /** Total in USD for this ad so far this hour, to the cent, including your margin. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day. */
-    spend: ReportStatsAdsRequest.Spend;
+    /** Likes on the ad in the hour so far. Zero when left out, which replaces likes already recorded for the hour. */
+    likes?: ReportStatsAdsRequest.Likes;
+    /** Shares of the ad in the hour so far. Zero when left out, which replaces shares already recorded for the hour. */
+    shares?: ReportStatsAdsRequest.Shares;
+    /** Total in USD for this ad so far this hour, to the cent, including your margin. Required while the campaign is still running. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day. After the campaign is completed, leave it out to keep the spend already recorded, or send that same spend. A higher spend is refused. */
+    spend?: ReportStatsAdsRequest.Spend;
 }
 
 export namespace ReportStatsAdsRequest {
@@ -67,6 +72,10 @@ export namespace ReportStatsAdsRequest {
     }
 
     /**
+     * Comments on the ad in the hour so far. Zero when left out, which replaces comments already recorded for the hour.
+     */
+    export type Comments = number | string;
+    /**
      * The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send `null` when it runs without one.
      */
     export type CostCap = number | string;
@@ -75,7 +84,15 @@ export namespace ReportStatsAdsRequest {
      */
     export type Impressions = number | string;
     /**
-     * Total in USD for this ad so far this hour, to the cent, including your margin. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day.
+     * Likes on the ad in the hour so far. Zero when left out, which replaces likes already recorded for the hour.
+     */
+    export type Likes = number | string;
+    /**
+     * Shares of the ad in the hour so far. Zero when left out, which replaces shares already recorded for the hour.
+     */
+    export type Shares = number | string;
+    /**
+     * Total in USD for this ad so far this hour, to the cent, including your margin. Required while the campaign is still running. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day. After the campaign is completed, leave it out to keep the spend already recorded, or send that same spend. A higher spend is refused.
      */
     export type Spend = number | string;
 }

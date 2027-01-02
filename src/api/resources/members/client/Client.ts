@@ -49,6 +49,7 @@ export class MembersClient {
      * @throws {@link Whop.BadRequestError}
      * @throws {@link Whop.UnauthorizedError}
      * @throws {@link Whop.ForbiddenError}
+     * @throws {@link Whop.TooManyRequestsError}
      * @throws {@link errors.WhopError}
      * @throws {@link errors.WhopTimeoutError}
      *
@@ -90,6 +91,7 @@ export class MembersClient {
                     usd_total_spent_min: usdTotalSpentMin,
                     usd_total_spent_max: usdTotalSpentMax,
                     most_recent_actions: mostRecentActions,
+                    invoice_statuses: invoiceStatuses,
                     membership_status: membershipStatus,
                     product_ids: productIds,
                     variant_ids: variantIds,
@@ -127,6 +129,11 @@ export class MembersClient {
                         ? mostRecentActions.map((item) => item)
                         : mostRecentActions != null
                           ? mostRecentActions
+                          : undefined,
+                    invoice_statuses: Array.isArray(invoiceStatuses)
+                        ? invoiceStatuses.map((item) => item)
+                        : invoiceStatuses != null
+                          ? invoiceStatuses
                           : undefined,
                     membership_status: membershipStatus != null ? membershipStatus : undefined,
                     product_ids: productIds,
@@ -192,6 +199,8 @@ export class MembersClient {
                             throw new Whop.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                         case 403:
                             throw new Whop.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                        case 429:
+                            throw new Whop.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                         default:
                             throw new errors.WhopError({
                                 statusCode: _response.error.statusCode,

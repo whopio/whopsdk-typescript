@@ -13,8 +13,17 @@ export interface PaymentQr {
     expires_at?: string | undefined;
     /** An account key the buyer can pay to directly (Colombia's Bre-B llave), for apps that take a key instead of a scan. */
     key?: string | undefined;
-    /** The QR code's contents, ready to render as a scannable image. `qr_format` says how it is encoded. */
+    /** The QR code to show the buyer. `qr_format` says how to show it. */
     qr_code?: string | undefined;
-    /** How `qr_code` is encoded. */
-    qr_format?: string | undefined;
+    /** How to show `qr_code`. `text` means draw a QR code from it. `png_base64` means it is a base64-encoded PNG image. Show it as it is. Present whenever `qr_code` is. */
+    qr_format?: PaymentQr.QrFormat | undefined;
+}
+
+export namespace PaymentQr {
+    /** How to show `qr_code`. `text` means draw a QR code from it. `png_base64` means it is a base64-encoded PNG image. Show it as it is. Present whenever `qr_code` is. */
+    export const QrFormat = {
+        Text: "text",
+        PngBase64: "png_base64",
+    } as const;
+    export type QrFormat = (typeof QrFormat)[keyof typeof QrFormat];
 }

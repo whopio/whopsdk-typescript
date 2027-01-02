@@ -233,7 +233,7 @@ describe("AdsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { ad_id: "ad_xxxxxxxxxxxxxx", hour_started_at: "2026-01-01T12:00:00Z", spend: 1.1 };
+        const rawRequestBody = { ad_id: "ad_xxxxxxxxxxxxxx", hour_started_at: "2026-01-01T12:00:00Z" };
         const rawResponseBody = {
             ad_campaign_id: "adcamp_xxxxxxxxxxxxxx",
             ad_group_id: "adgrp_xxxxxxxxxxxxxx",
@@ -248,9 +248,12 @@ describe("AdsClient", () => {
                 },
             ],
             clicks: 0,
+            comments: 0,
             cost_cap: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
             hour_started_at: "2026-01-01T12:00:00.000Z",
             impressions: 6000,
+            likes: 0,
+            shares: 0,
             spend: { amount: "-1234.56", currency: "usd", decimals: 2, display_decimals: 2 },
         };
 
@@ -266,7 +269,6 @@ describe("AdsClient", () => {
         const response = await client.ads.reportStats({
             ad_id: "ad_xxxxxxxxxxxxxx",
             hour_started_at: "2026-01-01T12:00:00Z",
-            spend: 1.1,
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -280,7 +282,7 @@ describe("AdsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { ad_id: "ad_id", hour_started_at: "2024-01-15T09:30:00Z", spend: 1.1 };
+        const rawRequestBody = { ad_id: "ad_id", hour_started_at: "2024-01-15T09:30:00Z" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -296,7 +298,6 @@ describe("AdsClient", () => {
             return await client.ads.reportStats({
                 ad_id: "ad_id",
                 hour_started_at: "2024-01-15T09:30:00Z",
-                spend: 1.1,
             });
         }).rejects.toThrow(Whop.UnauthorizedError);
     });
@@ -310,7 +311,7 @@ describe("AdsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { ad_id: "ad_id", hour_started_at: "2024-01-15T09:30:00Z", spend: 1.1 };
+        const rawRequestBody = { ad_id: "ad_id", hour_started_at: "2024-01-15T09:30:00Z" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -326,7 +327,6 @@ describe("AdsClient", () => {
             return await client.ads.reportStats({
                 ad_id: "ad_id",
                 hour_started_at: "2024-01-15T09:30:00Z",
-                spend: 1.1,
             });
         }).rejects.toThrow(Whop.ForbiddenError);
     });
@@ -340,7 +340,7 @@ describe("AdsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { ad_id: "ad_id", hour_started_at: "2024-01-15T09:30:00Z", spend: 1.1 };
+        const rawRequestBody = { ad_id: "ad_id", hour_started_at: "2024-01-15T09:30:00Z" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -356,7 +356,6 @@ describe("AdsClient", () => {
             return await client.ads.reportStats({
                 ad_id: "ad_id",
                 hour_started_at: "2024-01-15T09:30:00Z",
-                spend: 1.1,
             });
         }).rejects.toThrow(Whop.NotFoundError);
     });
@@ -370,7 +369,7 @@ describe("AdsClient", () => {
             idempotencyKey: "test",
             environment: { api: server.baseUrl, vault: server.baseUrl },
         });
-        const rawRequestBody = { ad_id: "ad_id", hour_started_at: "2024-01-15T09:30:00Z", spend: 1.1 };
+        const rawRequestBody = { ad_id: "ad_id", hour_started_at: "2024-01-15T09:30:00Z" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -386,7 +385,6 @@ describe("AdsClient", () => {
             return await client.ads.reportStats({
                 ad_id: "ad_id",
                 hour_started_at: "2024-01-15T09:30:00Z",
-                spend: 1.1,
             });
         }).rejects.toThrow(Whop.ConflictError);
     });
@@ -412,6 +410,7 @@ describe("AdsClient", () => {
                     call_to_action: "learn_more",
                     click_through_rate: 0.0209,
                     clicks: 1337,
+                    comments: 0,
                     completed_registration_value: 95,
                     completed_registrations: 19,
                     contact_value: 175,
@@ -469,7 +468,9 @@ describe("AdsClient", () => {
                     ],
                     lead_value: 1180,
                     leads: 121,
+                    likes: 0,
                     link_clicks: 1071,
+                    post_url: "post_url",
                     primary_texts: [{ language: null, text: "Austin's mobile detailers" }],
                     purchase_value: 9462,
                     purchases: 38,
@@ -511,6 +512,7 @@ describe("AdsClient", () => {
                     return_on_ad_spend: 19.62419113987058,
                     schedule_value: 640,
                     schedules: 46,
+                    shares: 0,
                     spend: 482.16,
                     spend_currency: "usd",
                     status: "active",
@@ -613,6 +615,7 @@ describe("AdsClient", () => {
             call_to_action: "learn_more",
             click_through_rate: 0.0209,
             clicks: 1337,
+            comments: 0,
             completed_registration_value: 95,
             completed_registrations: 19,
             contact_value: 175,
@@ -670,7 +673,9 @@ describe("AdsClient", () => {
             ],
             lead_value: 1180,
             leads: 121,
+            likes: 0,
             link_clicks: 1071,
+            post_url: "post_url",
             primary_texts: [{ language: "language", text: "Austin's mobile detailers" }],
             purchase_value: 9462,
             purchases: 38,
@@ -712,6 +717,7 @@ describe("AdsClient", () => {
             return_on_ad_spend: 19.62419113987058,
             schedule_value: 640,
             schedules: 46,
+            shares: 0,
             spend: 482.16,
             spend_currency: "usd",
             status: "active",
@@ -837,6 +843,7 @@ describe("AdsClient", () => {
             call_to_action: "learn_more",
             click_through_rate: 0.0209,
             clicks: 1337,
+            comments: 0,
             completed_registration_value: 95,
             completed_registrations: 19,
             contact_value: 175,
@@ -894,7 +901,9 @@ describe("AdsClient", () => {
             ],
             lead_value: 1180,
             leads: 121,
+            likes: 0,
             link_clicks: 1071,
+            post_url: "post_url",
             primary_texts: [{ language: "language", text: "Austin's mobile detailers" }],
             purchase_value: 9462,
             purchases: 38,
@@ -936,6 +945,7 @@ describe("AdsClient", () => {
             return_on_ad_spend: 19.62419113987058,
             schedule_value: 640,
             schedules: 46,
+            shares: 0,
             spend: 482.16,
             spend_currency: "usd",
             status: "active",
@@ -1040,6 +1050,7 @@ describe("AdsClient", () => {
             call_to_action: "learn_more",
             click_through_rate: 0.0209,
             clicks: 1337,
+            comments: 0,
             completed_registration_value: 95,
             completed_registrations: 19,
             contact_value: 175,
@@ -1097,7 +1108,9 @@ describe("AdsClient", () => {
             ],
             lead_value: 1180,
             leads: 121,
+            likes: 0,
             link_clicks: 1071,
+            post_url: "post_url",
             primary_texts: [{ language: "language", text: "Austin's mobile detailers" }],
             purchase_value: 9462,
             purchases: 38,
@@ -1139,6 +1152,7 @@ describe("AdsClient", () => {
             return_on_ad_spend: 19.62419113987058,
             schedule_value: 640,
             schedules: 46,
+            shares: 0,
             spend: 482.16,
             spend_currency: "usd",
             status: "active",
@@ -1188,6 +1202,7 @@ describe("AdsClient", () => {
             call_to_action: "learn_more",
             click_through_rate: 0.0209,
             clicks: 1337,
+            comments: 0,
             completed_registration_value: 95,
             completed_registrations: 19,
             contact_value: 175,
@@ -1245,7 +1260,9 @@ describe("AdsClient", () => {
             ],
             lead_value: 1180,
             leads: 121,
+            likes: 0,
             link_clicks: 1071,
+            post_url: "post_url",
             primary_texts: [{ language: "language", text: "Austin's mobile detailers" }],
             purchase_value: 9462,
             purchases: 38,
@@ -1287,6 +1304,7 @@ describe("AdsClient", () => {
             return_on_ad_spend: 19.62419113987058,
             schedule_value: 640,
             schedules: 46,
+            shares: 0,
             spend: 482.16,
             spend_currency: "usd",
             status: "active",
@@ -1453,6 +1471,7 @@ describe("AdsClient", () => {
             call_to_action: "learn_more",
             click_through_rate: 0.0209,
             clicks: 1337,
+            comments: 0,
             completed_registration_value: 95,
             completed_registrations: 19,
             contact_value: 175,
@@ -1510,7 +1529,9 @@ describe("AdsClient", () => {
             ],
             lead_value: 1180,
             leads: 121,
+            likes: 0,
             link_clicks: 1071,
+            post_url: "post_url",
             primary_texts: [{ language: "language", text: "Austin's mobile detailers" }],
             purchase_value: 9462,
             purchases: 38,
@@ -1552,6 +1573,7 @@ describe("AdsClient", () => {
             return_on_ad_spend: 19.62419113987058,
             schedule_value: 640,
             schedules: 46,
+            shares: 0,
             spend: 482.16,
             spend_currency: "usd",
             status: "active",
@@ -1636,6 +1658,7 @@ describe("AdsClient", () => {
             call_to_action: "learn_more",
             click_through_rate: 0.0209,
             clicks: 1337,
+            comments: 0,
             completed_registration_value: 95,
             completed_registrations: 19,
             contact_value: 175,
@@ -1693,7 +1716,9 @@ describe("AdsClient", () => {
             ],
             lead_value: 1180,
             leads: 121,
+            likes: 0,
             link_clicks: 1071,
+            post_url: "post_url",
             primary_texts: [{ language: "language", text: "Austin's mobile detailers" }],
             purchase_value: 9462,
             purchases: 38,
@@ -1735,6 +1760,7 @@ describe("AdsClient", () => {
             return_on_ad_spend: 19.62419113987058,
             schedule_value: 640,
             schedules: 46,
+            shares: 0,
             spend: 482.16,
             spend_currency: "usd",
             status: "active",
@@ -1878,6 +1904,7 @@ describe("AdsClient", () => {
                     call_to_action: "learn_more",
                     click_through_rate: 0.0209,
                     clicks: 1337,
+                    comments: 0,
                     completed_registration_value: 95,
                     completed_registrations: 19,
                     contact_value: 175,
@@ -1935,7 +1962,9 @@ describe("AdsClient", () => {
                     ],
                     lead_value: 1180,
                     leads: 121,
+                    likes: 0,
                     link_clicks: 1071,
+                    post_url: "post_url",
                     primary_texts: [{ language: null, text: "Austin's mobile detailers" }],
                     purchase_value: 9462,
                     purchases: 38,
@@ -1977,6 +2006,7 @@ describe("AdsClient", () => {
                     return_on_ad_spend: 19.62419113987058,
                     schedule_value: 640,
                     schedules: 46,
+                    shares: 0,
                     spend: 482.16,
                     spend_currency: "usd",
                     status: "active",
@@ -2112,6 +2142,7 @@ describe("AdsClient", () => {
             call_to_action: "learn_more",
             click_through_rate: 0.0209,
             clicks: 1337,
+            comments: 0,
             completed_registration_value: 95,
             completed_registrations: 19,
             contact_value: 175,
@@ -2169,7 +2200,9 @@ describe("AdsClient", () => {
             ],
             lead_value: 1180,
             leads: 121,
+            likes: 0,
             link_clicks: 1071,
+            post_url: "post_url",
             primary_texts: [{ language: "language", text: "Austin's mobile detailers" }],
             purchase_value: 9462,
             purchases: 38,
@@ -2211,6 +2244,7 @@ describe("AdsClient", () => {
             return_on_ad_spend: 19.62419113987058,
             schedule_value: 640,
             schedules: 46,
+            shares: 0,
             spend: 482.16,
             spend_currency: "usd",
             status: "active",
@@ -2274,6 +2308,7 @@ describe("AdsClient", () => {
             call_to_action: "learn_more",
             click_through_rate: 0.0209,
             clicks: 1337,
+            comments: 0,
             completed_registration_value: 95,
             completed_registrations: 19,
             contact_value: 175,
@@ -2331,7 +2366,9 @@ describe("AdsClient", () => {
             ],
             lead_value: 1180,
             leads: 121,
+            likes: 0,
             link_clicks: 1071,
+            post_url: "post_url",
             primary_texts: [{ language: "language", text: "Austin's mobile detailers" }],
             purchase_value: 9462,
             purchases: 38,
@@ -2373,6 +2410,7 @@ describe("AdsClient", () => {
             return_on_ad_spend: 19.62419113987058,
             schedule_value: 640,
             schedules: 46,
+            shares: 0,
             spend: 482.16,
             spend_currency: "usd",
             status: "active",

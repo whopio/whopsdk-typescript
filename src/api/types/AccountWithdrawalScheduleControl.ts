@@ -7,6 +7,8 @@ export interface AccountWithdrawalScheduleControl {
     frequency: AccountWithdrawalScheduleControl.Frequency;
     /** Next date the automatic withdrawal is scheduled to run, as an ISO 8601 date. `null` for `manual` and `daily`, where no single next date applies. */
     next_payout_date: string | null;
+    /** Payout method ID, prefixed `potk_`, that automatic withdrawals pay out to. `null` without the `payout:destination:read` scope, when no payout method is set, or when it can no longer receive payouts. */
+    payout_method_id: string | null;
 }
 
 export namespace AccountWithdrawalScheduleControl {

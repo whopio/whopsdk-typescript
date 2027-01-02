@@ -25,6 +25,8 @@ export interface AdGroup {
     click_through_rate: number;
     /** The number of clicks. */
     clicks: number;
+    /** Comments on the ad in this period, as reported. Zero when none were reported. */
+    comments: number;
     /** USD value attributed to complete-registration events. Sums the value sent with each event, normalized to USD; events without a value contribute 0. */
     completed_registration_value: number;
     /** Whop pixel-attributed complete-registration events, last-click. */
@@ -93,6 +95,8 @@ export interface AdGroup {
     leads: number;
     /** Progress toward the conversions this ad group's learning phase needs. Null unless it is learning or learning limited and valid counts are available. Reaching the threshold does not determine delivery status. */
     learning_progress: Whop.AdGroupLearningProgress | null;
+    /** Likes on the ad in this period, as reported. Zero when none were reported. */
+    likes: number;
     /** Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform. */
     link_clicks: number;
     /** The object that shows the ad group's ads. `null` outside a `physical` campaign. */
@@ -119,6 +123,8 @@ export interface AdGroup {
     schedule_value: number;
     /** Whop pixel-attributed schedule events, last-click. */
     schedules: number;
+    /** Shares of the ad in this period, as reported. Zero when none were reported. */
+    shares: number;
     /** The amount charged, in spend_currency. */
     spend: number;
     /** The ISO 4217 currency code of all monetary metrics. */

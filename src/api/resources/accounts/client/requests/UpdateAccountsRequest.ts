@@ -55,7 +55,7 @@ export interface UpdateAccountsRequest {
     other_business_description?: string | null;
     /** The description of the industry type when industry_type is other. */
     other_industry_description?: string | null;
-    /** Payment controls to change. Only `resolution_center_auto_refund` and `reserve` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`. */
+    /** Payment controls to change. Only `resolution_center_auto_refund`, `reserve` and `withdrawal_schedule` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`. `withdrawal_schedule` requires `company:balance:read`, and `payout:account:update` to change it. Turning automatic withdrawals on, or changing them while on, also requires `payout:withdraw_funds`. */
     payment_controls?: UpdateAccountsRequest.PaymentControls;
     /** The account's privacy policy document. PDF only. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file), or `null` to remove it. */
     privacy_policy?: UpdateAccountsRequest.PrivacyPolicy | null;
@@ -202,13 +202,15 @@ export namespace UpdateAccountsRequest {
     export type OpengraphImageVariant = (typeof OpengraphImageVariant)[keyof typeof OpengraphImageVariant];
 
     /**
-     * Payment controls to change. Only `resolution_center_auto_refund` and `reserve` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`.
+     * Payment controls to change. Only `resolution_center_auto_refund`, `reserve` and `withdrawal_schedule` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`. `withdrawal_schedule` requires `company:balance:read`, and `payout:account:update` to change it. Turning automatic withdrawals on, or changing them while on, also requires `payout:withdraw_funds`.
      */
     export interface PaymentControls {
         /** Who sets the subaccount's reserve, and the reserve itself. Send `set_by` `platform` with `percentage` to take the reserve, or `set_by` `whop` to hand it back to Whop. Only the platform that covers this subaccount's negative balances can change it, with its API key. Sending back the object from `GET` unchanged, or without `set_by`, changes nothing. A reserve applies to payments from now on and doesn't release funds already in reserve. */
         reserve?: PaymentControls.Reserve | undefined;
         /** Settings for automatic refunds of Resolution Center cases. Fields you leave out keep their value. A threshold change while `locked` is `true` returns a `403`. You can send back the object from `GET` unchanged. */
         resolution_center_auto_refund?: PaymentControls.ResolutionCenterAutoRefund | undefined;
+        /** How often the account's balance withdraws automatically, and to which payout method. A platform can set it on its subaccounts. Sending back the object from `GET` unchanged changes nothing. */
+        withdrawal_schedule?: PaymentControls.WithdrawalSchedule | undefined;
     }
 
     export namespace PaymentControls {
@@ -267,6 +269,31 @@ export namespace UpdateAccountsRequest {
             message?: (string | null) | undefined;
             /** Whop automatically refunds Resolution Center cases on PayPal and Venmo payments up to this amount in USD. Send `null` or `0` to turn it off. Otherwise it must be at least `1`. Whop rounds it to cents. */
             paypal_threshold_usd?: (number | null) | undefined;
+        }
+
+        /**
+         * How often the account's balance withdraws automatically, and to which payout method. A platform can set it on its subaccounts. Sending back the object from `GET` unchanged changes nothing.
+         */
+        export interface WithdrawalSchedule {
+            /** Day the automatic withdrawal runs on. Required for `weekly`, from `0` (Sunday) to `6` (Saturday). Required for `monthly`, from `1` to `31`. Send it again when you change `frequency`. Whop ignores it for `daily` and `manual`. */
+            day?: (number | null) | undefined;
+            /** How often the balance withdraws automatically. `manual` turns automatic withdrawals off. */
+            frequency?: WithdrawalSchedule.Frequency | undefined;
+            /** Read only. Whop ignores it when you send it. */
+            next_payout_date?: (string | null) | undefined;
+            /** Payout method ID, prefixed `potk_`, that automatic withdrawals pay out to. It must be one of the account's own payout methods. Required to turn automatic withdrawals on when the account has no payout method set for them. `null` keeps the current payout method. */
+            payout_method_id?: (string | null) | undefined;
+        }
+
+        export namespace WithdrawalSchedule {
+            /** How often the balance withdraws automatically. `manual` turns automatic withdrawals off. */
+            export const Frequency = {
+                Manual: "manual",
+                Weekly: "weekly",
+                Monthly: "monthly",
+                Daily: "daily",
+            } as const;
+            export type Frequency = (typeof Frequency)[keyof typeof Frequency];
         }
     }
 

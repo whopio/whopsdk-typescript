@@ -4,7 +4,7 @@ import type * as Whop from "../index.js";
 
 export interface AccountPartner {
     badges: Whop.UserBadge[];
-    /** Email address for contacting the partner. Null when the partner has not added their own email address. */
+    /** Email address for contacting the partner. Null when the partner has not added their own email address. Also null for a subaccount whose partner came from an `affiliate_code`. */
     email: string | null;
     /** User ID, prefixed `user_`. */
     id: string;
@@ -12,7 +12,7 @@ export interface AccountPartner {
     name: string | null;
     /** Avatar wrapper. Its `url` is always present, and is a generated placeholder when the user set no picture. */
     profile_picture: Whop.UserProfilePicture;
-    /** Business the partner referred this account on behalf of, when the referral belongs to their team. `null` for a personal referral. */
+    /** Business the partner referred this account on behalf of, when the referral belongs to their team. `null` for a personal referral. Also `null` for a subaccount whose partner came from an `affiliate_code`. */
     referring_account: Whop.AccountSummary | null;
     /** Public username. */
     username: string;

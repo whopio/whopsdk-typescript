@@ -1,5 +1,6 @@
 export * from "./ListMembersRequestAccessLevel.js";
 export * from "./ListMembersRequestDirection.js";
+export * from "./ListMembersRequestInvoiceStatusesItem.js";
 export * from "./ListMembersRequestMembershipStatus.js";
 export * from "./ListMembersRequestMostRecentActionsItem.js";
 export * from "./ListMembersRequestOrder.js";

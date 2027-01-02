@@ -19,6 +19,8 @@ export interface CreateAdsRequest {
     descriptions?: CreateAdsRequest.Descriptions.Item[];
     /** The headline shown on the ad. */
     headlines?: CreateAdsRequest.Headlines.Item[];
+    /** An optional link to the live social post. Whop stores it and does not fetch the post. Send an empty string to clear it. The ad still needs its uploaded creative. */
+    post_url?: string | null;
     /** The primary text shown in the ad body. Several entries make text variations. */
     primary_texts?: CreateAdsRequest.PrimaryTexts.Item[];
     /** Files that give context for the ad, such as product photos, brand guidelines, or example ads. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad. */

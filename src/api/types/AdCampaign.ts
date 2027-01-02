@@ -30,6 +30,8 @@ export interface AdCampaign {
     click_through_rate: number;
     /** The number of clicks. */
     clicks: number;
+    /** Comments on the ad in this period, as reported. Zero when none were reported. */
+    comments: number;
     /** USD value attributed to complete-registration events. Sums the value sent with each event, normalized to USD; events without a value contribute 0. */
     completed_registration_value: number;
     /** Whop pixel-attributed complete-registration events, last-click. */
@@ -91,6 +93,8 @@ export interface AdCampaign {
     lead_value: number;
     /** Whop pixel-attributed leads, last-click. */
     leads: number;
+    /** Likes on the ad in this period, as reported. Zero when none were reported. */
+    likes: number;
     /** Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform. */
     link_clicks: number;
     /** When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule` and Whop pauses the campaign. `null` when it has no schedule. */
@@ -115,6 +119,8 @@ export interface AdCampaign {
     schedule_value: number;
     /** Whop pixel-attributed schedule events, last-click. */
     schedules: number;
+    /** Shares of the ad in this period, as reported. Zero when none were reported. */
+    shares: number;
     special_ad_categories: AdCampaign.SpecialAdCategories.Item[];
     /** The amount charged, in spend_currency. */
     spend: number;
